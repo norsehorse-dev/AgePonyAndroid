@@ -1,0 +1,6 @@
+AgePony 5.1.2
+
+Fixed:
+- Files that age 1.4 encrypts to a hardware key now open. age 1.4 changed how it marks those files, and AgePony 5.1.0 could not open them. This covers Keystore hardware keys, quantum-safe hardware keys and YubiKeys.
+
+Your keys stay the same. Nothing needs to be made again, and files from older versions of age open as before.
