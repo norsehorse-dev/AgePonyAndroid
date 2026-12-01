@@ -31,3 +31,5 @@ None of it changes your existing files, keys or vault.
 
 - Signing certificate, SHA-256:
   `1B:28:44:FA:FC:B9:B1:71:97:B8:8E:AD:54:E4:22:79:56:1C:D4:F9:A3:3E:C8:F1:E8:0A:AD:DA:9A:06:83:58`
+- SHA-256 of `AgePony-5.1.2-foss.apk`:
+  `ddb8f34e3762fe4b7943de260fc389dec76f4e9aaf28359d8fe1ce978947b60f`
