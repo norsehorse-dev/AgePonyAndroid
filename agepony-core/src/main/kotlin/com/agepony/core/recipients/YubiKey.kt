@@ -95,9 +95,9 @@ class PivP256Identity(compressedPublicKey: ByteArray, private val ka: P256KeyAgr
 }
 
 /**
- * A YubiKey age identity: one PIV key that answers both the older `piv-p256` stanzas and the
- * age 1.3 `p256tag` ones (newer age-plugin-yubikey versions write the latter), with a single
- * key agreement so either costs one tap.
+ * A YubiKey age identity: one PIV key that answers the older `piv-p256` stanzas and the tag
+ * stanzas, `p256tag` from age 1.3 and `p256tagv2` from age 1.4 (newer age-plugin-yubikey
+ * versions write those), with a single key agreement so any of them costs one tap.
  */
 class YubiKeyIdentity(val stub: YubiKeyStub, compressedPublicKey: ByteArray, ka: P256KeyAgreement) : HardwareIdentity {
     private val piv = PivP256Identity(compressedPublicKey, ka)
@@ -114,7 +114,7 @@ class YubiKeyIdentity(val stub: YubiKeyStub, compressedPublicKey: ByteArray, ka:
 
     override fun unwrap(stanza: Stanza): ByteArray? = when (stanza.type) {
         "piv-p256" -> piv.unwrap(stanza)
-        P256TAG_STANZA_TYPE -> tag.unwrap(stanza)
+        P256TAG_STANZA_TYPE, P256TAGV2_STANZA_TYPE -> tag.unwrap(stanza)
         else -> null
     }
 }

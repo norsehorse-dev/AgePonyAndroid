@@ -340,13 +340,13 @@ private fun describe(context: Context, stanza: Stanza): StanzaInfo = when (stanz
         postQuantum = false,
         tag = shortArg(context, stanza.args.getOrNull(0)),
     )
-    "p256tag" -> StanzaInfo(
+    "p256tag", "p256tagv2" -> StanzaInfo(
         title = context.getString(R.string.files_inspect_p256tag),
         detail = context.getString(R.string.files_inspect_key_tag),
         postQuantum = false,
         tag = shortArg(context, stanza.args.getOrNull(0)),
     )
-    "mlkem768p256tag" -> StanzaInfo(
+    "mlkem768p256tag", "mlkem768p256tagv2" -> StanzaInfo(
         title = context.getString(R.string.files_inspect_mlkem_p256tag),
         detail = context.getString(R.string.files_inspect_key_tag),
         postQuantum = true,

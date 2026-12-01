@@ -5,8 +5,10 @@ import com.agepony.core.crypto.P256Curve
 import com.agepony.core.crypto.P256KeyAgreement
 import com.agepony.core.crypto.P256SoftwareKey
 import com.agepony.core.interop.AgeCli
+import com.agepony.core.recipients.AgeRecipient
 import com.agepony.core.recipients.P256Recipient
 import com.agepony.core.recipients.TagRecipient
+import com.agepony.core.recipients.TagStanzaVersion
 import com.agepony.core.recipients.X25519Identity
 import com.agepony.core.recipients.X25519Recipient
 import com.agepony.core.recipients.YubiKeyIdentity
@@ -110,6 +112,20 @@ class YubiKeyPivTest {
         val tagged = Age.encrypt(pt, listOf(TagRecipient(compressedPub)))
         assertArrayEquals(pt, Age.decrypt(tagged, listOf(id)))
         assertEquals(2, card.ecdhCalls)
+    }
+
+    @Test
+    fun decryptsP256TagV2WithOneEcdh() {
+        val stub = YubiKeyStub(12345678, 0x82, YubiKeyStub.staticTag(compressedPub))
+        val card = FakePivCard(key, certDer)
+        val id = YubiKeyIdentity(stub, compressedPub, cardKa(card, "123456"))
+        val pt = "for the yubikey, from age 1.4".toByteArray()
+
+        val v2 = AgeRecipient { TagRecipient(compressedPub).wrap(it, null, TagStanzaVersion.V2) }
+        val ct = Age.encrypt(pt, listOf(v2))
+        assertEquals(listOf("p256tagv2"), Age.parseHeaderStream(ct.inputStream()).stanzas.map { it.type })
+        assertArrayEquals(pt, Age.decrypt(ct, listOf(id)))
+        assertEquals(1, card.ecdhCalls)
     }
 
     @Test
