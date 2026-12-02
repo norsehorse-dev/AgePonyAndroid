@@ -21,6 +21,8 @@ import java.io.InputStream
  *  - a hardware (Keystore) key signs in the TEE/StrongBox, behind a biometric prompt when
  *    the key requires user auth,
  *  - a security key signs over NFC, prompting for a PIN when the authenticator requires one.
+ *    Since 5.2.0 it signs from the message hash like the others, so a file streams and the
+ *    encrypt flows can take the tap between their hashing and encrypt passes.
  *
  * The result is the armored SSHSIG text; callers save it next to the file as `<name>.sig`.
  */
@@ -82,15 +84,20 @@ class FileSigner(
 
     /**
      * Sign an already-computed sha512 message hash, for callers that stream the payload
-     * past [SSHSig.hashStream] — the encrypt flow's sign-then-encrypt pass and
-     * [signStream]. Hardware-key prompts hop to the main thread here, so this is safe to
-     * call from an IO context. Security keys are rejected: their FIDO exchange belongs on
-     * the Sign tab, not mid-flow.
+     * past [SSHSig.hashStream]: the encrypt flows' sign-then-encrypt pass and [signStream].
+     * Hardware-key prompts and the security-key tap hop to the main thread here, so this is
+     * safe to call from an IO context.
+     *
+     * 5.2.0: security keys sign here too. The key signs SHA-256 of the signed-data built from
+     * the hash, so the encrypt flows hash first, take the tap (with [pin] when the key wants
+     * one), then write the output. A key that needs a PIN it wasn't given throws
+     * [SecurityKeyService.PinRequiredException]; a wrong one [SecurityKeyService.WrongPinException].
      */
     suspend fun signHashed(
         identity: StoredIdentity,
         messageHash: ByteArray,
         namespace: String = SSHSig.NAMESPACE_AGEPONY,
+        pin: String? = null,
     ): String = when (identity.type) {
         StoredIdentityType.SSH_ED25519 -> SSHSigner.signEd25519Hashed(
             b64d(identity.privateKeyB64), b64d(identity.publicKeyB64), messageHash, namespace,
@@ -121,7 +128,9 @@ class FileSigner(
         }
 
         StoredIdentityType.SK_ED25519, StoredIdentityType.SK_ECDSA_P256 ->
-            throw FileSignerException(FileSignerException.Reason.SECURITY_KEY_NOT_HERE)
+            withContext(Dispatchers.Main) {
+                SecurityKeyService(activity).signSSHSIGHashed(identity, messageHash, namespace, pin)
+            }
 
         StoredIdentityType.X25519 ->
             throw FileSignerException(FileSignerException.Reason.X25519_CANNOT_SIGN)
@@ -134,10 +143,10 @@ class FileSigner(
     }
 
     /**
-     * [sign] for a file that should not be held in memory. Software keys and hardware
-     * keys stream the digest, so any file size costs one read and a 64 KiB buffer.
-     * Security keys still read the whole file, because the FIDO envelope-assembly path
-     * takes the message; their typical inputs are small.
+     * [sign] for a file that should not be held in memory. Every signing key streams the
+     * digest, so any file size costs one read and a 64 KiB buffer. Security keys joined in
+     * 5.2.0, now that their envelope is assembled from the hash ([signHashed]); the tap comes
+     * after the read.
      *
      * [open] may be called once; the stream is closed here.
      */
@@ -147,19 +156,32 @@ class FileSigner(
         pin: String? = null,
         open: () -> InputStream,
     ): String = when (identity.type) {
-        StoredIdentityType.SSH_ED25519,
-        StoredIdentityType.SSH_RSA,
-        StoredIdentityType.HARDWARE_KEY,
-        -> {
+        in SIGNING_TYPES -> {
             val hash = withContext(Dispatchers.IO) { open().use { SSHSig.hashStream(it) } }
-            signHashed(identity, hash, namespace)
+            signHashed(identity, hash, namespace, pin)
         }
 
         else -> {
-            val message = withContext(Dispatchers.IO) { open().use { it.readBytes() } }
-            sign(identity, message, namespace, pin)
+            // Not a signing key: [sign] throws the reason without reading anything.
+            sign(identity, ByteArray(0), namespace, pin)
         }
     }
+
+    /**
+     * Sign Text (5.2.0): an armored SSHSIG over [text]'s UTF-8 bytes exactly as entered, line
+     * endings included, in AgePony's namespace, so `ssh-keygen -Y verify -n agepony` checks it
+     * against the same bytes saved to a file. See [TextSignature.bytes].
+     */
+    suspend fun signText(
+        identity: StoredIdentity,
+        text: String,
+        pin: String? = null,
+    ): String = signHashed(
+        identity,
+        SSHSig.hashMessage(TextSignature.bytes(text), SSHSig.HASH_SHA512),
+        SSHSig.NAMESPACE_AGEPONY,
+        pin,
+    )
 
     fun signedName(inputName: String): String = "$inputName.sig"
 
@@ -185,14 +207,15 @@ class FileSigner(
         )
 
         /**
-         * The subset eligible for sign-then-encrypt: everything except security keys,
-         * which are excluded there the same way iOS's SignEncryptService excludes them
-         * (an NFC tap mid-encrypt is the wrong moment).
+         * The kinds offered for sign-then-encrypt. Since 5.2.0 that is every signing kind,
+         * security keys included: the signature covers the payload's SHA-512, which the first
+         * pass computes before anything is written, so the tap goes between the hashing pass
+         * and the encrypt pass rather than in the middle of the encrypt.
          */
-        val ENCRYPT_SIGNING_TYPES: Set<StoredIdentityType> = setOf(
-            StoredIdentityType.SSH_ED25519,
-            StoredIdentityType.SSH_RSA,
-            StoredIdentityType.HARDWARE_KEY,
-        )
+        val ENCRYPT_SIGNING_TYPES: Set<StoredIdentityType> = SIGNING_TYPES
+
+        /** A FIDO security key, which signs over NFC with a tap (and a PIN when it asks). */
+        fun isSecurityKey(identity: StoredIdentity): Boolean =
+            identity.type == StoredIdentityType.SK_ED25519 || identity.type == StoredIdentityType.SK_ECDSA_P256
     }
 }

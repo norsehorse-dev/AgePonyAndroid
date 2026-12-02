@@ -17,6 +17,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,6 +35,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.annotation.StringRes
@@ -41,6 +45,7 @@ import com.agepony.app.R
 import com.agepony.app.signing.FileSigner
 import com.agepony.app.share.ShareOut
 import com.agepony.app.vault.FileEncryptor
+import com.agepony.app.vault.HideFileName
 import com.agepony.app.vault.ScryptMemoryException
 import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.Vault
@@ -49,7 +54,12 @@ import com.agepony.core.archive.TarArchive
 import com.agepony.core.recipients.AgeRecipient
 import com.agepony.core.signing.SSHSig
 import com.agepony.core.signing.SignatureStanza
+import com.agepony.app.ui.sign.SecurityKeyPinDialog
+import com.agepony.app.ui.sign.SecurityKeyPinRequest
+import com.agepony.app.ui.sign.rememberSecurityKeyPinRequest
+import com.agepony.app.ui.sign.signHashedAskingPin
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.BufferedOutputStream
@@ -103,7 +113,7 @@ private enum class EncryptStage { PICK, MODE, CONFIGURE, WORKING, DONE }
 private enum class OutputMode { BUNDLE, SEPARATE }
 
 /** Which pass of the work is running, for the progress line. */
-private enum class EncryptPhase { SIGNING, ENCRYPTING }
+private enum class EncryptPhase { SIGNING, KEY_TAP, ENCRYPTING }
 
 /** One line of the per-file results list. */
 private class EncryptResult(val name: String, val ok: Boolean, val detail: String)
@@ -111,9 +121,29 @@ private class EncryptResult(val name: String, val ok: Boolean, val detail: Strin
 /**
  * The chosen signing identity plus the FileSigner that routes it. Hardware keys prompt
  * for biometrics from inside the encrypt pass (FileSigner.signHashed hops to the main
- * thread for the prompt); security keys are excluded here and live on the Sign tab.
+ * thread for the prompt).
+ *
+ * 5.2.0: security keys too. The signature covers the payload's SHA-512, which the first
+ * pass has computed by the time [sign] runs, so the tap lands between the hashing pass and
+ * the encrypt pass, before anything is written. A key that wants its PIN asks through
+ * [pinRequest]; the PIN that worked is kept for the rest of the run, so a batch of files
+ * asks once (each file is still its own tap).
  */
-private class SignChoice(val identity: StoredIdentity, val fileSigner: FileSigner)
+private class SignChoice(
+    val identity: StoredIdentity,
+    val fileSigner: FileSigner,
+    private val pinRequest: SecurityKeyPinRequest,
+) {
+    private var pin: String? = null
+
+    suspend fun sign(messageHash: ByteArray, namespace: String, onPhase: (EncryptPhase) -> Unit): String {
+        if (!FileSigner.isSecurityKey(identity)) return fileSigner.signHashed(identity, messageHash, namespace)
+        onPhase(EncryptPhase.KEY_TAP)
+        val (signature, usedPin) = fileSigner.signHashedAskingPin(identity, messageHash, namespace, pinRequest, pin)
+        pin = usedPin
+        return signature
+    }
+}
 
 @Composable
 fun EncryptFlow(
@@ -140,6 +170,12 @@ fun EncryptFlow(
 
     var signerId by remember { mutableStateOf<String?>(null) }
     var armor by remember { mutableStateOf(vault.armorDefault) }
+    // Hide file name (5.2.0, AgePonyiOS #4): remembered like armor, off by default. The name for
+    // the encrypted file is not remembered: it labels one file, or one batch.
+    var hideName by remember { mutableStateOf(vault.hideFileNameDefault) }
+    var customOuterName by remember { mutableStateOf("") }
+    /** Whether the finished output hides its name, for the done screen. */
+    var outputHidesName by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
 
     var phase by remember { mutableStateOf(EncryptPhase.ENCRYPTING) }
@@ -154,10 +190,13 @@ fun EncryptFlow(
     val separate = sources.size > 1 && mode == OutputMode.SEPARATE
     val hasRecipientChoice = recipients.isNotEmpty() || !passphrase.isNullOrEmpty()
 
+    // A security key's PIN, asked for mid-run when the key wants one (5.2.0).
+    val skPinRequest = rememberSecurityKeyPinRequest()
+
     fun signerKey(): SignChoice? {
         val id = signerId ?: return null
         val identity = vault.identities.firstOrNull { it.id == id } ?: return null
-        return SignChoice(identity, FileSigner(activity))
+        return SignChoice(identity, FileSigner(activity), skPinRequest)
     }
 
     fun beginEncrypt(uris: List<Uri>) {
@@ -197,6 +236,7 @@ fun EncryptFlow(
         val recips = recipients
         val pass = passphrase
         val useArmor = armor
+        val hide = hideName
         val workFactor = vault.scryptWorkFactor
         error = null
         phase = if (signer != null) EncryptPhase.SIGNING else EncryptPhase.ENCRYPTING
@@ -217,12 +257,14 @@ fun EncryptFlow(
                         signer = signer,
                         armor = useArmor,
                         workFactor = workFactor,
+                        hideName = hide,
                         onPhase = { phase = it },
                         onBytes = { delta -> bytesDone += delta },
                     )
                 }
                 savedName = withContext(Dispatchers.IO) { SafIo.queryNameSize(context, uri).first }
                 savedUri = uri
+                outputHidesName = hide
                 stage = EncryptStage.DONE
             } catch (e: ScryptMemoryException) {
                 error = UserMessage.text(context, e, R.string.files_encrypt_failed)
@@ -250,6 +292,9 @@ fun EncryptFlow(
         val recips = recipients
         val pass = passphrase
         val useArmor = armor
+        val hide = hideName
+        // One name each, in pick order: random, or the typed name numbered box-1, box-2.
+        val outerNames = if (hide) HideFileName.batchOuterNames(picked.size, customOuterName) else null
         val workFactor = vault.scryptWorkFactor
         error = null
         phase = if (signer != null) EncryptPhase.SIGNING else EncryptPhase.ENCRYPTING
@@ -271,6 +316,8 @@ fun EncryptFlow(
                         signer = signer,
                         armor = useArmor,
                         workFactor = workFactor,
+                        hideName = hide,
+                        outerNames = outerNames,
                         onPhase = { phase = it },
                         onFile = { index -> fileIndex = index },
                         onBytes = { delta -> bytesDone += delta },
@@ -280,6 +327,7 @@ fun EncryptFlow(
                         },
                     )
                 }
+                outputHidesName = hide
                 stage = EncryptStage.DONE
             } catch (e: ScryptMemoryException) {
                 error = UserMessage.text(context, e, R.string.files_encrypt_failed)
@@ -287,6 +335,17 @@ fun EncryptFlow(
             } catch (e: OutOfMemoryError) {
                 error = context.getString(outOfMemoryMessage(!pass.isNullOrEmpty()))
                 stage = EncryptStage.CONFIGURE
+            } catch (e: java.util.concurrent.CancellationException) {
+                // The screen going away cancels the job: let that through.
+                ensureActive()
+                // The person stopped the batch (a cancelled security key PIN). Files already
+                // written stay in the folder, so show them instead of going back to the form.
+                if (results.isNotEmpty()) {
+                    outputHidesName = hide
+                    stage = EncryptStage.DONE
+                } else {
+                    stage = EncryptStage.CONFIGURE
+                }
             } catch (e: Exception) {
                 error = UserMessage.textUnlessCancelled(context, e, R.string.files_encrypt_failed)
                 stage = EncryptStage.CONFIGURE
@@ -305,6 +364,8 @@ fun EncryptFlow(
         bytesTotal = 0L
         fileIndex = 0
         error = null
+        customOuterName = ""
+        outputHidesName = false
     }
 
     /**
@@ -337,6 +398,7 @@ fun EncryptFlow(
     // Leaving mid-write would cancel the job and leave a partial file, so back is held
     // while the work runs.
     if (stage == EncryptStage.WORKING) BackHandler {}
+    SecurityKeyPinDialog(skPinRequest)
     val onBack: (() -> Unit)? = when (stage) {
         EncryptStage.PICK, EncryptStage.DONE -> onClose
         EncryptStage.MODE -> fun() { stage = EncryptStage.PICK }
@@ -499,7 +561,8 @@ fun EncryptFlow(
                 ListDivider()
 
                 // Optional signing: in-app SSH keys sign in-process; a hardware key prompts
-                // for biometrics during the encrypt. Security keys stay on the Sign tab.
+                // for biometrics during the encrypt; a security key is tapped once the file
+                // has been read, before the output is written (5.2.0).
                 val signingIdentities = vault.identities.filter { it.type in FileSigner.ENCRYPT_SIGNING_TYPES }
                 if (signingIdentities.isNotEmpty()) {
                     SectionHeader(stringResource(R.string.files_encrypt_section_sign))
@@ -517,6 +580,16 @@ fun EncryptFlow(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (signingIdentities.any { it.id == signerId && FileSigner.isSecurityKey(it) }) {
+                        Text(
+                            stringResource(
+                                if (sources.size > 1 && separate) R.string.files_encrypt_sign_sk_detail_each
+                                else R.string.files_encrypt_sign_sk_detail,
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     ListDivider()
                 }
 
@@ -530,6 +603,42 @@ fun EncryptFlow(
                     checked = armor,
                     onCheckedChange = { armor = it; vault.armorDefault = it },
                 )
+
+                // Hide file name (5.2.0). What the subtitle promises depends on the carrier: a
+                // passphrase file can't take the name stanza, so unless it's signed (the signed
+                // bundle keeps the name) it goes in a small tar wrapper.
+                SwitchRow(
+                    title = stringResource(R.string.files_encrypt_hide_name),
+                    subtitle = stringResource(
+                        when {
+                            !hideName -> R.string.files_encrypt_hide_name_off
+                            HideFileName.carrier(!passphrase.isNullOrEmpty(), signerId != null) ==
+                                HideFileName.Carrier.NAMED_BUNDLE -> R.string.files_encrypt_hide_name_on_wrapper
+                            else -> R.string.files_encrypt_hide_name_on
+                        },
+                    ),
+                    checked = hideName,
+                    onCheckedChange = { hideName = it; vault.hideFileNameDefault = it },
+                )
+                if (hideName) {
+                    OutlinedTextField(
+                        value = customOuterName,
+                        onValueChange = { customOuterName = it },
+                        label = { Text(stringResource(R.string.files_encrypt_outer_name)) },
+                        placeholder = { Text(stringResource(R.string.files_encrypt_outer_name_random)) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.None,
+                            imeAction = ImeAction.Done,
+                        ),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    SectionFooter(
+                        stringResource(
+                            if (separate) R.string.files_encrypt_outer_name_hint_batch else R.string.files_encrypt_outer_name_hint,
+                        ),
+                    )
+                }
 
                 if (error != null) ErrorText(error!!)
 
@@ -553,7 +662,10 @@ fun EncryptFlow(
                             pickFolder.launch(null)
                         } else {
                             val base = if (sources.size > 1) "bundle.tar" else (sources.firstOrNull()?.name ?: "file")
-                            createOutput.launch(FileEncryptor.encryptedName(base))
+                            // A hidden name goes inside; the picker offers the outer one.
+                            createOutput.launch(
+                                if (hideName) HideFileName.outerName(customOuterName) else FileEncryptor.encryptedName(base),
+                            )
                         }
                     },
                     enabled = canEncrypt,
@@ -585,7 +697,10 @@ fun EncryptFlow(
                     CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                 }
                 Text(
-                    if (sources.size > 1 && separate) {
+                    if (phase == EncryptPhase.KEY_TAP) {
+                        // The file has been read; the key signs its hash before anything is written.
+                        stringResource(R.string.sign_working_security_key)
+                    } else if (sources.size > 1 && separate) {
                         stringResource(
                             if (phase == EncryptPhase.SIGNING) R.string.files_encrypt_signing_n else R.string.files_encrypt_encrypting_n,
                             fileIndex,
@@ -620,6 +735,7 @@ fun EncryptFlow(
                         icon = Icons.Filled.CheckCircle,
                     )
                     savedName?.let { name -> OneLineValue(name) }
+                    if (outputHidesName) SectionFooter(stringResource(R.string.files_encrypt_done_hidden_name))
                     // The output is ciphertext, so it can go straight out to another app. Sharing
                     // it is the result's action, so it is the filled button (5.1.0, U4).
                     savedUri?.let { out ->
@@ -642,6 +758,7 @@ fun EncryptFlow(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (outputHidesName) SectionFooter(stringResource(R.string.files_encrypt_done_hidden_name))
                     ListDivider()
                     results.forEach { item ->
                         Column(Modifier.fillMaxWidth()) {
@@ -695,13 +812,15 @@ private suspend fun encryptToDocument(
     signer: SignChoice?,
     armor: Boolean,
     workFactor: Int,
+    hideName: Boolean = false,
     onPhase: (EncryptPhase) -> Unit,
     onBytes: (Long) -> Unit,
 ) {
     // A tar header carries each entry's size ahead of its bytes, and a signature covers a payload
     // of declared length, so those paths need exact sizes; a plain single-file encrypt does not.
+    // A hidden name on a passphrase file travels in a tar wrapper, so that needs one too.
     if (sources.isEmpty()) throw IllegalStateException("No files chosen.")
-    val needSizes = bundle || signer != null
+    val needSizes = bundle || signer != null || (hideName && !passphrase.isNullOrEmpty())
     // Staging copies are collected inside the try, so one that fails part way through a batch
     // still has every earlier copy removed in the finally (audit L-19).
     val prepared = ArrayList<PreparedSource>(sources.size)
@@ -721,6 +840,8 @@ private suspend fun encryptToDocument(
 
         val payloadName = if (bundle) "bundle.tar" else prepared.first().name
         val payloadSize = if (bundle) TarArchive.sizeOf(entries) else prepared.first().size
+        // Hide file name (5.2.0): the name sealed inside. The outer name is the destination's.
+        val hiddenName = if (hideName) HideFileName.hiddenName(payloadName, bundle) else null
         fun openPayload(counting: Boolean): InputStream = when {
             bundle -> TarArchive.source(entries)
             counting -> CountingInputStream(prepared.first().open(), onBytes)
@@ -734,13 +855,11 @@ private suspend fun encryptToDocument(
             // (audit L-8), so the file key is made and wrapped first, then the payload is hashed,
             // signed, and read a second time to encrypt. Nothing is buffered.
             onPhase(EncryptPhase.SIGNING)
-            val signedEncryption = FileEncryptor.prepareSigned(recipients)
+            val signedEncryption = FileEncryptor.prepareSigned(recipients, hidingName = hiddenName)
             val payloadSha512 = openPayload(counting = true).use { SSHSig.hashStream(it, SSHSig.HASH_SHA512) }
-            val signature = signer.fileSigner.signHashed(
-                signer.identity,
-                signedEncryption.messageHash(payloadSha512),
-                SignatureStanza.NAMESPACE_V2,
-            )
+            val signature = signedOrDiscard(context, dest) {
+                signer.sign(signedEncryption.messageHash(payloadSha512), SignatureStanza.NAMESPACE_V2, onPhase)
+            }
             onPhase(EncryptPhase.ENCRYPTING)
             try {
                 openPayload(counting = true).use { input ->
@@ -763,18 +882,24 @@ private suspend fun encryptToDocument(
                 // signature travels in a v2 SignedBundle, which also covers the name (audit L-8).
                 onPhase(EncryptPhase.SIGNING)
                 val payloadSha512 = openPayload(counting = true).use { SSHSig.hashStream(it, SSHSig.HASH_SHA512) }
-                val signature = signer.fileSigner.signHashed(
-                    signer.identity,
-                    SignedBundle.v2MessageHash(payloadName, payloadSha512),
-                    SignedBundle.NAMESPACE_V2,
-                )
+                val signature = signedOrDiscard(context, dest) {
+                    signer.sign(SignedBundle.v2MessageHash(payloadName, payloadSha512), SignedBundle.NAMESPACE_V2, onPhase)
+                }
                 SignedBundle.bundleSourceV2(payloadName, payloadSize, openPayload(counting = true), signature)
             }
 
             onPhase(EncryptPhase.ENCRYPTING)
             plaintext.use { input ->
                 BufferedOutputStream(SafIo.openOutput(context, dest)).use { out ->
-                    FileEncryptor.encryptStream(input, recipients, passphrase, armor, out, workFactor)
+                    if (hiddenName != null && signer == null) {
+                        // A name stanza for key recipients, a named bundle for a passphrase. A
+                        // signed passphrase file's bundle already carries the name.
+                        FileEncryptor.encryptStreamHidingName(
+                            input, payloadSize, hiddenName, recipients, passphrase, armor, out, workFactor,
+                        )
+                    } else {
+                        FileEncryptor.encryptStream(input, recipients, passphrase, armor, out, workFactor)
+                    }
                     out.flush()
                 }
             }
@@ -783,6 +908,18 @@ private suspend fun encryptToDocument(
         prepared.forEach { it.cleanup() }
     }
 }
+
+/**
+ * Run the signing step, removing the (still empty) destination if it fails: a cancelled PIN, a
+ * key that wasn't tapped in time or a refused prompt leaves no stray file behind (5.2.0).
+ */
+private suspend fun signedOrDiscard(context: Context, dest: Uri, sign: suspend () -> String): String =
+    try {
+        sign()
+    } catch (t: Throwable) {
+        SafIo.discard(context, dest)
+        throw t
+    }
 
 /** One encrypted file per input, written into [tree]. One failure does not stop the batch. */
 private suspend fun encryptToFolder(
@@ -794,6 +931,9 @@ private suspend fun encryptToFolder(
     signer: SignChoice?,
     armor: Boolean,
     workFactor: Int,
+    hideName: Boolean = false,
+    /** With [hideName], one outer name per source in pick order (HideFileName.batchOuterNames). */
+    outerNames: List<String>? = null,
     onPhase: (EncryptPhase) -> Unit,
     onFile: (Int) -> Unit,
     onBytes: (Long) -> Unit,
@@ -802,7 +942,10 @@ private suspend fun encryptToFolder(
     val used = HashSet<String>()
     sources.forEachIndexed { index, ref ->
         onFile(index + 1)
-        val outName = SafIo.uniqueName(FileEncryptor.encryptedName(ref.name), used)
+        val outName = SafIo.uniqueName(
+            outerNames?.getOrNull(index) ?: FileEncryptor.encryptedName(ref.name),
+            used,
+        )
         try {
             val destination = SafIo.createInTree(context, tree, outName)
             encryptToDocument(
@@ -815,6 +958,7 @@ private suspend fun encryptToFolder(
                 signer = signer,
                 armor = armor,
                 workFactor = workFactor,
+                hideName = hideName,
                 onPhase = onPhase,
                 onBytes = onBytes,
             )
@@ -831,6 +975,8 @@ private suspend fun encryptToFolder(
             throw e // the same for every file in the batch; report it once, not N times
         } catch (e: OutOfMemoryError) {
             throw e // a memory failure is not per-file; let the caller report it once
+        } catch (e: java.util.concurrent.CancellationException) {
+            throw e // the person stopped (a cancelled security key PIN): stop the batch, not one file
         } catch (e: Exception) {
             onResult(EncryptResult(ref.name, false, UserMessage.text(context, e, R.string.files_encrypt_failed)))
         }

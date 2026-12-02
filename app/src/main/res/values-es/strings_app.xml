@@ -262,4 +262,27 @@
         <item quantity="many">Tu bóveda tiene %1$d de identidades.</item>
         <item quantity="other">Tu bóveda tiene %1$d identidades.</item>
     </plurals>
+    <!-- 5.2.0 RC3 -->
+    <string name="text_sign">Firmar texto</string>
+    <string name="text_verify">Verificar texto</string>
+    <string name="text_sign_home_footer">Una firma de texto muestra quién escribió el texto y que no ha cambiado. El texto en sí sigue siendo legible.</string>
+    <string name="text_sign_input_label">Texto que firmar</string>
+    <string name="text_sign_input_footer">La firma cubre el texto exactamente como está aquí, con espacios y saltos de línea incluidos. Si cambias un solo carácter, ya no se verifica.</string>
+    <string name="text_sign_cli_footer">Para comprobarla en una computadora, guarda el texto en un archivo exactamente como está y ejecuta ssh-keygen -Y verify -n %1$s.</string>
+    <string name="text_sign_action">Firmar</string>
+    <string name="text_sign_failed">No se pudo firmar el texto.</string>
+    <string name="text_share_signature">Compartir firma</string>
+    <string name="text_sign_result_footer">Envía esto junto con el texto. La otra persona lo comprueba con «Verificar texto» o, en una computadora, con ssh-keygen y un archivo de firmantes:</string>
+    <string name="text_sign_another">Firmar otro texto</string>
+    <string name="text_verify_input_label">Texto firmado</string>
+    <string name="text_verify_input_footer">Pega el texto exactamente como se firmó. Si cambia un espacio o un salto de línea, la firma falla.</string>
+    <string name="text_verify_signature_label">Firma (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_paste_signature">Pegar firma</string>
+    <string name="text_verify_action">Verificar</string>
+    <string name="text_verify_mismatch">La firma no coincide con este texto.</string>
+    <string name="text_verify_another">Verificar otro texto</string>
+    <string name="text_encrypt_sign_offer">Si quieres, firma el texto para que el destinatario vea que viene de ti.</string>
+    <string name="text_encrypt_sign_detail">La firma queda sellada dentro del texto cifrado, así que solo quien pueda descifrarlo ve quién lo firmó. AgePony la comprueba al descifrar el texto.</string>
+    <string name="sign_sk_pin_in_flow">Esta llave de seguridad necesita su PIN. Introdúcelo y vuelve a acercar la llave al teléfono.</string>
+    <string name="sign_sk_pin_continue">Continuar</string>
 </resources>

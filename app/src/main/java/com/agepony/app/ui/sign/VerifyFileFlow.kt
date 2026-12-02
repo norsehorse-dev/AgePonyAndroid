@@ -82,8 +82,6 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
     var error by remember { mutableStateOf<String?>(null) }
     var file by remember { mutableStateOf<SourceRef?>(null) }
     var result by remember { mutableStateOf<FileVerifier.Result?>(null) }
-    var showAddSigner by remember { mutableStateOf(false) }
-    var addedName by remember { mutableStateOf<String?>(null) }
 
     val openSig = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
@@ -186,81 +184,7 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
                 ) {
                     OneLineValue(file?.name ?: "", color = MaterialTheme.colorScheme.onSurface)
 
-                    when (r.trust) {
-                        FileVerifier.Trust.TRUSTED -> VerdictPanel(
-                            title = r.signerName?.let { stringResource(R.string.sign_verify_signed_by, it) }
-                                ?: stringResource(R.string.sign_verify_signed_by_known_key),
-                            detail = null,
-                            color = AgeStatus.colors.success,
-                            icon = Icons.Filled.CheckCircle,
-                        )
-                        // The key is on the trusted-signers list, but that entry's imported
-                        // options (expiry, namespaces, touch, ...) reject this signature.
-                        FileVerifier.Trust.VALID_UNKNOWN -> if (r.untrustedSignerName != null) {
-                            VerdictPanel(
-                                title = stringResource(R.string.sign_verify_untrusted_title),
-                                detail = stringResource(
-                                    R.string.sign_verify_untrusted_detail,
-                                    r.untrustedSignerName ?: "",
-                                    r.untrustedReason?.resolve(LocalContext.current)
-                                        ?: stringResource(R.string.sign_verify_untrusted_default_reason),
-                                ),
-                                color = AgeStatus.colors.warning,
-                                icon = Icons.Filled.Warning,
-                            )
-                        } else {
-                            VerdictPanel(
-                                title = stringResource(R.string.sign_verify_unknown_title),
-                                detail = stringResource(R.string.sign_verify_unknown_detail),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                icon = Icons.Filled.Info,
-                            )
-                        }
-                        FileVerifier.Trust.INVALID -> VerdictPanel(
-                            title = stringResource(R.string.sign_verify_invalid_title),
-                            detail = r.reason?.resolve(LocalContext.current) ?: stringResource(R.string.sign_verify_failed),
-                            color = AgeStatus.colors.failure,
-                            icon = Icons.Filled.Warning,
-                        )
-                    }
-
-                    // Details as rows under the verdict (5.1.0, U4). The fingerprint wraps in full,
-                    // since it is what people compare.
-                    Column(Modifier.fillMaxWidth()) {
-                        ValueRow(stringResource(R.string.sign_verify_key_type_label), r.keyType, mono = true)
-                        r.signerPublicWire?.let { wire ->
-                            ListDivider()
-                            Text(
-                                stringResource(R.string.sign_verify_fingerprint_label),
-                                style = MaterialTheme.typography.bodyLarge,
-                                modifier = Modifier.padding(top = 8.dp),
-                            )
-                            Text(
-                                StoredSigner.sshFingerprint(wire),
-                                style = MaterialTheme.typography.mono,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
-                            )
-                        }
-                        ListDivider()
-                    }
-
-                    if (addedName != null) {
-                        StatusText(
-                            text = stringResource(R.string.sign_verify_added_signer, addedName ?: ""),
-                            color = AgeStatus.colors.success,
-                            icon = Icons.Filled.CheckCircle,
-                        )
-                    } else if (r.trust == FileVerifier.Trust.VALID_UNKNOWN && r.signerPublicWire != null &&
-                        r.untrustedSignerName == null
-                    ) {
-                        // The one thing to do with an unknown signer, so it is the filled button.
-                        PrimaryAction(
-                            stringResource(R.string.sign_verify_add_signer),
-                            onClick = { showAddSigner = true },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
+                    VerifyResultDetails(vault = vault, r = r)
 
                     // Done sits in the app bar; the next file is its own row (5.1.0, U4).
                     RowAction(
@@ -269,36 +193,129 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
                             result = null
                             file = null
                             error = null
-                            addedName = null
                             stage = VerifyStage.PICK
                         },
-                    )
-                }
-
-                if (showAddSigner && r.signerPublicWire != null) {
-                    AddSignerNameDialog(
-                        fingerprint = StoredSigner.sshFingerprint(r.signerPublicWire),
-                        onConfirm = { name ->
-                            val added = vault.addSigner(
-                                StoredSigner(
-                                    id = UUID.randomUUID().toString(),
-                                    name = name,
-                                    keyType = r.keyType,
-                                    publicKeyWireB64 = b64e(r.signerPublicWire),
-                                    comment = null,
-                                    source = StoredSignerSource.FROM_VERIFICATION,
-                                    createdAt = System.currentTimeMillis(),
-                                )
-                            )
-                            addedName = if (added) name else null
-                            showAddSigner = false
-                        },
-                        onDismiss = { showAddSigner = false },
                     )
                 }
             }
         }
     }
+    }
+}
+
+/**
+ * The verdict, the signer's key and "add this signer", shared by Verify a file and Verify text
+ * (5.2.0). Goes inside a Column. [forText] words a mismatch as "this text" instead of "this file".
+ */
+@Composable
+internal fun VerifyResultDetails(vault: Vault, r: FileVerifier.Result, forText: Boolean = false) {
+    var showAddSigner by remember(r) { mutableStateOf(false) }
+    var addedName by remember(r) { mutableStateOf<String?>(null) }
+
+    when (r.trust) {
+        FileVerifier.Trust.TRUSTED -> VerdictPanel(
+            title = r.signerName?.let { stringResource(R.string.sign_verify_signed_by, it) }
+                ?: stringResource(R.string.sign_verify_signed_by_known_key),
+            detail = null,
+            color = AgeStatus.colors.success,
+            icon = Icons.Filled.CheckCircle,
+        )
+        // The key is on the trusted-signers list, but that entry's imported
+        // options (expiry, namespaces, touch, ...) reject this signature.
+        FileVerifier.Trust.VALID_UNKNOWN -> if (r.untrustedSignerName != null) {
+            VerdictPanel(
+                title = stringResource(R.string.sign_verify_untrusted_title),
+                detail = stringResource(
+                    R.string.sign_verify_untrusted_detail,
+                    r.untrustedSignerName ?: "",
+                    r.untrustedReason?.resolve(LocalContext.current)
+                        ?: stringResource(R.string.sign_verify_untrusted_default_reason),
+                ),
+                color = AgeStatus.colors.warning,
+                icon = Icons.Filled.Warning,
+            )
+        } else {
+            VerdictPanel(
+                title = stringResource(R.string.sign_verify_unknown_title),
+                detail = stringResource(R.string.sign_verify_unknown_detail),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                icon = Icons.Filled.Info,
+            )
+        }
+        FileVerifier.Trust.INVALID -> {
+            val reason = r.reason
+            VerdictPanel(
+                title = stringResource(R.string.sign_verify_invalid_title),
+                detail = when {
+                    forText && (reason == null || reason.id == R.string.sign_reason_mismatch) ->
+                        stringResource(R.string.text_verify_mismatch)
+                    reason != null -> reason.resolve(LocalContext.current)
+                    else -> stringResource(R.string.sign_verify_failed)
+                },
+                color = AgeStatus.colors.failure,
+                icon = Icons.Filled.Warning,
+            )
+        }
+    }
+
+    // Details as rows under the verdict (5.1.0, U4). The fingerprint wraps in full,
+    // since it is what people compare.
+    Column(Modifier.fillMaxWidth()) {
+        ValueRow(stringResource(R.string.sign_verify_key_type_label), r.keyType, mono = true)
+        r.signerPublicWire?.let { wire ->
+            ListDivider()
+            Text(
+                stringResource(R.string.sign_verify_fingerprint_label),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            Text(
+                StoredSigner.sshFingerprint(wire),
+                style = MaterialTheme.typography.mono,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
+            )
+        }
+        ListDivider()
+    }
+
+    if (addedName != null) {
+        StatusText(
+            text = stringResource(R.string.sign_verify_added_signer, addedName ?: ""),
+            color = AgeStatus.colors.success,
+            icon = Icons.Filled.CheckCircle,
+        )
+    } else if (r.trust == FileVerifier.Trust.VALID_UNKNOWN && r.signerPublicWire != null &&
+        r.untrustedSignerName == null
+    ) {
+        // The one thing to do with an unknown signer, so it is the filled button.
+        PrimaryAction(
+            stringResource(R.string.sign_verify_add_signer),
+            onClick = { showAddSigner = true },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+
+    if (showAddSigner && r.signerPublicWire != null) {
+        AddSignerNameDialog(
+            fingerprint = StoredSigner.sshFingerprint(r.signerPublicWire),
+            onConfirm = { name ->
+                val added = vault.addSigner(
+                    StoredSigner(
+                        id = UUID.randomUUID().toString(),
+                        name = name,
+                        keyType = r.keyType,
+                        publicKeyWireB64 = b64e(r.signerPublicWire),
+                        comment = null,
+                        source = StoredSignerSource.FROM_VERIFICATION,
+                        createdAt = System.currentTimeMillis(),
+                    )
+                )
+                addedName = if (added) name else null
+                showAddSigner = false
+            },
+            onDismiss = { showAddSigner = false },
+        )
     }
 }
 

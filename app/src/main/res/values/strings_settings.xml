@@ -289,4 +289,14 @@
     <string name="settings_language_app">App language</string>
     <string name="settings_language_system">System default</string>
     <string name="settings_language_footer">AgePony follows your phone\'s language unless you pick one here. On Android 13 and later you can also change it in Android\'s app language settings.</string>
+    <!-- 5.2.0: Also encrypt to -->
+    <string name="settings_also_encrypt_to">Also encrypt to</string>
+    <string name="settings_also_encrypt_to_none">None</string>
+    <plurals name="settings_also_encrypt_to_count">
+        <item quantity="one">%1$d key</item>
+        <item quantity="other">%1$d keys</item>
+    </plurals>
+    <string name="settings_also_encrypt_to_detail">Saved recipients ticked on every encrypt, on top of the ones you pick.</string>
+    <string name="settings_also_encrypt_to_intro">Every file and text you encrypt goes to the keys ticked here as well as the ones you pick. Choose keys you have backed up, so a file encrypted to this phone\'s hardware key still opens if the phone is lost.</string>
+    <string name="settings_also_encrypt_to_empty">No saved recipients yet. Add one on the Identities tab under Recipients, then pick it here.</string>
 </resources>

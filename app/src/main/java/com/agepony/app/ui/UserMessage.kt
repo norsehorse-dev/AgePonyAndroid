@@ -33,6 +33,7 @@ import com.agepony.core.AgeHeader
 import com.agepony.core.AgePayload
 import com.agepony.core.Armor
 import com.agepony.core.Stanza
+import com.agepony.core.archive.NamedBundle
 import com.agepony.core.archive.SignedBundle
 import com.agepony.core.archive.TarArchive
 import com.agepony.core.bech32.Bech32
@@ -263,6 +264,7 @@ object UserMessage {
         is SSHSig.SSHSigFormatException -> res(R.string.sign_reason_malformed)
         is SSHSigner.SSHSignerException -> res(R.string.error_sign_failed)
         is SignedBundle.BundleException -> res(R.string.error_bundle_damaged)
+        is NamedBundle.BundleException -> res(R.string.files_decrypt_name_wrapper_damaged)
         is TarArchive.TarException -> res(R.string.error_tar_damaged)
 
         // Moving keys

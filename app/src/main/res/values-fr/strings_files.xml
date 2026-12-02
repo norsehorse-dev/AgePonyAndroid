@@ -246,4 +246,23 @@
     <string name="text_decrypt_failed">Impossible de déchiffrer le texte.</string>
     <string name="files_picker_word_count">Nombre de mots</string>
     <string name="files_picker_new_suggestion">En suggérer une autre</string>
+    <!-- 5.2.0 RC3 -->
+    <string name="files_picker_also_encrypt_to_note">Les clés choisies dans Paramètres, sous « Chiffrer aussi pour », sont cochées d\'office. Décochez-en une pour l\'exclure de ce chiffrement seulement.</string>
+    <string name="files_encrypt_hide_name">Masquer le nom du fichier</string>
+    <string name="files_encrypt_hide_name_off">Le fichier chiffré garde son nom, suivi de .age : toute personne qui le voit peut lire ce nom.</string>
+    <string name="files_encrypt_hide_name_on">Le vrai nom est chiffré dans le fichier. AgePony le rétablit au déchiffrement. Les autres applications age le déchiffrent aussi, mais c\'est vous qui nommez le fichier obtenu.</string>
+    <string name="files_encrypt_hide_name_on_wrapper">Le vrai nom est placé à l\'intérieur, dans une petite enveloppe tar. AgePony la retire au déchiffrement. Avec la ligne de commande age, envoyez la sortie de age -d dans tar -x pour récupérer le fichier sous son nom.</string>
+    <string name="files_encrypt_outer_name">Nom du fichier chiffré</string>
+    <string name="files_encrypt_outer_name_random">Aléatoire</string>
+    <string name="files_encrypt_outer_name_hint">Laissez le nom vide pour en obtenir un aléatoire. L\'extension .age est ajoutée automatiquement.</string>
+    <string name="files_encrypt_outer_name_hint_batch">Laissez le nom vide pour des noms aléatoires, ou saisissez-en un : les fichiers sont alors numérotés dans l\'ordre où vous les avez choisis, par exemple box-1.age et box-2.age.</string>
+    <string name="files_encrypt_done_hidden_name">Le vrai nom est chiffré à l\'intérieur. AgePony le rétablit lorsque le fichier est déchiffré.</string>
+    <string name="files_decrypt_name_restored">Le vrai nom du fichier était masqué à l\'intérieur et a été rétabli.</string>
+    <string name="files_decrypt_name_unreadable">Ce fichier masque son vrai nom à l\'intérieur, mais AgePony n\'a pas pu le lire : la copie garde le nom sous lequel vous l\'avez enregistrée.</string>
+    <string name="files_decrypt_hidden_name">Vrai nom masqué dans le fichier : %1$s</string>
+    <string name="files_decrypt_name_wrapper_damaged">Impossible de déchiffrer le fichier. L\'enveloppe qui contient son nom est endommagée, rien n\'a donc été enregistré.</string>
+    <string name="files_inspect_hidden_name">Nom de fichier AgePony (chiffré)</string>
+    <string name="files_inspect_hidden_name_detail">Seul un destinataire peut le lire. Les outils age standard ignorent cette entrée.</string>
+    <string name="files_encrypt_sign_sk_detail">AgePony lit d\'abord le fichier, vous demande ensuite d\'approcher la clé de sécurité du téléphone, puis écrit le fichier chiffré.</string>
+    <string name="files_encrypt_sign_sk_detail_each">AgePony lit chaque fichier, vous demande d\'approcher la clé de sécurité du téléphone, puis l\'écrit. Il faut donc approcher la clé une fois par fichier.</string>
 </resources>

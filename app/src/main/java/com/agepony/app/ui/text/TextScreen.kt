@@ -60,7 +60,14 @@ import com.agepony.app.ui.components.SecondaryAction
 import com.agepony.app.ui.components.DoneAction
 import com.agepony.app.ui.components.PrimaryAction
 import com.agepony.app.ui.components.RowAction
+import com.agepony.app.ui.components.SectionFooter
 import com.agepony.app.ui.components.SectionHeader
+import com.agepony.app.ui.components.RadioRow
+import androidx.fragment.app.FragmentActivity
+import com.agepony.app.security.SecurityKeyService
+import com.agepony.app.signing.FileSigner
+import com.agepony.app.signing.TextSignature
+import com.agepony.app.ui.files.KeyPickerText
 import com.agepony.app.ui.files.DecryptedHeadline
 import com.agepony.app.ui.files.SignatureVerdictPanel
 import com.agepony.app.ui.files.textVerdict
@@ -79,8 +86,14 @@ import com.agepony.app.ui.theme.mono
 // checked as the file decrypt checks it and shown under the plaintext; a failed one also changes
 // the headline. Decrypt has a Paste button that reads the clipboard only when tapped.
 //
+// 5.2.0 (iOS PLANNED_FEATURES item 5): Sign text and Verify text sit under Encrypt and Decrypt
+// (TextSignScreen.kt), and Encrypt text can sign as it encrypts, as Encrypt a file does: a v2
+// signature stanza for key recipients, a v2 signed bundle named text.txt for a passphrase
+// (TextSignature). A security key's tap comes after the text is hashed and before it is
+// encrypted.
+//
 
-private enum class TextMode { HOME, ENCRYPT, DECRYPT }
+private enum class TextMode { HOME, ENCRYPT, DECRYPT, SIGN, VERIFY }
 
 private const val MAX_SAVED_INPUT = 64 * 1024
 
@@ -100,11 +113,22 @@ fun TextScreen(vault: Vault, modifier: Modifier = Modifier) {
                 NavRow(stringResource(R.string.text_encrypt), onClick = { mode = TextMode.ENCRYPT })
                 ListDivider(Modifier.padding(start = ScreenPadding))
                 NavRow(stringResource(R.string.text_decrypt), onClick = { mode = TextMode.DECRYPT })
+                // 5.2.0: signing text on its own, without encrypting it.
+                ListDivider()
+                NavRow(stringResource(R.string.text_sign), onClick = { mode = TextMode.SIGN })
+                ListDivider(Modifier.padding(start = ScreenPadding))
+                NavRow(stringResource(R.string.text_verify), onClick = { mode = TextMode.VERIFY })
+                SectionFooter(
+                    stringResource(R.string.text_sign_home_footer),
+                    modifier = Modifier.padding(horizontal = ScreenPadding, vertical = 8.dp),
+                )
             }
         }
 
         TextMode.ENCRYPT -> TextEncrypt(vault = vault, modifier = modifier, onClose = { mode = TextMode.HOME })
         TextMode.DECRYPT -> TextDecrypt(vault = vault, modifier = modifier, onClose = { mode = TextMode.HOME })
+        TextMode.SIGN -> TextSign(vault = vault, modifier = modifier, onClose = { mode = TextMode.HOME })
+        TextMode.VERIFY -> TextVerify(vault = vault, modifier = modifier, onClose = { mode = TextMode.HOME })
     }
 }
 
@@ -136,6 +160,17 @@ internal fun TextEncrypt(
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+
+    // Sign while encrypting (5.2.0). Null means don't sign. Every signing kind is offered: a
+    // security key's tap comes after the text is hashed, its PIN field as in Sign a file.
+    val activity = context as? FragmentActivity
+    val signingIdentities = if (activity == null) emptyList() else vault.identities.filter { it.type in FileSigner.ENCRYPT_SIGNING_TYPES }
+    var signerId by remember { mutableStateOf<String?>(null) }
+    val signer = signingIdentities.firstOrNull { it.id == signerId }
+    var skPin by remember { mutableStateOf("") }
+    var needsPin by remember { mutableStateOf(false) }
+    // True while the signature itself is being made, so "hold your key" shows only then.
+    var signingNow by remember { mutableStateOf(false) }
 
     if (stage == EncStage.PICKING) {
         AgeScreen(
@@ -210,6 +245,43 @@ internal fun TextEncrypt(
         )
         TextButton(onClick = { stage = EncStage.PICKING }) { Text(stringResource(R.string.files_choose_recipients)) }
 
+        // Optional signing, as in Encrypt a file (5.2.0).
+        if (signingIdentities.isNotEmpty()) {
+            ListDivider()
+            SectionHeader(stringResource(R.string.files_encrypt_section_sign))
+            Column(Modifier.fillMaxWidth()) {
+                RadioRow(
+                    selected = signer == null,
+                    title = stringResource(R.string.files_encrypt_dont_sign),
+                    enabled = stage == EncStage.FORM,
+                    onClick = { signerId = null; error = null },
+                )
+                signingIdentities.forEach { identity ->
+                    RadioRow(
+                        selected = signer?.id == identity.id,
+                        title = identity.name,
+                        subtitle = KeyPickerText.subtitle(context, identity),
+                        enabled = stage == EncStage.FORM,
+                        onClick = { signerId = identity.id; error = null },
+                    )
+                }
+            }
+            SectionFooter(
+                stringResource(if (signer != null) R.string.text_encrypt_sign_detail else R.string.text_encrypt_sign_offer),
+            )
+            if (needsPin && signer != null && FileSigner.isSecurityKey(signer)) {
+                OutlinedTextField(
+                    value = skPin,
+                    onValueChange = { skPin = it },
+                    singleLine = true,
+                    label = { Text(stringResource(R.string.sign_sk_pin_label)) },
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+
         if (error != null) ErrorText(error!!)
 
         val canEncrypt = stage != EncStage.WORKING && input.isNotEmpty() &&
@@ -218,21 +290,43 @@ internal fun TextEncrypt(
             onClick = {
                 error = null
                 stage = EncStage.WORKING
-                val bytes = input.toByteArray(Charsets.UTF_8)
+                val text = input
                 val r = recipients
                 val p = passphrase
+                val signWith = signer
+                val pin = skPin.ifBlank { null }
                 scope.launch {
                     try {
-                        val out = withContext(Dispatchers.Default) {
-                            FileEncryptor.encrypt(bytes, r, p, armor = true)
+                        result = if (signWith != null && activity != null) {
+                            // Hash (and, for key recipients, wrap the file key) first, then sign,
+                            // which is where a security key is tapped, then encrypt.
+                            val prepared = withContext(Dispatchers.Default) { TextSignature.prepare(text, r, p) }
+                            signingNow = true
+                            val signature = try {
+                                FileSigner(activity).signHashed(signWith, prepared.messageHash, prepared.namespace, pin)
+                            } finally {
+                                signingNow = false
+                            }
+                            withContext(Dispatchers.Default) { TextSignature.finish(prepared, signature) }
+                        } else {
+                            val out = withContext(Dispatchers.Default) {
+                                FileEncryptor.encrypt(text.toByteArray(Charsets.UTF_8), r, p, armor = true)
+                            }
+                            String(out, Charsets.UTF_8)
                         }
-                        result = String(out, Charsets.UTF_8)
                         stage = EncStage.RESULT
+                    } catch (e: SecurityKeyService.PinRequiredException) {
+                        needsPin = true
+                        error = context.getString(R.string.sign_sk_pin_needed)
+                        stage = EncStage.FORM
+                    } catch (e: SecurityKeyService.WrongPinException) {
+                        error = context.getString(R.string.sign_sk_pin_wrong)
+                        stage = EncStage.FORM
                     } catch (e: OutOfMemoryError) {
                         error = context.getString(R.string.text_oom_encrypt)
                         stage = EncStage.FORM
                     } catch (e: Exception) {
-                        error = UserMessage.text(context, e, R.string.text_encrypt_failed)
+                        error = UserMessage.textUnlessCancelled(context, e, R.string.text_encrypt_failed)
                         stage = EncStage.FORM
                     }
                 }
@@ -241,12 +335,25 @@ internal fun TextEncrypt(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
-                stringResource(if (stage == EncStage.WORKING) R.string.files_encrypting else R.string.text_encrypt_action),
+                stringResource(
+                    when {
+                        stage == EncStage.WORKING -> R.string.files_encrypting
+                        signer != null -> R.string.files_encrypt_sign_and_encrypt
+                        else -> R.string.text_encrypt_action
+                    },
+                ),
             )
         }
         if (stage == EncStage.WORKING) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                 CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+            }
+            if (signingNow) {
+                Text(
+                    signingWorkingText(signer),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
         TextButton(onClick = onClose) { Text(stringResource(R.string.action_cancel)) }
@@ -497,7 +604,7 @@ private fun decryptTextInto(
 // MARK: - Shared
 
 @Composable
-private fun CopyableResult(label: String, value: String, mono: Boolean) {
+internal fun CopyableResult(label: String, value: String, mono: Boolean) {
     val context = LocalContext.current
     var copied by remember { mutableStateOf(false) }
     LaunchedEffect(copied) {

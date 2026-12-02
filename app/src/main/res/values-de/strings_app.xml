@@ -255,4 +255,27 @@
         <item quantity="one">Dein Tresor enthält %1$d Identität.</item>
         <item quantity="other">Dein Tresor enthält %1$d Identitäten.</item>
     </plurals>
+    <!-- 5.2.0 RC3 -->
+    <string name="text_sign">Text signieren</string>
+    <string name="text_verify">Text prüfen</string>
+    <string name="text_sign_home_footer">Eine Textsignatur zeigt, wer den Text geschrieben hat und dass er nicht verändert wurde. Der Text selbst bleibt lesbar.</string>
+    <string name="text_sign_input_label">Text zum Signieren</string>
+    <string name="text_sign_input_footer">Die Signatur gilt für den Text genau so, wie er hier steht, einschließlich Leerzeichen und Zeilenumbrüchen. Wird auch nur ein Zeichen geändert, schlägt die Prüfung fehl.</string>
+    <string name="text_sign_cli_footer">Um sie an einem Computer zu prüfen, speichere den Text unverändert in einer Datei und führe ssh-keygen -Y verify -n %1$s aus.</string>
+    <string name="text_sign_action">Signieren</string>
+    <string name="text_sign_failed">Der Text konnte nicht signiert werden.</string>
+    <string name="text_share_signature">Signatur teilen</string>
+    <string name="text_sign_result_footer">Sende das zusammen mit dem Text. Die andere Person prüft es mit „Text prüfen“ oder an einem Computer mit ssh-keygen und einer Signiererdatei:</string>
+    <string name="text_sign_another">Weiteren Text signieren</string>
+    <string name="text_verify_input_label">Signierter Text</string>
+    <string name="text_verify_input_footer">Füge den Text genau so ein, wie er signiert wurde. Schon ein geändertes Leerzeichen oder ein geänderter Zeilenumbruch lässt die Signaturprüfung fehlschlagen.</string>
+    <string name="text_verify_signature_label">Signatur (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_paste_signature">Signatur einfügen</string>
+    <string name="text_verify_action">Prüfen</string>
+    <string name="text_verify_mismatch">Die Signatur passt nicht zu diesem Text.</string>
+    <string name="text_verify_another">Weiteren Text prüfen</string>
+    <string name="text_encrypt_sign_offer">Signiere den Text optional, damit der Empfänger sehen kann, dass er von dir stammt.</string>
+    <string name="text_encrypt_sign_detail">Die Signatur wird im verschlüsselten Text versiegelt, sodass nur jemand, der ihn entschlüsseln kann, sieht, wer ihn signiert hat. AgePony prüft sie beim Entschlüsseln des Texts.</string>
+    <string name="sign_sk_pin_in_flow">Dieser Sicherheitsschlüssel braucht seine PIN. Gib sie ein und halte den Schlüssel dann noch einmal ans Telefon.</string>
+    <string name="sign_sk_pin_continue">Weiter</string>
 </resources>

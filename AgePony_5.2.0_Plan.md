@@ -1,22 +1,34 @@
-# AgePony 5.2.0 plan (Rev 2)
+# AgePony 5.2.0 plan (Rev 3)
 
 Started Oct 29 2026. Rev 2 (Oct 31): 5.1.1 is folded in and never ships on its own. Everything
 built for it (six languages, the language picker, fastlane, the onboarding identity step) ships as
-5.2.0, versionCode 19. One RC at a time: the next RC's work doesn't start until the current one is
-built and tested on device.
+5.2.0. One RC at a time: the next RC's work doesn't start until the current one is built and
+tested on device.
+
+Rev 3 (Dec 2): 5.1.2 went out on Dec 1 from the `v5.1.0` tag as versionCode 19 (branch
+`release/5.1.2`, the #19 stanza fix), so 5.2.0 is versionCode 20 and its What's new is `20.txt`.
+A working YubiKey with USB-C and NFC is on hand, which unblocks item 1. Android 5.2.0 now matches
+iOS 5.2.0 feature for feature apart from iPad: batch re-encrypt, batch verify and the hardware key
+protection row move in from "a later release" (items 8 to 10). Writing the v2 tag stanzas lands
+here too (item 11).
 
 ## Status
 
 | Item | State |
 | --- | --- |
 | 0a. Six languages, live language picker, fastlane and screenshot tooling | Done, RC1 (`4ea469f`, built and device-tested as 5.1.1 RC1). |
-| 0b. Onboarding identity step (generate any kind, import, receive, paper restore) | Written, RC2. Needs its build and device pass. |
-| 1. YubiKey PIV over USB-C | Planned. Moved from 5.1.0 item 2. Blocked on hardware. |
-| 2. FIDO security keys over USB-C | Planned. Android only. |
-| 3. Security keys when signing while encrypting | Planned. iOS `PLANNED_FEATURES.md` item 5. |
-| 4. Sign text | Planned. iOS `PLANNED_FEATURES.md` item 5. |
-| 5. More than one "Also encrypt to" key | Planned. iOS `PLANNED_FEATURES.md` item 4; Android has no "Also encrypt to" setting yet. |
-| 6. Hide file name | Planned. iOS `PLANNED_FEATURES.md` item 6 (iOS 5.2.0 in progress). Same bytes on both. |
+| 0b. Onboarding identity step (generate any kind, import, receive, paper restore) | Done, RC2 (`c4a5ae1`). |
+| 1. YubiKey PIV over USB-C | Planned, RC4. Moved from 5.1.0 item 2. Hardware on hand since Dec 2. |
+| 2. FIDO security keys over USB-C | Planned, RC4. Android only. |
+| 3. Security keys when signing while encrypting | Done, RC3 (built and device-tested Dec 2). |
+| 4. Sign text | Done, RC3 (built and device-tested Dec 2). |
+| 5. More than one "Also encrypt to" key | Done, RC3 (built and device-tested Dec 2). |
+| 6. Hide file name | Done, RC3 (built and device-tested Dec 2, real name restored through the peek in section 6). |
+| 7. Files that start with a zero block fail to decrypt | Fixed in RC3 on Android and iOS. |
+| 8. Batch re-encrypt | Planned, RC5. iOS 5.2.0 item 2, same results screen wording. |
+| 9. Batch verify | Planned, RC5. iOS 5.2.0 item 3. |
+| 10. Show what a hardware key asks for | Planned, RC5. iOS 5.2.0 item 1, for Keystore keys. |
+| 11. Tag stanzas from age 1.4 | Reading `p256tagv2` and `mlkem768p256tagv2` is done (5.1.2, #19) and is in this tree. Writing them is the release prep switch: `TagRecipient.WRITE_VERSION` to `V2`. |
 
 ## RC breakdown
 
@@ -24,8 +36,10 @@ built and tested on device.
 - **RC2:** the onboarding identity step. Build, device pass, commit.
 - **RC3:** items 6, 5, 4 and 3 (encrypt-side features shared with iOS 5.2.0). Strings for the RC
   translated into all six languages with several agents, then the checker.
-- **RC4:** item 2 (FIDO over USB-C), and item 1 if a working USB-C YubiKey turns up.
-- **Release prep:** What's new `19.txt` in seven languages grows with each RC; screenshots with
+- **RC4:** item 2 (FIDO over USB-C) and item 1 (YubiKey PIV over USB-C), sharing one USB attach
+  listener and permission flow.
+- **RC5:** items 8, 9 and 10, the iOS 5.2.0 RC2 features on Android.
+- **Release prep:** item 11's write switch; What's new `20.txt` in seven languages grows with each RC; screenshots with
   `bundle exec fastlane screenshots` on an Android 13+ emulator; listing and screenshots with
   `fastlane metadata`; the translated 5.1.0 What's new (`18.txt`) can go up any time with
   `fastlane whats_new version_code:18`; GitHub release notes; signed APK and Play bundle.
@@ -39,8 +53,7 @@ transport next to NFC behind the existing `Piv.Card` transceive closure, one pro
 ("Hold your YubiKey to the phone or plug it in"), reusing PGPony Android's `UsbCcidCardTransport`
 and `UsbCardConnection`.
 
-**Blocker:** no working USB-C YubiKey on hand. It ships only after a real-hardware test, either on
-a replacement key or by a user testing an RC build.
+A YubiKey with USB-C and NFC is on hand since Dec 2, so this gets a real-hardware pass in RC4.
 
 ## 2. FIDO security keys over USB-C
 
@@ -128,6 +141,26 @@ outer name or a typed one, numbered for one-file-each batches). Android mirrors 
 `agepony-core` gets `naming/NameStanza.kt` (the iOS file already names it as its mirror) and the
 named bundle, both pinned by the same test vector as iOS. A file iOS encrypts with a hidden name
 must open under its real name on Android and the other way round; that is the RC3 acceptance test.
+
+Android asks where to save before it decrypts, so the real name has to be known before the save
+picker opens. The decrypt flow reads the header and the first payload chunk first
+(`Age.peekStream`, `NamedBundle.peekName`) and offers the real name in the picker. Hardware
+identities are skipped there so a peek never costs a second tap; for those files the picker offers
+the outer name and the document is renamed after the decrypt, which works only where the provider
+supports rename. RC3 device pass found the rename-only version didn't restore the name.
+
+## 7. Files that start with a zero block fail to decrypt
+
+Found while porting the named bundle (Oct 31). Every decrypt runs the plaintext through the signed
+bundle sink, which sniffs the first 512 bytes for a tar header. An all-zero first block parsed as
+the tar end marker, so the sink took the file for a bundle and then failed it as damaged; nothing
+was written. Disk images (ISO files open with 32 KiB of zeros) and some other binary formats hit
+it. Same code on iOS.
+
+Fix, both platforms: an end marker as the very first block means "not a bundle", so the sink
+passes the plaintext through. The named bundle sink gets the same rule. Regression tests on both:
+512 bytes, 1 KiB and 32 KiB of zeros before data, an all-zero file, uneven write sizes, and the two
+sinks chained as the passphrase decrypt chains them.
 
 ## Credit
 

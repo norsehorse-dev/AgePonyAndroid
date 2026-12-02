@@ -264,4 +264,23 @@
     <string name="text_decrypt_failed">Не удалось расшифровать текст.</string>
     <string name="files_picker_word_count">Количество слов</string>
     <string name="files_picker_new_suggestion">Предложить другую</string>
+    <!-- 5.2.0 RC3 -->
+    <string name="files_picker_also_encrypt_to_note">Ключи, выбранные в настройке «Также шифровать для», уже отмечены. Снимите отметку, чтобы не шифровать для ключа только в этот раз.</string>
+    <string name="files_encrypt_hide_name">Скрыть имя файла</string>
+    <string name="files_encrypt_hide_name_off">Зашифрованный файл сохраняет своё имя с добавленным .age, поэтому любой, кто его увидит, сможет прочитать имя.</string>
+    <string name="files_encrypt_hide_name_on">Настоящее имя шифруется внутри файла. AgePony восстанавливает его при расшифровке. Другие приложения age тоже расшифруют файл, но имя расшифрованному файлу вы зададите сами.</string>
+    <string name="files_encrypt_hide_name_on_wrapper">Настоящее имя помещается внутрь, в небольшую обёртку tar. AgePony снимает её при расшифровке. В командной строке age направьте вывод age -d в tar -x, чтобы получить файл под его именем.</string>
+    <string name="files_encrypt_outer_name">Имя зашифрованного файла</string>
+    <string name="files_encrypt_outer_name_random">Случайное</string>
+    <string name="files_encrypt_outer_name_hint">Оставьте поле пустым, чтобы получить случайное имя. .age добавится автоматически.</string>
+    <string name="files_encrypt_outer_name_hint_batch">Оставьте поле пустым, чтобы получить случайные имена, или введите имя, и файлы будут пронумерованы в порядке выбора, например box-1.age и box-2.age.</string>
+    <string name="files_encrypt_done_hidden_name">Настоящее имя зашифровано внутри. AgePony восстановит его при расшифровке файла.</string>
+    <string name="files_decrypt_name_restored">Настоящее имя файла было скрыто внутри него и теперь восстановлено.</string>
+    <string name="files_decrypt_name_unreadable">Этот файл скрывает внутри своё настоящее имя, но AgePony не удалось его прочитать, поэтому у копии осталось имя, под которым вы её сохранили.</string>
+    <string name="files_decrypt_hidden_name">Настоящее имя, скрытое внутри файла: %1$s</string>
+    <string name="files_decrypt_name_wrapper_damaged">Не удалось расшифровать файл. Обёртка с его именем повреждена, поэтому ничего не сохранено.</string>
+    <string name="files_inspect_hidden_name">Имя файла AgePony (зашифровано)</string>
+    <string name="files_inspect_hidden_name_detail">Прочитать его может только получатель. Обычный age игнорирует эту запись.</string>
+    <string name="files_encrypt_sign_sk_detail">AgePony сначала читает файл, затем просит приложить ключ безопасности к телефону и после этого записывает зашифрованный файл.</string>
+    <string name="files_encrypt_sign_sk_detail_each">AgePony читает каждый файл, затем просит приложить ключ безопасности к телефону и после этого записывает его. Ключ нужно прикладывать для каждого файла.</string>
 </resources>

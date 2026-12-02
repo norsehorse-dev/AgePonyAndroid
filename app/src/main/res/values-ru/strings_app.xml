@@ -269,4 +269,27 @@
         <item quantity="many">В хранилище %1$d идентичностей.</item>
         <item quantity="other">В хранилище %1$d идентичности.</item>
     </plurals>
+    <!-- 5.2.0 RC3 -->
+    <string name="text_sign">Подписать текст</string>
+    <string name="text_verify">Проверить текст</string>
+    <string name="text_sign_home_footer">Подпись текста показывает, кто написал текст и что он не изменился. Сам текст остаётся читаемым.</string>
+    <string name="text_sign_input_label">Текст для подписи</string>
+    <string name="text_sign_input_footer">Подпись охватывает текст ровно в том виде, в каком он здесь, включая пробелы и переносы строк. Стоит изменить хотя бы один символ, и подпись перестанет проходить проверку.</string>
+    <string name="text_sign_cli_footer">Чтобы проверить подпись на компьютере, сохраните текст в файл точно в таком же виде и выполните ssh-keygen -Y verify -n %1$s.</string>
+    <string name="text_sign_action">Подписать</string>
+    <string name="text_sign_failed">Не удалось подписать текст.</string>
+    <string name="text_share_signature">Поделиться подписью</string>
+    <string name="text_sign_result_footer">Отправьте подпись вместе с текстом. Адресат проверит её через «Проверить текст» или на компьютере с помощью ssh-keygen и файла подписантов:</string>
+    <string name="text_sign_another">Подписать другой текст</string>
+    <string name="text_verify_input_label">Подписанный текст</string>
+    <string name="text_verify_input_footer">Вставьте текст точно в том виде, в каком он был подписан. Если изменится хотя бы пробел или перенос строки, подпись не пройдёт проверку.</string>
+    <string name="text_verify_signature_label">Подпись (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_paste_signature">Вставить подпись</string>
+    <string name="text_verify_action">Проверить</string>
+    <string name="text_verify_mismatch">Подпись не соответствует этому тексту.</string>
+    <string name="text_verify_another">Проверить другой текст</string>
+    <string name="text_encrypt_sign_offer">При желании подпишите текст, чтобы получатель видел, что он от вас.</string>
+    <string name="text_encrypt_sign_detail">Подпись запечатывается внутри зашифрованного текста, поэтому узнать, кто подписал, может только тот, кто способен его расшифровать. AgePony проверяет подпись при расшифровке текста.</string>
+    <string name="sign_sk_pin_in_flow">Этому ключу безопасности нужен PIN-код. Введите его, затем снова приложите ключ к телефону.</string>
+    <string name="sign_sk_pin_continue">Продолжить</string>
 </resources>

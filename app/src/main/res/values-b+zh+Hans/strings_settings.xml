@@ -259,4 +259,13 @@
     <string name="settings_language_app">应用语言</string>
     <string name="settings_language_system">跟随系统</string>
     <string name="settings_language_footer">除非你在这里另选一种语言，否则 AgePony 会使用手机的语言。在 Android 13 及更高版本中，你也可以在 Android 的应用语言设置中更改。</string>
+    <!-- 5.2.0 RC3 -->
+    <string name="settings_also_encrypt_to">同时加密给</string>
+    <string name="settings_also_encrypt_to_none">无</string>
+    <plurals name="settings_also_encrypt_to_count">
+        <item quantity="other">%1$d 个密钥</item>
+    </plurals>
+    <string name="settings_also_encrypt_to_detail">每次加密时都会勾选的已保存收件人，与你选择的收件人一起使用。</string>
+    <string name="settings_also_encrypt_to_intro">你加密的每个文件和每段文本，除了你选择的密钥外，也会加密给这里勾选的密钥。请选择你已备份的密钥，这样即使手机丢失，加密给这部手机硬件密钥的文件也仍然能打开。</string>
+    <string name="settings_also_encrypt_to_empty">还没有已保存的收件人。请先在“身份”标签页的“收件人”中添加，然后在这里选择。</string>
 </resources>

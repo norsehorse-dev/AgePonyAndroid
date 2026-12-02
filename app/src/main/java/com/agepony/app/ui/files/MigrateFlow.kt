@@ -36,12 +36,15 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.agepony.app.vault.FileEncryptor
+import com.agepony.app.vault.HideFileName
 import com.agepony.app.vault.NoMatchingVaultIdentityException
 import com.agepony.app.vault.StoredIdentityType
 import com.agepony.app.vault.Vault
 import com.agepony.app.vault.WrongPassphraseException
 import com.agepony.app.vault.toAgeIdentity
 import com.agepony.app.vault.toAgeRecipient
+import com.agepony.core.archive.NamedBundle
+import com.agepony.core.naming.NameStanza
 import com.agepony.core.recipients.AgeIdentity
 import com.agepony.core.recipients.AgeRecipient
 import kotlinx.coroutines.Dispatchers
@@ -302,14 +305,29 @@ private fun migrateOne(
         return MigrateItem(name, false, context.getString(R.string.files_migrate_not_age))
     }
 
+    // Hide file name (5.2.0): a hidden name stays hidden. A key file's name stanza, or a
+    // passphrase file's named bundle, is read here and sealed again for the new recipient; the
+    // outer name is kept as it was. An unreadable one is dropped, as on iOS.
+    var found: HideFileName.Found = HideFileName.Found.None
     val plain: ByteArray = try {
-        FileEncryptor.decryptWithIdentities(bin, ids)
+        val recovered = FileEncryptor.decryptSignedBytes(bin, ids)
+        found = HideFileName.found(null, recovered.name)
+        recovered.plaintext
     } catch (e: NoMatchingVaultIdentityException) {
         if (passphrase.isBlank()) {
             return MigrateItem(name, false, context.getString(R.string.files_migrate_no_match))
         }
         try {
-            FileEncryptor.decryptWithPassphrase(bin, passphrase)
+            val opened = FileEncryptor.decryptWithPassphrase(bin, passphrase)
+            // Only an unsigned passphrase file is wrapped; a signed bundle passes through
+            // untouched (its first entry isn't the marker), so its signature survives.
+            val named = NamedBundle.parse(opened)
+            if (named != null) {
+                found = HideFileName.found(named.name, NameStanza.Opening.Absent)
+                named.payload
+            } else {
+                opened
+            }
         } catch (e2: WrongPassphraseException) {
             return MigrateItem(name, false, context.getString(R.string.files_migrate_other_passphrase))
         } catch (e2: Exception) {
@@ -321,7 +339,10 @@ private fun migrateOne(
 
     val wasArmored = FileEncryptor.isArmored(raw)
     val out = try {
-        FileEncryptor.encrypt(plain, listOf(target), null, wasArmored)
+        FileEncryptor.encrypt(
+            plain, listOf(target), null, wasArmored,
+            hidingName = (found as? HideFileName.Found.Name)?.safeName,
+        )
     } catch (e: Exception) {
         return MigrateItem(name, false, UserMessage.text(context, e, R.string.files_migrate_reencrypt_failed))
     }

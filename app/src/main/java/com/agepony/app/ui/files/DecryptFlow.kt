@@ -35,6 +35,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.agepony.app.signing.FileVerifier
 import com.agepony.app.vault.FileEncryptor
+import com.agepony.app.vault.HideFileName
 import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.StoredSigner
 import com.agepony.app.vault.Vault
@@ -126,6 +127,9 @@ fun DecryptFlow(
     var signatureFailed by remember { mutableStateOf(false) }
     var nameCovered by remember { mutableStateOf(true) }
     var signatureNote by remember { mutableStateOf<String?>(null) }
+    var nameNote by remember { mutableStateOf<NameNote>(NameNote.None) }
+    // The name the save picker offered: the hidden real name when it could be read first.
+    var offeredName by remember { mutableStateOf<String?>(null) }
 
     val sourceName = source?.name ?: "file.age"
 
@@ -163,9 +167,16 @@ fun DecryptFlow(
                 signatureFailed = outcome.signatureFailed
                 nameCovered = outcome.nameCovered
                 signatureNote = outcome.note
-                savedName = withContext(Dispatchers.IO) { SafIo.queryNameSize(context, dest).first }
-                savedDest = dest
-                isBundle = withContext(Dispatchers.IO) { peekIsBundle(context, dest) }
+                // The save picker offered the real name when it could be read first; otherwise
+                // the outer one. Put the real one back now (5.2.0), unless the user typed their own.
+                val offered = offeredName ?: FileEncryptor.decryptedName(ref.name)
+                val restored = withContext(Dispatchers.IO) {
+                    restoreName(context, dest, offered, outcome)
+                }
+                nameNote = restored.note
+                savedName = restored.savedName
+                savedDest = restored.dest
+                isBundle = withContext(Dispatchers.IO) { peekIsBundle(context, restored.dest) }
                 stage = DecryptStage.DONE
             } catch (e: WrongPassphraseException) {
                 error = UserMessage.text(context, e, R.string.files_decrypt_failed)
@@ -191,6 +202,8 @@ fun DecryptFlow(
         signatureFailed = false
         nameCovered = true
         signatureNote = null
+        nameNote = NameNote.None
+        offeredName = null
         stage = DecryptStage.PROBING
         scope.launch {
             try {
@@ -201,8 +214,14 @@ fun DecryptFlow(
                     headerOpensWith(context, ref, identities)
                 }
                 if (opens) {
+                    val offered = withContext(Dispatchers.IO) {
+                        val found = peekHidden(context, ref, identities, null)
+                        nameLog(context, "key file: peek=$found")
+                        offerName(ref, found)
+                    }
+                    offeredName = offered
                     vault.autoLockSuppressed = true
-                    createOutput.launch(FileEncryptor.decryptedName(ref.name))
+                    createOutput.launch(offered)
                 } else {
                     usePassphrase = true
                     stage = DecryptStage.NEED_PASSPHRASE
@@ -251,6 +270,7 @@ fun DecryptFlow(
         source = null; passphrase = ""; usePassphrase = false
         error = null; savedName = null; originalName = null; verdict = null
         signatureFailed = false; nameCovered = true; signatureNote = null
+        nameNote = NameNote.None
         bytesDone = 0L
         isBundle = false; savedDest = null; extracting = false; extractResult = null
         stage = DecryptStage.PICK
@@ -338,15 +358,19 @@ fun DecryptFlow(
                             try {
                                 // The scrypt stanza lives in the header, so a wrong passphrase is
                                 // caught here, before the user is asked where to save anything.
-                                val opens = withContext(Dispatchers.IO) {
-                                    headerOpensWith(context, ref, listOf(ScryptIdentity(entered)))
+                                // The same pass reads a hidden name for the save picker (5.2.0).
+                                val probe = withContext(Dispatchers.IO) {
+                                    probePassphrase(context, ref, entered)
                                 }
-                                if (!opens) {
+                                if (probe == null) {
                                     error = context.getString(R.string.files_decrypt_wrong_passphrase)
                                     stage = DecryptStage.NEED_PASSPHRASE
                                 } else {
+                                    nameLog(context, "passphrase file: peek=$probe")
+                                    val offered = offerName(ref, probe)
+                                    offeredName = offered
                                     vault.autoLockSuppressed = true
-                                    createOutput.launch(FileEncryptor.decryptedName(ref.name))
+                                    createOutput.launch(offered)
                                 }
                             } catch (e: OutOfMemoryError) {
                                 error = context.getString(decryptOutOfMemoryMessage(true))
@@ -409,6 +433,21 @@ fun DecryptFlow(
                         } else {
                             stringResource(R.string.files_decrypt_name_not_covered, original)
                         },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                }
+                // Hide file name (5.2.0): say what became of a name hidden inside the file.
+                val nameText = when (val note = nameNote) {
+                    NameNote.None -> null
+                    NameNote.Restored -> stringResource(R.string.files_decrypt_name_restored)
+                    NameNote.Unreadable -> stringResource(R.string.files_decrypt_name_unreadable)
+                    is NameNote.NotApplied -> stringResource(R.string.files_decrypt_hidden_name, note.name)
+                }
+                if (nameText != null) {
+                    Text(
+                        nameText,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 8.dp),
@@ -489,7 +528,130 @@ private class DecryptOutcome(
     val nameCovered: Boolean = true,
     /** What an older (v1) signature does not cover, shown under the verdict. */
     val note: String? = null,
-)
+    /** A name hidden inside the file (5.2.0): from a name stanza or a named bundle. */
+    val hidden: HideFileName.Found = HideFileName.Found.None,
+) {
+    fun withHidden(found: HideFileName.Found) =
+        DecryptOutcome(originalName, verdict, signatureFailed, nameCovered, note, found)
+}
+
+/** What became of a hidden file name (5.2.0), for the result screen. */
+private sealed class NameNote {
+    /** The file didn't hide its name. */
+    object None : NameNote()
+
+    /** The real name came from inside the file and the saved copy carries it. */
+    object Restored : NameNote()
+
+    /** The file hides its name, but it couldn't be read; the copy keeps the name it was saved under. */
+    object Unreadable : NameNote()
+
+    /** The name was read, but the copy is saved under another (the user's choice, or no rename). */
+    class NotApplied(val name: String) : NameNote()
+}
+
+private class RestoredName(val dest: Uri, val savedName: String?, val note: NameNote)
+
+/**
+ * Rename [dest] to the name recorded inside the file, best effort: a provider that can't rename
+ * costs a worse filename, not the file. The recorded name is a hidden one (name stanza or named
+ * bundle), or a signed bundle's when its signature checked out and covers the name. Only when
+ * the user kept the name the save picker offered ([offered]).
+ */
+private fun restoreName(
+    context: android.content.Context,
+    dest: Uri,
+    offered: String,
+    outcome: DecryptOutcome,
+): RestoredName {
+    val saved = SafIo.queryNameSize(context, dest).first
+    val hidden = outcome.hidden
+    val target = when {
+        hidden is HideFileName.Found.Name -> hidden.safeName
+        outcome.originalName != null && !outcome.signatureFailed && outcome.nameCovered ->
+            SignedBundle.safeFileName(outcome.originalName, fallback = saved)
+        else -> null
+    }
+    var finalDest = dest
+    var finalName = saved
+    var renamed = false
+    if (target != null && HideFileName.shouldRename(offered, saved, target)) {
+        SafIo.rename(context, dest, target)?.let { uri ->
+            finalDest = uri
+            val now = SafIo.queryNameSize(context, uri).first
+            finalName = now
+            // A provider that answers without renaming leaves the old name: not restored.
+            renamed = now != null && HideFileName.keptOffered(target, now)
+        }
+    }
+    val landed = finalName
+    nameLog(
+        context,
+        "restore: hidden=$hidden offered=$offered saved=$saved target=$target " +
+            "shouldRename=${target != null && HideFileName.shouldRename(offered, saved, target)} " +
+            "renamed=$renamed final=$landed",
+    )
+    val note = when (hidden) {
+        HideFileName.Found.None -> NameNote.None
+        HideFileName.Found.Unreadable -> NameNote.Unreadable
+        is HideFileName.Found.Name ->
+            if (renamed || (landed != null && HideFileName.keptOffered(hidden.safeName, landed))) {
+                NameNote.Restored
+            } else {
+                NameNote.NotApplied(hidden.safeName)
+            }
+    }
+    return RestoredName(finalDest, finalName, note)
+}
+
+/**
+ * The hidden name (5.2.0) read from the header and first chunk, or [HideFileName.Found.None]
+ * when it can't be read up front. Best effort: a damaged file is reported by the decrypt itself.
+ */
+private fun peekHidden(
+    context: android.content.Context,
+    source: SourceRef,
+    identities: List<AgeIdentity>,
+    passphrase: String?,
+): HideFileName.Found? =
+    try {
+        val (armored, input) = FileEncryptor.sniffArmored(SafIo.openInput(context, source.uri))
+        input.use { FileEncryptor.peekHiddenName(it, armored, identities, passphrase) }
+    } catch (e: Exception) {
+        nameLog(context, "peek failed: $e")
+        HideFileName.Found.None
+    }
+
+/**
+ * Check [passphrase] and read a hidden name in one scrypt pass. Null for a wrong passphrase.
+ * If the peek itself fails, the header-only check runs instead, so its errors (an scrypt work
+ * factor too high to try, a malformed header) read as they always have.
+ */
+private fun probePassphrase(
+    context: android.content.Context,
+    source: SourceRef,
+    passphrase: String,
+): HideFileName.Found? {
+    val peeked = try {
+        val (armored, input) = FileEncryptor.sniffArmored(SafIo.openInput(context, source.uri))
+        input.use { FileEncryptor.peekHiddenName(it, armored, emptyList(), passphrase) ?: return null }
+    } catch (e: Exception) {
+        nameLog(context, "passphrase peek failed: $e")
+        null
+    }
+    if (peeked != null) return peeked
+    return if (headerOpensWith(context, source, listOf(ScryptIdentity(passphrase)))) HideFileName.Found.None else null
+}
+
+/** Debug builds only: how a hidden name was found and applied (5.2.0 RC3 diagnosis). */
+private fun nameLog(context: android.content.Context, message: String) {
+    val debuggable = context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
+    if (debuggable) android.util.Log.d("AgePonyName", message)
+}
+
+/** The name to offer in the save picker: the hidden real name when it was read, else the outer one stripped of `.age`. */
+private fun offerName(source: SourceRef, found: HideFileName.Found?): String =
+    (found as? HideFileName.Found.Name)?.safeName ?: FileEncryptor.decryptedName(source.name)
 
 /**
  * Can any of [identities] unwrap this file? Reads the age header and stops there, so this costs
@@ -598,6 +760,7 @@ private fun writeDecrypted(
         val recovered = FileEncryptor.decryptSignedBytes(FileEncryptor.toBinary(rawBytes), identities)
         // Everything is in memory, so the verdict is settled before a byte is written.
         val outcome = stanzaOutcome(context, recovered, known, signers)
+            .withHidden(HideFileName.found(null, recovered.name))
         BufferedOutputStream(SafIo.openOutput(context, dest)).use { out ->
             out.write(recovered.plaintext)
             out.flush()
@@ -606,23 +769,19 @@ private fun writeDecrypted(
     }
 
     val (armored, rawInput) = FileEncryptor.sniffArmored(SafIo.openInput(context, source.uri))
-    var parsed: SignedBundle.StreamParsed? = null
+    var unwrapped: FileEncryptor.UnwrappedDecrypt? = null
 
+    // Signed bundle and (passphrase files only) named bundle wrappers are stripped as it streams.
     CountingInputStream(rawInput, onBytes).use { input ->
         BufferedOutputStream(SafIo.openOutput(context, dest)).use { fileOut ->
-            val sink = SignedBundle.UnwrappingSink(fileOut)
-            if (passphrase != null) {
-                FileEncryptor.decryptStreamWithPassphrase(input, armored, passphrase, sink)
-            } else {
-                FileEncryptor.decryptStreamWithIdentities(input, armored, identities, sink)
-            }
-            sink.finish()
-            parsed = sink.result()
+            unwrapped = FileEncryptor.decryptStreamUnwrapping(input, armored, identities, passphrase, fileOut)
             fileOut.flush()
         }
     }
 
-    val bundle = parsed ?: return DecryptOutcome(null, null)
+    val done = unwrapped ?: throw IllegalStateException("decrypt produced no result")
+    val bundle = done.signedBundle
+        ?: return DecryptOutcome(null, null, hidden = HideFileName.found(done.namedBundleName, done.nameStanza))
     // Verify under the namespace and message the bundle's version defines (v1: "agepony" over
     // the payload; v2: its own namespace over manifest and payload hash).
     val result = FileVerifier().verifyHashed(

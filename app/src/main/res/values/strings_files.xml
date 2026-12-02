@@ -252,4 +252,26 @@
     <string name="text_decrypt_failed">Couldn\'t decrypt the text.</string>
     <string name="files_picker_word_count">Number of words</string>
     <string name="files_picker_new_suggestion">Suggest another</string>
+    <!-- 5.2.0: Also encrypt to -->
+    <string name="files_picker_also_encrypt_to_note">Keys chosen under Also encrypt to in Settings start ticked. Untick one to leave it out of this encrypt only.</string>
+    <!-- 5.2.0: Hide file name -->
+    <string name="files_encrypt_hide_name">Hide file name</string>
+    <string name="files_encrypt_hide_name_off">The encrypted file keeps its name with .age added, so anyone who sees it can read the name.</string>
+    <string name="files_encrypt_hide_name_on">The real name is encrypted inside the file. AgePony puts it back when it decrypts. Other age apps decrypt it too, but you name the output yourself.</string>
+    <string name="files_encrypt_hide_name_on_wrapper">The real name goes inside, in a small tar wrapper. AgePony unwraps it when it decrypts. With the age command line, pipe age -d into tar -x to get the file back under its name.</string>
+    <string name="files_encrypt_outer_name">Name on the encrypted file</string>
+    <string name="files_encrypt_outer_name_random">Random</string>
+    <string name="files_encrypt_outer_name_hint">Leave the name blank for a random one. .age is added for you.</string>
+    <string name="files_encrypt_outer_name_hint_batch">Leave the name blank for random names, or type one and the files are numbered in the order you picked them, like box-1.age and box-2.age.</string>
+    <string name="files_encrypt_done_hidden_name">The real name is encrypted inside. AgePony puts it back when the file is decrypted.</string>
+    <string name="files_decrypt_name_restored">The file\'s real name was hidden inside it and has been put back.</string>
+    <string name="files_decrypt_name_unreadable">This file hides its real name inside, but AgePony couldn\'t read it, so the copy keeps the name you saved it under.</string>
+    <string name="files_decrypt_hidden_name">Real name hidden inside the file: %1$s</string>
+    <string name="files_decrypt_name_wrapper_damaged">Couldn\'t decrypt the file. The wrapper holding its name is damaged, so nothing was saved.</string>
+    <string name="files_inspect_hidden_name">AgePony file name (encrypted)</string>
+    <string name="files_inspect_hidden_name_detail">Only a recipient can read it. Plain age ignores this stanza.</string>
+
+    <!-- 5.2.0: Sign text -->
+    <string name="files_encrypt_sign_sk_detail">AgePony reads the file first, then asks you to hold the security key to the phone, then writes the encrypted file.</string>
+    <string name="files_encrypt_sign_sk_detail_each">AgePony reads each file, then asks you to hold the security key to the phone, then writes it. That\'s one tap per file.</string>
 </resources>

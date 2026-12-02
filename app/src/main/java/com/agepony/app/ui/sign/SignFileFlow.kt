@@ -66,8 +66,9 @@ import com.agepony.app.ui.theme.AgeStatus
 //
 // The signature is over the file's bytes exactly as they are — no bundling, no
 // encryption — so the pair travels anywhere, and `ssh-keygen -Y verify` on any
-// machine can check it. Software keys stream the digest, so file size doesn't
-// matter; hardware and NFC keys read the file whole (see FileSigner.signStream).
+// machine can check it. Every key streams the digest, so file size doesn't
+// matter; a security key is tapped once the file has been read (5.2.0, see
+// FileSigner.signStream).
 //
 
 private enum class SignStage { CONFIGURE, WORKING, DONE }

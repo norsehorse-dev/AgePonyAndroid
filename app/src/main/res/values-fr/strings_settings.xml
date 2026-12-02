@@ -259,4 +259,15 @@
     <string name="settings_language_app">Langue de l\'application</string>
     <string name="settings_language_system">Langue du système</string>
     <string name="settings_language_footer">AgePony utilise la langue de votre téléphone, sauf si vous en choisissez une autre ici. À partir d\'Android 13, vous pouvez aussi la modifier dans les paramètres de langue des applications d\'Android.</string>
+    <!-- 5.2.0 RC3 -->
+    <string name="settings_also_encrypt_to">Chiffrer aussi pour</string>
+    <string name="settings_also_encrypt_to_none">Aucune</string>
+    <plurals name="settings_also_encrypt_to_count">
+        <item quantity="one">%1$d clé</item>
+        <item quantity="many">%1$d de clés</item>
+        <item quantity="other">%1$d clés</item>
+    </plurals>
+    <string name="settings_also_encrypt_to_detail">Destinataires enregistrés cochés à chaque chiffrement, en plus de ceux que vous choisissez.</string>
+    <string name="settings_also_encrypt_to_intro">Chaque fichier et chaque texte que vous chiffrez l\'est aussi pour les clés cochées ici, en plus de celles que vous choisissez. Choisissez des clés que vous avez sauvegardées : ainsi, un fichier chiffré pour la clé matérielle de ce téléphone pourra toujours être ouvert si le téléphone est perdu.</string>
+    <string name="settings_also_encrypt_to_empty">Aucun destinataire enregistré pour l\'instant. Ajoutez-en un dans l\'onglet Identités, sous Destinataires, puis choisissez-le ici.</string>
 </resources>

@@ -119,6 +119,21 @@ object SafIo {
     }
 
     /**
+     * Rename a document, best effort (5.2.0, Hide file name: the real name goes back on after a
+     * decrypt). Returns the document's uri afterwards, which some providers change, or null when
+     * the provider can't rename it. Never throws.
+     */
+    fun rename(context: Context, uri: Uri, displayName: String): Uri? =
+        try {
+            DocumentsContract.renameDocument(context.contentResolver, uri, displayName)
+        } catch (e: Exception) {
+            if (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) {
+                android.util.Log.d("AgePonyName", "rename failed on ${uri.authority}: $e")
+            }
+            null
+        }
+
+    /**
      * Guarantee an exact size. A tar header carries the entry size ahead of the bytes, so a
      * provider that reports no size (some cloud providers do not) forces a staging copy into the
      * app cache. Only used when the size is actually needed.

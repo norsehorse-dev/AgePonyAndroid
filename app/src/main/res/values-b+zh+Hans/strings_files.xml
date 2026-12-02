@@ -228,4 +228,23 @@
     <string name="text_decrypt_failed">无法解密该文本。</string>
     <string name="files_picker_word_count">单词数</string>
     <string name="files_picker_new_suggestion">换一个</string>
+    <!-- 5.2.0 RC3 -->
+    <string name="files_picker_also_encrypt_to_note">在“设置”的“同时加密给”中选定的密钥会默认勾选。取消勾选某个密钥，即可仅在本次加密中不包含它。</string>
+    <string name="files_encrypt_hide_name">隐藏文件名</string>
+    <string name="files_encrypt_hide_name_off">加密文件保留原名并加上 .age，任何看到它的人都能读到文件名。</string>
+    <string name="files_encrypt_hide_name_on">真实文件名会加密保存在文件内部，AgePony 解密时会将其恢复。其他 age 应用也能解密此文件，但输出文件需要你自己命名。</string>
+    <string name="files_encrypt_hide_name_on_wrapper">真实文件名放在文件内部的一个小型 tar 包装中，AgePony 解密时会自动解包。使用 age 命令行时，将 age -d 的输出通过管道传给 tar -x，即可按原名取回文件。</string>
+    <string name="files_encrypt_outer_name">加密文件的名称</string>
+    <string name="files_encrypt_outer_name_random">随机</string>
+    <string name="files_encrypt_outer_name_hint">名称留空则使用随机名称。.age 会自动添加。</string>
+    <string name="files_encrypt_outer_name_hint_batch">名称留空则使用随机名称；也可以输入一个名称，文件会按你选择的顺序编号，例如 box-1.age 和 box-2.age。</string>
+    <string name="files_encrypt_done_hidden_name">真实文件名已加密保存在文件内部。文件解密时，AgePony 会将其恢复。</string>
+    <string name="files_decrypt_name_restored">此文件的真实名称原先隐藏在文件内部，现已恢复。</string>
+    <string name="files_decrypt_name_unreadable">此文件在内部隐藏了真实名称，但 AgePony 无法读取，因此副本保留你保存时使用的名称。</string>
+    <string name="files_decrypt_hidden_name">文件内隐藏的真实名称：%1$s</string>
+    <string name="files_decrypt_name_wrapper_damaged">无法解密此文件。保存其名称的包装已损坏，因此未保存任何内容。</string>
+    <string name="files_inspect_hidden_name">AgePony 文件名（已加密）</string>
+    <string name="files_inspect_hidden_name_detail">只有收件人才能读取。普通 age 会忽略此条目。</string>
+    <string name="files_encrypt_sign_sk_detail">AgePony 会先读取文件，然后请你将安全密钥贴近手机，最后写入加密文件。</string>
+    <string name="files_encrypt_sign_sk_detail_each">AgePony 会逐个读取文件，然后请你将安全密钥贴近手机，再写入该文件。每个文件需要贴近一次。</string>
 </resources>

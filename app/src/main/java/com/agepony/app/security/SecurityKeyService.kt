@@ -6,7 +6,6 @@ import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.StoredIdentityType
 import com.agepony.app.vault.b64d
 import com.agepony.app.vault.b64e
-import com.agepony.core.crypto.SHA256
 import com.agepony.core.fido.CoseKey
 import com.agepony.core.fido.Ctap2
 import com.agepony.core.fido.PinProtocolV1
@@ -19,7 +18,8 @@ import java.util.UUID
  * FIDO security-key signing identities over NFC. [enroll] runs makeCredential to create a
  * resident sk credential and turns the returned public key into an sk SSHSIG identity;
  * [signSSHSIG] runs getAssertion and packages the assertion into an armored SSHSIG via the
- * P1 assemble paths (which self-verify).
+ * P1 assemble paths (which self-verify). [signSSHSIGHashed] does the same from a message hash
+ * (5.2.0), which is all an SSHSIG covers.
  *
  * Touch / user-presence is the default. If the authenticator demands a PIN it returns CTAP
  * 0x36; when a [pinProvider] is supplied, the clientPin handshake (getKeyAgreement, ECDH,
@@ -128,6 +128,19 @@ class SecurityKeyService(
         message: ByteArray,
         namespace: String = SSHSig.NAMESPACE_AGEPONY,
         pin: String? = null,
+    ): String = signSSHSIGHashed(identity, SSHSig.hashMessage(message, SSHSig.HASH_SHA512), namespace, pin)
+
+    /**
+     * Sign an already-computed SHA-512 [messageHash] with an sk identity (5.2.0). SSHSIG covers
+     * only the hash, so the getAssertion challenge (SHA-256 of the signed-data blob) is built from
+     * it and the result is the same signature [signSSHSIG] makes over the whole message. This is
+     * what lets the encrypt flows hash first, take the tap, then write the output.
+     */
+    suspend fun signSSHSIGHashed(
+        identity: StoredIdentity,
+        messageHash: ByteArray,
+        namespace: String = SSHSig.NAMESPACE_AGEPONY,
+        pin: String? = null,
     ): String {
         require(identity.type == StoredIdentityType.SK_ED25519 ||
             identity.type == StoredIdentityType.SK_ECDSA_P256) {
@@ -137,10 +150,7 @@ class SecurityKeyService(
         val credentialId = b64d(identity.privateKeyB64)
         val application = identity.sshComment ?: Ctap2.APPLICATION_DEFAULT
 
-        val signedData = SSHSig.signedData(
-            namespace, SSHSig.HASH_SHA512, SSHSig.hashMessage(message, SSHSig.HASH_SHA512)
-        )
-        val clientDataHash = SHA256.digest(signedData)
+        val clientDataHash = SSHSigner.skClientDataHash(messageHash, namespace, SSHSig.HASH_SHA512)
 
         val transport = SecurityKeyTransport(activity)
         val assertion = transport.withSecurityKey { session ->
@@ -162,14 +172,14 @@ class SecurityKeyService(
         return when (identity.type) {
             StoredIdentityType.SK_ED25519 -> {
                 val (pub32, app) = parseSkEd25519(publicWire)
-                SSHSigner.assembleSkEd25519(
-                    pub32, assertion.signature, flags, counter, message, app, namespace
+                SSHSigner.assembleSkEd25519Hashed(
+                    pub32, assertion.signature, flags, counter, messageHash, app, namespace
                 )
             }
             StoredIdentityType.SK_ECDSA_P256 -> {
                 val (q65, app) = parseSkEcdsa(publicWire)
-                SSHSigner.assembleSkEcdsaP256(
-                    q65, assertion.signature, flags, counter, message, app, namespace
+                SSHSigner.assembleSkEcdsaP256Hashed(
+                    q65, assertion.signature, flags, counter, messageHash, app, namespace
                 )
             }
             else -> throw SecurityKeyException("unreachable")

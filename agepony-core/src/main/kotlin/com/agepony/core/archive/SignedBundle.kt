@@ -1,5 +1,6 @@
 package com.agepony.core.archive
 
+import com.agepony.core.naming.HiddenName
 import com.agepony.core.signing.SSHSig
 import com.agepony.core.signing.SSHSigVerifier
 import com.agepony.core.ssh.SSHWire
@@ -380,6 +381,17 @@ object SignedBundle {
         private var damage: String? = null
         private var finished = false
 
+        /**
+         * True once the plaintext has shown itself to be a signed bundle, so what reaches
+         * [payloadOut] is the payload rather than the plaintext. A sink chained after this one
+         * ([NamedBundle.UnwrappingSink], 5.2.0) reads it to stay out of a bundle's payload.
+         */
+        val isUnwrapping: Boolean
+            get() = when (phase) {
+                Phase.HEADER, Phase.DATA, Phase.PAD, Phase.TRAILING -> true
+                Phase.SNIFF, Phase.PASSTHROUGH -> false
+            }
+
         override fun write(b: Int) {
             write(byteArrayOf(b.toByte()), 0, 1)
         }
@@ -487,6 +499,9 @@ object SignedBundle {
                 return
             }
             if (info == null) { // end-of-archive marker
+                // A bundle never opens with the end marker. Plaintext whose first 512 bytes are
+                // zero (a disk image, for one) is an ordinary file and passes through (5.2.0).
+                if (first) { becomePassthrough(); return }
                 blockLen = 0
                 phase = Phase.TRAILING
                 return
@@ -553,4 +568,18 @@ object SignedBundle {
 
     private fun sanitizeName(name: String): String =
         name.replace('\n', '_').replace('\r', '_').trim().ifBlank { "file" }
+
+    /**
+     * A name recorded inside an encrypted file (a bundle manifest, a name stanza), made safe to
+     * create on disk: last path component, NUL removed, trimmed, [fallback] for an empty name or
+     * `.` / `..`, at most 200 characters. Mirrors iOS `SignedBundle.safeFileName`.
+     */
+    fun safeFileName(name: String, fallback: String = "file"): String {
+        val last = name.split('/').lastOrNull { it.isNotEmpty() } ?: ""
+        val cleaned = HiddenName.trimWhitespaceAndNewlines(last.replace("\u0000", ""))
+        if (cleaned.isEmpty() || cleaned == "." || cleaned == "..") return fallback
+        return HiddenName.characters(cleaned).take(SAFE_NAME_MAX_CHARACTERS).joinToString("")
+    }
+
+    private const val SAFE_NAME_MAX_CHARACTERS = 200
 }

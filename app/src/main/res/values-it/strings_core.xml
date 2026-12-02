@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_vault_no_screen_lock">Imposta un blocco schermo o la biometria per proteggere la cassaforte di AgePony.</string>
+    <string name="core_prompt_create_title">Crea la cassaforte di AgePony</string>
+    <string name="core_prompt_create_subtitle">Conferma che sei tu per proteggere le tue chiavi</string>
+    <string name="core_prompt_add_lock_subtitle">Aggiungi questo blocco alla cassaforte di AgePony</string>
+    <string name="core_auth_failed">Autenticazione non riuscita.</string>
+    <string name="core_vault_create_failed">Impossibile creare la cassaforte.</string>
+    <string name="core_vault_unlock_failed">Impossibile sbloccare la cassaforte.</string>
+    <string name="core_vault_orphaned">AgePony è stata reinstallata o ripristinata da un backup e la chiave del dispositivo che sigillava la vecchia cassaforte non esiste più, quindi non è possibile riaprirla. Configura una nuova cassaforte per continuare.</string>
+    <string name="core_unlock_vault_first">Sblocca prima la cassaforte.</string>
+    <string name="core_set_device_lock_first">Imposta prima un PIN, una sequenza o una password del dispositivo nelle impostazioni di Android.</string>
+    <string name="core_lock_change_failed">Impossibile cambiare l\'impostazione di blocco.</string>
+    <plurals name="core_vault_erased_pin">
+        <item quantity="one">Il PIN è stato inserito in modo errato %1$d volta, quindi la cassaforte è stata cancellata come impostato in Impostazioni.</item>
+        <item quantity="many">Il PIN è stato inserito in modo errato %1$d di volte, quindi la cassaforte è stata cancellata come impostato in Impostazioni.</item>
+        <item quantity="other">Il PIN è stato inserito in modo errato %1$d volte, quindi la cassaforte è stata cancellata come impostato in Impostazioni.</item>
+    </plurals>
+    <plurals name="core_vault_erased_password">
+        <item quantity="one">La password è stata inserita in modo errato %1$d volta, quindi la cassaforte è stata cancellata come impostato in Impostazioni.</item>
+        <item quantity="many">La password è stata inserita in modo errato %1$d di volte, quindi la cassaforte è stata cancellata come impostato in Impostazioni.</item>
+        <item quantity="other">La password è stata inserita in modo errato %1$d volte, quindi la cassaforte è stata cancellata come impostato in Impostazioni.</item>
+    </plurals>
+    <plurals name="core_wrong_pin_erase_warning">
+        <item quantity="one">PIN errato. Ancora %1$d tentativo errato e la cassaforte verrà cancellata.</item>
+        <item quantity="many">PIN errato. Ancora %1$d di tentativi errati e la cassaforte verrà cancellata.</item>
+        <item quantity="other">PIN errato. Ancora %1$d tentativi errati e la cassaforte verrà cancellata.</item>
+    </plurals>
+    <plurals name="core_wrong_password_erase_warning">
+        <item quantity="one">Password errata. Ancora %1$d tentativo errato e la cassaforte verrà cancellata.</item>
+        <item quantity="many">Password errata. Ancora %1$d di tentativi errati e la cassaforte verrà cancellata.</item>
+        <item quantity="other">Password errata. Ancora %1$d tentativi errati e la cassaforte verrà cancellata.</item>
+    </plurals>
+    <string name="core_remove_duress_first_pin">Rimuovi prima il PIN di coercizione per passare da password a PIN o viceversa.</string>
+    <string name="core_remove_duress_first_password">Rimuovi prima la password di coercizione per passare da password a PIN o viceversa.</string>
+    <string name="core_differs_from_duress_pin">Il nuovo PIN deve essere diverso dal PIN di coercizione.</string>
+    <string name="core_differs_from_duress_password">La nuova password deve essere diversa dalla password di coercizione.</string>
+    <string name="core_secret_set_device_failed_pin">Impossibile impostare il PIN su questo dispositivo.</string>
+    <string name="core_secret_set_device_failed_password">Impossibile impostare la password su questo dispositivo.</string>
+    <string name="core_secret_save_failed_pin">Impossibile salvare il PIN.</string>
+    <string name="core_secret_save_failed_password">Impossibile salvare la password.</string>
+    <string name="core_secret_set_failed_pin">Impossibile impostare il PIN.</string>
+    <string name="core_secret_set_failed_password">Impossibile impostare la password.</string>
+    <string name="core_secret_remove_failed_pin">Impossibile rimuovere il PIN.</string>
+    <string name="core_secret_remove_failed_password">Impossibile rimuovere la password.</string>
+    <string name="core_duress_needs_secret_pin">Imposta un PIN prima di un PIN di coercizione.</string>
+    <string name="core_duress_needs_secret_password">Imposta una password prima di una password di coercizione.</string>
+    <string name="core_enter_current_pin">Inserisci prima il PIN attuale.</string>
+    <string name="core_enter_current_password">Inserisci prima la password attuale.</string>
+    <string name="core_duress_differs_pin">Il PIN di coercizione deve essere diverso da quello reale.</string>
+    <string name="core_duress_differs_password">La password di coercizione deve essere diversa da quella reale.</string>
+    <string name="core_duress_set_failed_pin">Impossibile impostare il PIN di coercizione.</string>
+    <string name="core_duress_set_failed_password">Impossibile impostare la password di coercizione.</string>
+    <string name="core_duress_remove_failed_pin">Impossibile rimuovere il PIN di coercizione.</string>
+    <string name="core_duress_remove_failed_password">Impossibile rimuovere la password di coercizione.</string>
+    <string name="core_password_only_pin">Il PIN è l\'unico modo per accedere alla cassaforte. Scegli “Biometria” o “PIN, sequenza o password del dispositivo” qui sopra prima di rimuoverlo.</string>
+    <string name="core_password_only_password">La password è l\'unico modo per accedere alla cassaforte. Scegli “Biometria” o “PIN, sequenza o password del dispositivo” qui sopra prima di rimuoverla.</string>
+    <string name="core_password_only_duress_pin">Il PIN è l\'unico modo per accedere alla cassaforte. Rimuovi il PIN di coercizione, poi scegli “Biometria” o “PIN, sequenza o password del dispositivo” qui sopra prima di rimuoverlo.</string>
+    <string name="core_password_only_duress_password">La password è l\'unico modo per accedere alla cassaforte. Rimuovi la password di coercizione, poi scegli “Biometria” o “PIN, sequenza o password del dispositivo” qui sopra prima di rimuoverla.</string>
+    <string name="core_pin_digits_only">Un PIN può contenere solo cifre.</string>
+    <plurals name="core_pin_min_digits">
+        <item quantity="one">Usa almeno %1$d cifra.</item>
+        <item quantity="many">Usa almeno %1$d di cifre.</item>
+        <item quantity="other">Usa almeno %1$d cifre.</item>
+    </plurals>
+    <plurals name="core_password_min_chars">
+        <item quantity="one">Usa almeno %1$d carattere.</item>
+        <item quantity="many">Usa almeno %1$d di caratteri.</item>
+        <item quantity="other">Usa almeno %1$d caratteri.</item>
+    </plurals>
+    <plurals name="core_wait_seconds">
+        <item quantity="one">%1$d secondo</item>
+        <item quantity="many">%1$d di secondi</item>
+        <item quantity="other">%1$d secondi</item>
+    </plurals>
+    <plurals name="core_wait_minutes">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d di minuti</item>
+        <item quantity="other">%1$d minuti</item>
+    </plurals>
+    <plurals name="core_wait_hours">
+        <item quantity="one">%1$d ora</item>
+        <item quantity="many">%1$d di ore</item>
+        <item quantity="other">%1$d ore</item>
+    </plurals>
+    <string name="core_prompt_sign_title">Firma con la chiave hardware</string>
+    <string name="core_prompt_hw_decrypt_title">Decifra con la tua chiave hardware</string>
+    <string name="core_prompt_hw_decrypt_subtitle">Conferma che sei tu per usare questa chiave</string>
+    <string name="core_yubikey_tap_read">Avvicina la YubiKey al retro del telefono per leggere la sua chiave age.</string>
+    <string name="core_yubikey_tap_decrypt">Avvicina la YubiKey al retro del telefono per decifrare.</string>
+    <string name="core_private_ssh_ed25519">SSH Ed25519: la chiave privata è conservata nella cassaforte e non può essere esportata come testo.</string>
+    <string name="core_private_hardware">Chiave hardware: la chiave privata resta nel keystore del dispositivo e non può essere esportata.</string>
+    <string name="core_private_security_key">Chiave di sicurezza: la firma avviene sul dispositivo FIDO tramite NFC. Non c\'è alcuna chiave privata da esportare.</string>
+    <string name="core_private_hardware_tag">Chiave hardware: la decifratura avviene nell\'hardware sicuro di questo dispositivo. La chiave non può essere esportata.</string>
+    <string name="core_transfer_lives_on_security_key">Risiede su una chiave di sicurezza: la sua chiave pubblica non può essere verificata senza quella chiave.</string>
+    <string name="core_transfer_lives_on_yubikey">Risiede su una YubiKey: per decifrare con essa serve quella YubiKey.</string>
+    <string name="core_signer_opt_cert_authority">Autorità di certificazione (firma certificati, non file)</string>
+    <string name="core_signer_opt_only_for">Solo per %1$s</string>
+    <string name="core_signer_opt_not_for">Non per %1$s</string>
+    <string name="core_signer_opt_valid_from">Valida dal %1$s</string>
+    <string name="core_signer_opt_valid_until">Valida fino al %1$s</string>
+    <string name="core_signer_opt_no_touch">Tocco della chiave di sicurezza non richiesto</string>
+    <string name="core_signer_opt_verify_required">PIN o impronta digitale della chiave di sicurezza richiesti</string>
+    <string name="core_signer_opt_unknown">Opzione sconosciuta: %1$s</string>
+    <string name="core_signer_opt_unreadable">Opzioni illeggibili: %1$s</string>
+    <string name="core_signer_blocked_cert_authority">È la chiave di un\'autorità di certificazione. AgePony non supporta i certificati SSH, quindi non può applicare questa voce.</string>
+    <string name="core_signer_blocked_unreadable">Le sue opzioni non sono leggibili (%1$s), quindi AgePony non può applicarle.</string>
+    <string name="core_signer_blocked_unknown">Contiene opzioni che AgePony non capisce (%1$s), quindi AgePony non può applicarle.</string>
+    <string name="core_signer_blocked_bad_key">Impossibile leggere la sua chiave.</string>
+    <string name="core_signer_warn_expired">Scaduta il %1$s.</string>
+    <string name="core_signer_warn_not_yet_valid">Non valida fino al %1$s.</string>
+    <string name="core_signer_warn_not_agepony">Non autorizzata a firmare file di AgePony (solo per %1$s).</string>
+    <string name="core_share_chooser_text">Condividi</string>
+    <string name="core_share_chooser_file">Condividi file cifrato</string>
+    <string name="core_yubikey_pin_body">Inserisci il PIN PIV di questa YubiKey, poi avvicina la chiave al retro del telefono. AgePony conserva il PIN solo fino al termine di questa decifratura.</string>
+    <string name="core_yubikey_no_pin">Questa chiave non ha un PIN</string>
+    <string name="core_yubikey_pin_note_needs">Questa chiave YubiKey richiede il suo PIN.</string>
+    <string name="core_yubikey_pin_note_length">Il PIN di una YubiKey ha da 6 a 8 caratteri.</string>
+    <plurals name="core_yubikey_pin_note_wrong">
+        <item quantity="one">PIN errato. Ancora %1$d tentativo prima del blocco.</item>
+        <item quantity="many">PIN errato. Ancora %1$d di tentativi prima del blocco.</item>
+        <item quantity="other">PIN errato. Ancora %1$d tentativi prima del blocco.</item>
+    </plurals>
+    <string name="core_yubikey_hold_again">La YubiKey ha perso il contatto durante la verifica del PIN. Avvicinala al retro del telefono e riprova.</string>
+    <string name="core_nfc_hold_key_again">La chiave ha perso il contatto durante la verifica del PIN. Avvicinala al retro del telefono e riprova.</string>
+    <string name="core_owner_check_needed">Conferma che sei tu con l\'impronta digitale, il volto o il blocco schermo, poi imposta di nuovo la password o il PIN.</string>
+    <string name="core_biometric_changed_pin">Su questo telefono è stata aggiunta o rimossa un\'impronta digitale o un volto, quindi la biometria non può aprire la cassaforte finché non inserisci il PIN una volta. Dopodiché potrai riattivare lo sblocco biometrico. Se non sei stato tu a fare questa modifica, prima di inserire il PIN controlla nelle impostazioni di sicurezza del telefono che non ci siano impronte o volti che non hai aggiunto tu.</string>
+    <string name="core_biometric_changed_password">Su questo telefono è stata aggiunta o rimossa un\'impronta digitale o un volto, quindi la biometria non può aprire la cassaforte finché non inserisci la password una volta. Dopodiché potrai riattivare lo sblocco biometrico. Se non sei stato tu a fare questa modifica, prima di inserire la password controlla nelle impostazioni di sicurezza del telefono che non ci siano impronte o volti che non hai aggiunto tu.</string>
+    <string name="core_biometric_unavailable_pin">La biometria non è disponibile al momento. Inserisci il PIN per aprire la cassaforte. Il blocco schermo del telefono non la apre.</string>
+    <string name="core_biometric_unavailable_password">La biometria non è disponibile al momento. Inserisci la password per aprire la cassaforte. Il blocco schermo del telefono non la apre.</string>
+    <string name="core_biometric_lockout_pin">La biometria è bloccata dopo troppi tentativi. Inserisci il PIN per aprire la cassaforte. Sbloccare il telefono con il blocco schermo riattiva la biometria, ma il blocco schermo non apre AgePony.</string>
+    <string name="core_biometric_lockout_password">La biometria è bloccata dopo troppi tentativi. Inserisci la password per aprire la cassaforte. Sbloccare il telefono con il blocco schermo riattiva la biometria, ma il blocco schermo non apre AgePony.</string>
+    <string name="core_biometric_only_needs_secret">Imposta prima una password o un PIN. È la via per rientrare se i tuoi dati biometrici cambiano.</string>
+    <string name="core_biometric_only_no_biometric">Questo blocco richiede che sul telefono sia configurata un\'impronta digitale o un volto, nelle impostazioni di sicurezza di Android.</string>
+    <string name="core_biometric_only_refused">Android non ha voluto conservare la chiave della cassaforte protetta solo dalla biometria. Il blocco non è cambiato.</string>
+    <string name="core_biometric_only_refused_code">Android non ha voluto conservare la chiave della cassaforte protetta solo dalla biometria (errore Keystore %1$d). Il blocco non è cambiato.</string>
+    <string name="core_prompt_biometric_only_subtitle">Usa solo la biometria per sbloccare AgePony</string>
+    <string name="core_password_only_biometric_pin">Il blocco Solo biometria richiede il PIN come via per rientrare se i tuoi dati biometrici cambiano. Scegli un altro blocco qui sopra prima di rimuoverlo.</string>
+    <string name="core_password_only_biometric_password">Il blocco Solo biometria richiede la password come via per rientrare se i tuoi dati biometrici cambiano. Scegli un altro blocco qui sopra prima di rimuoverla.</string>
+</resources>

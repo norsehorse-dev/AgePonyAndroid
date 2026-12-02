@@ -239,6 +239,60 @@ object SSHSigner {
         return selfCheck(armored, message, namespace, "sk-ecdsa P-256")
     }
 
+    // --- Security keys over a message hash (5.2.0) ---
+    //
+    // SSHSIG signs only the message hash, so a security key never needs the message itself: the
+    // CTAP getAssertion signs SHA-256 of the signed-data blob, which is built from the hash. This
+    // lets the encrypt flows hash a file (or text) first, ask for the tap, and only then write the
+    // output, and lets Sign a file stream any size to a security key as it does to software keys.
+
+    /**
+     * The CTAP2 clientDataHash a security key signs for an SSHSIG over [messageHash]: SHA-256 of
+     * the signed-data blob, as OpenSSH's sk path sends it. Same bytes as building it from the
+     * whole message, since signed-data only holds the hash.
+     */
+    fun skClientDataHash(
+        messageHash: ByteArray,
+        namespace: String = SSHSig.NAMESPACE_AGEPONY,
+        hashAlg: String = SSHSig.HASH_SHA512,
+    ): ByteArray = sha256(SSHSig.signedData(namespace, hashAlg, messageHash))
+
+    /** [assembleSkEd25519] for an already-computed message hash; self-verified against the hash. */
+    fun assembleSkEd25519Hashed(
+        publicKey32: ByteArray,
+        rawSig64: ByteArray,
+        flags: Int,
+        counter: Int,
+        messageHash: ByteArray,
+        application: String = SSHSig.SK_APPLICATION_DEFAULT,
+        namespace: String = SSHSig.NAMESPACE_AGEPONY,
+        hashAlg: String = SSHSig.HASH_SHA512,
+    ): String {
+        require(rawSig64.size == 64) { "ed25519 signature must be 64 bytes" }
+        val pub = SSHSig.skEd25519PublicWire(publicKey32, application)
+        val sigWire = SSHSig.skEd25519SigWire(rawSig64, flags, counter)
+        val armored = SSHSig.armor(SSHSig.encode(pub, namespace, hashAlg, sigWire))
+        return selfCheckHashed(armored, messageHash, namespace, "sk-ed25519")
+    }
+
+    /** [assembleSkEcdsaP256] for an already-computed message hash; self-verified against the hash. */
+    fun assembleSkEcdsaP256Hashed(
+        publicQ65: ByteArray,
+        derSignature: ByteArray,
+        flags: Int,
+        counter: Int,
+        messageHash: ByteArray,
+        application: String = SSHSig.SK_APPLICATION_DEFAULT,
+        namespace: String = SSHSig.NAMESPACE_AGEPONY,
+        hashAlg: String = SSHSig.HASH_SHA512,
+    ): String {
+        val (r, s) = derToRS(derSignature)
+        val pub = SSHSig.skEcdsaP256PublicWire(publicQ65, application)
+        val sigWire = SSHSig.skEcdsaSigWire(r, s, flags, counter)
+        val armored = SSHSig.armor(SSHSig.encode(pub, namespace, hashAlg, sigWire))
+        return selfCheckHashed(armored, messageHash, namespace, "sk-ecdsa P-256")
+    }
+
     /**
      * Verify a freshly assembled signature against the message before returning it. The
      * assemble paths wrap signatures produced by external hardware (Keystore, FIDO key);

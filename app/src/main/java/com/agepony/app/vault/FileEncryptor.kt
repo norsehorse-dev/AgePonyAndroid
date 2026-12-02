@@ -9,6 +9,8 @@ import com.agepony.core.recipients.AgeRecipient
 import com.agepony.core.recipients.ScryptIdentity
 import com.agepony.core.recipients.ScryptRecipient
 import com.agepony.core.Stanza
+import com.agepony.core.archive.NamedBundle
+import com.agepony.core.archive.SignedBundle
 import com.agepony.core.signing.SignatureStanza
 import com.agepony.core.signing.SignedEncryption
 import java.io.InputStream
@@ -166,6 +168,9 @@ object FileEncryptor {
      * Encrypt [plaintext] to [recipients] (or, when [passphrase] is non-empty,
      * to a passphrase). Returns binary age bytes, or ASCII-armored text bytes
      * when [armor] is true.
+     *
+     * [hidingName] (5.2.0, Hide file name) seals that name in an `agepony.com/name` stanza.
+     * Public-key recipients only: a passphrase file carries a hidden name in a NamedBundle.
      */
     fun encrypt(
         plaintext: ByteArray,
@@ -173,11 +178,12 @@ object FileEncryptor {
         passphrase: String?,
         armor: Boolean,
         workFactor: Int = DEFAULT_SCRYPT_WORK_FACTOR,
+        hidingName: String? = null,
     ): ByteArray {
         val to = recipientsFor(recipients, passphrase, workFactor)
 
         val ciphertext = try {
-            Age.encrypt(plaintext, to)
+            Age.encrypt(plaintext, to, hidingName)
         } catch (e: Exception) {
             throw FileEncryptorException(FileEncryptorException.Reason.ENCRYPT_FAILED, e)
         }
@@ -192,6 +198,9 @@ object FileEncryptor {
      * An [OutOfMemoryError] is deliberately not caught here. The passphrase path allocates
      * 128 * 2^workFactor * 8 bytes inside scrypt (256 MiB at the default work factor 18), which
      * has nothing to do with the file's size, so only the caller can say what actually failed.
+     *
+     * [hidingName] is as for [encrypt]: public-key recipients only. [encryptStreamHidingName]
+     * picks the right carrier for either kind of recipient.
      */
     fun encryptStream(
         plaintext: InputStream,
@@ -200,19 +209,52 @@ object FileEncryptor {
         armor: Boolean,
         out: OutputStream,
         workFactor: Int = DEFAULT_SCRYPT_WORK_FACTOR,
+        hidingName: String? = null,
     ) {
         val to = recipientsFor(recipients, passphrase, workFactor)
         try {
             if (armor) {
                 val sink = Armor.encodingSink(out)
-                Age.encryptStream(plaintext, to, sink)
+                Age.encryptStream(plaintext, to, sink, hidingName)
                 sink.finish()
             } else {
-                Age.encryptStream(plaintext, to, out)
+                Age.encryptStream(plaintext, to, out, hidingName)
             }
         } catch (e: Exception) {
             throw FileEncryptorException(FileEncryptorException.Reason.ENCRYPT_FAILED, e)
         }
+    }
+
+    /**
+     * Encrypt with [name] sealed inside rather than in the outer name (5.2.0, Hide file name).
+     * Public-key recipients get an `agepony.com/name` header stanza, so plain age still returns
+     * the bare file. A passphrase file can't carry another stanza (scrypt stands alone), so the
+     * file goes inside a NamedBundle instead, which `age -d | tar -x` unpacks under its name.
+     *
+     * [plaintextSize] must be the exact byte count of [plaintext] when a passphrase is used: the
+     * wrapper's tar header carries it ahead of the bytes. The outer name is the caller's, since
+     * it names the destination document. Neither stream is closed.
+     */
+    fun encryptStreamHidingName(
+        plaintext: InputStream,
+        plaintextSize: Long,
+        name: String,
+        recipients: List<AgeRecipient>,
+        passphrase: String?,
+        armor: Boolean,
+        out: OutputStream,
+        workFactor: Int = DEFAULT_SCRYPT_WORK_FACTOR,
+    ) {
+        if (passphrase.isNullOrEmpty()) {
+            encryptStream(plaintext, recipients, passphrase, armor, out, workFactor, hidingName = name)
+            return
+        }
+        val wrapped = try {
+            NamedBundle.source(name, plaintextSize, plaintext)
+        } catch (e: Exception) {
+            throw FileEncryptorException(FileEncryptorException.Reason.ENCRYPT_FAILED, e)
+        }
+        encryptStream(wrapped, recipients, passphrase, armor, out, workFactor)
     }
 
     /** Suggested output name for an encrypt: `secrets.txt` -> `secrets.txt.age`. */
@@ -251,11 +293,14 @@ object FileEncryptor {
      * [SignatureStanza.NAMESPACE_V2] (FileSigner.signHashed), then finish with [encryptSignedV2]
      * or [encryptSignedV2Stream]. The v2 signature also covers the recipient stanzas, which is
      * why the file key must exist before signing.
+     *
+     * [hidingName] (5.2.0) adds an `agepony.com/name` stanza between the recipients and the sig
+     * stanza; the v2 signature covers it along with the recipients.
      */
-    fun prepareSigned(recipients: List<AgeRecipient>): SignedEncryption {
+    fun prepareSigned(recipients: List<AgeRecipient>, hidingName: String? = null): SignedEncryption {
         if (recipients.isEmpty()) throw FileEncryptorException(FileEncryptorException.Reason.NO_RECIPIENTS)
         return try {
-            SignedEncryption.prepare(recipients)
+            SignedEncryption.prepare(recipients, hidingName)
         } catch (e: Exception) {
             throw FileEncryptorException(FileEncryptorException.Reason.ENCRYPT_FAILED, e)
         }
@@ -370,17 +415,17 @@ object FileEncryptor {
 
     /**
      * Streaming counterpart of [decryptWithIdentities]. [armored] comes from [sniffArmored].
-     * Neither stream is closed.
+     * Neither stream is closed. Returns the header's signature and name stanzas (5.2.0).
      */
     fun decryptStreamWithIdentities(
         ciphertext: InputStream,
         armored: Boolean,
         identities: List<AgeIdentity>,
         out: OutputStream,
-    ) {
+    ): Age.HeaderExtras {
         if (identities.isEmpty()) throw NoMatchingVaultIdentityException()
-        try {
-            Age.decryptStream(binarySource(ciphertext, armored), identities, out)
+        return try {
+            Age.decryptStreamReadingHeader(binarySource(ciphertext, armored), identities, out)
         } catch (e: Age.NoMatchingIdentityException) {
             throw NoMatchingVaultIdentityException()
         } catch (e: Exception) {
@@ -394,15 +439,84 @@ object FileEncryptor {
         armored: Boolean,
         passphrase: String,
         out: OutputStream,
-    ) {
+    ): Age.HeaderExtras {
         val guarded = guardedPassphraseSource(binarySource(ciphertext, armored))
-        try {
-            Age.decryptStream(guarded, listOf(ScryptIdentity(passphrase)), out)
+        return try {
+            Age.decryptStreamReadingHeader(guarded, listOf(ScryptIdentity(passphrase)), out)
         } catch (e: Age.NoMatchingIdentityException) {
             throw WrongPassphraseException()
         } catch (e: Exception) {
             throw FileEncryptorException(FileEncryptorException.Reason.DECRYPT_FAILED, e)
         }
+    }
+
+    /**
+     * The name hidden inside a file (5.2.0), read before anything is saved so the save picker can
+     * offer it: the header's name stanza for key files, the named bundle at the start of the
+     * plaintext for passphrase files. Decrypts the header and the first chunk only. Uses
+     * [passphrase] when it is non-null, else [identities]; hardware identities are skipped, so
+     * this never asks for a tap. Null when nothing here opens the file.
+     */
+    fun peekHiddenName(
+        ciphertext: InputStream,
+        armored: Boolean,
+        identities: List<AgeIdentity>,
+        passphrase: String?,
+    ): HideFileName.Found? {
+        val ids = if (passphrase != null) listOf(ScryptIdentity(passphrase)) else identities
+        val peek = Age.peekStream(
+            guardedPassphraseSource(binarySource(ciphertext, armored)),
+            ids,
+            NamedBundle.PEEK_BYTES,
+        ) ?: return null
+        val named = if (passphrase != null) NamedBundle.peekName(peek.prefix) else null
+        return HideFileName.found(named, peek.extras.name)
+    }
+
+    /** What [decryptStreamUnwrapping] found besides the bytes it wrote. */
+    class UnwrappedDecrypt(
+        /** The signed bundle the plaintext turned out to be, or null. Verify it before trusting it. */
+        val signedBundle: SignedBundle.StreamParsed?,
+        /** The name a passphrase file's NamedBundle recorded (5.2.0), as sealed, or null. */
+        val namedBundleName: String?,
+        /** The header's name stanza (5.2.0); key-recipient files only. */
+        val nameStanza: com.agepony.core.naming.NameStanza.Opening,
+    )
+
+    /**
+     * Stream-decrypt [ciphertext] into [out], stripping AgePony's wrappers on the way past. Uses
+     * [passphrase] when it is non-null, else [identities]. Neither stream is closed.
+     *
+     * Two wrappers can sit in the plaintext: a signed bundle, or a named bundle (5.2.0, Hide file
+     * name). Each sink passes anything that isn't its own format through untouched, so they
+     * chain: decrypt, then signed, then named, then [out]. AgePony only writes a named bundle for
+     * an unsigned passphrase file, so the named sink runs only for passphrase decrypts, and it
+     * stays out of a signed bundle's payload: unwrapping there would change the bytes the
+     * signature covers.
+     *
+     * Throws [SignedBundle.BundleException] or [NamedBundle.BundleException] when a wrapper
+     * identified itself and then turned out damaged; [out] then holds a partial payload.
+     */
+    fun decryptStreamUnwrapping(
+        ciphertext: InputStream,
+        armored: Boolean,
+        identities: List<AgeIdentity>,
+        passphrase: String?,
+        out: OutputStream,
+    ): UnwrappedDecrypt {
+        val named = if (passphrase != null) NamedBundle.UnwrappingSink(out) else null
+        val signed = SignedBundle.UnwrappingSink(named ?: out)
+        named?.staysOut = { signed.isUnwrapping }
+        val extras = if (passphrase != null) {
+            decryptStreamWithPassphrase(ciphertext, armored, passphrase, signed)
+        } else {
+            decryptStreamWithIdentities(ciphertext, armored, identities, signed)
+        }
+        signed.finish()
+        named?.finish()
+        val parsed = signed.result()
+        val namedName = named?.result()
+        return UnwrappedDecrypt(parsed, namedName, extras.name)
     }
 
     /**

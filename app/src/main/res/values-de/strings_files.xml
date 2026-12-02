@@ -240,4 +240,23 @@
     <string name="text_decrypt_failed">Der Text konnte nicht entschlüsselt werden.</string>
     <string name="files_picker_word_count">Anzahl der Wörter</string>
     <string name="files_picker_new_suggestion">Anderer Vorschlag</string>
+    <!-- 5.2.0 RC3 -->
+    <string name="files_picker_also_encrypt_to_note">Schlüssel, die in den Einstellungen unter „Zusätzlich verschlüsseln für“ ausgewählt sind, sind hier schon angehakt. Entferne bei einem den Haken, um ihn nur bei diesem Verschlüsseln wegzulassen.</string>
+    <string name="files_encrypt_hide_name">Dateinamen verbergen</string>
+    <string name="files_encrypt_hide_name_off">Die verschlüsselte Datei behält ihren Namen mit angehängtem .age, sodass jeder, der sie sieht, den Namen lesen kann.</string>
+    <string name="files_encrypt_hide_name_on">Der echte Name wird in der Datei verschlüsselt. AgePony stellt ihn beim Entschlüsseln wieder her. Andere age-Apps entschlüsseln die Datei ebenfalls, aber den Namen der Ausgabe legst du dann selbst fest.</string>
+    <string name="files_encrypt_hide_name_on_wrapper">Der echte Name kommt in die Datei, in einer kleinen tar-Hülle. AgePony packt sie beim Entschlüsseln aus. In der age-Kommandozeile leitest du age -d an tar -x weiter, um die Datei unter ihrem Namen zurückzubekommen.</string>
+    <string name="files_encrypt_outer_name">Name der verschlüsselten Datei</string>
+    <string name="files_encrypt_outer_name_random">Zufällig</string>
+    <string name="files_encrypt_outer_name_hint">Lass den Namen leer, um einen zufälligen zu erhalten. .age wird automatisch angehängt.</string>
+    <string name="files_encrypt_outer_name_hint_batch">Lass den Namen leer für zufällige Namen, oder gib einen ein, dann werden die Dateien in der Reihenfolge nummeriert, in der du sie ausgewählt hast, etwa box-1.age und box-2.age.</string>
+    <string name="files_encrypt_done_hidden_name">Der echte Name ist darin verschlüsselt. AgePony stellt ihn beim Entschlüsseln der Datei wieder her.</string>
+    <string name="files_decrypt_name_restored">Der echte Name der Datei war darin verborgen und wurde wiederhergestellt.</string>
+    <string name="files_decrypt_name_unreadable">Diese Datei verbirgt ihren echten Namen in sich, aber AgePony konnte ihn nicht lesen. Die Kopie behält daher den Namen, unter dem du sie gespeichert hast.</string>
+    <string name="files_decrypt_hidden_name">In der Datei verborgener echter Name: %1$s</string>
+    <string name="files_decrypt_name_wrapper_damaged">Die Datei konnte nicht entschlüsselt werden. Die Hülle mit ihrem Namen ist beschädigt, deshalb wurde nichts gespeichert.</string>
+    <string name="files_inspect_hidden_name">AgePony-Dateiname (verschlüsselt)</string>
+    <string name="files_inspect_hidden_name_detail">Nur ein Empfänger kann ihn lesen. Normales age ignoriert diesen Eintrag.</string>
+    <string name="files_encrypt_sign_sk_detail">AgePony liest zuerst die Datei, bittet dich dann, den Sicherheitsschlüssel ans Telefon zu halten, und schreibt danach die verschlüsselte Datei.</string>
+    <string name="files_encrypt_sign_sk_detail_each">AgePony liest jede Datei, bittet dich dann, den Sicherheitsschlüssel ans Telefon zu halten, und schreibt sie danach. Du hältst den Schlüssel also einmal pro Datei ans Telefon.</string>
 </resources>

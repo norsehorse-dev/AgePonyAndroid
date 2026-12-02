@@ -115,6 +115,26 @@ class Vault(context: Context) {
         get() = prefs.getBoolean(KEY_ENCRYPT_TO_SELF, true)
         set(value) { prefs.edit().putBoolean(KEY_ENCRYPT_TO_SELF, value).apply() }
 
+    // 5.2.0: Also encrypt to (iOS PLANNED_FEATURES item 4). Saved recipients ticked by default
+    // on every encrypt, in the order they were picked; see [AlsoEncryptTo]. Mirrored into
+    // Compose state so the Settings row's count never goes stale.
+    private var alsoEncryptToStored by mutableStateOf(AlsoEncryptTo.decode(prefs.getString(KEY_ALSO_ENCRYPT_TO, null)))
+
+    /**
+     * The chosen recipient IDs that are still saved recipients. A recipient deleted later drops
+     * out here and the others stay. Read it while unlocked: a locked vault holds no recipients,
+     * so this is empty then.
+     */
+    var alsoEncryptToIds: List<String>
+        get() = AlsoEncryptTo.chosen(alsoEncryptToStored, recipients.map { it.id })
+        set(value) { storeAlsoEncryptTo(value) }
+
+    private fun storeAlsoEncryptTo(ids: List<String>) {
+        val clean = ids.distinct()
+        alsoEncryptToStored = clean
+        prefs.edit().putString(KEY_ALSO_ENCRYPT_TO, AlsoEncryptTo.encode(clean)).apply()
+    }
+
     var hasCompletedOnboarding: Boolean
         get() = prefs.getBoolean(KEY_ONBOARDED, false)
         set(value) {
@@ -193,6 +213,19 @@ class Vault(context: Context) {
         set(value) {
             armorDefaultState = value
             prefs.edit().putBoolean(KEY_ARMOR_DEFAULT, value).apply()
+        }
+
+    private var hideFileNameDefaultState by mutableStateOf(prefs.getBoolean(KEY_HIDE_FILE_NAME, false))
+
+    /**
+     * Whether Encrypt a file starts with "Hide file name" on (5.2.0, AgePonyiOS #4). Remembered
+     * like armor; off by default. The optional outer name is never remembered.
+     */
+    var hideFileNameDefault: Boolean
+        get() = hideFileNameDefaultState
+        set(value) {
+            hideFileNameDefaultState = value
+            prefs.edit().putBoolean(KEY_HIDE_FILE_NAME, value).apply()
         }
 
     private var passphraseModeDefaultState by
@@ -615,6 +648,9 @@ class Vault(context: Context) {
         val removed = recipients.removeAt(idx)
         trashedRecipients.add(0, TrashedRecipient(removed, System.currentTimeMillis()))
         persist()
+        // A deleted recipient leaves Also encrypt to for good, as on iOS: restoring it from
+        // Recently deleted doesn't tick it again. The other chosen keys stay (5.2.0).
+        if (id in alsoEncryptToStored) storeAlsoEncryptTo(alsoEncryptToStored.filter { it != id })
     }
 
     // MARK: - Recycle bin (4.2.0)
@@ -778,6 +814,8 @@ class Vault(context: Context) {
                 .remove(KEY_AUTO_LOCK_GRACE_SECONDS)
                 .remove(KEY_ALLOW_SCREENSHOTS)
                 .remove(KEY_ERASE_AFTER_FAILED_ATTEMPTS)
+                // Its recipients went with the vault; the next one starts with none chosen.
+                .remove(KEY_ALSO_ENCRYPT_TO)
                 .commit()
         }
         // lock() above already swept the cache's staging files.
@@ -787,6 +825,7 @@ class Vault(context: Context) {
     /** Re-read the Compose-state mirrors of prefs after [reset] changed prefs underneath them. */
     private fun reloadMirroredPrefs() {
         armorDefaultState = prefs.getBoolean(KEY_ARMOR_DEFAULT, true)
+        hideFileNameDefaultState = prefs.getBoolean(KEY_HIDE_FILE_NAME, false)
         passphraseModeDefaultState = prefs.getBoolean(KEY_PASSPHRASE_MODE_DEFAULT, false)
         autoLockGraceState = prefs.getInt(KEY_AUTO_LOCK_GRACE_SECONDS, 30)
         allowScreenshotsState = prefs.getBoolean(KEY_ALLOW_SCREENSHOTS, false)
@@ -796,6 +835,7 @@ class Vault(context: Context) {
         proxyPortState = prefs.getInt(KEY_PROXY_PORT, 0)
         proxyUsernameState = prefs.getString(KEY_PROXY_USERNAME, "").orEmpty()
         proxyPasswordState = prefs.getString(KEY_PROXY_PASSWORD, "").orEmpty()
+        alsoEncryptToStored = AlsoEncryptTo.decode(prefs.getString(KEY_ALSO_ENCRYPT_TO, null))
     }
 
     private fun deleteAllDeviceKeys() {
@@ -868,6 +908,7 @@ class Vault(context: Context) {
         const val KEY_UNLOCK_SECRET_KIND = "unlockSecretKind"
         const val KEY_SCRYPT_WORK_FACTOR = "scryptWorkFactor"
         const val KEY_ARMOR_DEFAULT = "armorDefault"
+        const val KEY_HIDE_FILE_NAME = "hideFileName"
         const val KEY_PASSPHRASE_MODE_DEFAULT = "passphraseModeDefault"
         const val KEY_PROXY_TYPE = "proxyType"
         const val KEY_PROXY_HOST = "proxyHost"
@@ -877,5 +918,6 @@ class Vault(context: Context) {
         const val KEY_AUTO_LOCK_GRACE_SECONDS = "autoLockGraceSeconds"
         const val KEY_ALLOW_SCREENSHOTS = "allowScreenshots"
         const val KEY_ERASE_AFTER_FAILED_ATTEMPTS = "eraseAfterFailedAttempts"
+        const val KEY_ALSO_ENCRYPT_TO = "alsoEncryptToIds"
     }
 }

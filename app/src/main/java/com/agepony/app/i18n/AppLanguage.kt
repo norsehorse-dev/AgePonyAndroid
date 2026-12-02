@@ -19,6 +19,7 @@ enum class AppLanguageOption(val tag: String, val nativeName: String) {
     DE("de", "Deutsch"),
     ES("es", "Español"),
     FR("fr", "Français"),
+    IT("it", "Italiano"),
     PT_BR("pt-BR", "Português (Brasil)"),
     RU("ru", "Русский"),
     ZH_HANS("zh-Hans", "简体中文");
@@ -35,6 +36,7 @@ enum class AppLanguageOption(val tag: String, val nativeName: String) {
                 "de" -> DE
                 "es" -> ES
                 "fr" -> FR
+                "it" -> IT
                 "pt" -> PT_BR
                 "ru" -> RU
                 // Simplified only: Traditional script or regions keep the English fallback.

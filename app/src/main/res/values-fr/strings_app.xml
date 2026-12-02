@@ -248,4 +248,27 @@
         <item quantity="many">Votre coffre contient %1$d d\'identités.</item>
         <item quantity="other">Votre coffre contient %1$d identités.</item>
     </plurals>
+    <!-- 5.2.0 RC3 -->
+    <string name="text_sign">Signer du texte</string>
+    <string name="text_verify">Vérifier du texte</string>
+    <string name="text_sign_home_footer">Une signature de texte indique qui a écrit le texte et qu\'il n\'a pas été modifié. Le texte lui-même reste lisible.</string>
+    <string name="text_sign_input_label">Texte à signer</string>
+    <string name="text_sign_input_footer">La signature couvre le texte exactement tel qu\'il est ici, espaces et sauts de ligne compris. Changez un seul caractère et elle ne se vérifie plus.</string>
+    <string name="text_sign_cli_footer">Pour la vérifier sur un ordinateur, enregistrez le texte dans un fichier exactement tel quel et exécutez ssh-keygen -Y verify -n %1$s.</string>
+    <string name="text_sign_action">Signer</string>
+    <string name="text_sign_failed">Impossible de signer le texte.</string>
+    <string name="text_share_signature">Partager la signature</string>
+    <string name="text_sign_result_footer">Envoyez-la avec le texte. L\'autre personne la vérifie avec Vérifier du texte, ou sur un ordinateur avec ssh-keygen et un fichier de signataires :</string>
+    <string name="text_sign_another">Signer un autre texte</string>
+    <string name="text_verify_input_label">Texte signé</string>
+    <string name="text_verify_input_footer">Collez le texte exactement tel qu\'il a été signé. Un espace ou un saut de ligne modifié fait échouer la signature.</string>
+    <string name="text_verify_signature_label">Signature (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_paste_signature">Coller la signature</string>
+    <string name="text_verify_action">Vérifier</string>
+    <string name="text_verify_mismatch">La signature ne correspond pas à ce texte.</string>
+    <string name="text_verify_another">Vérifier un autre texte</string>
+    <string name="text_encrypt_sign_offer">Vous pouvez aussi signer le texte pour que le destinataire voie qu\'il vient de vous.</string>
+    <string name="text_encrypt_sign_detail">La signature est scellée à l\'intérieur du texte chiffré, de sorte que seule une personne capable de le déchiffrer voit qui l\'a signé. AgePony la vérifie au déchiffrement du texte.</string>
+    <string name="sign_sk_pin_in_flow">Cette clé de sécurité nécessite son code PIN. Saisissez-le, puis approchez de nouveau la clé du téléphone.</string>
+    <string name="sign_sk_pin_continue">Continuer</string>
 </resources>

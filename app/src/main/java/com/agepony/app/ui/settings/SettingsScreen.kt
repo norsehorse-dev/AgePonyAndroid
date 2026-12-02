@@ -83,7 +83,7 @@ import com.agepony.app.i18n.AppLanguageOption
 // password can't be removed while it is the mode. Setting the first password asks the owner to
 // confirm with a biometric or the screen lock first (iOS H-1).
 //
-private enum class SettingsSub { HELP, SECURITY, LICENSES, TRASH, SEND_KEYS, RECEIVE_KEYS, PAPER_RESTORE, LANGUAGE }
+private enum class SettingsSub { HELP, SECURITY, LICENSES, TRASH, SEND_KEYS, RECEIVE_KEYS, PAPER_RESTORE, LANGUAGE, ALSO_ENCRYPT_TO }
 private enum class ProxyMode { OFF, ORBOT, CUSTOM }
 
 @Composable
@@ -169,6 +169,7 @@ fun SettingsScreen(
         SettingsSub.RECEIVE_KEYS -> { ReceiveKeysScreen(vault = vault, onBack = { subScreen = null }, modifier = modifier); return }
         SettingsSub.PAPER_RESTORE -> { PaperRestoreScreen(vault = vault, onBack = { subScreen = null }, modifier = modifier); return }
         SettingsSub.LANGUAGE -> { LanguageScreen(onBack = { subScreen = null }, modifier = modifier); return }
+        SettingsSub.ALSO_ENCRYPT_TO -> { AlsoEncryptToScreen(vault = vault, onBack = { subScreen = null }, modifier = modifier); return }
         null -> {}
     }
 
@@ -444,6 +445,24 @@ fun SettingsScreen(
             checked = encryptToSelf,
             enabled = true,
             onCheckedChange = { encryptToSelf = it; vault.encryptToSelfDefault = it },
+        )
+
+        // Also encrypt to (5.2.0, iOS PLANNED_FEATURES item 4): saved recipients ticked on
+        // every encrypt as well, e.g. backups for a hardware key that can't be backed up.
+        val alsoEncryptToCount = vault.alsoEncryptToIds.size
+        ActionRow(
+            label = stringResource(R.string.settings_also_encrypt_to),
+            trailing = if (alsoEncryptToCount == 0) {
+                stringResource(R.string.settings_also_encrypt_to_none)
+            } else {
+                pluralStringResource(R.plurals.settings_also_encrypt_to_count, alsoEncryptToCount, alsoEncryptToCount)
+            },
+            onClick = { subScreen = SettingsSub.ALSO_ENCRYPT_TO },
+        )
+        Text(
+            stringResource(R.string.settings_also_encrypt_to_detail),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
         SettingRow(

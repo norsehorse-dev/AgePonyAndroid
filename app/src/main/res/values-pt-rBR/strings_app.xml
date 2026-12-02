@@ -262,4 +262,27 @@
         <item quantity="many">Seu cofre tem %1$d de identidades.</item>
         <item quantity="other">Seu cofre tem %1$d identidades.</item>
     </plurals>
+    <!-- 5.2.0 RC3 -->
+    <string name="text_sign">Assinar texto</string>
+    <string name="text_verify">Verificar texto</string>
+    <string name="text_sign_home_footer">Uma assinatura de texto mostra quem escreveu o texto e que ele não foi alterado. O texto em si continua legível.</string>
+    <string name="text_sign_input_label">Texto a assinar</string>
+    <string name="text_sign_input_footer">A assinatura cobre o texto exatamente como está aqui, incluindo espaços e quebras de linha. Se um único caractere mudar, a verificação falha.</string>
+    <string name="text_sign_cli_footer">Para verificar em um computador, salve o texto em um arquivo exatamente como está e execute ssh-keygen -Y verify -n %1$s.</string>
+    <string name="text_sign_action">Assinar</string>
+    <string name="text_sign_failed">Não foi possível assinar o texto.</string>
+    <string name="text_share_signature">Compartilhar assinatura</string>
+    <string name="text_sign_result_footer">Envie isto junto com o texto. A outra pessoa verifica com Verificar texto ou, em um computador, com o ssh-keygen e um arquivo de signatários:</string>
+    <string name="text_sign_another">Assinar outro texto</string>
+    <string name="text_verify_input_label">Texto assinado</string>
+    <string name="text_verify_input_footer">Cole o texto exatamente como foi assinado. Um espaço ou uma quebra de linha diferente faz a assinatura falhar.</string>
+    <string name="text_verify_signature_label">Assinatura (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_paste_signature">Colar assinatura</string>
+    <string name="text_verify_action">Verificar</string>
+    <string name="text_verify_mismatch">A assinatura não corresponde a este texto.</string>
+    <string name="text_verify_another">Verificar outro texto</string>
+    <string name="text_encrypt_sign_offer">Se quiser, assine o texto para que o destinatário veja que ele veio de você.</string>
+    <string name="text_encrypt_sign_detail">A assinatura fica selada dentro do texto criptografado, então só quem consegue descriptografá-lo vê quem assinou. O AgePony verifica a assinatura quando o texto é descriptografado.</string>
+    <string name="sign_sk_pin_in_flow">Esta chave de segurança precisa do PIN. Digite-o e aproxime a chave do celular de novo.</string>
+    <string name="sign_sk_pin_continue">Continuar</string>
 </resources>

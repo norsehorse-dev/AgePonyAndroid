@@ -246,4 +246,23 @@
     <string name="text_decrypt_failed">Não foi possível descriptografar o texto.</string>
     <string name="files_picker_word_count">Número de palavras</string>
     <string name="files_picker_new_suggestion">Sugerir outra</string>
+    <!-- 5.2.0 RC3 -->
+    <string name="files_picker_also_encrypt_to_note">As chaves escolhidas em Criptografar também para, nas Configurações, já vêm marcadas. Desmarque uma para deixá-la de fora só desta criptografia.</string>
+    <string name="files_encrypt_hide_name">Ocultar nome do arquivo</string>
+    <string name="files_encrypt_hide_name_off">O arquivo criptografado mantém o nome, com .age no final, então qualquer pessoa que o vir consegue ler o nome.</string>
+    <string name="files_encrypt_hide_name_on">O nome real fica criptografado dentro do arquivo. O AgePony o restaura ao descriptografar. Outros apps age também descriptografam o arquivo, mas aí é você quem dá o nome à saída.</string>
+    <string name="files_encrypt_hide_name_on_wrapper">O nome real vai dentro, em um pequeno invólucro tar. O AgePony abre o invólucro ao descriptografar. Na linha de comando do age, passe a saída do age -d para o tar -x para recuperar o arquivo com o nome dele.</string>
+    <string name="files_encrypt_outer_name">Nome no arquivo criptografado</string>
+    <string name="files_encrypt_outer_name_random">Aleatório</string>
+    <string name="files_encrypt_outer_name_hint">Deixe o nome em branco para usar um aleatório. O .age é adicionado automaticamente.</string>
+    <string name="files_encrypt_outer_name_hint_batch">Deixe o nome em branco para usar nomes aleatórios ou digite um, e os arquivos serão numerados na ordem em que você os escolheu, como box-1.age e box-2.age.</string>
+    <string name="files_encrypt_done_hidden_name">O nome real está criptografado dentro do arquivo. O AgePony o restaura quando o arquivo é descriptografado.</string>
+    <string name="files_decrypt_name_restored">O nome real do arquivo estava oculto dentro dele e foi restaurado.</string>
+    <string name="files_decrypt_name_unreadable">Este arquivo oculta o nome real dentro dele, mas o AgePony não conseguiu lê-lo, então a cópia mantém o nome com que você a salvou.</string>
+    <string name="files_decrypt_hidden_name">Nome real oculto dentro do arquivo: %1$s</string>
+    <string name="files_decrypt_name_wrapper_damaged">Não foi possível descriptografar o arquivo. O invólucro que guarda o nome dele está danificado, então nada foi salvo.</string>
+    <string name="files_inspect_hidden_name">Nome de arquivo do AgePony (criptografado)</string>
+    <string name="files_inspect_hidden_name_detail">Só um destinatário consegue lê-lo. O age padrão ignora esta entrada.</string>
+    <string name="files_encrypt_sign_sk_detail">O AgePony lê o arquivo primeiro, depois pede que você aproxime a chave de segurança do celular e então grava o arquivo criptografado.</string>
+    <string name="files_encrypt_sign_sk_detail_each">O AgePony lê cada arquivo, depois pede que você aproxime a chave de segurança do celular e então o grava. Ou seja, uma aproximação por arquivo.</string>
 </resources>

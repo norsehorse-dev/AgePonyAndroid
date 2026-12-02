@@ -267,4 +267,14 @@
     <string name="settings_language_app">App-Sprache</string>
     <string name="settings_language_system">Systemsprache</string>
     <string name="settings_language_footer">AgePony nutzt die Sprache deines Telefons, außer du wählst hier eine andere. Ab Android 13 kannst du sie auch in den App-Spracheinstellungen von Android ändern.</string>
+    <!-- 5.2.0 RC3 -->
+    <string name="settings_also_encrypt_to">Zusätzlich verschlüsseln für</string>
+    <string name="settings_also_encrypt_to_none">Keine</string>
+    <plurals name="settings_also_encrypt_to_count">
+        <item quantity="one">%1$d Schlüssel</item>
+        <item quantity="other">%1$d Schlüssel</item>
+    </plurals>
+    <string name="settings_also_encrypt_to_detail">Gespeicherte Empfänger, die bei jedem Verschlüsseln zusätzlich zu den von dir gewählten angehakt sind.</string>
+    <string name="settings_also_encrypt_to_intro">Alles, was du verschlüsselst, ob Datei oder Text, wird zusätzlich zu den von dir gewählten Schlüsseln auch für die hier angehakten verschlüsselt. Wähle Schlüssel, die du gesichert hast, damit sich eine für den Hardwareschlüssel dieses Telefons verschlüsselte Datei auch dann noch öffnen lässt, wenn das Telefon verloren geht.</string>
+    <string name="settings_also_encrypt_to_empty">Noch keine gespeicherten Empfänger. Füge im Tab „Identitäten“ unter „Empfänger“ einen hinzu und wähle ihn dann hier aus.</string>
 </resources>

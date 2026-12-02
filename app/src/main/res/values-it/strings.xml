@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgePony</string>
+    <string name="share_label">AgePony</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_copy">Copia</string>
+    <string name="action_copied">Copiato</string>
+    <string name="action_reveal">Mostra</string>
+    <string name="action_hide">Nascondi</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_delete">Elimina</string>
+    <string name="post_quantum_label">Post-quantistica</string>
+    <string name="action_more_options">Altre opzioni</string>
+    <string name="action_add_identity">Aggiungi identità</string>
+    <string name="action_add_recipient">Aggiungi destinatario</string>
+    <string name="scan_title">Scansiona un codice QR</string>
+    <string name="recipient_title">Destinatario</string>
+    <string name="identity_title">Identità</string>
+    <string name="note_title">Nota</string>
+    <string name="identity_no_backup_title">Nessun backup possibile</string>
+    <string name="send_keys_title">Invia chiavi</string>
+    <string name="settings_identity_label">Identità</string>
+    <string name="files_title">File</string>
+    <string name="files_section_encryption">Cifratura</string>
+    <string name="files_encrypt">Cifra un file</string>
+    <string name="files_decrypt">Decifra un file</string>
+    <string name="files_inspect">Esamina un file</string>
+    <string name="files_migrate">Aggiorna i file al post-quantistico</string>
+    <string name="files_section_signatures">Firme</string>
+    <string name="files_sign">Firma un file</string>
+    <string name="files_signatures_footer">Una firma mostra chi ha creato un file e che da allora non è stato modificato. AgePony usa lo stesso formato di firma di ssh-keygen.</string>
+    <string name="files_section_tools">Altri strumenti</string>
+    <string name="files_tools_footer">Esamina mostra chi può aprire un file senza decifrarlo. L\'aggiornamento ricifra i file in modo che un\'identità post-quantistica possa aprirli.</string>
+    <string name="files_verify">Verifica una firma</string>
+    <string name="files_signers">Firmatari attendibili</string>
+    <string name="decrypt_verdict_trusted">Firma verificata</string>
+    <string name="decrypt_verdict_unknown">Firma valida, firmatario sconosciuto</string>
+    <string name="decrypt_verdict_untrusted">Firma non attendibile</string>
+    <string name="decrypt_verdict_failed">Verifica della firma non riuscita</string>
+    <plurals name="migrate_files_chosen">
+        <item quantity="one">%1$d file scelto</item>
+        <item quantity="many">%1$d di file scelti</item>
+        <item quantity="other">%1$d file scelti</item>
+    </plurals>
+    <plurals name="migrate_upgrade_files">
+        <item quantity="one">Aggiorna %1$d file</item>
+        <item quantity="many">Aggiorna %1$d di file</item>
+        <item quantity="other">Aggiorna %1$d file</item>
+    </plurals>
+    <plurals name="signers_exported">
+        <item quantity="one">%1$d firmatario esportato.</item>
+        <item quantity="many">%1$d di firmatari esportati.</item>
+        <item quantity="other">%1$d firmatari esportati.</item>
+    </plurals>
+    <plurals name="signers_unreadable_lines">
+        <item quantity="one">Impossibile leggere %1$d riga, che è stata saltata.</item>
+        <item quantity="many">Impossibile leggere %1$d di righe, che sono state saltate.</item>
+        <item quantity="other">Impossibile leggere %1$d righe, che sono state saltate.</item>
+    </plurals>
+    <plurals name="recipients_found">
+        <item quantity="one">%1$d destinatario trovato</item>
+        <item quantity="many">%1$d di destinatari trovati</item>
+        <item quantity="other">%1$d destinatari trovati</item>
+    </plurals>
+    <string name="recipient_delete_title">Eliminare “%1$s”?</string>
+    <string name="recipient_delete_body">Viene spostato in Eliminati di recente, da dove puoi ripristinarlo.</string>
+    <string name="note_delete_title">Eliminare questa nota?</string>
+    <string name="note_delete_body">La nota e il suo testo cifrato vengono rimossi definitivamente. Questa operazione non può essere annullata.</string>
+    <plurals name="transfer_identities">
+        <item quantity="one">%1$d identità</item>
+        <item quantity="many">%1$d di identità</item>
+        <item quantity="other">%1$d identità</item>
+    </plurals>
+    <plurals name="transfer_recipients">
+        <item quantity="one">%1$d destinatario</item>
+        <item quantity="many">%1$d di destinatari</item>
+        <item quantity="other">%1$d destinatari</item>
+    </plurals>
+    <plurals name="transfer_signers">
+        <item quantity="one">%1$d firmatario</item>
+        <item quantity="many">%1$d di firmatari</item>
+        <item quantity="other">%1$d firmatari</item>
+    </plurals>
+    <plurals name="paper_restored">
+        <item quantity="one">%1$d identità ripristinata</item>
+        <item quantity="many">%1$d di identità ripristinate</item>
+        <item quantity="other">%1$d identità ripristinate</item>
+    </plurals>
+</resources>

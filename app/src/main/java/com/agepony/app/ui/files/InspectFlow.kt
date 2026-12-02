@@ -37,6 +37,7 @@ import com.agepony.app.vault.toAgeIdentity
 import com.agepony.core.Age
 import com.agepony.core.Armor
 import com.agepony.core.Stanza
+import com.agepony.core.naming.NameStanza
 import com.agepony.core.recipients.AgeIdentity
 import com.agepony.core.recipients.TagIdentity
 import com.agepony.core.signing.SignatureStanza
@@ -81,6 +82,8 @@ private class StanzaInfo(
     val postQuantum: Boolean,
     /** Key material shown after [detail] in monospace; the prose stays in the UI font (5.1.0, U4). */
     val tag: String? = null,
+    /** False for AgePony's signature and file name stanzas, which aren't recipients (5.2.0). */
+    val isRecipient: Boolean = true,
 )
 
 private class InspectResult(
@@ -209,7 +212,11 @@ fun InspectFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Unit
                         }
 
                         SectionHeader(
-                            pluralStringResource(R.plurals.files_inspect_encrypted_to, r.stanzas.size, r.stanzas.size),
+                            pluralStringResource(
+                                R.plurals.files_inspect_encrypted_to,
+                                r.stanzas.count { it.isRecipient },
+                                r.stanzas.count { it.isRecipient },
+                            ),
                         )
                         r.stanzas.forEachIndexed { index, s ->
                             Column(Modifier.fillMaxWidth()) {
@@ -340,13 +347,13 @@ private fun describe(context: Context, stanza: Stanza): StanzaInfo = when (stanz
         postQuantum = false,
         tag = shortArg(context, stanza.args.getOrNull(0)),
     )
-    "p256tag" -> StanzaInfo(
+    "p256tag", "p256tagv2" -> StanzaInfo(
         title = context.getString(R.string.files_inspect_p256tag),
         detail = context.getString(R.string.files_inspect_key_tag),
         postQuantum = false,
         tag = shortArg(context, stanza.args.getOrNull(0)),
     )
-    "mlkem768p256tag" -> StanzaInfo(
+    "mlkem768p256tag", "mlkem768p256tagv2" -> StanzaInfo(
         title = context.getString(R.string.files_inspect_mlkem_p256tag),
         detail = context.getString(R.string.files_inspect_key_tag),
         postQuantum = true,
@@ -356,6 +363,14 @@ private fun describe(context: Context, stanza: Stanza): StanzaInfo = when (stanz
         title = context.getString(R.string.files_inspect_signature),
         detail = context.getString(R.string.files_inspect_signature_detail),
         postQuantum = false,
+        isRecipient = false,
+    )
+    // Hide file name (5.2.0): the real name, sealed under the file key.
+    NameStanza.TYPE -> StanzaInfo(
+        title = context.getString(R.string.files_inspect_hidden_name),
+        detail = context.getString(R.string.files_inspect_hidden_name_detail),
+        postQuantum = false,
+        isRecipient = false,
     )
     "piv-p256" -> StanzaInfo(
         title = context.getString(R.string.files_inspect_piv),

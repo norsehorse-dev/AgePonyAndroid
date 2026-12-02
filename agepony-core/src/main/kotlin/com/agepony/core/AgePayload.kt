@@ -176,6 +176,29 @@ object AgePayload {
         }
     }
 
+    /**
+     * Decrypt only the first chunk of [payload] and return up to [maxBytes] of its plaintext.
+     * The chunk is authenticated like any other, so the bytes are as trustworthy as a full
+     * decrypt's first chunk. Reads one chunk plus one byte; the rest of [payload] is left unread.
+     */
+    fun decryptFirstChunk(
+        fileKey: ByteArray,
+        payload: InputStream,
+        maxBytes: Int,
+    ): ByteArray {
+        val nonce = readFully(payload, 16)
+        if (nonce.size < 16) {
+            throw PayloadException("payload too short (need at least 16B nonce)")
+        }
+        val payloadKey = HKDF.derive(fileKey, nonce, PAYLOAD_INFO.toByteArray(), 32)
+        val ct = readFully(payload, CT_CHUNK_SIZE)
+        val isLast = ct.size < CT_CHUNK_SIZE || payload.read() < 0
+        val out = java.io.ByteArrayOutputStream(minOf(ct.size, CHUNK_SIZE))
+        decryptChunk(payloadKey, 0L, isLast = isLast, ctChunk = ct, out = out)
+        val pt = out.toByteArray()
+        return if (pt.size <= maxBytes) pt else pt.copyOf(maxBytes)
+    }
+
     // --- Internals ---
 
     private fun randomNonce16(): ByteArray {

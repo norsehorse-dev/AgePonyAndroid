@@ -288,4 +288,29 @@
         <item quantity="one">You have %1$d identity in your vault.</item>
         <item quantity="other">You have %1$d identities in your vault.</item>
     </plurals>
+
+    <!-- 5.2.0: Sign text -->
+    <string name="text_sign">Sign text</string>
+    <string name="text_verify">Verify text</string>
+    <string name="text_sign_home_footer">A text signature shows who wrote the text and that it hasn\'t changed. The text itself stays readable.</string>
+    <string name="text_sign_input_label">Text to sign</string>
+    <string name="text_sign_input_footer">The signature covers the text exactly as it is here, spaces and line breaks included. Change one character and it no longer verifies.</string>
+    <!-- %1$s: the signature namespace, agepony -->
+    <string name="text_sign_cli_footer">To check it on a computer, save the text to a file exactly as it is and run ssh-keygen -Y verify -n %1$s.</string>
+    <string name="text_sign_action">Sign</string>
+    <string name="text_sign_failed">Couldn\'t sign the text.</string>
+    <string name="text_share_signature">Share signature</string>
+    <string name="text_sign_result_footer">Send this with the text. The other person checks it with Verify text, or on a computer with ssh-keygen and a signers file:</string>
+    <string name="text_sign_another">Sign other text</string>
+    <string name="text_verify_input_label">Signed text</string>
+    <string name="text_verify_input_footer">Paste the text exactly as it was signed. A changed space or line break makes the signature fail.</string>
+    <string name="text_verify_signature_label">Signature (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_paste_signature">Paste signature</string>
+    <string name="text_verify_action">Verify</string>
+    <string name="text_verify_mismatch">The signature doesn\'t match this text.</string>
+    <string name="text_verify_another">Verify other text</string>
+    <string name="text_encrypt_sign_offer">Optionally sign the text so the recipient can see it came from you.</string>
+    <string name="text_encrypt_sign_detail">The signature is sealed inside the encrypted text, so only someone who can decrypt it sees who signed it. AgePony checks it when the text is decrypted.</string>
+    <string name="sign_sk_pin_in_flow">This security key needs its PIN. Enter it, then hold the key to the phone again.</string>
+    <string name="sign_sk_pin_continue">Continue</string>
 </resources>

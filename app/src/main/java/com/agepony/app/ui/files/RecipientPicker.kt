@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.agepony.app.R
+import com.agepony.app.vault.AlsoEncryptTo
 import com.agepony.app.vault.FileEncryptor
 import com.agepony.app.vault.RecipientImport
 import com.agepony.app.vault.StoredRecipient
@@ -101,6 +102,8 @@ internal class RecipientSelection(
     initialUseScrypt: Boolean,
     initialPassphrase: String,
     preselectIdentityId: String?,
+    /** Saved recipients to start ticked: Settings, Also encrypt to (5.2.0). */
+    preselectRecipientIds: List<String> = emptyList(),
 ) {
     val identityIds = mutableStateListOf<String>()
     val recipientIds = mutableStateListOf<String>()
@@ -112,6 +115,7 @@ internal class RecipientSelection(
 
     init {
         if (preselectIdentityId != null) identityIds.add(preselectIdentityId)
+        recipientIds.addAll(preselectRecipientIds.distinct())
     }
 
     /**
@@ -151,8 +155,8 @@ internal class RecipientSelection(
 }
 
 /**
- * A selection seeded from the user's remembered preferences: passphrase mode, plus the active
- * identity when "encrypt to self" is on.
+ * A selection seeded from the user's remembered preferences: passphrase mode, the active
+ * identity when "encrypt to self" is on, and the saved recipients chosen under Also encrypt to.
  *
  * [seedSessionPassphrase] is for the file encrypt flow, which is the only caller that should
  * inherit a passphrase held from earlier in the session; the Text tab starts from empty so a
@@ -176,10 +180,21 @@ internal fun rememberRecipientSelection(
     } else {
         null
     }
+    // Also encrypt to (5.2.0): ticked on top of the above. Only keys that can still be encrypted
+    // to; an ssh-rsa key under 2048 bits is shown but can't be ticked (audit L-4). Passphrase
+    // mode ignores recipient ticks, so a passphrase-only encrypt is unaffected.
+    val encryptableRecipientIds = vault.recipients
+        .filter { !RecipientImport.isRsaBelowMinimum(it.type, it.publicKeyB64) }
+        .map { it.id }
     RecipientSelection(
         initialUseScrypt = vault.passphraseModeDefault,
         initialPassphrase = if (seedSessionPassphrase) vault.sessionPassphrase.orEmpty() else "",
         preselectIdentityId = preselect,
+        preselectRecipientIds = AlsoEncryptTo.preselect(
+            alreadyTicked = emptyList(),
+            stored = vault.alsoEncryptToIds,
+            encryptableRecipientIds = encryptableRecipientIds,
+        ),
     )
 }
 
@@ -370,6 +385,14 @@ internal fun RecipientPickerContent(
             // Saved recipients
             if (vault.recipients.isNotEmpty()) {
                 SectionHeader(stringResource(R.string.files_picker_section_saved))
+                // Say why some rows start ticked, and that unticking is for this encrypt only.
+                if (vault.alsoEncryptToIds.isNotEmpty()) {
+                    Text(
+                        stringResource(R.string.files_picker_also_encrypt_to_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 vault.recipients.forEach { recipient ->
                     // An ssh-rsa key under 2048 bits can't be encrypted to any more (audit L-4),
                     // so it's shown but can't be ticked.

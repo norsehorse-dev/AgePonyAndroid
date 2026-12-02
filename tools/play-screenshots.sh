@@ -51,7 +51,7 @@ capture() {
   fi
 }
 
-for pair in en-US:en:en-US de-DE:de:de-DE es-ES:es:es-ES fr-FR:fr:fr-FR pt-BR:pt-BR:pt-BR ru-RU:ru:ru-RU zh-CN:zh-Hans:zh-Hans-CN; do
+for pair in en-US:en:en-US de-DE:de:de-DE es-ES:es:es-ES fr-FR:fr:fr-FR it-IT:it:it-IT pt-BR:pt-BR:pt-BR ru-RU:ru:ru-RU zh-CN:zh-Hans:zh-Hans-CN; do
   IFS=: read -r dir lang locale <<< "$pair"
   shots="$OUT/$dir/images/phoneScreenshots"
   mkdir -p "$shots"

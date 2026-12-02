@@ -283,4 +283,16 @@
     <string name="settings_language_app">Язык приложения</string>
     <string name="settings_language_system">Язык системы</string>
     <string name="settings_language_footer">AgePony использует язык телефона, если вы не выберете другой здесь. В Android 13 и новее язык также можно изменить в настройках языка приложений Android.</string>
+    <!-- 5.2.0 RC3 -->
+    <string name="settings_also_encrypt_to">Также шифровать для</string>
+    <string name="settings_also_encrypt_to_none">Нет</string>
+    <plurals name="settings_also_encrypt_to_count">
+        <item quantity="one">%1$d ключ</item>
+        <item quantity="few">%1$d ключа</item>
+        <item quantity="many">%1$d ключей</item>
+        <item quantity="other">%1$d ключа</item>
+    </plurals>
+    <string name="settings_also_encrypt_to_detail">Сохранённые получатели, которые отмечаются при каждом шифровании в дополнение к выбранным вами.</string>
+    <string name="settings_also_encrypt_to_intro">Всё, что вы шифруете, будь то файлы или текст, шифруется не только для выбранных вами ключей, но и для отмеченных здесь. Выбирайте ключи, для которых у вас есть резервная копия: тогда файл, зашифрованный для аппаратного ключа этого телефона, удастся открыть, даже если телефон потеряется.</string>
+    <string name="settings_also_encrypt_to_empty">Сохранённых получателей пока нет. Добавьте получателя на вкладке «Идентичности» в разделе «Получатели», затем выберите его здесь.</string>
 </resources>

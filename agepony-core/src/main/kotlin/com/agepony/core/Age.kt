@@ -1,10 +1,12 @@
 package com.agepony.core
 
+import com.agepony.core.naming.NameStanza
 import com.agepony.core.recipients.AgeIdentity
 import com.agepony.core.recipients.AgeRecipient
 import com.agepony.core.recipients.LabeledAgeRecipient
 import com.agepony.core.recipients.HardwareIdentity
 import com.agepony.core.recipients.ScryptIdentity
+import com.agepony.core.recipients.ScryptRecipient
 import com.agepony.core.signing.SignatureStanza
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
@@ -48,16 +50,33 @@ object Age {
      *
      * Note: per the age spec, a scrypt recipient must be the only recipient in the file.
      * This method enforces that constraint by checking the stanza types after wrapping.
+     *
+     * [extraStanzas] go after the recipient stanzas (an `agepony.com/sig v1` stanza, say).
      */
     fun encrypt(
         plaintext: ByteArray,
         to: List<AgeRecipient>,
         extraStanzas: (fileKey: ByteArray) -> List<Stanza> = { emptyList() },
+    ): ByteArray = encrypt(plaintext, to, hidingName = null, extraStanzas = extraStanzas)
+
+    /**
+     * [encrypt], also sealing [hidingName] in an `agepony.com/name` stanza (5.2.0) after the
+     * recipient stanzas and before any [extraStanzas]; null writes no name stanza. Not allowed
+     * with a passphrase recipient ([NameStanza.PassphraseRecipientException]): use
+     * [com.agepony.core.archive.NamedBundle]. A separate overload so existing calls that pass
+     * [extraStanzas] positionally or as a trailing lambda keep resolving to the one above.
+     */
+    fun encrypt(
+        plaintext: ByteArray,
+        to: List<AgeRecipient>,
+        hidingName: String?,
+        extraStanzas: (fileKey: ByteArray) -> List<Stanza> = { emptyList() },
     ): ByteArray {
         require(to.isNotEmpty()) { "must have at least one recipient" }
         enforceRecipientLabels(to)
+        if (hidingName != null) refuseNameWithPassphrase(to)
         val fileKey = ByteArray(FILE_KEY_SIZE).also { SecureRandom().nextBytes(it) }
-        val stanzas = to.map { it.wrap(fileKey) } + extraStanzas(fileKey)
+        val stanzas = to.map { it.wrap(fileKey) } + nameStanzas(hidingName, fileKey) + extraStanzas(fileKey)
 
         val scryptCount = stanzas.count { it.type == "scrypt" }
         if (scryptCount > 0 && stanzas.size > 1) {
@@ -86,7 +105,23 @@ object Age {
         val signatureArmored: String?,
         /** The sig stanza as a three-way result with its version (audit L-8, L-9). */
         val signature: SignatureStanza.Opening = SignatureStanza.Opening.Absent,
+        /** The file's `agepony.com/name` stanza (5.2.0), read three ways. */
+        val name: NameStanza.Opening = NameStanza.Opening.Absent,
     )
+
+    /** The AgePony stanzas a decrypt read from the header, once the MAC checked out. */
+    class HeaderExtras(
+        val signature: SignatureStanza.Opening,
+        val name: NameStanza.Opening,
+    ) {
+        internal companion object {
+            fun read(fileKey: ByteArray, stanzas: List<Stanza>): HeaderExtras =
+                HeaderExtras(
+                    SignatureStanza.openHeader(fileKey, stanzas),
+                    NameStanza.openHeader(fileKey, stanzas),
+                )
+        }
+    }
 
     fun decrypt(ciphertext: ByteArray, identities: List<AgeIdentity>): ByteArray =
         decryptAndRecoverSignature(ciphertext, identities).plaintext
@@ -111,18 +146,20 @@ object Age {
         val plaintext = AgePayload.decrypt(fileKey, payloadBytes)
         val opening = SignatureStanza.openHeader(fileKey, parsed.stanzas)
         val signature = (opening as? SignatureStanza.Opening.Opened)?.signatureArmored
-        return DecryptedWithSignature(plaintext, signature, opening)
+        return DecryptedWithSignature(plaintext, signature, opening, NameStanza.openHeader(fileKey, parsed.stanzas))
     }
 
     /**
      * Streaming encrypt: read plaintext from `plaintext`, write binary age ciphertext to `out`
      * in bounded memory. Equivalent to [encrypt] but for large inputs. Does not close streams.
+     * [hidingName] is as for [encrypt].
      */
-    fun encryptStream(plaintext: InputStream, to: List<AgeRecipient>, out: OutputStream) {
+    fun encryptStream(plaintext: InputStream, to: List<AgeRecipient>, out: OutputStream, hidingName: String? = null) {
         require(to.isNotEmpty()) { "must have at least one recipient" }
         enforceRecipientLabels(to)
+        if (hidingName != null) refuseNameWithPassphrase(to)
         val fileKey = ByteArray(FILE_KEY_SIZE).also { SecureRandom().nextBytes(it) }
-        val stanzas = to.map { it.wrap(fileKey) }
+        val stanzas = to.map { it.wrap(fileKey) } + nameStanzas(hidingName, fileKey)
 
         val scryptCount = stanzas.count { it.type == "scrypt" }
         if (scryptCount > 0 && stanzas.size > 1) {
@@ -143,6 +180,18 @@ object Age {
      * header/payload exception on malformed or tampered input. Does not close streams.
      */
     fun decryptStream(ciphertext: InputStream, identities: List<AgeIdentity>, out: OutputStream) {
+        decryptStreamReadingHeader(ciphertext, identities, out)
+    }
+
+    /**
+     * [decryptStream], also returning the file's signature and name stanzas (5.2.0), read once
+     * the header MAC has checked out and the payload has been written.
+     */
+    fun decryptStreamReadingHeader(
+        ciphertext: InputStream,
+        identities: List<AgeIdentity>,
+        out: OutputStream,
+    ): HeaderExtras {
         require(identities.isNotEmpty()) { "must have at least one identity" }
 
         val headerBytes = readHeaderBytes(ciphertext)
@@ -154,6 +203,39 @@ object Age {
         AgeHeader.verifyMAC(parsed.macInputBytes, parsed.mac, fileKey)
         // `ciphertext` is now positioned exactly at the first payload byte.
         AgePayload.decryptStream(fileKey, ciphertext, out)
+        return HeaderExtras.read(fileKey, parsed.stanzas)
+    }
+
+    /** What [peekStream] learned without decrypting the whole file. */
+    class Peek(
+        val extras: HeaderExtras,
+        /** The first plaintext bytes, at most the `prefixBytes` asked for. */
+        val prefix: ByteArray,
+    )
+
+    /**
+     * Open [ciphertext] and decrypt only its first payload chunk (5.2.0, Hide file name): the
+     * header's signature and name stanzas plus up to [prefixBytes] of plaintext, so a caller can
+     * learn a hidden name before asking where to save. Null when no identity opens the file.
+     * The header MAC and the chunk are checked as in a full decrypt.
+     *
+     * Hardware identities are left out: a peek must never cost a tap or a PIN that the real
+     * decrypt will ask for again.
+     */
+    fun peekStream(ciphertext: InputStream, identities: List<AgeIdentity>, prefixBytes: Int): Peek? {
+        val software = identities.filter { it !is HardwareIdentity }
+        if (software.isEmpty()) return null
+        val headerBytes = readHeaderBytes(ciphertext)
+        val parsed = AgeHeader.parse(headerBytes)
+        requireScryptAlone(parsed.stanzas, software)
+        val fileKey = try {
+            unwrapFileKey(parsed.stanzas, software)
+        } catch (_: NoMatchingIdentityException) {
+            return null
+        }
+        AgeHeader.verifyMAC(parsed.macInputBytes, parsed.mac, fileKey)
+        val prefix = AgePayload.decryptFirstChunk(fileKey, ciphertext, prefixBytes)
+        return Peek(HeaderExtras.read(fileKey, parsed.stanzas), prefix)
     }
 
     /**
@@ -187,6 +269,15 @@ object Age {
     }
 
     // --- Internals ---
+
+    /** A name stanza can't go in a passphrase file, where scrypt stands alone (5.2.0). */
+    private fun refuseNameWithPassphrase(to: List<AgeRecipient>) {
+        if (to.any { it is ScryptRecipient }) throw NameStanza.PassphraseRecipientException()
+    }
+
+    /** The name stanza for [hidingName], or nothing. */
+    private fun nameStanzas(hidingName: String?, fileKey: ByteArray): List<Stanza> =
+        if (hidingName == null) emptyList() else listOf(NameStanza.build(fileKey, hidingName))
 
     /**
      * Go age: "an scrypt recipient must be the only one". Checked before any identity runs, so a

@@ -248,4 +248,27 @@
     <plurals name="onboarding_identity_count">
         <item quantity="other">你的保险库中有 %1$d 个身份。</item>
     </plurals>
+    <!-- 5.2.0 RC3 -->
+    <string name="text_sign">为文本签名</string>
+    <string name="text_verify">验证文本</string>
+    <string name="text_sign_home_footer">文本签名可以证明文本出自谁手，并且之后没有被改动过。文本本身仍然可以直接阅读。</string>
+    <string name="text_sign_input_label">要签名的文本</string>
+    <string name="text_sign_input_footer">签名覆盖的是此处原样的文本，包括空格和换行。哪怕改动一个字符，签名都将无法通过验证。</string>
+    <string name="text_sign_cli_footer">如需在电脑上验证，请将文本原样保存为文件，然后运行 ssh-keygen -Y verify -n %1$s。</string>
+    <string name="text_sign_action">签名</string>
+    <string name="text_sign_failed">无法为文本签名。</string>
+    <string name="text_share_signature">分享签名</string>
+    <string name="text_sign_result_footer">请将签名与文本一起发送。对方可以用“验证文本”进行验证，也可以在电脑上使用 ssh-keygen 和签名者文件验证：</string>
+    <string name="text_sign_another">为另一段文本签名</string>
+    <string name="text_verify_input_label">已签名的文本</string>
+    <string name="text_verify_input_footer">请按签名时的原样粘贴文本。空格或换行有任何改动，签名都会验证失败。</string>
+    <string name="text_verify_signature_label">签名（-----BEGIN SSH SIGNATURE-----）</string>
+    <string name="text_verify_paste_signature">粘贴签名</string>
+    <string name="text_verify_action">验证</string>
+    <string name="text_verify_mismatch">签名与此文本不匹配。</string>
+    <string name="text_verify_another">验证另一段文本</string>
+    <string name="text_encrypt_sign_offer">你可以选择为文本签名，让收件人能确认它来自你。</string>
+    <string name="text_encrypt_sign_detail">签名封存在加密文本内部，因此只有能解密的人才能看到签名者。AgePony 会在解密文本时验证签名。</string>
+    <string name="sign_sk_pin_in_flow">这个安全密钥需要 PIN 码。请输入 PIN 码，然后再次将密钥贴近手机。</string>
+    <string name="sign_sk_pin_continue">继续</string>
 </resources>

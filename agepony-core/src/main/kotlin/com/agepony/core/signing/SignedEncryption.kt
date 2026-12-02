@@ -3,6 +3,7 @@ package com.agepony.core.signing
 import com.agepony.core.AgeHeader
 import com.agepony.core.AgePayload
 import com.agepony.core.Stanza
+import com.agepony.core.naming.NameStanza
 import com.agepony.core.recipients.AgeRecipient
 import com.agepony.core.recipients.LabeledAgeRecipient
 import java.io.InputStream
@@ -22,6 +23,15 @@ import java.security.SecureRandom
  * val ageFile = enc.encrypt(plaintext, sig)                   // binary age, sig stanza last
  * ```
  *
+ * `prepare(recipients, hidingName = "report.pdf")` also seals the real name in an
+ * `agepony.com/name` stanza between the recipients and the sig stanza (5.2.0):
+ *
+ * ```
+ * -> X25519 ...
+ * -> agepony.com/name v1
+ * -> agepony.com/sig v2
+ * ```
+ *
  * The v2 message covers the recipient stanzas, which only exist once the file key is wrapped,
  * which is why this cannot be a single call the way [com.agepony.core.Age.encrypt] with a v1
  * stanza is. The output is an ordinary age file: plain age ignores the sig stanza.
@@ -30,7 +40,11 @@ import java.security.SecureRandom
  */
 class SignedEncryption private constructor(
     private val fileKey: ByteArray,
-    /** The wrapped recipient stanzas, in header order. The v2 signature covers these. */
+    /**
+     * The wrapped recipient stanzas, then the name stanza when the name is hidden (5.2.0), in
+     * header order. The v2 signature covers all of these, so a hidden name is signed along with
+     * the recipients.
+     */
     val recipientStanzas: List<Stanza>,
 ) {
     /** The v2 signed message for a plaintext whose SHA-512 is [plaintextSha512]. */
@@ -89,8 +103,11 @@ class SignedEncryption private constructor(
          * [com.agepony.core.Age.encrypt] (at least one recipient, all agreeing on labels), and
          * refuses a passphrase recipient outright: an scrypt stanza must stand alone, so a
          * passphrase file carries its signature in a [com.agepony.core.archive.SignedBundle].
+         *
+         * [hidingName] adds an `agepony.com/name` stanza sealing that name, after the recipient
+         * stanzas and before the sig stanza.
          */
-        fun prepare(to: List<AgeRecipient>): SignedEncryption {
+        fun prepare(to: List<AgeRecipient>, hidingName: String? = null): SignedEncryption {
             require(to.isNotEmpty()) { "must have at least one recipient" }
             // Same rule as Age.enforceRecipientLabels (private there): every recipient has the
             // same label set, so a post-quantum recipient is never mixed with a classical one.
@@ -100,11 +117,12 @@ class SignedEncryption private constructor(
                     "(e.g. a post-quantum recipient cannot be combined with a non-post-quantum one)"
             }
             val fileKey = ByteArray(FILE_KEY_SIZE).also { SecureRandom().nextBytes(it) }
-            val stanzas = to.map { it.wrap(fileKey) }
+            var stanzas = to.map { it.wrap(fileKey) }
             require(stanzas.none { it.type == "scrypt" }) {
                 "a signature stanza can't go with a passphrase recipient (age requires scrypt to stand alone)"
             }
             require(stanzas.none { it.type == SignatureStanza.TYPE }) { "a recipient produced a signature stanza" }
+            if (hidingName != null) stanzas = stanzas + NameStanza.build(fileKey, hidingName)
             return SignedEncryption(fileKey, stanzas)
         }
 

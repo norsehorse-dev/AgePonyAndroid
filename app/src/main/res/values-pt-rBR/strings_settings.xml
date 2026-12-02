@@ -259,4 +259,15 @@
     <string name="settings_language_app">Idioma do app</string>
     <string name="settings_language_system">Idioma do sistema</string>
     <string name="settings_language_footer">O AgePony usa o idioma do seu celular, a menos que você escolha outro aqui. No Android 13 e mais recentes, você também pode mudá-lo nas configurações de idioma de apps do Android.</string>
+    <!-- 5.2.0 RC3 -->
+    <string name="settings_also_encrypt_to">Criptografar também para</string>
+    <string name="settings_also_encrypt_to_none">Nenhuma</string>
+    <plurals name="settings_also_encrypt_to_count">
+        <item quantity="one">%1$d chave</item>
+        <item quantity="many">%1$d de chaves</item>
+        <item quantity="other">%1$d chaves</item>
+    </plurals>
+    <string name="settings_also_encrypt_to_detail">Destinatários salvos marcados em toda criptografia, além dos que você escolher.</string>
+    <string name="settings_also_encrypt_to_intro">Todo arquivo e texto que você criptografa vai para as chaves marcadas aqui, além das que você escolher. Escolha chaves das quais você tem backup, para que um arquivo criptografado para a chave de hardware deste celular ainda abra se o celular for perdido.</string>
+    <string name="settings_also_encrypt_to_empty">Ainda não há destinatários salvos. Adicione um na aba Identidades, em Destinatários, e depois escolha-o aqui.</string>
 </resources>
