@@ -1,0 +1,9 @@
+AgePony 5.2.0
+
+- Agora em alemão, espanhol, francês, italiano, português do Brasil, russo e chinês simplificado. Mude em Configurações, Idioma.
+- Ocultar nome do arquivo: o nome real vai criptografado dentro do arquivo
+- Assinar texto e Verificar texto
+- Chaves de segurança assinam ao criptografar
+- Criptografar também para aceita uma ou mais chaves de backup
+- A configuração inicial cria ou importa qualquer tipo de chave
+- Arquivos que começam com zeros, como imagens de disco, abrem de novo

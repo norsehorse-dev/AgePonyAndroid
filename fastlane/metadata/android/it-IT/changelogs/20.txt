@@ -1,0 +1,9 @@
+AgePony 5.2.0
+
+- Ora in tedesco, spagnolo, francese, italiano, portoghese brasiliano, russo e cinese semplificato (Impostazioni, Lingua)
+- Nascondi nome file: il vero nome va dentro il file cifrato
+- Firma testo e Verifica testo
+- Le chiavi di sicurezza possono firmare mentre cifri
+- Cifra anche per accetta una o più chiavi di backup
+- La configurazione può creare o importare qualsiasi tipo di chiave
+- I file che iniziano con zeri, come le immagini disco, si decifrano di nuovo

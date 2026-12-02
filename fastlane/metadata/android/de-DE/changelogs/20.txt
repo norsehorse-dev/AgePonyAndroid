@@ -1,0 +1,9 @@
+AgePony 5.2.0
+
+- Jetzt auf Deutsch und in sechs weiteren Sprachen. Umstellen unter Einstellungen, Sprache.
+- Dateinamen verbergen: Der echte Name steckt verschlüsselt in der Datei
+- Text signieren und Text prüfen
+- Sicherheitsschlüssel können beim Verschlüsseln signieren
+- Zusätzlich verschlüsseln für: ein oder mehrere Backup-Schlüssel
+- Ersteinrichtung erstellt oder übernimmt jede Art von Schlüssel
+- Datenträgerabbilder und andere Dateien mit Nullen am Anfang lassen sich wieder entschlüsseln

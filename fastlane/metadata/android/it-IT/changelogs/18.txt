@@ -1,0 +1,16 @@
+AgePony 5.1.0
+
+Novità:
+- YubiKey: prima il PIN, poi un solo tocco
+- Blocco Solo biometria
+- Scheda File con Cifra e Decifra in alto
+- La scelta delle chiavi mostra tipo e chiave breve
+- Pulsante Incolla in Decifra testo
+- Messaggi di errore più chiari
+
+Sicurezza:
+- Verifica del proprietario alla prima password
+- File temporanei decifrati eliminati al blocco
+- Decifra testo verifica le firme
+- Nuovi tentativi NFC più sicuri con chiavi di sicurezza
+- Testata con i vettori di test C2SP di age

@@ -1,0 +1,9 @@
+AgePony 5.2.0
+
+- Ahora en alemán, español, francés, italiano, portugués de Brasil, ruso y chino simplificado. Cámbialo en Ajustes, Idioma.
+- Ocultar nombre del archivo: el nombre real va cifrado dentro
+- Firmar texto y Verificar texto
+- Las llaves de seguridad firman mientras cifras
+- Cifrar también para admite una o varias claves de respaldo
+- La configuración inicial crea o importa cualquier tipo de clave
+- Los archivos que empiezan con ceros, como imágenes de disco, vuelven a descifrarse

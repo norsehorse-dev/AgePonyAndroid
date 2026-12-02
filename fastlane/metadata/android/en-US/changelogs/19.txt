@@ -1,4 +1,6 @@
-AgePony 5.2.0
+AgePony 5.1.2
 
-- AgePony is now in German, Spanish, French, Brazilian Portuguese, Russian and Simplified Chinese. It follows your phone's language, or pick one under Settings, Language. The switch happens right away, no restart.
-- The first-run tour can now create an identity of any kind, import one, or bring keys from another phone or a paper backup.
+Fixed:
+- Files that age 1.4 encrypts to a hardware key now open. age 1.4 changed how it marks those files, and AgePony 5.1.0 could not open them. This covers Keystore hardware keys, quantum-safe hardware keys and YubiKeys.
+
+Your keys stay the same. Nothing needs to be made again, and files from older versions of age open as before.

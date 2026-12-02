@@ -1,0 +1,9 @@
+AgePony 5.2.0
+
+- Now in German, Spanish, French, Italian, Brazilian Portuguese, Russian and Simplified Chinese. Switch in Settings, Language.
+- Hide file name: the real name goes inside the encrypted file
+- Sign text and verify text signatures
+- Security keys can sign while you encrypt
+- Also encrypt to takes one or more backup keys
+- Setup can create or bring in any kind of key
+- Files that start with zeros, like disk images, decrypt again
