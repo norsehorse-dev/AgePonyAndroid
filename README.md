@@ -12,7 +12,7 @@ Website: https://agepony.com
 - Passphrase encryption using scrypt recipients, also available from the lock screen without unlocking the vault
 - Hardware decryption keys held in the Android Keystore (StrongBox where available), as age 1.3 tag recipients: `age1tag1...` (P-256) or `age1tagpq1...` (ML-KEM-768 + P-256), with optional fingerprint or PIN per decrypt
 - Encrypt to age 1.3 tag recipients and to `age1yubikey1...` keys, covering age-plugin-yubikey, age-plugin-se and age-plugin-tpm
-- Decrypt with a YubiKey over NFC using the `AGE-PLUGIN-YUBIKEY-1...` identity from age-plugin-yubikey (`piv-p256` and `p256tag` stanzas, PIN when the slot requires it)
+- Decrypt with a YubiKey over NFC using the `AGE-PLUGIN-YUBIKEY-1...` identity from age-plugin-yubikey (`piv-p256`, `p256tag` and `p256tagv2` stanzas, PIN when the slot requires it)
 - Encrypt to SSH public keys (`ssh-ed25519`, `ssh-rsa`)
 - Sign and verify files with SSHSIG from a dedicated Sign tab, using software Ed25519 or RSA keys, Android Keystore hardware keys, or a FIDO2 security key over NFC
 - Trusted-signers list that names known keys on a valid signature, round-tripping through the OpenSSH `allowed_signers` format
@@ -73,7 +73,7 @@ agepony-core/   age implementation, no Android UI dependencies
 app/            Compose UI, vault, Keystore, NFC, share sheet and local network integration
 ```
 
-`agepony-core` holds the format work: header and stanza parsing, the streaming payload cipher, Bech32, armor, recipient types (`X25519`, `Scrypt`, `SSHEd25519`, `SSHRSA`, `Hybrid`, `P256` for `piv-p256`, `Tag` for `p256tag` and `mlkem768p256tag`, `YubiKey`), SSH key parsing, SSHSIG, tar bundling, the primitives (ChaCha20-Poly1305, HKDF, scrypt, bcrypt-pbkdf, AES-CTR/CBC, SHA-3, X25519, P-256 HPKE, ML-KEM-768), a CTAP2/CBOR stack for security keys, PIV smart card commands for YubiKeys, and the key transfer, paper backup and local network transfer formats. It depends on Bouncy Castle 1.79 or later, which is the first release with the finalized FIPS 203 ML-KEM.
+`agepony-core` holds the format work: header and stanza parsing, the streaming payload cipher, Bech32, armor, recipient types (`X25519`, `Scrypt`, `SSHEd25519`, `SSHRSA`, `Hybrid`, `P256` for `piv-p256`, `Tag` for `p256tag` and `mlkem768p256tag` and their v2 forms from age 1.4, `p256tagv2` and `mlkem768p256tagv2`, `YubiKey`), SSH key parsing, SSHSIG, tar bundling, the primitives (ChaCha20-Poly1305, HKDF, scrypt, bcrypt-pbkdf, AES-CTR/CBC, SHA-3, X25519, P-256 HPKE, ML-KEM-768), a CTAP2/CBOR stack for security keys, PIV smart card commands for YubiKeys, and the key transfer, paper backup and local network transfer formats. It depends on Bouncy Castle 1.79 or later, which is the first release with the finalized FIPS 203 ML-KEM.
 
 The public entry point is `Age`:
 

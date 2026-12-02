@@ -14,27 +14,49 @@ private const val TAG_HRP = "age1tag"
 private const val TAGPQ_HRP = "age1tagpq"
 const val P256TAG_STANZA_TYPE = "p256tag"
 const val MLKEM768P256TAG_STANZA_TYPE = "mlkem768p256tag"
-private const val P256TAG_LABEL = "age-encryption.org/p256tag"
-private const val MLKEM768P256TAG_LABEL = "age-encryption.org/mlkem768p256tag"
+const val P256TAGV2_STANZA_TYPE = "p256tagv2"
+const val MLKEM768P256TAGV2_STANZA_TYPE = "mlkem768p256tagv2"
+private const val LABEL_PREFIX = "age-encryption.org/"
 private const val TAG_SIZE = 4
 private const val FILE_KEY_BODY_SIZE = 32
 
 /**
- * age's tagged recipients (age v1.3, C2SP age.md), built for identities that live in hardware:
+ * The two generations of tag stanza. Same keys and the same wire layout; the stanza name, the
+ * HPKE info and the tag computation differ (see [TagRecipient]).
+ */
+enum class TagStanzaVersion {
+    /** `p256tag` / `mlkem768p256tag`, as written by age 1.3. */
+    V1,
+
+    /** `p256tagv2` / `mlkem768p256tagv2`, as written by age 1.4. */
+    V2,
+}
+
+/**
+ * age's tagged recipients (C2SP age.md), built for identities that live in hardware:
  *
- *   - classic `age1tag1...`: a 33-byte compressed P-256 point, stanza `p256tag`,
- *     HPKE DHKEM(P-256, HKDF-SHA256) / HKDF-SHA256 / ChaCha20Poly1305;
+ *   - classic `age1tag1...`: a 33-byte compressed P-256 point, stanza `p256tagv2` (legacy
+ *     `p256tag`), HPKE DHKEM(P-256, HKDF-SHA256) / HKDF-SHA256 / ChaCha20Poly1305;
  *   - hybrid `age1tagpq1...`: ML-KEM-768 encapsulation key || 65-byte uncompressed P-256 point,
- *     stanza `mlkem768p256tag`, HPKE MLKEM768-P256. Post-quantum, so labeled "postquantum" and
- *     refused alongside non-PQ recipients.
+ *     stanza `mlkem768p256tagv2` (legacy `mlkem768p256tag`), HPKE MLKEM768-P256. Post-quantum,
+ *     so labeled "postquantum" and refused alongside non-PQ recipients.
  *
- * Stanza: `-> <type> base64(tag) base64(enc)` with a 32-byte body. The 4-byte tag is
- * HKDF-Extract(salt = label, ikm = enc || SHA-256(recipient)[:4])[:4], where the hybrid form
- * hashes only its P-256 part. It lets an identity recognise its stanza without an ECDH, which
- * matters when every ECDH is a hardware call behind a user prompt.
+ * Stanza: `-> <type> base64(tag) base64(enc)` with a 32-byte body. The label
+ * "age-encryption.org/" + <type> is both the HPKE info and the salt of the 4-byte tag:
  *
- * Interoperates with stock age 1.3 (native support), age-plugin-yubikey, age-plugin-se and
- * age-plugin-tpm.
+ *     v2      HKDF-Extract(salt = label, ikm = enc || SHA-256(recipient))[:4]
+ *             the whole recipient encoding (33 or 1249 bytes) and the full 32-byte hash
+ *     legacy  HKDF-Extract(salt = label, ikm = enc || SHA-256(P-256 part)[:4])[:4]
+ *             the hybrid form hashes only its uncompressed P-256 point
+ *
+ * The tag lets an identity recognise its stanza without an ECDH, which matters when every ECDH
+ * is a hardware call behind a user prompt. The legacy tag's 4-byte recipient hash can be
+ * brute-forced to link files sent to one recipient, which is why age 1.4 moved to v2 (#19).
+ * Keys are the same for both; an identity answers both under one private key.
+ * [TagRecipient.WRITE_VERSION] says which one is written.
+ *
+ * Interoperates with stock age 1.3 and 1.4 (native support), age-plugin-yubikey, age-plugin-se
+ * and age-plugin-tpm.
  */
 class TagRecipient(publicKey: ByteArray) : LabeledAgeRecipient {
     /** Raw recipient encoding: 33-byte compressed point, or 1249-byte hybrid key. */
@@ -56,8 +78,25 @@ class TagRecipient(publicKey: ByteArray) : LabeledAgeRecipient {
 
     constructor(bech32: String) : this(decodeBech32(bech32))
 
-    val stanzaType: String get() = if (hybrid) MLKEM768P256TAG_STANZA_TYPE else P256TAG_STANZA_TYPE
-    private val label: ByteArray get() = (if (hybrid) MLKEM768P256TAG_LABEL else P256TAG_LABEL).toByteArray(Charsets.US_ASCII)
+    /** The stanza type [wrap] writes. */
+    val stanzaType: String get() = stanzaType(WRITE_VERSION)
+
+    fun stanzaType(version: TagStanzaVersion): String = when (version) {
+        TagStanzaVersion.V1 -> if (hybrid) MLKEM768P256TAG_STANZA_TYPE else P256TAG_STANZA_TYPE
+        TagStanzaVersion.V2 -> if (hybrid) MLKEM768P256TAGV2_STANZA_TYPE else P256TAGV2_STANZA_TYPE
+    }
+
+    /**
+     * Which version a stanza of [type] is for this kind of recipient; null when the type is
+     * neither of its two (another recipient kind, or the other tag family).
+     */
+    fun versionOf(type: String): TagStanzaVersion? =
+        TagStanzaVersion.values().firstOrNull { stanzaType(it) == type }
+
+    /** HPKE info and tag salt for [version]: "age-encryption.org/" + stanza type. */
+    internal fun label(version: TagStanzaVersion): ByteArray =
+        (LABEL_PREFIX + stanzaType(version)).toByteArray(Charsets.US_ASCII)
+
     private val kemId: Int get() = if (hybrid) HpkeP256.KEM_MLKEM768_P256 else HpkeP256.KEM_DHKEM_P256
 
     /** The P-256 part: compressed point (classic) or uncompressed point (hybrid). */
@@ -68,21 +107,35 @@ class TagRecipient(publicKey: ByteArray) : LabeledAgeRecipient {
 
     override fun wrap(fileKey: ByteArray): Stanza = wrap(fileKey, null)
 
-    /** Test hook. Classic: 32-byte ephemeral scalar. Hybrid: ML-KEM m (32) || P-256 scalar (32). */
-    internal fun wrap(fileKey: ByteArray, testRandom: ByteArray?): Stanza {
+    /**
+     * Test hook. Classic: 32-byte ephemeral scalar. Hybrid: ML-KEM m (32) || P-256 scalar (32).
+     * [version] is there for tests too: it makes the stanza version [wrap] doesn't write.
+     */
+    internal fun wrap(fileKey: ByteArray, testRandom: ByteArray?, version: TagStanzaVersion = WRITE_VERSION): Stanza {
         val (ss, enc) = if (hybrid) {
             HpkeP256.hybridEncap(publicKey, testRandom)
         } else {
             HpkeP256.dhkemEncap(publicKey, testRandom?.let { BigInteger(1, it) })
         }
-        val body = HpkeP256.seal(kemId, ss, label, fileKey)
-        return Stanza(stanzaType, listOf(Stanza.base64NoPad(tag(enc)), Stanza.base64NoPad(enc)), body)
+        val body = HpkeP256.seal(kemId, ss, label(version), fileKey)
+        return Stanza(
+            stanzaType(version),
+            listOf(Stanza.base64NoPad(tag(enc, version)), Stanza.base64NoPad(enc)),
+            body,
+        )
     }
 
-    /** The 4-byte tag for [enc] under this recipient. */
-    fun tag(enc: ByteArray): ByteArray {
-        val rh = MessageDigest.getInstance("SHA-256").digest(p256Part()).copyOf(TAG_SIZE)
-        return HpkeP256.hkdfExtract(label, enc + rh).copyOf(TAG_SIZE)
+    /** The 4-byte tag of a legacy (v1) stanza for [enc] under this recipient. */
+    fun tag(enc: ByteArray): ByteArray = tag(enc, TagStanzaVersion.V1)
+
+    /** The 4-byte tag for [enc] under this recipient in a stanza of [version]. */
+    fun tag(enc: ByteArray, version: TagStanzaVersion): ByteArray {
+        val sha256 = MessageDigest.getInstance("SHA-256")
+        val recipientHash = when (version) {
+            TagStanzaVersion.V1 -> sha256.digest(p256Part()).copyOf(TAG_SIZE)
+            TagStanzaVersion.V2 -> sha256.digest(publicKey)
+        }
+        return HpkeP256.hkdfExtract(label(version), enc + recipientHash).copyOf(TAG_SIZE)
     }
 
     fun toBech32(): String = Bech32.encode(if (hybrid) TAGPQ_HRP else TAG_HRP, publicKey)
@@ -91,6 +144,12 @@ class TagRecipient(publicKey: ByteArray) : LabeledAgeRecipient {
     override fun hashCode(): Int = publicKey.contentHashCode()
 
     companion object {
+        /**
+         * The version [wrap] writes. Identities read both whatever this says. Still V1 while
+         * readers that know v2 roll out; moves to V2 in the release after (#19).
+         */
+        val WRITE_VERSION: TagStanzaVersion = TagStanzaVersion.V1
+
         fun isTagRecipient(s: String): Boolean {
             val t = s.trim().lowercase()
             return t.startsWith("${TAG_HRP}1") || t.startsWith("${TAGPQ_HRP}1")
@@ -118,6 +177,9 @@ class TagRecipient(publicKey: ByteArray) : LabeledAgeRecipient {
  * An identity for a [TagRecipient]. The P-256 private half is a [P256KeyAgreement], so it can be
  * a Keystore / Secure Enclave key; the ML-KEM half of a hybrid identity is software.
  *
+ * It answers both stanza versions (`p256tag` and `p256tagv2`, or the two hybrid ones) with the
+ * one key, each checked and opened under its own label.
+ *
  * [unwrap] checks the tag first and only then performs the ECDH, so a hardware key is asked to
  * act only for stanzas addressed to it. Errors from the key agreement itself (for example a
  * Keystore key that needs user authentication) propagate to the caller; a failed AEAD open or a
@@ -133,7 +195,7 @@ class TagIdentity private constructor(
     override fun matches(stanza: Stanza): Boolean = parse(stanza) != null
 
     override fun unwrap(stanza: Stanza): ByteArray? {
-        val (enc, body) = parse(stanza) ?: return null
+        val (enc, body, version) = parse(stanza) ?: return null
         val ss = if (recipient.hybrid) {
             HpkeP256.hybridDecap(
                 HpkeP256.HybridPrivateKey(mlkem!!, p256, P256Curve.toUncompressed(recipient.p256Part())), enc
@@ -142,23 +204,27 @@ class TagIdentity private constructor(
             HpkeP256.dhkemDecap(enc, p256, recipient.publicKey)
         }
         val kemId = if (recipient.hybrid) HpkeP256.KEM_MLKEM768_P256 else HpkeP256.KEM_DHKEM_P256
-        val label = (if (recipient.hybrid) MLKEM768P256TAG_LABEL else P256TAG_LABEL).toByteArray(Charsets.US_ASCII)
         return try {
-            HpkeP256.open(kemId, ss, label, body)
+            HpkeP256.open(kemId, ss, recipient.label(version), body)
         } catch (e: Exception) {
             null
         }
     }
 
-    private fun parse(stanza: Stanza): Pair<ByteArray, ByteArray>? {
-        if (stanza.type != recipient.stanzaType || stanza.args.size != 2) return null
+    /**
+     * The stanza's parts when it is one of this identity's two stanza types, well formed, and
+     * carries this recipient's tag for that version; null otherwise.
+     */
+    private fun parse(stanza: Stanza): Triple<ByteArray, ByteArray, TagStanzaVersion>? {
+        val version = recipient.versionOf(stanza.type) ?: return null
+        if (stanza.args.size != 2) return null
         if (stanza.body.size != FILE_KEY_BODY_SIZE) return null
         val tag = runCatching { Stanza.base64Decode(stanza.args[0]) }.getOrNull() ?: return null
         val enc = runCatching { Stanza.base64Decode(stanza.args[1]) }.getOrNull() ?: return null
         val encSize = if (recipient.hybrid) HpkeP256.HYBRID_ENC_SIZE else HpkeP256.DHKEM_ENC_SIZE
         if (tag.size != TAG_SIZE || enc.size != encSize) return null
-        if (!MessageDigest.isEqual(tag, recipient.tag(enc))) return null
-        return enc to stanza.body
+        if (!MessageDigest.isEqual(tag, recipient.tag(enc, version))) return null
+        return Triple(enc, stanza.body, version)
     }
 
     companion object {
