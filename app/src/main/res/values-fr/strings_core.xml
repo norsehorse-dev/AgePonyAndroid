@@ -137,4 +137,6 @@
     <string name="core_prompt_biometric_only_subtitle">Utiliser uniquement la biométrie pour déverrouiller AgePony</string>
     <string name="core_password_only_biometric_pin">Le mode Biométrie uniquement a besoin de votre code PIN comme moyen de revenir dans le coffre si votre biométrie change. Choisissez un autre verrouillage ci-dessus avant de le supprimer.</string>
     <string name="core_password_only_biometric_password">Le mode Biométrie uniquement a besoin de votre mot de passe comme moyen de revenir dans le coffre si votre biométrie change. Choisissez un autre verrouillage ci-dessus avant de le supprimer.</string>
+    <string name="core_yubikey_tap_read_usb">Approchez votre YubiKey du dos du téléphone, ou branchez-la, pour lire sa clé age.</string>
+    <string name="core_yubikey_tap_decrypt_usb">Approchez votre YubiKey du dos du téléphone pour déchiffrer, ou branchez-la et touchez-la si elle clignote.</string>
 </resources>

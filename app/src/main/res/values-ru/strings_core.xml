@@ -158,4 +158,6 @@
     <string name="core_prompt_biometric_only_subtitle">Разблокировка AgePony только биометрией</string>
     <string name="core_password_only_biometric_pin">В режиме «Только биометрия» PIN-код нужен, чтобы войти, если ваша биометрия изменится. Прежде чем удалять его, выберите выше другой способ блокировки.</string>
     <string name="core_password_only_biometric_password">В режиме «Только биометрия» пароль нужен, чтобы войти, если ваша биометрия изменится. Прежде чем удалять его, выберите выше другой способ блокировки.</string>
+    <string name="core_yubikey_tap_read_usb">Приложите YubiKey к задней панели телефона или подключите его, чтобы прочитать его ключ age.</string>
+    <string name="core_yubikey_tap_decrypt_usb">Приложите YubiKey к задней панели телефона, чтобы расшифровать, или подключите его и коснитесь, если он мигает.</string>
 </resources>

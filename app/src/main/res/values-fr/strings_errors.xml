@@ -140,4 +140,9 @@
     <string name="error_paper_not_sealed">Ce n\'est pas une sauvegarde AgePony protégée par une phrase secrète.</string>
     <string name="error_paper_damaged">La sauvegarde est endommagée ou n\'a pas été scannée entièrement.</string>
     <string name="error_paper_wrong_passphrase">Phrase secrète de sauvegarde incorrecte.</string>
+    <string name="error_usb_unplugged">La clé a été débranchée avant la fin. Rebranchez-la et réessayez.</string>
+    <string name="error_usb_permission">AgePony n\'a pas été autorisé à utiliser la clé en USB. Réessayez et acceptez quand Android le demande.</string>
+    <string name="error_usb_busy">Une autre application utilise cette clé. Fermez-la et réessayez.</string>
+    <string name="error_usb_not_supported">AgePony ne peut pas utiliser cet appareil USB comme clé. Essayez d\'approcher la clé du dos du téléphone.</string>
+    <string name="error_usb_timeout">La clé n\'a pas répondu à temps. Réessayez et touchez la clé quand elle clignote.</string>
 </resources>

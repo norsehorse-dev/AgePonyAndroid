@@ -150,4 +150,9 @@
     <string name="error_paper_not_sealed">Das ist kein mit Passphrase geschütztes AgePony-Backup.</string>
     <string name="error_paper_damaged">Das Backup ist beschädigt oder wurde nicht vollständig gescannt.</string>
     <string name="error_paper_wrong_passphrase">Falsche Backup-Passphrase.</string>
+    <string name="error_usb_unplugged">Der Schlüssel wurde abgezogen, bevor er fertig war. Stecke ihn wieder ein und versuche es noch einmal.</string>
+    <string name="error_usb_permission">AgePony durfte den Schlüssel nicht über USB verwenden. Versuche es noch einmal und erlaube es, wenn Android fragt.</string>
+    <string name="error_usb_busy">Eine andere App verwendet diesen Schlüssel. Schließe sie und versuche es noch einmal.</string>
+    <string name="error_usb_not_supported">AgePony kann dieses USB-Gerät nicht als Schlüssel verwenden. Halte den Schlüssel stattdessen an die Rückseite des Telefons.</string>
+    <string name="error_usb_timeout">Der Schlüssel hat nicht rechtzeitig geantwortet. Versuche es noch einmal und berühre den Schlüssel, wenn er blinkt.</string>
 </resources>

@@ -83,6 +83,7 @@ import com.agepony.app.ui.components.VerdictPanel
 import com.agepony.app.ui.theme.AgeStatus
 import androidx.compose.ui.res.stringResource
 import com.agepony.app.R
+import com.agepony.app.ui.security.securityKeyWorkingText
 import androidx.annotation.StringRes
 
 //
@@ -760,6 +761,8 @@ private fun GenerateSecurityKey(vault: Vault, onDone: () -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        // 5.2.0: while the key is waited on, say it can be plugged in, and ask for the touch.
+        if (busy) Text(securityKeyWorkingText(), style = MaterialTheme.typography.bodySmall)
         if (error != null) ErrorText(error!!)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(

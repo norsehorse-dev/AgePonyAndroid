@@ -36,6 +36,7 @@ import com.agepony.core.Stanza
 import com.agepony.core.archive.NamedBundle
 import com.agepony.core.archive.SignedBundle
 import com.agepony.core.archive.TarArchive
+import com.agepony.core.usb.UsbLinkException
 import com.agepony.core.bech32.Bech32
 import com.agepony.core.crypto.AESCBC
 import com.agepony.core.crypto.AESCTR
@@ -220,6 +221,8 @@ object UserMessage {
         is Ctap2.CtapError -> ctap(e.code)
         is Cbor.CborException -> res(R.string.error_sk_bad_answer)
         is SecurityKeyTransport.NfcException -> nfc(e)
+        // A security key or YubiKey plugged into USB (5.2.0)
+        is UsbLinkException -> usb(e)
         is android.nfc.TagLostException -> res(R.string.error_nfc_lost)
 
         // YubiKey (PIV)
@@ -387,6 +390,15 @@ object UserMessage {
         SecurityKeyTransport.NfcException.Reason.TRANSPORT ->
             if (e.sw != 0) res(R.string.error_nfc_status, hex4(e.sw)) else res(R.string.error_nfc_bad_answer)
         SecurityKeyTransport.NfcException.Reason.HOLD_AGAIN -> res(R.string.core_nfc_hold_key_again)
+    }
+
+    private fun usb(e: UsbLinkException): UiText = when (e.reason) {
+        UsbLinkException.Reason.UNPLUGGED -> res(R.string.error_usb_unplugged)
+        UsbLinkException.Reason.NO_PERMISSION -> res(R.string.error_usb_permission)
+        UsbLinkException.Reason.BUSY -> res(R.string.error_usb_busy)
+        UsbLinkException.Reason.NOT_SUPPORTED -> res(R.string.error_usb_not_supported)
+        UsbLinkException.Reason.BAD_ANSWER -> res(R.string.error_nfc_bad_answer)
+        UsbLinkException.Reason.TIMED_OUT -> res(R.string.error_usb_timeout)
     }
 
     private fun piv(e: Piv.PivException): UiText = when (e.reason) {

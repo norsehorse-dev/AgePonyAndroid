@@ -5,6 +5,7 @@ import android.nfc.Tag
 import android.nfc.tech.IsoDep
 import androidx.fragment.app.FragmentActivity
 import com.agepony.app.R
+import com.agepony.app.security.CtapSession
 import com.agepony.core.fido.Ctap2
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.ByteArrayOutputStream
@@ -59,11 +60,26 @@ class SecurityKeyTransport(private val activity: FragmentActivity) {
      * Wait for a security key tap, select the applet, and run [block] against the live
      * session. Reader mode is torn down when [block] returns or throws.
      */
-    suspend fun <T> withSecurityKey(timeoutMs: Long = 60_000, block: suspend (Session) -> T): T {
+    suspend fun <T> withSecurityKey(timeoutMs: Long = 60_000, block: suspend (Session) -> T): T =
+        withTag(awaitKeyTag(timeoutMs), block)
+
+    /**
+     * Wait for a security key tap (5.2.0: split out so the wait can race a key on USB). Reader
+     * mode stays on until [withTag] ends, or until the waiting coroutine is cancelled.
+     */
+    suspend fun awaitKeyTag(timeoutMs: Long = 60_000): Tag {
         val nfc = adapter ?: throw NfcException("this device has no NFC", reason = NfcException.Reason.NO_NFC)
         if (!nfc.isEnabled) throw NfcException("NFC is turned off", reason = NfcException.Reason.NFC_OFF)
-        val tag = awaitTag(nfc, timeoutMs)
-        val isoDep = IsoDep.get(tag) ?: throw NfcException("tag does not support ISO-DEP", reason = NfcException.Reason.NOT_ISO_DEP)
+        return awaitTag(nfc, timeoutMs)
+    }
+
+    /** Select the applet on [tag] and run [block] against the live session; reader mode ends after. */
+    suspend fun <T> withTag(tag: Tag, block: suspend (Session) -> T): T {
+        val nfc = adapter ?: throw NfcException("this device has no NFC", reason = NfcException.Reason.NO_NFC)
+        val isoDep = IsoDep.get(tag) ?: run {
+            runCatching { nfc.disableReaderMode(activity) }
+            throw NfcException("tag does not support ISO-DEP", reason = NfcException.Reason.NOT_ISO_DEP)
+        }
         try {
             isoDep.connect()
             isoDep.timeout = 7_000
@@ -101,7 +117,7 @@ class SecurityKeyTransport(private val activity: FragmentActivity) {
      * A live ISO-DEP session with the FIDO applet selected. [holdAgainMessage] is what a lost
      * answer to a clientPIN request says (5.1.0, L-8).
      */
-    class Session(private val isoDep: IsoDep, private val holdAgainMessage: String) {
+    class Session(private val isoDep: IsoDep, private val holdAgainMessage: String) : CtapSession {
         private val fidoAid = byteArrayOf(
             0xA0.toByte(), 0x00, 0x00, 0x06, 0x47, 0x2F, 0x00, 0x01
         )
@@ -117,7 +133,7 @@ class SecurityKeyTransport(private val activity: FragmentActivity) {
          * Send a CTAP2 frame (command byte + CBOR) and return the full CTAP response
          * (status byte + CBOR). Handles keepalive and response chaining.
          */
-        fun ctap(frame: ByteArray): ByteArray {
+        override fun ctap(frame: ByteArray): ByteArray {
             val msg = buildApdu(0x80, 0x10, 0x00, 0x00, frame, le = 65536)
             // Never resend clientPIN: a lost answer may already have spent a PIN try (5.1.0, L-8).
             val resendable = NfcResendPolicy.mayResendCtap(frame)

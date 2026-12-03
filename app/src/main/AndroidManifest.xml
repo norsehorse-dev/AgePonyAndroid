@@ -12,6 +12,9 @@
     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <!-- A security key or YubiKey plugged into the USB-C port (5.2.0). No permission and no
+         attach intent: the port is only looked at while a key prompt is open. -->
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
 
     <!-- See Orbot (Tor) for the proxy feature on Android 11+ (package visibility). -->
     <queries>

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import com.agepony.app.R
+import com.agepony.app.ui.security.securityKeyWorkingText
 import com.agepony.app.security.SecurityKeyService
 import com.agepony.app.share.ShareOut
 import com.agepony.app.signing.FileSigner
@@ -234,7 +235,7 @@ internal fun TextSign(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
 /** What the screen says while a signature is being made: a tap, a hardware prompt, or a plain wait. */
 @Composable
 internal fun signingWorkingText(identity: StoredIdentity?): String = when (identity?.type) {
-    StoredIdentityType.SK_ED25519, StoredIdentityType.SK_ECDSA_P256 -> stringResource(R.string.sign_working_security_key)
+    StoredIdentityType.SK_ED25519, StoredIdentityType.SK_ECDSA_P256 -> securityKeyWorkingText()
     StoredIdentityType.HARDWARE_KEY -> stringResource(R.string.sign_working_hardware)
     else -> stringResource(R.string.sign_working)
 }

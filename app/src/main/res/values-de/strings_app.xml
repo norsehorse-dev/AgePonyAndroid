@@ -278,4 +278,6 @@
     <string name="text_encrypt_sign_detail">Die Signatur wird im verschlüsselten Text versiegelt, sodass nur jemand, der ihn entschlüsseln kann, sieht, wer ihn signiert hat. AgePony prüft sie beim Entschlüsseln des Texts.</string>
     <string name="sign_sk_pin_in_flow">Dieser Sicherheitsschlüssel braucht seine PIN. Gib sie ein und halte den Schlüssel dann noch einmal ans Telefon.</string>
     <string name="sign_sk_pin_continue">Weiter</string>
+    <string name="sign_working_security_key_usb">Halte deinen Sicherheitsschlüssel an die Rückseite des Telefons oder stecke ihn ein…</string>
+    <string name="sign_working_security_key_touch">Berühre deinen Sicherheitsschlüssel…</string>
 </resources>

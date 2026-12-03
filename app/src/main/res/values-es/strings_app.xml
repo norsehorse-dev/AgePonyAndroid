@@ -285,4 +285,6 @@
     <string name="text_encrypt_sign_detail">La firma queda sellada dentro del texto cifrado, así que solo quien pueda descifrarlo ve quién lo firmó. AgePony la comprueba al descifrar el texto.</string>
     <string name="sign_sk_pin_in_flow">Esta llave de seguridad necesita su PIN. Introdúcelo y vuelve a acercar la llave al teléfono.</string>
     <string name="sign_sk_pin_continue">Continuar</string>
+    <string name="sign_working_security_key_usb">Acerca tu llave de seguridad a la parte trasera del teléfono, o conéctala…</string>
+    <string name="sign_working_security_key_touch">Toca tu llave de seguridad…</string>
 </resources>

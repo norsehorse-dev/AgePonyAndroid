@@ -271,4 +271,6 @@
     <string name="text_encrypt_sign_detail">签名封存在加密文本内部，因此只有能解密的人才能看到签名者。AgePony 会在解密文本时验证签名。</string>
     <string name="sign_sk_pin_in_flow">这个安全密钥需要 PIN 码。请输入 PIN 码，然后再次将密钥贴近手机。</string>
     <string name="sign_sk_pin_continue">继续</string>
+    <string name="sign_working_security_key_usb">请将安全密钥贴近手机背面，或将其插入手机…</string>
+    <string name="sign_working_security_key_touch">请触摸安全密钥…</string>
 </resources>

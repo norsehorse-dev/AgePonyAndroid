@@ -271,4 +271,6 @@
     <string name="text_encrypt_sign_detail">La firma è sigillata all\'interno del testo cifrato, quindi solo chi può decifrarlo vede chi l\'ha firmato. AgePony la verifica quando il testo viene decifrato.</string>
     <string name="sign_sk_pin_in_flow">Questa chiave di sicurezza richiede il PIN. Inseriscilo, poi avvicina di nuovo la chiave al telefono.</string>
     <string name="sign_sk_pin_continue">Continua</string>
+    <string name="sign_working_security_key_usb">Avvicina la chiave di sicurezza al retro del telefono, oppure collegala…</string>
+    <string name="sign_working_security_key_touch">Tocca la chiave di sicurezza…</string>
 </resources>

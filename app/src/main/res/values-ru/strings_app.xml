@@ -292,4 +292,6 @@
     <string name="text_encrypt_sign_detail">Подпись запечатывается внутри зашифрованного текста, поэтому узнать, кто подписал, может только тот, кто способен его расшифровать. AgePony проверяет подпись при расшифровке текста.</string>
     <string name="sign_sk_pin_in_flow">Этому ключу безопасности нужен PIN-код. Введите его, затем снова приложите ключ к телефону.</string>
     <string name="sign_sk_pin_continue">Продолжить</string>
+    <string name="sign_working_security_key_usb">Приложите ключ безопасности к задней панели телефона или подключите его…</string>
+    <string name="sign_working_security_key_touch">Коснитесь ключа безопасности…</string>
 </resources>

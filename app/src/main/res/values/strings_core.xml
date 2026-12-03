@@ -158,4 +158,6 @@
     <string name="core_prompt_biometric_only_subtitle">Use biometrics alone to unlock AgePony</string>
     <string name="core_password_only_biometric_pin">Biometrics only needs your PIN as the way back in if your biometrics change. Choose another lock above before removing it.</string>
     <string name="core_password_only_biometric_password">Biometrics only needs your password as the way back in if your biometrics change. Choose another lock above before removing it.</string>
+    <string name="core_yubikey_tap_read_usb">Hold your YubiKey to the back of the phone, or plug it in, to read its age key.</string>
+    <string name="core_yubikey_tap_decrypt_usb">Hold your YubiKey to the back of the phone to decrypt, or plug it in and touch it if it blinks.</string>
 </resources>

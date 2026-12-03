@@ -126,6 +126,9 @@ class UserMessageTest {
         SecurityKeyTransport.NfcException.Reason.entries.forEach {
             add(SecurityKeyTransport.NfcException(raw, IOException(raw), it, 0x6A82))
         }
+        com.agepony.core.usb.UsbLinkException.Reason.entries.forEach {
+            add(com.agepony.core.usb.UsbLinkException(raw, it, IOException(raw)))
+        }
 
         // YubiKey
         add(YubiKeyBroker.YubiKeyCancelled())

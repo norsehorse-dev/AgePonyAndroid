@@ -151,4 +151,9 @@
     <string name="error_paper_not_sealed">Esa no es una copia en papel de AgePony protegida con frase de contraseña.</string>
     <string name="error_paper_damaged">La copia en papel está dañada o no se escaneó por completo.</string>
     <string name="error_paper_wrong_passphrase">La frase de contraseña de la copia en papel es incorrecta.</string>
+    <string name="error_usb_unplugged">La llave se desconectó antes de terminar. Vuelve a conectarla e inténtalo de nuevo.</string>
+    <string name="error_usb_permission">AgePony no tuvo permiso para usar la llave por USB. Inténtalo de nuevo y acéptalo cuando Android pregunte.</string>
+    <string name="error_usb_busy">Otra aplicación está usando esta llave. Ciérrala e inténtalo de nuevo.</string>
+    <string name="error_usb_not_supported">AgePony no puede usar ese dispositivo USB como llave. Prueba a acercar la llave a la parte trasera del teléfono.</string>
+    <string name="error_usb_timeout">La llave no respondió a tiempo. Inténtalo de nuevo y toca la llave cuando parpadee.</string>
 </resources>

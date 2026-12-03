@@ -138,4 +138,6 @@
     <string name="core_prompt_biometric_only_subtitle">Nur Biometrie zum Entsperren von AgePony verwenden</string>
     <string name="core_password_only_biometric_pin">„Nur Biometrie“ braucht deine PIN als Weg zurück, falls sich deine Biometrie ändert. Wähle oben eine andere Sperre, bevor du sie entfernst.</string>
     <string name="core_password_only_biometric_password">„Nur Biometrie“ braucht dein Passwort als Weg zurück, falls sich deine Biometrie ändert. Wähle oben eine andere Sperre, bevor du es entfernst.</string>
+    <string name="core_yubikey_tap_read_usb">Halte deinen YubiKey an die Rückseite des Telefons oder stecke ihn ein, um seinen age-Schlüssel zu lesen.</string>
+    <string name="core_yubikey_tap_decrypt_usb">Halte deinen YubiKey zum Entschlüsseln an die Rückseite des Telefons, oder stecke ihn ein und berühre ihn, wenn er blinkt.</string>
 </resources>

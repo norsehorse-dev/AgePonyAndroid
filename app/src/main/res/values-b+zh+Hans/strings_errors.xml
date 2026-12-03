@@ -149,4 +149,9 @@
     <string name="error_paper_not_sealed">这不是受密码短语保护的 AgePony 备份。</string>
     <string name="error_paper_damaged">备份已损坏，或者没有完整扫描。</string>
     <string name="error_paper_wrong_passphrase">备份密码短语错误。</string>
+    <string name="error_usb_unplugged">密钥在完成前被拔出了。请重新插入并重试。</string>
+    <string name="error_usb_permission">AgePony 未获准通过 USB 使用密钥。请重试，并在 Android 询问时选择允许。</string>
+    <string name="error_usb_busy">另一个应用正在使用此密钥。请关闭该应用并重试。</string>
+    <string name="error_usb_not_supported">AgePony 无法将该 USB 设备用作密钥。请尝试将密钥贴近手机背面。</string>
+    <string name="error_usb_timeout">密钥未及时响应。请重试，并在密钥闪烁时触摸它。</string>
 </resources>

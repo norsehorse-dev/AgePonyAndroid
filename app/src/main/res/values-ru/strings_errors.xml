@@ -152,4 +152,9 @@
     <string name="error_paper_not_sealed">Это не резервная копия AgePony, защищённая парольной фразой.</string>
     <string name="error_paper_damaged">Резервная копия повреждена или отсканирована не полностью.</string>
     <string name="error_paper_wrong_passphrase">Неверная парольная фраза резервной копии.</string>
+    <string name="error_usb_unplugged">Ключ отключили до завершения. Подключите его снова и повторите попытку.</string>
+    <string name="error_usb_permission">AgePony не получил разрешения использовать ключ через USB. Повторите попытку и разрешите доступ, когда Android спросит.</string>
+    <string name="error_usb_busy">Этот ключ использует другое приложение. Закройте его и повторите попытку.</string>
+    <string name="error_usb_not_supported">AgePony не может использовать это USB-устройство как ключ. Попробуйте приложить ключ к задней панели телефона.</string>
+    <string name="error_usb_timeout">Ключ не ответил вовремя. Повторите попытку и коснитесь ключа, когда он замигает.</string>
 </resources>

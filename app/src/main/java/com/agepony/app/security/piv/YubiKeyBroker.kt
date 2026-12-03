@@ -1,5 +1,7 @@
 package com.agepony.app.security.piv
 
+import android.hardware.usb.UsbDevice
+import android.hardware.usb.UsbManager
 import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.nfc.tech.IsoDep
@@ -10,12 +12,15 @@ import androidx.annotation.StringRes
 import androidx.fragment.app.FragmentActivity
 import com.agepony.app.R
 import com.agepony.app.security.nfc.NfcResendPolicy
+import com.agepony.app.security.usb.UsbCcidCard
+import com.agepony.app.security.usb.UsbKeys
 import com.agepony.app.vault.SharedVault
 import com.agepony.app.vault.setYubiKeyPinPolicy
 import com.agepony.core.crypto.P256KeyAgreement
 import com.agepony.core.piv.Piv
 import com.agepony.core.piv.YubiKeyPinPolicy
 import com.agepony.core.recipients.YubiKeyStub
+import com.agepony.core.usb.UsbLinkException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,7 +30,8 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 /**
- * YubiKey PIV over NFC for age-plugin-yubikey keys (5.0.0).
+ * YubiKey PIV for age-plugin-yubikey keys: over NFC (5.0.0), or with the key plugged into the
+ * USB-C port (5.2.0).
  *
  * Decrypts run on worker threads deep inside the age code, so the key agreement blocks its
  * thread here while the UI (YubiKeyPromptHost) asks for the PIN and a tap. Whether the PIN comes
@@ -34,7 +40,9 @@ import java.util.concurrent.TimeUnit
  * runs VERIFY and the ECDH. What a tap learns about the policy goes back into the vault. The PIN
  * itself lives only for that one tap.
  *
- * NFC only for now; USB-C YubiKeys need a CCID stack AgePony doesn't have yet.
+ * The same prompt serves both: whichever arrives first, a tap or a plugged-in key, is used. Over
+ * USB the smart card conversation is [UsbCcidCard]; a key whose slot wants a touch blinks until
+ * it gets one, and the prompt says so.
  */
 object YubiKeyBroker {
     class YubiKeyCancelled : Exception("Cancelled.")
@@ -104,14 +112,14 @@ object YubiKeyBroker {
      * metadata read never fails the key read.
      */
     fun readPublicKeyAndPinPolicy(stub: YubiKeyStub): Pair<ByteArray, YubiKeyPinPolicy> =
-        withCard(R.string.core_yubikey_tap_read, stub) { card ->
+        withCard(R.string.core_yubikey_tap_read, R.string.core_yubikey_tap_read_usb, stub) { card ->
             val pub = Piv.readPublicKey(card, stub.slot)
             if (!stub.matchesKey(pub)) throw Piv.PivException("slot key doesn't match the stub", reason = Piv.PivException.Reason.KEY_MISMATCH)
             pub to readPinPolicy(card, stub.slot)
         }
 
     private fun tapEcdh(stub: YubiKeyStub, peer: ByteArray, pin: String?, readPolicy: Boolean): YubiKeyTap =
-        withCard(R.string.core_yubikey_tap_decrypt, stub) { card ->
+        withCard(R.string.core_yubikey_tap_decrypt, R.string.core_yubikey_tap_decrypt_usb, stub) { card ->
             pin?.let { Piv.verifyPin(card, it) }
             val shared = Piv.ecdh(card, stub.slot, peer)
             YubiKeyTap(shared, if (readPolicy) readPinPolicy(card, stub.slot) else YubiKeyPinPolicy.UNKNOWN)
@@ -146,58 +154,124 @@ object YubiKeyBroker {
     }
 
     /**
-     * Wait for a tap, open PIV, check the serial, run [block], always tearing reader mode down.
-     * [message] is the tap prompt's text, read from the foreground activity.
+     * Wait for the key, open PIV, check the serial, run [block], always tearing reader mode down.
+     * The key can come as an NFC tap or, on a phone that hosts USB, plugged into the port
+     * (5.2.0); [message] is the tap prompt's text and [messageWithUsb] the one that offers both,
+     * read from the foreground activity.
      */
-    private fun <T> withCard(@StringRes message: Int, stub: YubiKeyStub, block: (Piv.Card) -> T): T {
+    private fun <T> withCard(
+        @StringRes message: Int,
+        @StringRes messageWithUsb: Int,
+        stub: YubiKeyStub,
+        block: (Piv.Card) -> T,
+    ): T {
         check(Looper.myLooper() != Looper.getMainLooper()) { "YubiKey I/O must run off the main thread" }
         val activity = current?.get() ?: throw Piv.PivException("no foreground activity", reason = Piv.PivException.Reason.APP_NOT_OPEN)
-        val nfc = NfcAdapter.getDefaultAdapter(activity) ?: throw Piv.PivException("no NFC", reason = Piv.PivException.Reason.NO_NFC)
-        if (!nfc.isEnabled) throw Piv.PivException("NFC is off", reason = Piv.PivException.Reason.NFC_OFF)
+        val usb = UsbKeys.manager(activity)
+        val adapter = NfcAdapter.getDefaultAdapter(activity)
+        val nfc = adapter?.takeIf { it.isEnabled }
+        // With no NFC to wait on, the key has to be plugged in already. Otherwise say what is
+        // wrong with NFC, as before.
+        if (nfc == null && (usb == null || UsbKeys.firstSmartCard(usb) == null)) {
+            throw if (adapter == null) Piv.PivException("no NFC", reason = Piv.PivException.Reason.NO_NFC)
+            else Piv.PivException("NFC is off", reason = Piv.PivException.Reason.NFC_OFF)
+        }
 
         val latch = CountDownLatch(1)
         var tag: Tag? = null
+        var plugged: UsbDevice? = null
         var cancelled = false
         cancelTap = { cancelled = true; latch.countDown() }
-        _prompt.value = Prompt.Tap(activity.getString(message))
+        _prompt.value = Prompt.Tap(activity.getString(if (usb != null) messageWithUsb else message))
         val main = Handler(Looper.getMainLooper())
-        main.post {
-            runCatching {
-                nfc.enableReaderMode(
-                    activity,
-                    { t -> tag = t; latch.countDown() },
-                    NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK,
-                    Bundle().apply { putInt(NfcAdapter.EXTRA_READER_PRESENCE_CHECK_DELAY, 250) },
-                )
-            }.onFailure { latch.countDown() }
+        if (nfc != null) {
+            main.post {
+                runCatching {
+                    nfc.enableReaderMode(
+                        activity,
+                        { t -> tag = t; latch.countDown() },
+                        NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK,
+                        Bundle().apply { putInt(NfcAdapter.EXTRA_READER_PRESENCE_CHECK_DELAY, 250) },
+                    )
+                }.onFailure { if (usb == null) latch.countDown() }
+            }
+        }
+        // USB is looked at only while this prompt is up.
+        val watcher = usb?.let { manager ->
+            Thread {
+                try {
+                    while (latch.count > 0) {
+                        val device = UsbKeys.firstSmartCard(manager)
+                        if (device != null) {
+                            plugged = device
+                            latch.countDown()
+                            break
+                        }
+                        Thread.sleep(USB_POLL_MS)
+                    }
+                } catch (e: InterruptedException) {
+                    // The wait ended another way.
+                }
+            }.apply { isDaemon = true; name = "agepony-usb-wait"; start() }
         }
         try {
             if (!latch.await(2, TimeUnit.MINUTES) || cancelled) throw YubiKeyCancelled()
+            val device = plugged
+            if (tag == null && device != null && usb != null) return overUsb(activity, usb, device, stub, block)
             val isoDep = IsoDep.get(tag ?: throw Piv.PivException("no tag", reason = Piv.PivException.Reason.READER_FAILED))
                 ?: throw Piv.PivException("not ISO-DEP", reason = Piv.PivException.Reason.NOT_A_SMART_CARD)
             return try {
                 isoDep.connect()
                 isoDep.timeout = 10_000
                 val holdAgain = activity.getString(R.string.core_yubikey_hold_again)
-                val card = Piv.Card { apdu -> transmit(isoDep, apdu, holdAgain) }
-                Piv.select(card)
-                Piv.serial(card)?.let { s ->
-                    if (s != stub.serial) throw Piv.PivException(
-                        "wrong YubiKey", reason = Piv.PivException.Reason.WRONG_YUBIKEY, foundSerial = s.toLong(), expectedSerial = stub.serial.toLong(),
-                    )
-                }
-                block(card)
+                openPiv(Piv.Card { apdu -> transmit(isoDep, apdu, holdAgain) }, stub, block)
             } catch (e: IOException) {
                 throw Piv.PivException("tag lost", reason = Piv.PivException.Reason.MOVED_AWAY)
             } finally {
                 runCatching { isoDep.close() }
             }
         } finally {
+            watcher?.interrupt()
             cancelTap = null
             _prompt.value = null
-            main.post { runCatching { nfc.disableReaderMode(activity) } }
+            if (nfc != null) main.post { runCatching { nfc.disableReaderMode(activity) } }
         }
     }
+
+    /**
+     * The same exchange with the key plugged in. Android asks once per plug-in whether AgePony
+     * may use the device. Nothing is resent over USB: a failed transfer means the key is gone.
+     */
+    private fun <T> overUsb(
+        activity: FragmentActivity,
+        usb: UsbManager,
+        device: UsbDevice,
+        stub: YubiKeyStub,
+        block: (Piv.Card) -> T,
+    ): T {
+        if (!UsbKeys.requestPermission(activity, usb, device)) {
+            throw UsbLinkException("USB permission not granted", UsbLinkException.Reason.NO_PERMISSION)
+        }
+        val link = UsbCcidCard.open(usb, device)
+        try {
+            return openPiv(Piv.Card { apdu -> link.transmit(apdu) }, stub, block)
+        } finally {
+            link.close()
+        }
+    }
+
+    /** Select PIV, check this is the YubiKey the identity belongs to, run [block]. */
+    private fun <T> openPiv(card: Piv.Card, stub: YubiKeyStub, block: (Piv.Card) -> T): T {
+        Piv.select(card)
+        Piv.serial(card)?.let { s ->
+            if (s != stub.serial) throw Piv.PivException(
+                "wrong YubiKey", reason = Piv.PivException.Reason.WRONG_YUBIKEY, foundSerial = s.toLong(), expectedSerial = stub.serial.toLong(),
+            )
+        }
+        return block(card)
+    }
+
+    private const val USB_POLL_MS = 300L
 
     /**
      * One APDU. A transient NFC error is retried once, but only for a command that is safe to

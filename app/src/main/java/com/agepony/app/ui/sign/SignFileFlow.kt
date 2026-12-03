@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.agepony.app.ui.files.KeyPickerText
 import androidx.compose.ui.res.stringResource
 import com.agepony.app.R
+import com.agepony.app.ui.security.securityKeyWorkingText
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -219,7 +220,7 @@ fun SignFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Uni
             Text(
                 when (selected?.type) {
                     StoredIdentityType.SK_ED25519, StoredIdentityType.SK_ECDSA_P256 ->
-                        stringResource(R.string.sign_working_security_key)
+                        securityKeyWorkingText()
                     StoredIdentityType.HARDWARE_KEY -> stringResource(R.string.sign_working_hardware)
                     else -> stringResource(R.string.sign_working)
                 },

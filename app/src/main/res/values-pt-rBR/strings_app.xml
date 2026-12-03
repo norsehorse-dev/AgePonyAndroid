@@ -285,4 +285,6 @@
     <string name="text_encrypt_sign_detail">A assinatura fica selada dentro do texto criptografado, então só quem consegue descriptografá-lo vê quem assinou. O AgePony verifica a assinatura quando o texto é descriptografado.</string>
     <string name="sign_sk_pin_in_flow">Esta chave de segurança precisa do PIN. Digite-o e aproxime a chave do celular de novo.</string>
     <string name="sign_sk_pin_continue">Continuar</string>
+    <string name="sign_working_security_key_usb">Aproxime sua chave de segurança da parte de trás do celular, ou conecte-a…</string>
+    <string name="sign_working_security_key_touch">Toque na sua chave de segurança…</string>
 </resources>

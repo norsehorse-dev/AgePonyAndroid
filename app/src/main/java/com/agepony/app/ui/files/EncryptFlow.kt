@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.annotation.StringRes
 import com.agepony.app.R
+import com.agepony.app.ui.security.securityKeyWorkingText
 import com.agepony.app.signing.FileSigner
 import com.agepony.app.share.ShareOut
 import com.agepony.app.vault.FileEncryptor
@@ -699,7 +700,7 @@ fun EncryptFlow(
                 Text(
                     if (phase == EncryptPhase.KEY_TAP) {
                         // The file has been read; the key signs its hash before anything is written.
-                        stringResource(R.string.sign_working_security_key)
+                        securityKeyWorkingText()
                     } else if (sources.size > 1 && separate) {
                         stringResource(
                             if (phase == EncryptPhase.SIGNING) R.string.files_encrypt_signing_n else R.string.files_encrypt_encrypting_n,

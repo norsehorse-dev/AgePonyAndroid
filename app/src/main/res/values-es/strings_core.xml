@@ -148,4 +148,6 @@
     <string name="core_prompt_biometric_only_subtitle">Usa solo la biometría para desbloquear AgePony</string>
     <string name="core_password_only_biometric_pin">«Solo biometría» necesita tu PIN para volver a entrar si tu biometría cambia. Antes de quitarlo, elige otro bloqueo arriba.</string>
     <string name="core_password_only_biometric_password">«Solo biometría» necesita tu contraseña para volver a entrar si tu biometría cambia. Antes de quitarla, elige otro bloqueo arriba.</string>
+    <string name="core_yubikey_tap_read_usb">Acerca tu YubiKey a la parte trasera del teléfono, o conéctala, para leer su clave age.</string>
+    <string name="core_yubikey_tap_decrypt_usb">Acerca tu YubiKey a la parte trasera del teléfono para descifrar, o conéctala y tócala si parpadea.</string>
 </resources>

@@ -1,7 +1,6 @@
 package com.agepony.app.security
 
 import androidx.fragment.app.FragmentActivity
-import com.agepony.app.security.nfc.SecurityKeyTransport
 import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.StoredIdentityType
 import com.agepony.app.vault.b64d
@@ -15,7 +14,8 @@ import java.security.SecureRandom
 import java.util.UUID
 
 /**
- * FIDO security-key signing identities over NFC. [enroll] runs makeCredential to create a
+ * FIDO security-key signing identities, over NFC or with the key plugged into USB-C (5.2.0;
+ * [SecurityKeyLink] takes whichever turns up first). [enroll] runs makeCredential to create a
  * resident sk credential and turns the returned public key into an sk SSHSIG identity;
  * [signSSHSIG] runs getAssertion and packages the assertion into an armored SSHSIG via the
  * P1 assemble paths (which self-verify). [signSSHSIGHashed] does the same from a message hash
@@ -70,8 +70,7 @@ class SecurityKeyService(
         val clientDataHash = ByteArray(32).also { rng.nextBytes(it) }
         val userId = ByteArray(32).also { rng.nextBytes(it) }
 
-        val transport = SecurityKeyTransport(activity)
-        val result = transport.withSecurityKey { session ->
+        val result = SecurityKeyLink(activity).withSecurityKey { session ->
             val response = runCommand(session, clientDataHash, pin) { pinUvAuthParam ->
                 Ctap2.buildMakeCredential(
                     clientDataHash = clientDataHash,
@@ -152,8 +151,7 @@ class SecurityKeyService(
 
         val clientDataHash = SSHSigner.skClientDataHash(messageHash, namespace, SSHSig.HASH_SHA512)
 
-        val transport = SecurityKeyTransport(activity)
-        val assertion = transport.withSecurityKey { session ->
+        val assertion = SecurityKeyLink(activity).withSecurityKey { session ->
             val response = runCommand(session, clientDataHash, pin) { pinUvAuthParam ->
                 Ctap2.buildGetAssertion(
                     rpId = application,
@@ -194,7 +192,7 @@ class SecurityKeyService(
      * PIN (0x31) re-prompts.
      */
     private suspend fun runCommand(
-        session: SecurityKeyTransport.Session,
+        session: CtapSession,
         clientDataHash: ByteArray,
         pin: String?,
         build: (pinUvAuthParam: ByteArray?) -> ByteArray,
@@ -231,7 +229,7 @@ class SecurityKeyService(
      * pinUvAuthParam (HMAC of [clientDataHash] under the PIN token) for the main command.
      */
     private fun obtainPinUvAuthParam(
-        session: SecurityKeyTransport.Session,
+        session: CtapSession,
         pin: String,
         clientDataHash: ByteArray,
     ): ByteArray {

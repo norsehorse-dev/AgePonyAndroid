@@ -128,4 +128,6 @@
     <string name="core_prompt_biometric_only_subtitle">仅使用生物识别解锁 AgePony</string>
     <string name="core_password_only_biometric_pin">“仅生物识别”需要你的 PIN 码，以便在生物识别信息变化时重新进入。移除它之前，请先在上方选择其他锁定方式。</string>
     <string name="core_password_only_biometric_password">“仅生物识别”需要你的密码，以便在生物识别信息变化时重新进入。移除它之前，请先在上方选择其他锁定方式。</string>
+    <string name="core_yubikey_tap_read_usb">请将 YubiKey 贴近手机背面，或将其插入手机，以读取其中的 age 密钥。</string>
+    <string name="core_yubikey_tap_decrypt_usb">请将 YubiKey 贴近手机背面以解密，或将其插入手机，并在它闪烁时触摸一下。</string>
 </resources>

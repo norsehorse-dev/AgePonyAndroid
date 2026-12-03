@@ -18,8 +18,8 @@ here too (item 11).
 | --- | --- |
 | 0a. Six languages, live language picker, fastlane and screenshot tooling | Done, RC1 (`4ea469f`, built and device-tested as 5.1.1 RC1). |
 | 0b. Onboarding identity step (generate any kind, import, receive, paper restore) | Done, RC2 (`c4a5ae1`). |
-| 1. YubiKey PIV over USB-C | Planned, RC4. Moved from 5.1.0 item 2. Hardware on hand since Dec 2. |
-| 2. FIDO security keys over USB-C | Planned, RC4. Android only. |
+| 1. YubiKey PIV over USB-C | Done, RC4. Device pass Dec 2 on a YubiKey over USB-C and NFC, legacy and v2 stanzas. |
+| 2. FIDO security keys over USB-C | Done, RC4. Android only. Device pass Dec 2. The PIN path over USB-C was not triggered: a YubiKey signs non-resident credentials on touch alone. |
 | 3. Security keys when signing while encrypting | Done, RC3 (built and device-tested Dec 2). |
 | 4. Sign text | Done, RC3 (built and device-tested Dec 2). |
 | 5. More than one "Also encrypt to" key | Done, RC3 (built and device-tested Dec 2). |
@@ -93,6 +93,25 @@ phone or plug it in". Whichever arrives first wins.
   The prompt says so while keepalives report `UPNEEDED`.
 - **Share both transports with item 1** where they overlap: one USB attach listener and one
   permission flow serve PIV (CCID) and FIDO (HID).
+
+### 2.2a As built (RC4, Dec 2)
+
+- `agepony-core` `usb/`: `Ccid.kt` and `CcidExchange.kt` (the smart card framing and conversation,
+  same code as PGPony Android's), `CtapHid.kt` (CTAPHID packets, reassembly, the channel with its
+  INIT nonce check, keepalives, cancel and bounds, and the report-descriptor usage page check),
+  `UsbLink.kt` (the one exception type). All pure Kotlin with JVM tests.
+- App `security/usb/`: `UsbKeys` (find a key, ask Android's permission), `UsbCcidCard` (PIV),
+  `CtapHidTransport` (FIDO), `UsbKeyFilter` (which devices are worth a permission dialog),
+  `UsbKeyState` (the touch-needed flag the working line reads).
+- `SecurityKeyLink` races the NFC tap against a plugged-in key for FIDO; `YubiKeyBroker.withCard`
+  does the same for PIV. Whichever arrives first is used.
+- Two differences from 2.2. No `device_filter.xml` and no attach intent: the device list is polled
+  only while a key prompt is open, so plugging in a keyboard or headset never offers AgePony.
+  And `NfcResendPolicy` keeps its name: nothing is ever resent over USB (a failed transfer means
+  the key is gone), so there is no shared policy to rename.
+- A plugged-in device is asked about only if all its interfaces are HID, smart card or vendor
+  class and one HID interface isn't a boot keyboard or mouse. If it then turns out not to be FIDO
+  it is skipped and the wait goes on, so an NFC tap still works.
 
 ### 2.3 iOS
 

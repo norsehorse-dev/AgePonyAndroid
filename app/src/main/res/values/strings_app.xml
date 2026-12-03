@@ -313,4 +313,6 @@
     <string name="text_encrypt_sign_detail">The signature is sealed inside the encrypted text, so only someone who can decrypt it sees who signed it. AgePony checks it when the text is decrypted.</string>
     <string name="sign_sk_pin_in_flow">This security key needs its PIN. Enter it, then hold the key to the phone again.</string>
     <string name="sign_sk_pin_continue">Continue</string>
+    <string name="sign_working_security_key_usb">Hold your security key against the back of the phone, or plug it in…</string>
+    <string name="sign_working_security_key_touch">Touch your security key…</string>
 </resources>
