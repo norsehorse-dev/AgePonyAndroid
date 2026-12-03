@@ -1,9 +1,12 @@
 AgePony 5.2.0
 
-- Jetzt auf Deutsch und in sechs weiteren Sprachen. Umstellen unter Einstellungen, Sprache.
-- Dateinamen verbergen: Der echte Name steckt verschlüsselt in der Datei
-- Text signieren und Text prüfen
-- Sicherheitsschlüssel können beim Verschlüsseln signieren
-- Zusätzlich verschlüsseln für: ein oder mehrere Backup-Schlüssel
-- Ersteinrichtung erstellt oder übernimmt jede Art von Schlüssel
-- Datenträgerabbilder und andere Dateien mit Nullen am Anfang lassen sich wieder entschlüsseln
+- Sieben neue Sprachen (Einstellungen, Sprache)
+- Dateinamen verbergen
+- Text signieren und prüfen. Sicherheitsschlüssel signieren beim Verschlüsseln
+- YubiKeys und Sicherheitsschlüssel über USB-C
+- Ganze Ordner umstellen oder prüfen
+- Hardware-Schlüssel zeigen, wonach sie fragen
+- Zusätzlich verschlüsseln für: mehrere Schlüssel
+- Einrichtung erstellt oder übernimmt jeden Schlüssel
+- Dateien für Hardware-Schlüssel im Format von age 1.4
+- Datenträgerabbilder wieder entschlüsselbar

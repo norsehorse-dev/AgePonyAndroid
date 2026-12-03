@@ -120,7 +120,7 @@ Cross-implementation fixtures live in `agepony-core/src/test/resources/fixtures`
 
 X25519, scrypt, and SSH recipients follow the age v1 spec and work with the `age` CLI, rage, and AgePony for iOS.
 
-Post-quantum `age1pq1...` recipients (`mlkem768x25519`) and tag recipients (`age1tag1...`, `age1tagpq1...`) follow age 1.3 and are checked against the age 1.3 command line in both directions. Versions of age before 1.3 and other clients that haven't added them yet won't recognize these, so use X25519 recipients when the other side runs an older age.
+Post-quantum `age1pq1...` recipients (`mlkem768x25519`) and tag recipients (`age1tag1...`, `age1tagpq1...`) follow age 1.3 and are checked against the age 1.3 command line in both directions. Versions of age before 1.3 and other clients that haven't added them yet won't recognize these, so use X25519 recipients when the other side runs an older age. From 5.2.0, files encrypted to a tag recipient carry the `p256tagv2` and `mlkem768p256tagv2` stanzas that age 1.4 introduced, so the other side needs age 1.4, AgePony 5.1.2 or later, or a plugin updated for them. AgePony still opens files with the older stanzas.
 
 Signed files decrypt with plain age: the signature rides in its own header stanza, which other clients skip. A passphrase-encrypted signed file keeps the older wrapped format, because age requires a passphrase stanza to be alone in the header.
 

@@ -28,7 +28,7 @@ here too (item 11).
 | 8. Batch re-encrypt | Done, RC5 (built and device-tested Dec 2). |
 | 9. Batch verify | Done, RC5 (built and device-tested Dec 2). |
 | 10. Show what a hardware key asks for | Done, RC5 (built and device-tested Dec 2). |
-| 11. Tag stanzas from age 1.4 | Reading `p256tagv2` and `mlkem768p256tagv2` is done (5.1.2, #19) and is in this tree. Writing them is the release prep switch: `TagRecipient.WRITE_VERSION` to `V2`. |
+| 11. Tag stanzas from age 1.4 | Done. Reading both versions came in 5.1.2 (#19). Writing switched at release prep: `TagRecipient.WRITE_VERSION` is `V2`. |
 
 ## RC breakdown
 

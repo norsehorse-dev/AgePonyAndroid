@@ -1,9 +1,12 @@
 AgePony 5.2.0
 
-- Ora in tedesco, spagnolo, francese, italiano, portoghese brasiliano, russo e cinese semplificato (Impostazioni, Lingua)
-- Nascondi nome file: il vero nome va dentro il file cifrato
-- Firma testo e Verifica testo
-- Le chiavi di sicurezza possono firmare mentre cifri
-- Cifra anche per accetta una o più chiavi di backup
-- La configurazione può creare o importare qualsiasi tipo di chiave
-- I file che iniziano con zeri, come le immagini disco, si decifrano di nuovo
+- Sette nuove lingue (Impostazioni, Lingua)
+- Nascondi nome file
+- Firma e verifica testo. Le chiavi di sicurezza firmano mentre cifri
+- YubiKey e chiavi di sicurezza via USB-C
+- Aggiorna o verifica un'intera cartella
+- Le chiavi hardware mostrano cosa chiedono
+- Cifra anche per accetta più chiavi
+- La configurazione crea o importa qualsiasi chiave
+- File per chiavi hardware nel formato di age 1.4
+- Le immagini disco si decifrano di nuovo

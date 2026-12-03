@@ -1,9 +1,12 @@
 AgePony 5.2.0
 
-- Agora em alemão, espanhol, francês, italiano, português do Brasil, russo e chinês simplificado. Mude em Configurações, Idioma.
-- Ocultar nome do arquivo: o nome real vai criptografado dentro do arquivo
-- Assinar texto e Verificar texto
-- Chaves de segurança assinam ao criptografar
-- Criptografar também para aceita uma ou mais chaves de backup
-- A configuração inicial cria ou importa qualquer tipo de chave
-- Arquivos que começam com zeros, como imagens de disco, abrem de novo
+- Sete novos idiomas (Configurações, Idioma)
+- Ocultar nome do arquivo
+- Assinar e verificar texto. Chaves de segurança assinam ao criptografar
+- YubiKeys e chaves de segurança por USB-C
+- Atualizar ou verificar uma pasta inteira
+- Chaves de hardware mostram o que pedem
+- Criptografar também para aceita várias chaves
+- A configuração cria ou importa qualquer chave
+- Arquivos para chaves de hardware no formato do age 1.4
+- Imagens de disco abrem de novo

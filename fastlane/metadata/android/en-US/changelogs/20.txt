@@ -1,9 +1,12 @@
 AgePony 5.2.0
 
-- Now in German, Spanish, French, Italian, Brazilian Portuguese, Russian and Simplified Chinese. Switch in Settings, Language.
-- Hide file name: the real name goes inside the encrypted file
-- Sign text and verify text signatures
-- Security keys can sign while you encrypt
-- Also encrypt to takes one or more backup keys
-- Setup can create or bring in any kind of key
-- Files that start with zeros, like disk images, decrypt again
+- Seven new languages, switched in Settings, Language
+- Hide file name
+- Sign and verify text. Security keys can sign while you encrypt
+- YubiKeys and security keys work over USB-C
+- Upgrade or verify a whole folder at once
+- Hardware keys show what they ask for
+- Also encrypt to takes several keys
+- Setup can create or import any kind of key
+- Files for hardware keys use the age 1.4 format
+- Disk images decrypt again

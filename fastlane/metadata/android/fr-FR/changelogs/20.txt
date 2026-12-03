@@ -1,9 +1,12 @@
 AgePony 5.2.0
 
-- Disponible en allemand, espagnol, français, italien, portugais du Brésil, russe et chinois simplifié (Paramètres, Langue)
-- Masquer le nom du fichier : le vrai nom va dans le fichier chiffré
-- Signer du texte et Vérifier du texte
-- Les clés de sécurité signent pendant le chiffrement
-- Chiffrer aussi pour accepte une ou plusieurs clés de secours
-- La configuration crée ou reprend tout type de clé
-- Les fichiers commençant par des zéros (images disque) se déchiffrent à nouveau
+- Sept nouvelles langues (Paramètres, Langue)
+- Masquer le nom du fichier
+- Signer et vérifier du texte. Les clés de sécurité signent en chiffrant
+- YubiKeys et clés de sécurité en USB-C
+- Mise à niveau ou vérification d'un dossier entier
+- Les clés matérielles indiquent ce qu'elles demandent
+- Chiffrer aussi pour accepte plusieurs clés
+- La configuration crée ou reprend toute clé
+- Fichiers pour clés matérielles au format d'age 1.4
+- Les images disque se déchiffrent à nouveau

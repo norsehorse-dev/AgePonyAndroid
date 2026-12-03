@@ -60,7 +60,7 @@ class TagRecipientTest {
     fun classicWrapUnwrap() {
         val id = TagIdentity.softwareClassic(HpkeP256.dhkemDeriveKeyPair(ByteArray(8) { 7 }))
         val s = id.recipient.wrap(fileKey)
-        assertEquals("p256tag", s.type)
+        assertEquals("p256tagv2", s.type)
         assertEquals(2, s.args.size)
         assertTrue(id.matches(s))
         assertArrayEquals(fileKey, id.unwrap(s))
@@ -70,7 +70,7 @@ class TagRecipientTest {
     fun hybridWrapUnwrap() {
         val id = TagIdentity.softwareHybrid(ByteArray(32) { it.toByte() })
         val s = id.recipient.wrap(fileKey)
-        assertEquals("mlkem768p256tag", s.type)
+        assertEquals("mlkem768p256tagv2", s.type)
         assertArrayEquals(fileKey, id.unwrap(s))
     }
 

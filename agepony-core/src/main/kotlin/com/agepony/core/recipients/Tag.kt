@@ -145,10 +145,10 @@ class TagRecipient(publicKey: ByteArray) : LabeledAgeRecipient {
 
     companion object {
         /**
-         * The version [wrap] writes. Identities read both whatever this says. Still V1 while
-         * readers that know v2 roll out; moves to V2 in the release after (#19).
+         * The version [wrap] writes. Identities read both whatever this says. V2 since 5.2.0,
+         * as the age specification asks: 5.1.2 gave readers a release to learn v2 first (#19).
          */
-        val WRITE_VERSION: TagStanzaVersion = TagStanzaVersion.V1
+        val WRITE_VERSION: TagStanzaVersion = TagStanzaVersion.V2
 
         fun isTagRecipient(s: String): Boolean {
             val t = s.trim().lowercase()
