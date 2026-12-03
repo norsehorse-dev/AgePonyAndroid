@@ -280,4 +280,19 @@
     <string name="sign_sk_pin_continue">Weiter</string>
     <string name="sign_working_security_key_usb">Halte deinen Sicherheitsschlüssel an die Rückseite des Telefons oder stecke ihn ein…</string>
     <string name="sign_working_security_key_touch">Berühre deinen Sicherheitsschlüssel…</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="sign_verify_batch_intro">Um viele auf einmal zu prüfen, wähle die Dateien zusammen mit ihren .sig-Dateien aus oder wähle einen Ordner. Eine Datei namens X wird gegen X.sig im selben Ordner geprüft.</string>
+    <string name="sign_verify_pick_many">Mehrere Dateien auswählen…</string>
+    <string name="sign_verify_pick_folder">Einen Ordner auswählen…</string>
+    <string name="sign_verify_batch_progress">%1$d von %2$d wird geprüft…</string>
+    <string name="batch_verify_nothing">Dort gibt es nichts zu prüfen.</string>
+    <string name="batch_verify_summary">%1$d bestätigt, %2$d gültig, aber nicht vertrauenswürdig, %3$d fehlgeschlagen, %4$d ohne Gegenstück.</string>
+    <string name="batch_verify_orphan">Signatur ohne Datei.</string>
+    <string name="batch_verify_no_detached">Keine separate Signatur. Eine Signatur in einer verschlüsselten Datei wird beim Entschlüsseln geprüft.</string>
+    <string name="batch_verify_no_signature">Keine Signatur gefunden.</string>
+    <string name="batch_verify_unreadable">Die Datei oder ihre Signatur konnte nicht gelesen werden.</string>
+    <string name="batch_verify_title_invalid">Einige Signaturen sind fehlgeschlagen</string>
+    <string name="batch_verify_title_ok">Alle Signaturen bestätigt</string>
+    <string name="batch_verify_title_checked">Geprüft</string>
 </resources>

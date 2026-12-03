@@ -128,6 +128,9 @@ fun IdentityDetail(
                     DateFormat.getDateInstance().format(Date(identity.createdAt)),
                 )
                 ListDivider()
+                // What a Keystore key asks for and what destroys it (5.2.0 item 10).
+                val protection by rememberKeyProtection(identity)
+                protection?.let { KeyProtectionRows(it) }
             }
 
             KeyBlock(label = stringResource(R.string.identities_key_public), value = identity.publicDisplayString())

@@ -273,4 +273,19 @@
     <string name="sign_sk_pin_continue">Continuer</string>
     <string name="sign_working_security_key_usb">Maintenez votre clé de sécurité contre le dos du téléphone, ou branchez-la…</string>
     <string name="sign_working_security_key_touch">Touchez votre clé de sécurité…</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="sign_verify_batch_intro">Pour en vérifier plusieurs à la fois, choisissez les fichiers avec leurs fichiers .sig, ou choisissez un dossier. Un fichier nommé X est vérifié avec X.sig dans le même dossier.</string>
+    <string name="sign_verify_pick_many">Choisir plusieurs fichiers…</string>
+    <string name="sign_verify_pick_folder">Choisir un dossier…</string>
+    <string name="sign_verify_batch_progress">Vérification %1$d sur %2$d…</string>
+    <string name="batch_verify_nothing">Rien à vérifier ici.</string>
+    <string name="batch_verify_summary">Vérifiés : %1$d. Valides mais non approuvés : %2$d. Échecs : %3$d. Sans correspondance : %4$d.</string>
+    <string name="batch_verify_orphan">Signature sans fichier.</string>
+    <string name="batch_verify_no_detached">Pas de signature détachée. Une signature contenue dans un fichier chiffré est vérifiée au déchiffrement.</string>
+    <string name="batch_verify_no_signature">Aucune signature trouvée.</string>
+    <string name="batch_verify_unreadable">Impossible de lire le fichier ou sa signature.</string>
+    <string name="batch_verify_title_invalid">Certaines signatures ont échoué</string>
+    <string name="batch_verify_title_ok">Toutes les signatures sont vérifiées</string>
+    <string name="batch_verify_title_checked">Vérifié</string>
 </resources>

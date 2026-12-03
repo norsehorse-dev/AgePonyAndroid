@@ -265,4 +265,26 @@
     <string name="files_inspect_hidden_name_detail">Solo un destinatario può leggerlo. age standard ignora questa voce.</string>
     <string name="files_encrypt_sign_sk_detail">AgePony legge prima il file, poi ti chiede di avvicinare la chiave di sicurezza al telefono, quindi scrive il file cifrato.</string>
     <string name="files_encrypt_sign_sk_detail_each">AgePony legge ogni file, poi ti chiede di avvicinare la chiave di sicurezza al telefono, quindi lo scrive. Serve un tocco per ogni file.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="files_migrate_choose_source_folder">Scegli una cartella di file…</string>
+    <string name="files_migrate_scanning">Controllo di ciò che hai scelto…</string>
+    <string name="files_migrate_folder_none">In quella cartella non ci sono file .age.</string>
+    <string name="files_migrate_folder_note">In una cartella vengono cercati i file .age, sottocartelle comprese, e nella destinazione vengono create le stesse sottocartelle. I tuoi file originali non vengono mai modificati.</string>
+    <string name="files_migrate_stopped">Interrotto</string>
+    <string name="files_migrate_needs_yubikey">Richiede una YubiKey. Aggiorna questo file da solo.</string>
+    <string name="files_migrate_too_large">Troppo grande per essere aggiornato su questo telefono.</string>
+    <string name="files_migrate_retry_note">Riprova torna al primo passaggio con i soli file non riusciti, così puoi inserire una passphrase diversa.</string>
+    <string name="batch_failed_only">Mostra solo i non riusciti</string>
+    <string name="batch_summary">Completati: %1$d. Non riusciti: %2$d. Saltati: %3$d.</string>
+    <string name="batch_not_started">Non iniziati: %1$d.</string>
+    <string name="batch_truncated">Quella cartella contiene più di %1$d file. Sono stati presi solo i primi %1$d.</string>
+    <string name="batch_stop">Interrompi dopo questo file</string>
+    <string name="batch_stopping">Interruzione dopo questo file…</string>
+    <string name="batch_retry_failed">Riprova i non riusciti</string>
+    <plurals name="batch_files_total">
+        <item quantity="one">%1$d file, %2$s</item>
+        <item quantity="many">%1$d file, %2$s</item>
+        <item quantity="other">%1$d file, %2$s</item>
+    </plurals>
 </resources>

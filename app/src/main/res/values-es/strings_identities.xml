@@ -289,4 +289,18 @@
     <string name="identities_row_source">Origen</string>
     <string name="identities_row_origin">Procedencia</string>
     <string name="identities_row_comment">Comentario</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="identities_row_protection">Protección</string>
+    <string name="identities_protection_none">Se abre con la bóveda. No le afectan los cambios de huella o de rostro.</string>
+    <string name="identities_protection_each_use">Pide tu huella, tu rostro o el bloqueo de pantalla cuando se usa. No le afectan los cambios de huella o de rostro. Quitar el bloqueo de pantalla destruye esta clave.</string>
+    <string name="identities_protection_current_biometrics">Pide una huella o un rostro de los configurados ahora. El bloqueo de pantalla no sirve. Añadir una huella o un rostro destruye esta clave, y quitar el bloqueo de pantalla también.</string>
+    <string name="identities_protection_gone">Ya no está en este dispositivo. Android elimina este tipo de claves cuando se quita el bloqueo de pantalla. Esta identidad ya no se puede usar, así que puedes eliminarla.</string>
+    <string name="identities_protection_unreadable">El dispositivo no lo ha indicado.</string>
+    <string name="identities_row_stored_in">Guardada en</string>
+    <string name="identities_stored_strongbox">StrongBox</string>
+    <string name="identities_stored_tee">Hardware seguro (TEE)</string>
+    <string name="identities_stored_software">Almacén de claves por software</string>
+    <string name="identities_caption_tied_biometrics">Ligada a las huellas y rostros configurados ahora</string>
+    <string name="identities_caption_gone">Ya no se puede usar: la clave ha desaparecido de este dispositivo</string>
 </resources>

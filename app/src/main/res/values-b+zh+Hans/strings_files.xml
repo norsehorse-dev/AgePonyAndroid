@@ -247,4 +247,24 @@
     <string name="files_inspect_hidden_name_detail">只有收件人才能读取。普通 age 会忽略此条目。</string>
     <string name="files_encrypt_sign_sk_detail">AgePony 会先读取文件，然后请你将安全密钥贴近手机，最后写入加密文件。</string>
     <string name="files_encrypt_sign_sk_detail_each">AgePony 会逐个读取文件，然后请你将安全密钥贴近手机，再写入该文件。每个文件需要贴近一次。</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="files_migrate_choose_source_folder">选择包含文件的文件夹…</string>
+    <string name="files_migrate_scanning">正在查看你选择的内容…</string>
+    <string name="files_migrate_folder_none">该文件夹中没有 .age 文件。</string>
+    <string name="files_migrate_folder_note">会在文件夹及其子文件夹中查找 .age 文件，并在目标位置创建相同的子文件夹。你的原始文件不会被更改。</string>
+    <string name="files_migrate_stopped">已停止</string>
+    <string name="files_migrate_needs_yubikey">需要 YubiKey。请单独升级此文件。</string>
+    <string name="files_migrate_too_large">文件过大，无法在本手机上升级。</string>
+    <string name="files_migrate_retry_note">重试会带着失败的文件回到第一步，这样你可以输入不同的密码短语。</string>
+    <string name="batch_failed_only">仅显示失败项</string>
+    <string name="batch_summary">完成 %1$d 个，失败 %2$d 个，跳过 %3$d 个。</string>
+    <string name="batch_not_started">未开始 %1$d 个。</string>
+    <string name="batch_truncated">该文件夹中的文件超过 %1$d 个，只取了前 %1$d 个。</string>
+    <string name="batch_stop">处理完此文件后停止</string>
+    <string name="batch_stopping">将在处理完此文件后停止…</string>
+    <string name="batch_retry_failed">重试失败项</string>
+    <plurals name="batch_files_total">
+        <item quantity="other">%1$d 个文件，%2$s</item>
+    </plurals>
 </resources>

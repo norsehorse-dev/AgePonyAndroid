@@ -265,4 +265,26 @@
     <string name="files_inspect_hidden_name_detail">Seul un destinataire peut le lire. Les outils age standard ignorent cette entrée.</string>
     <string name="files_encrypt_sign_sk_detail">AgePony lit d\'abord le fichier, vous demande ensuite d\'approcher la clé de sécurité du téléphone, puis écrit le fichier chiffré.</string>
     <string name="files_encrypt_sign_sk_detail_each">AgePony lit chaque fichier, vous demande d\'approcher la clé de sécurité du téléphone, puis l\'écrit. Il faut donc approcher la clé une fois par fichier.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="files_migrate_choose_source_folder">Choisir un dossier de fichiers…</string>
+    <string name="files_migrate_scanning">Examen de votre sélection…</string>
+    <string name="files_migrate_folder_none">Ce dossier ne contient aucun fichier .age.</string>
+    <string name="files_migrate_folder_note">Un dossier est parcouru à la recherche de fichiers .age, sous-dossiers compris, et les mêmes sous-dossiers sont créés dans la destination. Vos fichiers d\'origine ne sont jamais modifiés.</string>
+    <string name="files_migrate_stopped">Arrêté</string>
+    <string name="files_migrate_needs_yubikey">Nécessite une YubiKey. Mettez ce fichier à niveau séparément.</string>
+    <string name="files_migrate_too_large">Trop volumineux pour être mis à niveau sur ce téléphone.</string>
+    <string name="files_migrate_retry_note">Réessayer revient à la première étape avec les seuls fichiers en échec, pour que vous puissiez saisir une autre phrase secrète.</string>
+    <string name="batch_failed_only">Afficher uniquement les échecs</string>
+    <string name="batch_summary">Terminés : %1$d. Échecs : %2$d. Ignorés : %3$d.</string>
+    <string name="batch_not_started">Non commencés : %1$d.</string>
+    <string name="batch_truncated">Ce dossier contient plus de %1$d fichiers. Seuls les %1$d premiers ont été pris.</string>
+    <string name="batch_stop">Arrêter après ce fichier</string>
+    <string name="batch_stopping">Arrêt après ce fichier…</string>
+    <string name="batch_retry_failed">Réessayer les échecs</string>
+    <plurals name="batch_files_total">
+        <item quantity="one">%1$d fichier, %2$s</item>
+        <item quantity="many">%1$d fichiers, %2$s</item>
+        <item quantity="other">%1$d fichiers, %2$s</item>
+    </plurals>
 </resources>

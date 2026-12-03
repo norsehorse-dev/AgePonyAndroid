@@ -285,4 +285,18 @@
     <string name="identities_row_source">Origem</string>
     <string name="identities_row_origin">Procedência</string>
     <string name="identities_row_comment">Comentário</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="identities_row_protection">Proteção</string>
+    <string name="identities_protection_none">Abre junto com o cofre. Mudanças de digital ou de rosto não a afetam.</string>
+    <string name="identities_protection_each_use">Pede sua digital, seu rosto ou o bloqueio de tela quando é usada. Mudanças de digital ou de rosto não a afetam. Remover o bloqueio de tela destrói esta chave.</string>
+    <string name="identities_protection_current_biometrics">Pede uma digital ou um rosto dos que estão configurados agora. O bloqueio de tela não funciona. Adicionar uma digital ou um rosto destrói esta chave, e remover o bloqueio de tela também.</string>
+    <string name="identities_protection_gone">Não está mais neste dispositivo. O Android remove chaves como esta quando o bloqueio de tela é removido. Esta identidade não pode mais ser usada e pode ser excluída.</string>
+    <string name="identities_protection_unreadable">O dispositivo não informou isso.</string>
+    <string name="identities_row_stored_in">Armazenada em</string>
+    <string name="identities_stored_strongbox">StrongBox</string>
+    <string name="identities_stored_tee">Hardware seguro (TEE)</string>
+    <string name="identities_stored_software">Armazenamento de chaves por software</string>
+    <string name="identities_caption_tied_biometrics">Vinculada às digitais e rostos configurados agora</string>
+    <string name="identities_caption_gone">Não pode mais ser usada: a chave não está mais neste dispositivo</string>
 </resources>

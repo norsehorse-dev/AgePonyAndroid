@@ -315,4 +315,19 @@
     <string name="sign_sk_pin_continue">Continue</string>
     <string name="sign_working_security_key_usb">Hold your security key against the back of the phone, or plug it in…</string>
     <string name="sign_working_security_key_touch">Touch your security key…</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="sign_verify_batch_intro">To check many at once, choose the files together with their .sig files, or choose a folder. A file named X is checked against X.sig in the same folder.</string>
+    <string name="sign_verify_pick_many">Choose several files…</string>
+    <string name="sign_verify_pick_folder">Choose a folder…</string>
+    <string name="sign_verify_batch_progress">Checking %1$d of %2$d…</string>
+    <string name="batch_verify_nothing">Nothing to check there.</string>
+    <string name="batch_verify_summary">%1$d verified, %2$d valid but not trusted, %3$d failed, %4$d without a pair.</string>
+    <string name="batch_verify_orphan">Signature with no file.</string>
+    <string name="batch_verify_no_detached">No detached signature. A signature inside an encrypted file is checked when you decrypt it.</string>
+    <string name="batch_verify_no_signature">No signature found.</string>
+    <string name="batch_verify_unreadable">Couldn\'t read the file or its signature.</string>
+    <string name="batch_verify_title_invalid">Some signatures failed</string>
+    <string name="batch_verify_title_ok">All signatures verified</string>
+    <string name="batch_verify_title_checked">Checked</string>
 </resources>

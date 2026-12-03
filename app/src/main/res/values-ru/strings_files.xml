@@ -283,4 +283,27 @@
     <string name="files_inspect_hidden_name_detail">Прочитать его может только получатель. Обычный age игнорирует эту запись.</string>
     <string name="files_encrypt_sign_sk_detail">AgePony сначала читает файл, затем просит приложить ключ безопасности к телефону и после этого записывает зашифрованный файл.</string>
     <string name="files_encrypt_sign_sk_detail_each">AgePony читает каждый файл, затем просит приложить ключ безопасности к телефону и после этого записывает его. Ключ нужно прикладывать для каждого файла.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="files_migrate_choose_source_folder">Выбрать папку с файлами…</string>
+    <string name="files_migrate_scanning">Просмотр выбранного…</string>
+    <string name="files_migrate_folder_none">В этой папке нет файлов .age.</string>
+    <string name="files_migrate_folder_note">В папке ищутся файлы .age, включая вложенные папки, и в папке назначения создаются такие же вложенные папки. Исходные файлы никогда не изменяются.</string>
+    <string name="files_migrate_stopped">Остановлено</string>
+    <string name="files_migrate_needs_yubikey">Нужен YubiKey. Переведите этот файл отдельно.</string>
+    <string name="files_migrate_too_large">Слишком большой, чтобы перевести его на этом телефоне.</string>
+    <string name="files_migrate_retry_note">Повтор возвращает к первому шагу только с файлами, которые не удалось обработать, чтобы можно было ввести другую парольную фразу.</string>
+    <string name="batch_failed_only">Показывать только ошибки</string>
+    <string name="batch_summary">Готово: %1$d. Ошибок: %2$d. Пропущено: %3$d.</string>
+    <string name="batch_not_started">Не начато: %1$d.</string>
+    <string name="batch_truncated">В этой папке больше %1$d файлов. Взяты только первые %1$d.</string>
+    <string name="batch_stop">Остановить после этого файла</string>
+    <string name="batch_stopping">Остановка после этого файла…</string>
+    <string name="batch_retry_failed">Повторить для файлов с ошибками</string>
+    <plurals name="batch_files_total">
+        <item quantity="one">%1$d файл, %2$s</item>
+        <item quantity="few">%1$d файла, %2$s</item>
+        <item quantity="many">%1$d файлов, %2$s</item>
+        <item quantity="other">%1$d файла, %2$s</item>
+    </plurals>
 </resources>

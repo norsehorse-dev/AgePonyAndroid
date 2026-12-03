@@ -294,4 +294,18 @@
     <string name="identities_row_source">Source</string>
     <string name="identities_row_origin">Origin</string>
     <string name="identities_row_comment">Comment</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="identities_row_protection">Protection</string>
+    <string name="identities_protection_none">Opens with the vault. Not affected by fingerprint or face changes.</string>
+    <string name="identities_protection_each_use">Asks for your fingerprint, face or screen lock when it is used. Not affected by fingerprint or face changes. Removing the screen lock destroys this key.</string>
+    <string name="identities_protection_current_biometrics">Asks for a fingerprint or face that is set up now. The screen lock doesn\'t work. Adding a fingerprint or face destroys this key, and so does removing the screen lock.</string>
+    <string name="identities_protection_gone">No longer on this device. Android removes keys like this when the screen lock is removed. This identity can\'t be used any more, so it can be deleted.</string>
+    <string name="identities_protection_unreadable">The device didn\'t report this.</string>
+    <string name="identities_row_stored_in">Stored in</string>
+    <string name="identities_stored_strongbox">StrongBox</string>
+    <string name="identities_stored_tee">Secure hardware (TEE)</string>
+    <string name="identities_stored_software">Software keystore</string>
+    <string name="identities_caption_tied_biometrics">Tied to the fingerprints and faces set up now</string>
+    <string name="identities_caption_gone">No longer usable: the key is gone from this device</string>
 </resources>

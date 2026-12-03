@@ -285,4 +285,18 @@
     <string name="identities_row_source">Fonte</string>
     <string name="identities_row_origin">Origine</string>
     <string name="identities_row_comment">Commento</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="identities_row_protection">Protezione</string>
+    <string name="identities_protection_none">Si apre con la cassaforte. Le modifiche a impronte o volto non la toccano.</string>
+    <string name="identities_protection_each_use">Chiede l\'impronta, il volto o il blocco schermo quando viene usata. Le modifiche a impronte o volto non la toccano. Rimuovere il blocco schermo distrugge questa chiave.</string>
+    <string name="identities_protection_current_biometrics">Chiede un\'impronta o un volto tra quelli configurati ora. Il blocco schermo non funziona. Aggiungere un\'impronta o un volto distrugge questa chiave, e così rimuovere il blocco schermo.</string>
+    <string name="identities_protection_gone">Non è più su questo dispositivo. Android rimuove chiavi come questa quando viene rimosso il blocco schermo. Questa identità non si può più usare e può essere eliminata.</string>
+    <string name="identities_protection_unreadable">Il dispositivo non lo ha indicato.</string>
+    <string name="identities_row_stored_in">Conservata in</string>
+    <string name="identities_stored_strongbox">StrongBox</string>
+    <string name="identities_stored_tee">Hardware sicuro (TEE)</string>
+    <string name="identities_stored_software">Archivio chiavi software</string>
+    <string name="identities_caption_tied_biometrics">Legata alle impronte e ai volti configurati ora</string>
+    <string name="identities_caption_gone">Non più utilizzabile: la chiave non è più su questo dispositivo</string>
 </resources>

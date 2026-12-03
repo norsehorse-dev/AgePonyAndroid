@@ -299,4 +299,8 @@
     <string name="settings_also_encrypt_to_detail">Saved recipients ticked on every encrypt, on top of the ones you pick.</string>
     <string name="settings_also_encrypt_to_intro">Every file and text you encrypt goes to the keys ticked here as well as the ones you pick. Choose keys you have backed up, so a file encrypted to this phone\'s hardware key still opens if the phone is lost.</string>
     <string name="settings_also_encrypt_to_empty">No saved recipients yet. Add one on the Identities tab under Recipients, then pick it here.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="settings_security_hardware_title">Hardware keys and what removes them</string>
+    <string name="settings_security_hardware_body">A hardware key lives in this phone\'s secure hardware and can\'t be copied out. Each one shows what it asks for on its own page under Identities. A key with no prompt opens with the vault. A key that asks for your fingerprint, face or screen lock keeps working when you add or remove a fingerprint or face, but Android deletes it if you remove the screen lock. On Android 10 and earlier, a signing key that asks for a prompt is tied to the fingerprints set up when it was made, and adding one destroys it. Encrypt important files to a second key you have backed up.</string>
 </resources>

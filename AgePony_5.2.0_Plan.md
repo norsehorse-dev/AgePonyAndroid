@@ -25,9 +25,9 @@ here too (item 11).
 | 5. More than one "Also encrypt to" key | Done, RC3 (built and device-tested Dec 2). |
 | 6. Hide file name | Done, RC3 (built and device-tested Dec 2, real name restored through the peek in section 6). |
 | 7. Files that start with a zero block fail to decrypt | Fixed in RC3 on Android and iOS. |
-| 8. Batch re-encrypt | Planned, RC5. iOS 5.2.0 item 2, same results screen wording. |
-| 9. Batch verify | Planned, RC5. iOS 5.2.0 item 3. |
-| 10. Show what a hardware key asks for | Planned, RC5. iOS 5.2.0 item 1, for Keystore keys. |
+| 8. Batch re-encrypt | Done, RC5 (built and device-tested Dec 2). |
+| 9. Batch verify | Done, RC5 (built and device-tested Dec 2). |
+| 10. Show what a hardware key asks for | Done, RC5 (built and device-tested Dec 2). |
 | 11. Tag stanzas from age 1.4 | Reading `p256tagv2` and `mlkem768p256tagv2` is done (5.1.2, #19) and is in this tree. Writing them is the release prep switch: `TagRecipient.WRITE_VERSION` to `V2`. |
 
 ## RC breakdown
@@ -180,6 +180,90 @@ Fix, both platforms: an end marker as the very first block means "not a bundle",
 passes the plaintext through. The named bundle sink gets the same rule. Regression tests on both:
 512 bytes, 1 KiB and 32 KiB of zeros before data, an all-zero file, uneven write sizes, and the two
 sinks chained as the passphrase decrypt chains them.
+
+## 8. Batch re-encrypt
+
+iOS 5.2.0 item 2 on Android. "Upgrade files to quantum-safe" already took several files and a
+destination folder, so this adds what it lacked.
+
+- **Folder pick.** "Choose a folder of files…" walks the folder for `.age` files, subfolders
+  included, skipping hidden entries. At most 5000 files and 32 levels (`BatchWalk`); a folder over
+  the limit is cut and the screen says so. The count and total size show before anything runs.
+- **Output.** Into the destination folder, with the same subfolders made there (`SafTree.Mirror`).
+  Documents are always created new, so an original is never replaced.
+- **One at a time** through `BatchRunner`, as before. "Stop after this file" lets the file in hand
+  finish and leaves the rest untouched.
+- **Results** on the shared list (`BatchResultList`): a count line, an "Only show failed" switch,
+  one row per file with the sentence the single flow would show. "Retry failed" goes back to the
+  first step with only those files, the identity and destination kept and the passphrase asked for
+  again. Nothing about a run is kept after the screen closes.
+- **YubiKey files.** In a run of several they are skipped and listed ("Needs a YubiKey. Upgrade
+  this one on its own."), decided from the header without a tap. A run of one file asks for the
+  tap as before.
+- **Keystore keys that ask for a prompt** have a 30 second window, so a long run prompts again
+  when it lapses and carries on.
+- A file is still held in memory while it is re-encrypted. One that doesn't fit fails with its
+  own sentence and the run continues.
+
+**Different from iOS.** The target is still one of your quantum-safe identities, not a free
+choice of recipients. Open question for a later release, not RC5.
+
+**Tests.** `BatchTest`: runner order, a failure mid-run, stop after the current item, results
+reported as they arrive; the walk with nested folders, hidden entries, a loop and the two limits.
+
+**Device.** A folder with a subfolder holding X25519, quantum-safe, hardware key, passphrase,
+hidden-name and damaged files, plus one YubiKey file. The damaged file fails, the YubiKey file is
+skipped, the rest land in the destination with the subfolder made, and open with `age -d`. Retry
+failed with a second passphrase. Stop part way through a larger run.
+
+## 9. Batch verify
+
+iOS 5.2.0 item 3 on Android. The single flow (file, then its `.sig`) is unchanged. Under it:
+"Choose several files…" (files and their `.sig` files picked together) and "Choose a folder…".
+
+- **Pairing** (`BatchPairing`): `X` with `X.sig` in the same folder. An exact name wins; a single
+  file differing only by case is taken; two such files leave the signature unplaced.
+- **Rows**: signed by a trusted signer or one of your own keys, valid from an unknown key (with
+  "Add this signer…" on the row, which then re-checks the rows that key signed), valid but not
+  trusted by its entry, failed with the reason, "No signature found.", "Signature with no file.".
+  An `.age` file with no `.sig` says its inner signature is checked on decrypt; nothing is
+  decrypted here.
+- No private key is used, so there is no prompt. Same stop button and results list as item 8.
+  There is nothing to retry.
+
+**Tests.** `BatchTest` pairing cases: the plain pair, a lone file and a lone signature, two files
+with one signature, exact over case-only, a single case-only match, an ambiguous one, pairing
+kept inside a folder.
+
+**Device.** A folder of 10 files signed on the Mac with `ssh-keygen -Y sign -n agepony`, one
+edited after signing. Before the signer is added: nine valid from an unknown key, one failed. Add
+the signer from a row: the nine turn into "Signed by" with the name.
+
+## 10. Show what a hardware key asks for
+
+iOS 5.2.0 item 1 on Android. The Keystore reports this for an existing key (`KeyInfo`), so
+nothing is added to the vault and keys made before 5.2.0 show their row too.
+
+- **Identity detail** for a hardware signing key or hardware decryption key: a "Protection" block
+  and a "Stored in" row (StrongBox, TEE or software).
+  - No prompt: opens with the vault, not affected by fingerprint or face changes.
+  - Asks each use: fingerprint, face or screen lock; not affected by biometric changes; removing
+    the screen lock destroys it.
+  - Tied to current biometrics: adding a fingerprint or face destroys it. Only a signing key made
+    with the prompt on Android 10 or earlier lands here, since from Android 11 the key also
+    accepts the screen lock and is bound to that.
+  - Gone: Android removed it (the screen lock was removed). Delete is already on the screen.
+- **Identity list**: a one-line caption on keys tied to current biometrics and on keys that are
+  gone.
+- **Generate**: the hardware signing key form now shows the screen lock warning the decryption
+  key form already had.
+- **Help**, "How AgePony protects your files": one entry on hardware keys and what removes them.
+
+**Tests.** `KeystoreProtectionTest`: the kind for each combination `KeyInfo` can report, and which
+kinds the list flags.
+
+**Device.** One hardware decryption key with the prompt and one without, one hardware signing key
+with the prompt: each detail shows the right block and where the key is stored.
 
 ## Credit
 

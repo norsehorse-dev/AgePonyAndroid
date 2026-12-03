@@ -270,4 +270,8 @@
     <string name="settings_also_encrypt_to_detail">Destinatari salvati selezionati a ogni cifratura, oltre a quelli che scegli.</string>
     <string name="settings_also_encrypt_to_intro">Ogni file e testo che cifri viene cifrato anche per le chiavi selezionate qui, oltre a quelle che scegli. Scegli chiavi di cui hai un backup, così un file cifrato per la chiave hardware di questo telefono si potrà ancora aprire se lo perdi.</string>
     <string name="settings_also_encrypt_to_empty">Ancora nessun destinatario salvato. Aggiungine uno nella scheda Identità, in Destinatari, poi sceglilo qui.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="settings_security_hardware_title">Le chiavi hardware e cosa le rimuove</string>
+    <string name="settings_security_hardware_body">Una chiave hardware risiede nell\'hardware sicuro di questo telefono e non può essere copiata fuori. Ognuna mostra cosa chiede nella propria pagina, in Identità. Una chiave senza richiesta si apre con la cassaforte. Una chiave che chiede l\'impronta, il volto o il blocco schermo continua a funzionare quando aggiungi o rimuovi un\'impronta o un volto, ma Android la elimina se rimuovi il blocco schermo. Su Android 10 e precedenti, una chiave di firma con richiesta è legata alle impronte configurate quando è stata creata, e aggiungerne una la distrugge. Cifra i file importanti anche per una seconda chiave di cui hai un backup.</string>
 </resources>

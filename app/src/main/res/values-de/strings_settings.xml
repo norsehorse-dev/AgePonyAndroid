@@ -277,4 +277,8 @@
     <string name="settings_also_encrypt_to_detail">Gespeicherte Empfänger, die bei jedem Verschlüsseln zusätzlich zu den von dir gewählten angehakt sind.</string>
     <string name="settings_also_encrypt_to_intro">Alles, was du verschlüsselst, ob Datei oder Text, wird zusätzlich zu den von dir gewählten Schlüsseln auch für die hier angehakten verschlüsselt. Wähle Schlüssel, die du gesichert hast, damit sich eine für den Hardwareschlüssel dieses Telefons verschlüsselte Datei auch dann noch öffnen lässt, wenn das Telefon verloren geht.</string>
     <string name="settings_also_encrypt_to_empty">Noch keine gespeicherten Empfänger. Füge im Tab „Identitäten“ unter „Empfänger“ einen hinzu und wähle ihn dann hier aus.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="settings_security_hardware_title">Hardware-Schlüssel und was sie entfernt</string>
+    <string name="settings_security_hardware_body">Ein Hardware-Schlüssel liegt in der sicheren Hardware dieses Telefons und lässt sich nicht herauskopieren. Jeder zeigt auf seiner Seite unter Identitäten, wonach er fragt. Ein Schlüssel ohne Abfrage öffnet sich mit dem Tresor. Ein Schlüssel, der nach Fingerabdruck, Gesicht oder Displaysperre fragt, funktioniert weiter, wenn du einen Fingerabdruck oder ein Gesicht hinzufügst oder entfernst, aber Android löscht ihn, wenn du die Displaysperre entfernst. Unter Android 10 und älter ist ein Signaturschlüssel mit Abfrage an die Fingerabdrücke gebunden, die bei seiner Erstellung eingerichtet waren, und ein neuer Fingerabdruck zerstört ihn. Verschlüssele wichtige Dateien zusätzlich für einen zweiten Schlüssel, den du gesichert hast.</string>
 </resources>

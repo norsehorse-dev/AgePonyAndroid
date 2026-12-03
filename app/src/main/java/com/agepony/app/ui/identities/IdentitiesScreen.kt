@@ -37,6 +37,7 @@ import androidx.fragment.app.FragmentActivity
 import com.agepony.app.security.SecurityKeyService
 import com.agepony.app.security.keystore.HardwareKeyService
 import com.agepony.app.security.keystore.HardwareTagKeyService
+import com.agepony.app.security.keystore.KeystoreProtectionKind
 import com.agepony.app.security.piv.YubiKeyBroker
 import com.agepony.core.recipients.YubiKeyStub
 import com.agepony.app.ui.components.KeyAvatar
@@ -268,6 +269,22 @@ private fun IdentityRow(identity: StoredIdentity, isActive: Boolean, onClick: ()
                 }
             }
             OneLineValue(identity.publicDisplayString())
+            // A key a biometric change would destroy, or one Android already removed, says so
+            // here, so it is visible without opening each key (5.2.0 item 10).
+            val protection by rememberKeyProtection(identity)
+            protection?.kind?.let { protectionCaption(it) }?.let { caption ->
+                Text(
+                    stringResource(caption),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (protection?.kind == KeystoreProtectionKind.GONE) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }
@@ -583,6 +600,13 @@ private fun GenerateHardwareKey(vault: Vault, onDone: () -> Unit) {
             checked = requireAuth,
             onCheckedChange = { requireAuth = it },
         )
+        if (requireAuth) {
+            Text(
+                stringResource(R.string.identities_screen_lock_warning),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
         if (error != null) ErrorText(error!!)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(

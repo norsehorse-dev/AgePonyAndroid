@@ -30,6 +30,8 @@ private val PROTECTS = listOf(
     Block(R.string.settings_security_vault_title, R.string.settings_security_vault_body),
     Block(R.string.settings_security_passphrase_title, R.string.settings_security_passphrase_body),
     Block(R.string.settings_security_duress_title, R.string.settings_security_duress_body),
+    // 5.2.0 item 10: what a key in this phone's hardware asks for, and what removes it.
+    Block(R.string.settings_security_hardware_title, R.string.settings_security_hardware_body),
 )
 
 private val NOT_DOING = listOf(

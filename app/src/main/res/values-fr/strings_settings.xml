@@ -270,4 +270,8 @@
     <string name="settings_also_encrypt_to_detail">Destinataires enregistrés cochés à chaque chiffrement, en plus de ceux que vous choisissez.</string>
     <string name="settings_also_encrypt_to_intro">Chaque fichier et chaque texte que vous chiffrez l\'est aussi pour les clés cochées ici, en plus de celles que vous choisissez. Choisissez des clés que vous avez sauvegardées : ainsi, un fichier chiffré pour la clé matérielle de ce téléphone pourra toujours être ouvert si le téléphone est perdu.</string>
     <string name="settings_also_encrypt_to_empty">Aucun destinataire enregistré pour l\'instant. Ajoutez-en un dans l\'onglet Identités, sous Destinataires, puis choisissez-le ici.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="settings_security_hardware_title">Les clés matérielles et ce qui les supprime</string>
+    <string name="settings_security_hardware_body">Une clé matérielle réside dans le matériel sécurisé de ce téléphone et ne peut pas en être copiée. Chacune indique ce qu\'elle demande sur sa page, dans Identités. Une clé sans demande s\'ouvre avec le coffre. Une clé qui demande votre empreinte, votre visage ou le verrouillage de l\'écran continue de fonctionner quand vous ajoutez ou retirez une empreinte ou un visage, mais Android la supprime si vous retirez le verrouillage de l\'écran. Sous Android 10 et versions antérieures, une clé de signature avec demande est liée aux empreintes enregistrées lors de sa création, et en ajouter une la détruit. Chiffrez aussi les fichiers importants pour une seconde clé que vous avez sauvegardée.</string>
 </resources>

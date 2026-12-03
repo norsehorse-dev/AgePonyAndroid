@@ -294,4 +294,19 @@
     <string name="sign_sk_pin_continue">Продолжить</string>
     <string name="sign_working_security_key_usb">Приложите ключ безопасности к задней панели телефона или подключите его…</string>
     <string name="sign_working_security_key_touch">Коснитесь ключа безопасности…</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="sign_verify_batch_intro">Чтобы проверить сразу много, выберите файлы вместе с их файлами .sig или выберите папку. Файл с именем X проверяется по X.sig из той же папки.</string>
+    <string name="sign_verify_pick_many">Выбрать несколько файлов…</string>
+    <string name="sign_verify_pick_folder">Выбрать папку…</string>
+    <string name="sign_verify_batch_progress">Проверка: %1$d из %2$d…</string>
+    <string name="batch_verify_nothing">Там нечего проверять.</string>
+    <string name="batch_verify_summary">Проверено: %1$d. Верных, но не доверенных: %2$d. Ошибок: %3$d. Без пары: %4$d.</string>
+    <string name="batch_verify_orphan">Подпись без файла.</string>
+    <string name="batch_verify_no_detached">Нет отдельной подписи. Подпись внутри зашифрованного файла проверяется при расшифровке.</string>
+    <string name="batch_verify_no_signature">Подпись не найдена.</string>
+    <string name="batch_verify_unreadable">Не удалось прочитать файл или его подпись.</string>
+    <string name="batch_verify_title_invalid">Некоторые подписи не прошли проверку</string>
+    <string name="batch_verify_title_ok">Все подписи проверены</string>
+    <string name="batch_verify_title_checked">Проверено</string>
 </resources>

@@ -3,13 +3,10 @@ package com.agepony.app.ui.files
 import com.agepony.app.ui.UserMessage
 import android.content.Context
 import android.net.Uri
-import android.provider.DocumentsContract
-import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -52,15 +49,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Icon
 import com.agepony.app.R
 import com.agepony.app.ui.components.AgeScreen
 import com.agepony.app.ui.components.DoneAction
-import com.agepony.app.ui.components.OneLineValue
 import com.agepony.app.ui.components.RowAction
 import com.agepony.app.ui.components.ErrorText
 import com.agepony.app.ui.components.ListDivider
@@ -69,17 +63,34 @@ import com.agepony.app.ui.components.SectionHeader
 import com.agepony.app.ui.components.VerdictPanel
 import com.agepony.app.ui.theme.AgeStatus
 
+import com.agepony.app.batch.BatchEntry
+import com.agepony.app.batch.BatchRunner
+import com.agepony.app.batch.BatchStatus
+import com.agepony.app.batch.BatchWalk
+import com.agepony.app.ui.batch.BatchResultList
+import com.agepony.app.ui.batch.BatchRow
+import com.agepony.app.ui.batch.BatchTone
+import com.agepony.app.ui.components.SecondaryAction
+import com.agepony.core.AgeHeader
+import com.agepony.core.recipients.HardwareIdentity
+
 //
 // Migrate flow: batch "upgrade to quantum-safe". Pick a post-quantum identity as the target,
-// select existing .age files and a destination folder, and AgePony decrypts each (with vault
-// identities, or an optional shared passphrase) and re-encrypts it to the PQC identity, writing
-// the result into the chosen folder. Each file gets a pass/fail line. Files that need a
-// different passphrase than the one entered are reported, not silently dropped.
+// select existing .age files (or a whole folder, subfolders included) and a destination folder,
+// and AgePony decrypts each (with vault identities, or an optional shared passphrase) and
+// re-encrypts it to the PQC identity, writing the result into the chosen folder with the same
+// subfolder layout. Originals are never replaced.
+//
+// 5.2.0 item 8: the folder pick, the count and size before anything runs, stop after the current
+// file, and the shared results list with a failed-only switch and "Retry failed", which goes
+// back to the first step with just those files so a different passphrase can be tried. A file
+// that needs a YubiKey is skipped in a run of several and listed: a tap per file is not a batch.
+// Chosen on its own, the same file asks for the tap as it always did.
 //
 
 private enum class MigrateStage { SETUP, WORKING, DONE }
 
-private class MigrateItem(val name: String, val ok: Boolean, val detail: String)
+private class MigrateItem(val entry: BatchEntry<Uri>, val status: BatchStatus, val detail: String)
 
 @Composable
 fun MigrateFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Unit) {
@@ -89,17 +100,47 @@ fun MigrateFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Unit
     var stage by remember { mutableStateOf(MigrateStage.SETUP) }
     var targetId by remember { mutableStateOf<String?>(null) }
     var passphrase by remember { mutableStateOf("") }
-    var sourceUris by remember { mutableStateOf<List<Uri>>(emptyList()) }
+    var sources by remember { mutableStateOf<List<BatchEntry<Uri>>>(emptyList()) }
+    var scanning by remember { mutableStateOf(false) }
+    var truncated by remember { mutableStateOf(false) }
     var destTree by remember { mutableStateOf<Uri?>(null) }
     var results by remember { mutableStateOf<List<MigrateItem>>(emptyList()) }
     var progress by remember { mutableStateOf(0) }
+    var stopRequested by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
 
     val pqcIdentities = vault.identities.filter { it.type == StoredIdentityType.MLKEM768X25519 }
 
     val pickFiles = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenMultipleDocuments()
-    ) { uris -> if (uris.isNotEmpty()) { sourceUris = uris; error = null } }
+    ) { uris ->
+        if (uris.isNotEmpty()) {
+            error = null
+            scanning = true
+            scope.launch {
+                sources = withContext(Dispatchers.IO) { SafTree.entries(context, uris) }
+                truncated = false
+                scanning = false
+            }
+        }
+    }
+
+    // A whole folder: every .age file in it, subfolders included (hidden ones skipped).
+    val pickSourceFolder = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { uri ->
+        if (uri != null) {
+            error = null
+            scanning = true
+            scope.launch {
+                val found = withContext(Dispatchers.IO) { SafTree.walk(context, uri, BatchWalk::isAgeFile) }
+                sources = found.files
+                truncated = found.truncated
+                scanning = false
+                if (found.files.isEmpty()) error = context.getString(R.string.files_migrate_folder_none)
+            }
+        }
+    }
 
     val pickFolder = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocumentTree()
@@ -107,7 +148,8 @@ fun MigrateFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Unit
 
     fun reset() {
         stage = MigrateStage.SETUP; targetId = null; passphrase = ""
-        sourceUris = emptyList(); destTree = null; results = emptyList(); progress = 0; error = null
+        sources = emptyList(); truncated = false; destTree = null
+        results = emptyList(); progress = 0; stopRequested = false; error = null
     }
 
     // Back is held while files are being rewritten; the job belongs to this screen.
@@ -150,11 +192,39 @@ fun MigrateFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Unit
 
                 SectionHeader(stringResource(R.string.files_title))
                 Text(
-                    if (sourceUris.isEmpty()) stringResource(R.string.files_migrate_none_chosen)
-                    else pluralStringResource(R.plurals.migrate_files_chosen, sourceUris.size, sourceUris.size),
+                    when {
+                        scanning -> stringResource(R.string.files_migrate_scanning)
+                        sources.isEmpty() -> stringResource(R.string.files_migrate_none_chosen)
+                        // The count and the total size, before anything runs.
+                        else -> pluralStringResource(
+                            R.plurals.batch_files_total,
+                            sources.size,
+                            sources.size,
+                            SafIo.humanSize(context, sources.sumOf { it.size }),
+                        )
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                TextButton(onClick = { vault.autoLockSuppressed = true; pickFiles.launch(arrayOf("*/*")) }) { Text(stringResource(R.string.files_migrate_choose_files)) }
+                if (truncated) {
+                    Text(
+                        stringResource(R.string.batch_truncated, BatchWalk.MAX_FILES),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+                TextButton(
+                    onClick = { vault.autoLockSuppressed = true; pickFiles.launch(arrayOf("*/*")) },
+                    enabled = !scanning,
+                ) { Text(stringResource(R.string.files_migrate_choose_files)) }
+                TextButton(
+                    onClick = { vault.autoLockSuppressed = true; pickSourceFolder.launch(null) },
+                    enabled = !scanning,
+                ) { Text(stringResource(R.string.files_migrate_choose_source_folder)) }
+                Text(
+                    stringResource(R.string.files_migrate_folder_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
 
                 SectionHeader(stringResource(R.string.files_migrate_section_destination))
                 Text(
@@ -180,14 +250,16 @@ fun MigrateFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Unit
 
                 if (error != null) ErrorText(error!!)
 
-                val canStart = targetId != null && sourceUris.isNotEmpty() && destTree != null
+                val canStart = targetId != null && sources.isNotEmpty() && destTree != null && !scanning
                 Button(
                     onClick = {
                         val target = vault.identities.firstOrNull { it.id == targetId } ?: return@Button
                         val tree = destTree ?: return@Button
+                        val run = sources
                         error = null
                         results = emptyList()
                         progress = 0
+                        stopRequested = false
                         stage = MigrateStage.WORKING
                         vault.autoLockSuppressed = true
                         scope.launch {
@@ -197,15 +269,28 @@ fun MigrateFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Unit
                                 recipient to ids
                             }
                             val recipient = prepared.first
-                            val ids = prepared.second
+                            // A key that has to be held to the phone is only used when the run
+                            // is one file. In a run of several, its files are skipped and listed.
+                            val (external, onDevice) = prepared.second.partition {
+                                (it as? HardwareIdentity)?.isExternalDevice == true
+                            }
+                            val single = run.size == 1
+                            val ids = if (single) prepared.second else onDevice
+                            val skipFor = if (single) emptyList() else external
+                            val mirror = SafTree.Mirror(context, tree)
                             val collected = ArrayList<MigrateItem>()
-                            for ((i, uri) in sourceUris.withIndex()) {
-                                progress = i + 1
-                                val item = withContext(Dispatchers.IO) {
-                                    migrateOne(context, uri, ids, recipient, passphrase, tree)
+                            BatchRunner.run(
+                                items = run,
+                                shouldStop = { stopRequested },
+                                onStart = { index, _ -> progress = index + 1 },
+                                onResult = { item: MigrateItem ->
+                                    collected.add(item)
+                                    results = collected.toList()
+                                },
+                            ) { entry ->
+                                withContext(Dispatchers.IO) {
+                                    migrateOne(context, entry, ids, skipFor, recipient, passphrase, mirror)
                                 }
-                                collected.add(item)
-                                results = collected.toList()
                             }
                             stage = MigrateStage.DONE
                         }
@@ -214,8 +299,8 @@ fun MigrateFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Unit
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
-                        if (sourceUris.isEmpty()) stringResource(R.string.files_migrate_upgrade)
-                        else pluralStringResource(R.plurals.migrate_upgrade_files, sourceUris.size, sourceUris.size)
+                        if (sources.isEmpty()) stringResource(R.string.files_migrate_upgrade)
+                        else pluralStringResource(R.plurals.migrate_upgrade_files, sources.size, sources.size)
                     )
                 }
                 TextButton(onClick = onClose) { Text(stringResource(R.string.action_cancel)) }
@@ -228,147 +313,181 @@ fun MigrateFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Unit
             ) {
                 CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                 Text(
-                    stringResource(R.string.files_migrate_progress, progress, sourceUris.size),
+                    if (stopRequested) stringResource(R.string.batch_stopping)
+                    else stringResource(R.string.files_migrate_progress, progress, sources.size),
                     modifier = Modifier.padding(top = 16.dp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                // Stop lets the file in hand finish, so nothing is left half written.
+                if (sources.size > 1) {
+                    SecondaryAction(
+                        stringResource(R.string.batch_stop),
+                        onClick = { stopRequested = true },
+                        enabled = !stopRequested,
+                        modifier = Modifier.padding(top = 24.dp),
+                    )
+                }
             }
 
-            MigrateStage.DONE -> Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                val okCount = results.count { it.ok }
-                VerdictPanel(
-                    title = stringResource(R.string.files_migrate_done),
-                    detail = null,
-                    color = if (okCount == results.size) AgeStatus.colors.success else AgeStatus.colors.warning,
-                    icon = if (okCount == results.size) Icons.Filled.CheckCircle else Icons.Filled.Warning,
-                )
-                Text(
-                    pluralStringResource(R.plurals.files_migrate_result, results.size, okCount, results.size),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                ListDivider()
-                results.forEach { item ->
-                    Column(Modifier.fillMaxWidth()) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                if (item.ok) Icons.Filled.CheckCircle else Icons.Filled.Warning,
-                                contentDescription = null,
-                                tint = if (item.ok) AgeStatus.colors.success else AgeStatus.colors.failure,
-                                modifier = Modifier.size(16.dp),
+            MigrateStage.DONE -> {
+                val done = results.count { it.status == BatchStatus.DONE }
+                val failed = results.filter { it.status == BatchStatus.FAILED }
+                val skipped = results.count { it.status == BatchStatus.SKIPPED }
+                val notStarted = sources.size - results.size
+                val clean = done == sources.size
+                BatchResultList(
+                    summary = stringResource(R.string.batch_summary, done, failed.size, skipped) +
+                        if (notStarted > 0) " " + stringResource(R.string.batch_not_started, notStarted) else "",
+                    rows = results.mapIndexed { index, item ->
+                        BatchRow(
+                            id = index,
+                            title = item.entry.displayPath,
+                            detail = item.detail,
+                            tone = when (item.status) {
+                                BatchStatus.DONE -> BatchTone.GOOD
+                                BatchStatus.FAILED -> BatchTone.BAD
+                                BatchStatus.SKIPPED -> BatchTone.NOTE
+                            },
+                        )
+                    },
+                    header = {
+                        VerdictPanel(
+                            title = stringResource(
+                                if (notStarted > 0) R.string.files_migrate_stopped else R.string.files_migrate_done,
+                            ),
+                            detail = null,
+                            color = if (clean) AgeStatus.colors.success else AgeStatus.colors.warning,
+                            icon = if (clean) Icons.Filled.CheckCircle else Icons.Filled.Warning,
+                        )
+                    },
+                    footer = {
+                        if (failed.isNotEmpty()) {
+                            // Back to the first step with only the failed files: the identity
+                            // and the destination stay, the passphrase is asked for again.
+                            RowAction(
+                                stringResource(R.string.batch_retry_failed),
+                                onClick = {
+                                    sources = failed.map { it.entry }
+                                    truncated = false
+                                    passphrase = ""
+                                    results = emptyList()
+                                    progress = 0
+                                    stopRequested = false
+                                    error = null
+                                    stage = MigrateStage.SETUP
+                                },
                             )
-                            OneLineValue(
-                                item.name,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(start = 8.dp),
+                            Text(
+                                stringResource(R.string.files_migrate_retry_note),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Text(
-                            item.detail,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    ListDivider()
-                }
-                // Done sits in the app bar; the next batch is its own row (5.1.0, U4).
-                RowAction(stringResource(R.string.files_migrate_more), onClick = { reset() })
+                        // Done sits in the app bar; the next batch is its own row (5.1.0, U4).
+                        RowAction(stringResource(R.string.files_migrate_more), onClick = { reset() })
+                    },
+                )
             }
         }
     }
     }
 }
 
-/** Decrypt one file (identities, then optional passphrase) and re-encrypt it to [target]. */
+/**
+ * Decrypt one file (identities, then optional passphrase) and re-encrypt it to [target].
+ * [skipFor] holds the keys this run won't ask for (a YubiKey in a run of several files): a file
+ * only they can open comes back as skipped.
+ */
 private fun migrateOne(
     context: Context,
-    uri: Uri,
+    entry: BatchEntry<Uri>,
     ids: List<AgeIdentity>,
+    skipFor: List<AgeIdentity>,
     target: AgeRecipient,
     passphrase: String,
-    destTree: Uri,
+    mirror: SafTree.Mirror,
 ): MigrateItem {
-    val name = queryDisplayName(context, uri)
-    val raw = try {
-        context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-            ?: return MigrateItem(name, false, context.getString(R.string.files_migrate_open_failed))
-    } catch (e: Exception) {
-        return MigrateItem(name, false, context.getString(R.string.files_migrate_read_failed))
-    }
+    fun failed(detail: String) = MigrateItem(entry, BatchStatus.FAILED, detail)
+    fun failedWith(e: Exception, fallback: Int) = failed(UserMessage.text(context, e, fallback))
 
-    val bin = try {
-        FileEncryptor.toBinary(raw)
-    } catch (e: Exception) {
-        return MigrateItem(name, false, context.getString(R.string.files_migrate_not_age))
-    }
-
-    // Hide file name (5.2.0): a hidden name stays hidden. A key file's name stanza, or a
-    // passphrase file's named bundle, is read here and sealed again for the new recipient; the
-    // outer name is kept as it was. An unreadable one is dropped, as on iOS.
-    var found: HideFileName.Found = HideFileName.Found.None
-    val plain: ByteArray = try {
-        val recovered = FileEncryptor.decryptSignedBytes(bin, ids)
-        found = HideFileName.found(null, recovered.name)
-        recovered.plaintext
-    } catch (e: NoMatchingVaultIdentityException) {
-        if (passphrase.isBlank()) {
-            return MigrateItem(name, false, context.getString(R.string.files_migrate_no_match))
+    try {
+        val raw = try {
+            context.contentResolver.openInputStream(entry.handle)?.use { it.readBytes() }
+                ?: return failed(context.getString(R.string.files_migrate_open_failed))
+        } catch (e: Exception) {
+            return failed(context.getString(R.string.files_migrate_read_failed))
         }
-        try {
-            val opened = FileEncryptor.decryptWithPassphrase(bin, passphrase)
-            // Only an unsigned passphrase file is wrapped; a signed bundle passes through
-            // untouched (its first entry isn't the marker), so its signature survives.
-            val named = NamedBundle.parse(opened)
-            if (named != null) {
-                found = HideFileName.found(named.name, NameStanza.Opening.Absent)
-                named.payload
-            } else {
-                opened
+
+        val bin = try {
+            FileEncryptor.toBinary(raw)
+        } catch (e: Exception) {
+            return failed(context.getString(R.string.files_migrate_not_age))
+        }
+
+        // Hide file name (5.2.0): a hidden name stays hidden. A key file's name stanza, or a
+        // passphrase file's named bundle, is read here and sealed again for the new recipient; the
+        // outer name is kept as it was. An unreadable one is dropped, as on iOS.
+        var found: HideFileName.Found = HideFileName.Found.None
+        val plain: ByteArray = try {
+            val recovered = FileEncryptor.decryptSignedBytes(bin, ids)
+            found = HideFileName.found(null, recovered.name)
+            recovered.plaintext
+        } catch (e: NoMatchingVaultIdentityException) {
+            if (needsOneOf(bin, skipFor)) {
+                return MigrateItem(entry, BatchStatus.SKIPPED, context.getString(R.string.files_migrate_needs_yubikey))
             }
-        } catch (e2: WrongPassphraseException) {
-            return MigrateItem(name, false, context.getString(R.string.files_migrate_other_passphrase))
-        } catch (e2: Exception) {
-            return MigrateItem(name, false, UserMessage.text(context, e2, R.string.files_decrypt_failed))
+            if (passphrase.isBlank()) {
+                return failed(context.getString(R.string.files_migrate_no_match))
+            }
+            try {
+                val opened = FileEncryptor.decryptWithPassphrase(bin, passphrase)
+                // Only an unsigned passphrase file is wrapped; a signed bundle passes through
+                // untouched (its first entry isn't the marker), so its signature survives.
+                val named = NamedBundle.parse(opened)
+                if (named != null) {
+                    found = HideFileName.found(named.name, NameStanza.Opening.Absent)
+                    named.payload
+                } else {
+                    opened
+                }
+            } catch (e2: WrongPassphraseException) {
+                return failed(context.getString(R.string.files_migrate_other_passphrase))
+            } catch (e2: Exception) {
+                return failedWith(e2, R.string.files_decrypt_failed)
+            }
+        } catch (e: Exception) {
+            return failedWith(e, R.string.files_decrypt_failed)
         }
-    } catch (e: Exception) {
-        return MigrateItem(name, false, UserMessage.text(context, e, R.string.files_decrypt_failed))
-    }
 
-    val wasArmored = FileEncryptor.isArmored(raw)
-    val out = try {
-        FileEncryptor.encrypt(
-            plain, listOf(target), null, wasArmored,
-            hidingName = (found as? HideFileName.Found.Name)?.safeName,
-        )
-    } catch (e: Exception) {
-        return MigrateItem(name, false, UserMessage.text(context, e, R.string.files_migrate_reencrypt_failed))
-    }
+        val wasArmored = FileEncryptor.isArmored(raw)
+        val out = try {
+            FileEncryptor.encrypt(
+                plain, listOf(target), null, wasArmored,
+                hidingName = (found as? HideFileName.Found.Name)?.safeName,
+            )
+        } catch (e: Exception) {
+            return failedWith(e, R.string.files_migrate_reencrypt_failed)
+        }
 
-    return try {
-        writeToTree(context, destTree, name, out)
-        MigrateItem(name, true, context.getString(R.string.files_migrate_item_done))
-    } catch (e: Exception) {
-        MigrateItem(name, false, UserMessage.text(context, e, R.string.files_migrate_save_failed))
+        return try {
+            mirror.write(entry.dirs, entry.name, out)
+            MigrateItem(entry, BatchStatus.DONE, context.getString(R.string.files_migrate_item_done))
+        } catch (e: Exception) {
+            failedWith(e, R.string.files_migrate_save_failed)
+        }
+    } catch (e: OutOfMemoryError) {
+        // The file is held in memory while it is decrypted and sealed again.
+        return failed(context.getString(R.string.files_migrate_too_large))
     }
 }
 
-private fun writeToTree(context: Context, treeUri: Uri, displayName: String, bytes: ByteArray) {
-    val parent = DocumentsContract.buildDocumentUriUsingTree(treeUri, DocumentsContract.getTreeDocumentId(treeUri))
-    val fileUri = DocumentsContract.createDocument(
-        context.contentResolver, parent, "application/octet-stream", displayName
-    ) ?: throw IllegalStateException("couldn't create output file")
-    context.contentResolver.openOutputStream(fileUri)?.use { it.write(bytes) }
-        ?: throw IllegalStateException("couldn't open output stream")
-}
-
-private fun queryDisplayName(context: Context, uri: Uri): String {
-    var name = "file.age"
-    context.contentResolver.query(uri, null, null, null, null)?.use { c ->
-        val idx = c.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-        if (c.moveToFirst() && idx >= 0) c.getString(idx)?.let { name = it }
+/** True when a stanza of [bin] is addressed to one of [identities], judged from public data alone. */
+private fun needsOneOf(bin: ByteArray, identities: List<AgeIdentity>): Boolean {
+    if (identities.isEmpty()) return false
+    val stanzas = try {
+        AgeHeader.parse(bin).stanzas
+    } catch (_: Exception) {
+        return false
     }
-    return name
+    return stanzas.any { stanza -> identities.any { (it as? HardwareIdentity)?.matches(stanza) == true } }
 }

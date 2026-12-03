@@ -274,4 +274,25 @@
     <!-- 5.2.0: Sign text -->
     <string name="files_encrypt_sign_sk_detail">AgePony reads the file first, then asks you to hold the security key to the phone, then writes the encrypted file.</string>
     <string name="files_encrypt_sign_sk_detail_each">AgePony reads each file, then asks you to hold the security key to the phone, then writes it. That\'s one tap per file.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="files_migrate_choose_source_folder">Choose a folder of files…</string>
+    <string name="files_migrate_scanning">Looking through what you chose…</string>
+    <string name="files_migrate_folder_none">There are no .age files in that folder.</string>
+    <string name="files_migrate_folder_note">A folder is searched for .age files, subfolders included, and the same subfolders are made in the destination. Your original files are never changed.</string>
+    <string name="files_migrate_stopped">Stopped</string>
+    <string name="files_migrate_needs_yubikey">Needs a YubiKey. Upgrade this one on its own.</string>
+    <string name="files_migrate_too_large">Too large to upgrade on this phone.</string>
+    <string name="files_migrate_retry_note">Retry goes back to the first step with only the failed files, so you can enter a different passphrase.</string>
+    <string name="batch_failed_only">Only show failed</string>
+    <string name="batch_summary">%1$d done, %2$d failed, %3$d skipped.</string>
+    <string name="batch_not_started">%1$d not started.</string>
+    <string name="batch_truncated">That folder has more than %1$d files. Only the first %1$d were taken.</string>
+    <string name="batch_stop">Stop after this file</string>
+    <string name="batch_stopping">Stopping after this file…</string>
+    <string name="batch_retry_failed">Retry failed</string>
+    <plurals name="batch_files_total">
+        <item quantity="one">%1$d file, %2$s</item>
+        <item quantity="other">%1$d files, %2$s</item>
+    </plurals>
 </resources>

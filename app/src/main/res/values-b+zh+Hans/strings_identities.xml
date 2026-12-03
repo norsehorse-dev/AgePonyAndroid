@@ -285,4 +285,18 @@
     <string name="identities_row_source">来源</string>
     <string name="identities_row_origin">出处</string>
     <string name="identities_row_comment">注释</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="identities_row_protection">保护</string>
+    <string name="identities_protection_none">随保险库一起可用。更改指纹或面部不会影响它。</string>
+    <string name="identities_protection_each_use">使用时需要指纹、面部或屏幕锁定。更改指纹或面部不会影响它。移除屏幕锁定会销毁此密钥。</string>
+    <string name="identities_protection_current_biometrics">需要当前已设置的指纹或面部，屏幕锁定不可用。添加指纹或面部会销毁此密钥，移除屏幕锁定也会。</string>
+    <string name="identities_protection_gone">已不在本设备上。移除屏幕锁定时，Android 会删除此类密钥。此身份已无法使用，可以删除。</string>
+    <string name="identities_protection_unreadable">设备未提供此信息。</string>
+    <string name="identities_row_stored_in">存放位置</string>
+    <string name="identities_stored_strongbox">StrongBox</string>
+    <string name="identities_stored_tee">安全硬件（TEE）</string>
+    <string name="identities_stored_software">软件密钥库</string>
+    <string name="identities_caption_tied_biometrics">与当前已设置的指纹和面部绑定</string>
+    <string name="identities_caption_gone">已无法使用：密钥已不在本设备上</string>
 </resources>

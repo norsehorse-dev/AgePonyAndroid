@@ -285,4 +285,18 @@
     <string name="identities_row_source">Source</string>
     <string name="identities_row_origin">Origine</string>
     <string name="identities_row_comment">Commentaire</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="identities_row_protection">Protection</string>
+    <string name="identities_protection_none">S\'ouvre avec le coffre. Les changements d\'empreinte ou de visage ne l\'affectent pas.</string>
+    <string name="identities_protection_each_use">Demande votre empreinte, votre visage ou le verrouillage de l\'écran à l\'utilisation. Les changements d\'empreinte ou de visage ne l\'affectent pas. Retirer le verrouillage de l\'écran détruit cette clé.</string>
+    <string name="identities_protection_current_biometrics">Demande une empreinte ou un visage enregistrés actuellement. Le verrouillage de l\'écran ne fonctionne pas. Ajouter une empreinte ou un visage détruit cette clé, tout comme retirer le verrouillage de l\'écran.</string>
+    <string name="identities_protection_gone">N\'est plus sur cet appareil. Android supprime ce type de clé quand le verrouillage de l\'écran est retiré. Cette identité ne peut plus servir et peut être supprimée.</string>
+    <string name="identities_protection_unreadable">L\'appareil ne l\'a pas indiqué.</string>
+    <string name="identities_row_stored_in">Stockée dans</string>
+    <string name="identities_stored_strongbox">StrongBox</string>
+    <string name="identities_stored_tee">Matériel sécurisé (TEE)</string>
+    <string name="identities_stored_software">Magasin de clés logiciel</string>
+    <string name="identities_caption_tied_biometrics">Liée aux empreintes et visages enregistrés actuellement</string>
+    <string name="identities_caption_gone">Inutilisable : la clé n\'est plus sur cet appareil</string>
 </resources>

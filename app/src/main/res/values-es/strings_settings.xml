@@ -286,4 +286,8 @@
     <string name="settings_also_encrypt_to_detail">Destinatarios guardados que se marcan en cada cifrado, además de los que elijas.</string>
     <string name="settings_also_encrypt_to_intro">Todo lo que cifres, archivos y textos, se cifra también para las claves marcadas aquí, además de las que elijas. Elige claves de las que tengas copia de seguridad, para que un archivo cifrado para la clave de hardware de este teléfono se pueda abrir aunque pierdas el teléfono.</string>
     <string name="settings_also_encrypt_to_empty">Aún no hay destinatarios guardados. Añade uno en la pestaña Identidades, en Destinatarios, y luego elígelo aquí.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="settings_security_hardware_title">Las claves de hardware y qué las elimina</string>
+    <string name="settings_security_hardware_body">Una clave de hardware vive en el hardware seguro de este teléfono y no se puede copiar fuera. Cada una muestra qué pide en su página, dentro de Identidades. Una clave sin petición se abre con la bóveda. Una clave que pide tu huella, tu rostro o el bloqueo de pantalla sigue funcionando cuando añades o quitas una huella o un rostro, pero Android la borra si quitas el bloqueo de pantalla. En Android 10 y anteriores, una clave de firma con petición queda ligada a las huellas configuradas cuando se creó, y añadir una la destruye. Cifra los archivos importantes también para una segunda clave de la que tengas copia.</string>
 </resources>

@@ -270,4 +270,8 @@
     <string name="settings_also_encrypt_to_detail">Destinatários salvos marcados em toda criptografia, além dos que você escolher.</string>
     <string name="settings_also_encrypt_to_intro">Todo arquivo e texto que você criptografa vai para as chaves marcadas aqui, além das que você escolher. Escolha chaves das quais você tem backup, para que um arquivo criptografado para a chave de hardware deste celular ainda abra se o celular for perdido.</string>
     <string name="settings_also_encrypt_to_empty">Ainda não há destinatários salvos. Adicione um na aba Identidades, em Destinatários, e depois escolha-o aqui.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="settings_security_hardware_title">Chaves de hardware e o que as remove</string>
+    <string name="settings_security_hardware_body">Uma chave de hardware fica no hardware seguro deste celular e não pode ser copiada para fora. Cada uma mostra o que pede na própria página, em Identidades. Uma chave sem solicitação abre junto com o cofre. Uma chave que pede sua digital, seu rosto ou o bloqueio de tela continua funcionando quando você adiciona ou remove uma digital ou um rosto, mas o Android a exclui se você remover o bloqueio de tela. No Android 10 e anteriores, uma chave de assinatura com solicitação fica vinculada às digitais configuradas quando foi criada, e adicionar uma a destrói. Criptografe arquivos importantes também para uma segunda chave da qual você tenha backup.</string>
 </resources>

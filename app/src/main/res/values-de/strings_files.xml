@@ -259,4 +259,25 @@
     <string name="files_inspect_hidden_name_detail">Nur ein Empfänger kann ihn lesen. Normales age ignoriert diesen Eintrag.</string>
     <string name="files_encrypt_sign_sk_detail">AgePony liest zuerst die Datei, bittet dich dann, den Sicherheitsschlüssel ans Telefon zu halten, und schreibt danach die verschlüsselte Datei.</string>
     <string name="files_encrypt_sign_sk_detail_each">AgePony liest jede Datei, bittet dich dann, den Sicherheitsschlüssel ans Telefon zu halten, und schreibt sie danach. Du hältst den Schlüssel also einmal pro Datei ans Telefon.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="files_migrate_choose_source_folder">Ordner mit Dateien auswählen…</string>
+    <string name="files_migrate_scanning">Auswahl wird durchgesehen…</string>
+    <string name="files_migrate_folder_none">In diesem Ordner gibt es keine .age-Dateien.</string>
+    <string name="files_migrate_folder_note">Ein Ordner wird samt Unterordnern nach .age-Dateien durchsucht, und im Ziel werden dieselben Unterordner angelegt. Deine Originaldateien werden nie verändert.</string>
+    <string name="files_migrate_stopped">Angehalten</string>
+    <string name="files_migrate_needs_yubikey">Braucht einen YubiKey. Stelle diese Datei einzeln um.</string>
+    <string name="files_migrate_too_large">Zu groß, um auf diesem Telefon umgestellt zu werden.</string>
+    <string name="files_migrate_retry_note">Der neue Versuch führt mit nur den fehlgeschlagenen Dateien zum ersten Schritt zurück, damit du eine andere Passphrase eingeben kannst.</string>
+    <string name="batch_failed_only">Nur Fehlgeschlagene anzeigen</string>
+    <string name="batch_summary">%1$d fertig, %2$d fehlgeschlagen, %3$d übersprungen.</string>
+    <string name="batch_not_started">%1$d nicht begonnen.</string>
+    <string name="batch_truncated">Dieser Ordner enthält mehr als %1$d Dateien. Nur die ersten %1$d wurden übernommen.</string>
+    <string name="batch_stop">Nach dieser Datei anhalten</string>
+    <string name="batch_stopping">Wird nach dieser Datei angehalten…</string>
+    <string name="batch_retry_failed">Fehlgeschlagene erneut versuchen</string>
+    <plurals name="batch_files_total">
+        <item quantity="one">%1$d Datei, %2$s</item>
+        <item quantity="other">%1$d Dateien, %2$s</item>
+    </plurals>
 </resources>

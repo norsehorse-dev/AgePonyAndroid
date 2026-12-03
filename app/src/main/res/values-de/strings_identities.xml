@@ -287,4 +287,18 @@
     <string name="identities_row_source">Quelle</string>
     <string name="identities_row_origin">Herkunft</string>
     <string name="identities_row_comment">Kommentar</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="identities_row_protection">Schutz</string>
+    <string name="identities_protection_none">Öffnet sich mit dem Tresor. Änderungen an Fingerabdrücken oder Gesicht wirken sich nicht aus.</string>
+    <string name="identities_protection_each_use">Fragt bei der Verwendung nach Fingerabdruck, Gesicht oder Displaysperre. Änderungen an Fingerabdrücken oder Gesicht wirken sich nicht aus. Wird die Displaysperre entfernt, ist dieser Schlüssel zerstört.</string>
+    <string name="identities_protection_current_biometrics">Fragt nach einem Fingerabdruck oder Gesicht, das jetzt eingerichtet ist. Die Displaysperre funktioniert nicht. Ein neuer Fingerabdruck oder ein neues Gesicht zerstört diesen Schlüssel, ebenso das Entfernen der Displaysperre.</string>
+    <string name="identities_protection_gone">Nicht mehr auf diesem Gerät. Android entfernt solche Schlüssel, wenn die Displaysperre entfernt wird. Diese Identität lässt sich nicht mehr verwenden und kann gelöscht werden.</string>
+    <string name="identities_protection_unreadable">Das Gerät hat dazu nichts gemeldet.</string>
+    <string name="identities_row_stored_in">Gespeichert in</string>
+    <string name="identities_stored_strongbox">StrongBox</string>
+    <string name="identities_stored_tee">Sichere Hardware (TEE)</string>
+    <string name="identities_stored_software">Software-Schlüsselspeicher</string>
+    <string name="identities_caption_tied_biometrics">An die jetzt eingerichteten Fingerabdrücke und Gesichter gebunden</string>
+    <string name="identities_caption_gone">Nicht mehr verwendbar: Der Schlüssel ist von diesem Gerät verschwunden</string>
 </resources>

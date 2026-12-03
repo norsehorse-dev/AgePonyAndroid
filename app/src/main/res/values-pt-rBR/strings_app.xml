@@ -287,4 +287,19 @@
     <string name="sign_sk_pin_continue">Continuar</string>
     <string name="sign_working_security_key_usb">Aproxime sua chave de segurança da parte de trás do celular, ou conecte-a…</string>
     <string name="sign_working_security_key_touch">Toque na sua chave de segurança…</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="sign_verify_batch_intro">Para verificar vários de uma vez, escolha os arquivos junto com seus arquivos .sig, ou escolha uma pasta. Um arquivo chamado X é verificado com X.sig na mesma pasta.</string>
+    <string name="sign_verify_pick_many">Escolher vários arquivos…</string>
+    <string name="sign_verify_pick_folder">Escolher uma pasta…</string>
+    <string name="sign_verify_batch_progress">Verificando %1$d de %2$d…</string>
+    <string name="batch_verify_nothing">Não há nada para verificar aí.</string>
+    <string name="batch_verify_summary">Verificados: %1$d. Válidos, mas não confiáveis: %2$d. Com falha: %3$d. Sem par: %4$d.</string>
+    <string name="batch_verify_orphan">Assinatura sem arquivo.</string>
+    <string name="batch_verify_no_detached">Sem assinatura separada. Uma assinatura dentro de um arquivo criptografado é verificada quando você o descriptografa.</string>
+    <string name="batch_verify_no_signature">Nenhuma assinatura encontrada.</string>
+    <string name="batch_verify_unreadable">Não foi possível ler o arquivo ou a assinatura dele.</string>
+    <string name="batch_verify_title_invalid">Algumas assinaturas falharam</string>
+    <string name="batch_verify_title_ok">Todas as assinaturas verificadas</string>
+    <string name="batch_verify_title_checked">Verificado</string>
 </resources>

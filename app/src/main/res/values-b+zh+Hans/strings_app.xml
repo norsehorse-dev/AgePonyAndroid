@@ -273,4 +273,19 @@
     <string name="sign_sk_pin_continue">继续</string>
     <string name="sign_working_security_key_usb">请将安全密钥贴近手机背面，或将其插入手机…</string>
     <string name="sign_working_security_key_touch">请触摸安全密钥…</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="sign_verify_batch_intro">要一次验证多个，请把文件和它们的 .sig 文件一起选中，或选择一个文件夹。名为 X 的文件会用同一文件夹中的 X.sig 来验证。</string>
+    <string name="sign_verify_pick_many">选择多个文件…</string>
+    <string name="sign_verify_pick_folder">选择文件夹…</string>
+    <string name="sign_verify_batch_progress">正在验证第 %1$d 个，共 %2$d 个…</string>
+    <string name="batch_verify_nothing">那里没有可验证的内容。</string>
+    <string name="batch_verify_summary">已验证 %1$d 个，有效但不受信任 %2$d 个，失败 %3$d 个，未配对 %4$d 个。</string>
+    <string name="batch_verify_orphan">有签名，但没有对应的文件。</string>
+    <string name="batch_verify_no_detached">没有分离的签名。加密文件内的签名会在解密时验证。</string>
+    <string name="batch_verify_no_signature">未找到签名。</string>
+    <string name="batch_verify_unreadable">无法读取文件或其签名。</string>
+    <string name="batch_verify_title_invalid">部分签名未通过验证</string>
+    <string name="batch_verify_title_ok">所有签名均已验证</string>
+    <string name="batch_verify_title_checked">已检查</string>
 </resources>

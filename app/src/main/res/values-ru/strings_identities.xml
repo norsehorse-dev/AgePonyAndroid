@@ -291,4 +291,18 @@
     <string name="identities_row_source">Источник</string>
     <string name="identities_row_origin">Происхождение</string>
     <string name="identities_row_comment">Комментарий</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="identities_row_protection">Защита</string>
+    <string name="identities_protection_none">Открывается вместе с хранилищем. Изменения отпечатков и лица на него не влияют.</string>
+    <string name="identities_protection_each_use">При использовании запрашивает отпечаток, лицо или блокировку экрана. Изменения отпечатков и лица на него не влияют. Если снять блокировку экрана, этот ключ будет уничтожен.</string>
+    <string name="identities_protection_current_biometrics">Запрашивает отпечаток или лицо из настроенных сейчас. Блокировка экрана не подходит. Добавление отпечатка или лица уничтожит этот ключ, как и снятие блокировки экрана.</string>
+    <string name="identities_protection_gone">Этого ключа больше нет на устройстве. Android удаляет такие ключи, когда снимается блокировка экрана. Эту идентичность больше нельзя использовать, её можно удалить.</string>
+    <string name="identities_protection_unreadable">Устройство не сообщило эти сведения.</string>
+    <string name="identities_row_stored_in">Где хранится</string>
+    <string name="identities_stored_strongbox">StrongBox</string>
+    <string name="identities_stored_tee">Защищённое оборудование (TEE)</string>
+    <string name="identities_stored_software">Программное хранилище ключей</string>
+    <string name="identities_caption_tied_biometrics">Привязан к отпечаткам и лицам, настроенным сейчас</string>
+    <string name="identities_caption_gone">Больше не работает: ключа нет на этом устройстве</string>
 </resources>
