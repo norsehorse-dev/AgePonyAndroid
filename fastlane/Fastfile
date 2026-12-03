@@ -14,9 +14,25 @@ platform :android do
     sh("cd .. && tools/play-screenshots.sh")
   end
 
-  desc "Upload the store listing text, images and screenshots, every language. Attaches to the production release for the current versionCode; pass version_code:N or track:NAME to pick another"
+  desc "Upload the store listing text, images and screenshots, every language. Play gets the captioned frames from play-assets/screenshots (tools/play-frames.py); the plain captures in metadata/android stay for F-Droid. Attaches to the production release for the current versionCode; pass version_code:N or track:NAME to pick another"
   lane :metadata do |options|
+    require "fileutils"
+    source = File.expand_path("metadata/android", __dir__)
+    frames = File.expand_path("../play-assets/screenshots", __dir__)
+    listing = File.expand_path("../build/play-listing", __dir__)
+    FileUtils.rm_rf(listing)
+    FileUtils.mkdir_p(listing)
+    FileUtils.cp_r(File.join(source, "."), listing)
+    Dir.children(source).select { |d| File.directory?(File.join(source, d)) }.each do |locale|
+      framed = Dir.glob(File.join(frames, locale, "*.png")).sort
+      UI.user_error!("No captioned frames for #{locale}. Run tools/play-frames.py first.") if framed.empty?
+      shots = File.join(listing, locale, "images", "phoneScreenshots")
+      FileUtils.rm_rf(shots)
+      FileUtils.mkdir_p(shots)
+      FileUtils.cp(framed, shots)
+    end
     upload_to_play_store(
+      metadata_path: listing,
       track: options[:track] || "production",
       version_code: (options[:version_code] || version_code).to_i,
       skip_upload_apk: true,

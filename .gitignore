@@ -44,3 +44,6 @@ issues.md
 fastlane/report.xml
 fastlane/README.md
 vendor/bundle/
+
+# Captioned Play frames, made by tools/play-frames.py from the plain screenshots
+play-assets/screenshots/

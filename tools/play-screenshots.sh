@@ -9,7 +9,13 @@ PKG=com.agepony.app
 ACT=com.agepony.app.MainActivity
 OUT=fastlane/metadata/android
 
-[ "$(adb devices | grep -c 'device$')" = 1 ] || { echo "Connect exactly one emulator"; exit 1; }
+# With a phone plugged in as well, adb can't tell which device is meant. Pick the emulator when
+# there is exactly one, unless ANDROID_SERIAL already names a device.
+if [ -z "${ANDROID_SERIAL:-}" ]; then
+  emulators="$(adb devices | awk '$2 == "device" && $1 ~ /^emulator-/ { print $1 }')"
+  [ "$(printf '%s\n' "$emulators" | grep -c .)" = 1 ] || { echo "Start exactly one emulator, or set ANDROID_SERIAL to the one to use"; exit 1; }
+  export ANDROID_SERIAL="$emulators"
+fi
 qemu="$(adb shell getprop ro.kernel.qemu | tr -d '\r')$(adb shell getprop ro.boot.qemu | tr -d '\r')"
 case "$qemu" in *1*) ;; *) echo "Not an emulator. The demo wipes the AgePony vault, so it only runs on an emulator."; exit 1 ;; esac
 sdk="$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
@@ -44,6 +50,11 @@ demo notifications -e visible false
 
 capture() {
   local file="$1"
+  # A crash leaves the launcher on screen, and a capture of that is not blank.
+  if ! adb shell dumpsys activity activities | grep -E "ResumedActivity" | grep -q "$PKG"; then
+    echo "AgePony is not on screen for $file. It may have crashed: check adb logcat."
+    exit 1
+  fi
   adb exec-out screencap -p > "$file"
   if [ "$(wc -c < "$file")" -lt 40000 ]; then
     echo "$file is blank. Keep the emulator screen on and run again."

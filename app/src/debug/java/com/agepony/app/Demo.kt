@@ -124,8 +124,13 @@ object Demo {
                 c.sshComment, c.source, c.sourceMetadata, now))
         }
 
+        // A low scrypt work factor: the default needs 256 MiB per note, and the second note ran
+        // the emulator out of memory during the seed, so the first capture was the home screen.
+        // These notes are only ever listed, never opened.
         listOf(t.wifi, t.recovery).forEach { title ->
-            val body = FileEncryptor.encrypt("demo".toByteArray(), emptyList(), "demo passphrase", armor = false)
+            val body = FileEncryptor.encrypt(
+                "demo".toByteArray(), emptyList(), "demo passphrase", armor = false, workFactor = 10,
+            )
             vault.addNote(StoredNote(UUID.randomUUID().toString(), title,
                 Base64.encodeToString(body, Base64.NO_WRAP), now, now))
         }

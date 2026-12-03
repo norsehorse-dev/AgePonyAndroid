@@ -1,33 +1,32 @@
-AgePony é um app de criptografia rápido e privado para o seu celular, baseado no age, um formato moderno de criptografia. Proteja seus arquivos e mensagens para que só a pessoa certa consiga abri-los, assine para que os destinatários saibam que o arquivo veio mesmo de você e mantenha suas chaves e seus dados no seu dispositivo. Sem contas, sem rastreamento, sem coleta de estatísticas.
+O AgePony criptografa arquivos e texto no seu celular com age, o formato de criptografia moderno e aberto. Proteja um arquivo para que só a pessoa certa consiga abrir, assine para que ela saiba que veio de você e mantenha todas as chaves no seu dispositivo. Sem conta, sem rastreamento, sem anúncios.
 
 CRIPTOGRAFIA PÓS-QUÂNTICA
-Proteja seus dados contra ataques do tipo “colete agora, descriptografe depois”. O AgePony gera chaves híbridas pós-quânticas (ML-KEM-768 combinado com X25519), que continuam seguras mesmo diante de um futuro computador quântico e são totalmente compatíveis com a ferramenta de linha de comando age. Tudo o que é criptografado para um destinatário pós-quântico recebe um selo bem visível, então você sempre sabe qual proteção está usando.
+O AgePony cria chaves híbridas (ML-KEM-768 com X25519) que continuam seguras diante de um futuro computador quântico e funcionam com a linha de comando do age. Destinatários pós-quânticos recebem um selo, e "Atualizar arquivos para pós-quântico" criptografa de novo seus arquivos antigos, ou uma pasta inteira, para uma chave pós-quântica. Seus originais nunca são substituídos.
 
-Também inclui:
-- Criptografar e assinar em uma única etapa, para que os destinatários consigam abrir seu arquivo e confirmar que ele é mesmo seu.
-- Uma ferramenta de migração para atualizar arquivos antigos para criptografia pós-quântica. Criptografe de novo seus arquivos em lote para uma nova chave pós-quântica. Os originais são mantidos até a nova cópia ser verificada.
+CHAVES DE HARDWARE
+- Chaves guardadas no hardware seguro deste celular (StrongBox ou TEE), de onde nunca saem, com digital ou bloqueio de tela no uso, se você quiser. Cada chave mostra o que pede e o que a destruiria.
+- YubiKeys configuradas com age-plugin-yubikey descriptografam por NFC ou USB-C.
+- Chaves de segurança FIDO assinam por NFC ou USB-C.
 
 POR QUE O AGEPONY
-- Criptografia age padrão. O AgePony lê e grava o mesmo formato da linha de comando age, então seus arquivos funcionam com outras ferramentas age no computador e no servidor.
-- Chave pública ou frase secreta. Criptografe para a chave pública de alguém ou proteja um arquivo com uma frase secreta que você envia por outro canal.
-- Assinatura SSH bem feita. Assine e verifique arquivos na aba Arquivos usando chaves SSH Ed25519 ou RSA, uma chave de hardware ou uma chave de segurança por NFC, e mantenha uma lista de signatários confiáveis. As assinaturas seguem o padrão SSHSIG, então o ssh-keygen consegue verificá-las.
-- Tudo no dispositivo por padrão. Criptografia, descriptografia, assinatura e geração de chaves acontecem localmente no seu celular, e suas chaves privadas nunca saem do aparelho.
-- Uma única etapa on-line, opcional. Quando você importa um destinatário do GitHub, o AgePony busca as chaves SSH públicas dessa pessoa em github.com. Essa é a única requisição de rede que o app faz, ela só acontece quando você toca em Buscar e nada sobre você é enviado.
-- Sem rastreamento, sem anúncios, sem conta. O AgePony não coleta estatísticas de uso nem dados pessoais.
-- Código aberto. Todo o código-fonte está disponível para análise.
+- age padrão. Seus arquivos funcionam com a linha de comando do age e outras ferramentas age, inclusive os arquivos que o age 1.4 grava para chaves de hardware.
+- Chave pública ou frase secreta. Criptografe para a chave de alguém ou proteja um arquivo com uma frase secreta que você compartilha à parte.
+- Assinaturas que outras ferramentas conseguem conferir. Assine arquivos e texto com chaves SSH Ed25519 ou RSA, uma chave de hardware ou uma chave de segurança. As assinaturas usam SSHSIG, então o ssh-keygen as verifica. Verifique um arquivo ou uma pasta inteira e mantenha uma lista de signatários confiáveis.
+- No seu dispositivo. Criptografia, descriptografia, assinatura e geração de chaves acontecem no celular.
+- Um único passo online, opcional. Importar um destinatário do GitHub busca as chaves SSH públicas dessa pessoa em github.com, só quando você toca em Buscar. Nada sobre você é enviado.
+- Código aberto, sem análise de uso.
 
 RECURSOS
-- Gere e guarde pares de chaves age em um cofre no app, desbloqueado com a biometria do seu dispositivo.
-- Chaves híbridas pós-quânticas (ML-KEM-768 + X25519) ao lado das chaves X25519 clássicas.
-- Criptografe e descriptografe arquivos e mensagens de texto.
-- Criptografia com frase secreta para compartilhar rápido, sem precisar de chaves.
-- Assine e verifique arquivos (SSHSIG) com chaves SSH Ed25519 ou RSA, chaves de hardware ou uma chave de segurança por NFC, com uma lista de signatários confiáveis.
-- Desbloqueie com biometria, senha ou PIN, para que o app funcione mesmo sem bloqueio de tela configurado.
-- Senha de coação opcional, que apaga o cofre quando é digitada.
-- Escaneie com a câmera o código QR das chaves de destinatários.
-- Importe um destinatário pelo nome de usuário do GitHub, buscando as chaves SSH públicas dele em github.com.
-- Migre arquivos existentes em lote para criptografia pós-quântica.
+- Criptografe e descriptografe arquivos e texto, para chaves ou com frase secreta
+- Criptografe e assine em um só passo
+- Ocultar nome do arquivo: o nome real vai dentro do arquivo criptografado
+- "Criptografar também para" adiciona suas chaves de backup a tudo o que você criptografa
+- Cofre desbloqueado com biometria, senha ou PIN, com um modo Somente biometria
+- Senha de coação opcional que apaga o cofre
+- Leve chaves para outro celular pelo Wi-Fi local ou imprima um backup em papel
+- Escaneie a chave de um destinatário como código QR ou importe de um nome de usuário do GitHub
+- Notas criptografadas
+- Compartilhe arquivos com o AgePony a partir de outros apps
+- Português do Brasil, inglês, alemão, espanhol, francês, italiano, russo e chinês simplificado
 
-Seja você jornalista, ativista, desenvolvedor ou apenas alguém que quer ter controle de verdade sobre seus arquivos privados, o AgePony oferece criptografia forte e padronizada, sem complicação.
-
-O AgePony é um app independente, baseado no formato aberto de criptografia age, e não tem vínculo com o projeto age.
+O AgePony é um app independente baseado no formato aberto age e não tem vínculo com o projeto age.

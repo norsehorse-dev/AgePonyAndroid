@@ -1,33 +1,32 @@
-AgePony is a fast, private encryption app for your phone, built on the modern age encryption format. Lock your files and messages so only the right person can open them, sign them so recipients know the file really came from you, and keep your keys and data on your device. No accounts, no tracking, no analytics.
+AgePony encrypts files and text on your phone with age, the modern open encryption format. Lock a file so only the right person can open it, sign it so they know it came from you, and keep every key on your device. No account, no tracking, no ads.
 
-POST-QUANTUM ENCRYPTION
-Protect your data against "harvest now, decrypt later" attacks. AgePony generates quantum-safe hybrid keys (ML-KEM-768 combined with X25519) that stay secure even against a future quantum computer, while staying fully interoperable with the age command-line tool. Anything encrypted to a quantum-safe recipient is clearly badged, so you always know the protection you are using.
+QUANTUM-SAFE ENCRYPTION
+AgePony makes hybrid keys (ML-KEM-768 with X25519) that stay secure against a future quantum computer and work with the age command line. Quantum-safe recipients are badged, and "Upgrade files to quantum-safe" re-encrypts your older files, or a whole folder of them, to a quantum-safe key. Your originals are never replaced.
 
-Also included:
-- Encrypt and sign in a single step, so recipients can both open your file and confirm it is really from you.
-- A built-in migration tool to upgrade older files to quantum-safe encryption. Batch re-encrypt your existing files to a new quantum-safe key, with your originals kept until the new copy is verified.
+HARDWARE KEYS
+- Keys held in this phone's secure hardware (StrongBox or TEE) that never leave it, with an optional fingerprint or screen lock check on use. Each key shows what it asks for and what would destroy it.
+- YubiKeys set up with age-plugin-yubikey decrypt over NFC or USB-C.
+- FIDO security keys sign over NFC or USB-C.
 
 WHY AGEPONY
-- Standard age encryption. AgePony reads and writes the same format as the age CLI, so your files work with other age tools on desktop and server.
-- Public key or passphrase. Encrypt to someone's public key, or lock a file with a passphrase you share separately.
-- SSH signing, done properly. Sign and verify files from the Files tab using SSH Ed25519 or RSA keys, a hardware key, or a security key over NFC, and keep a list of trusted signers. Signatures use the SSHSIG standard, so ssh-keygen verifies them.
-- On device by default. Encryption, decryption, signing, and key generation all happen locally on your phone, and your private keys never leave your device.
-- One optional online step. When you import a recipient from GitHub, AgePony fetches that person's public SSH keys from github.com. That is the only network request the app makes, it happens only when you tap Fetch, and nothing about you is sent.
-- No tracking, no ads, no account required. AgePony does not collect analytics or personal data.
-- Open source. The full source is available for review.
+- Standard age. Your files work with the age command line and other age tools, including the files age 1.4 writes for hardware keys.
+- Public key or passphrase. Encrypt to someone's key, or lock a file with a passphrase you share separately.
+- Signatures other tools can check. Sign files and text with SSH Ed25519 or RSA keys, a hardware key or a security key. Signatures use SSHSIG, so ssh-keygen verifies them. Verify one file or a whole folder, and keep a list of trusted signers.
+- On your device. Encryption, decryption, signing and key generation happen on the phone.
+- One optional online step. Importing a recipient from GitHub fetches that person's public SSH keys from github.com, only when you tap Fetch. Nothing about you is sent.
+- Open source, with no analytics.
 
 FEATURES
-- Generate and store age key pairs in an app vault, unlocked with your device biometrics.
-- Quantum-safe hybrid keys (ML-KEM-768 + X25519) alongside classic X25519 keys.
-- Encrypt and decrypt files and text messages.
-- Passphrase encryption for quick, key-free sharing.
-- Sign and verify files (SSHSIG) with SSH Ed25519 or RSA keys, hardware keys, or a security key over NFC, with a trusted-signers list.
-- Unlock with your biometric, a password, or a PIN, so the app works even with no screen lock set up.
-- Optional duress password that wipes the vault when entered.
-- Scan recipient keys with your camera by QR code.
-- Import a recipient from a GitHub username, fetching their public SSH keys from github.com.
-- Batch migrate existing files to quantum-safe encryption.
+- Encrypt and decrypt files and text, to keys or a passphrase
+- Encrypt and sign in one step
+- Hide file name: the real name goes inside the encrypted file
+- "Also encrypt to" adds your backup keys to everything you encrypt
+- Vault unlocked with biometrics, a password or a PIN, with a biometrics only mode
+- Optional duress password that wipes the vault
+- Move keys to another phone over local Wi-Fi, or print a paper backup
+- Scan a recipient's key as a QR code, or import it from a GitHub username
+- Encrypted notes
+- Share files into AgePony from other apps
+- English, German, Spanish, French, Italian, Brazilian Portuguese, Russian and Simplified Chinese
 
-Whether you are a journalist, an activist, a developer, or simply someone who wants real control over their private files, AgePony gives you strong, standard encryption without the complexity.
-
-AgePony is an independent app built on the open age encryption format and is not affiliated with the age project.
+AgePony is an independent app built on the open age format and is not affiliated with the age project.

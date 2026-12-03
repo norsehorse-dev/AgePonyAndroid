@@ -1,33 +1,32 @@
-AgePony è un'app di cifratura veloce e riservata per il tuo telefono, basata sul moderno formato di cifratura age. Proteggi file e messaggi in modo che possa aprirli solo la persona giusta, firmali perché chi li riceve sappia che arrivano davvero da te e tieni chiavi e dati sul tuo dispositivo. Niente account, niente tracciamento, niente analisi dei dati.
+AgePony cifra file e testo sul tuo telefono con age, il formato di cifratura moderno e aperto. Cifra un file in modo che solo la persona giusta possa aprirlo, firmalo perché sappia che viene da te e tieni tutte le chiavi sul tuo dispositivo. Nessun account, nessun tracciamento, nessuna pubblicità.
 
 CIFRATURA POST-QUANTISTICA
-Proteggi i tuoi dati dagli attacchi "raccogli ora, decifra dopo". AgePony genera chiavi ibride post-quantistiche (ML-KEM-768 combinato con X25519) che restano sicure anche contro un futuro computer quantistico, e sono pienamente compatibili con lo strumento a riga di comando age. Tutto ciò che è cifrato per un destinatario post-quantistico è contrassegnato chiaramente, così sai sempre quale protezione stai usando.
+AgePony crea chiavi ibride (ML-KEM-768 con X25519) che restano sicure anche contro un futuro computer quantistico e funzionano con la riga di comando di age. I destinatari post-quantistici hanno un contrassegno, e «Aggiorna i file al post-quantistico» cifra di nuovo i tuoi vecchi file, o un'intera cartella, per una chiave post-quantistica. Gli originali non vengono mai sostituiti.
 
-Inoltre:
-- Cifra e firma in un solo passaggio, così chi riceve il file può aprirlo e verificare che arriva davvero da te.
-- Uno strumento integrato per aggiornare i file più vecchi alla cifratura post-quantistica. Ricifra in blocco i file esistenti per una nuova chiave post-quantistica: gli originali restano finché la nuova copia non è stata verificata.
+CHIAVI HARDWARE
+- Chiavi custodite nell'hardware sicuro di questo telefono (StrongBox o TEE), da cui non escono mai, con impronta o blocco schermo all'uso se lo vuoi. Ogni chiave mostra cosa chiede e cosa la distruggerebbe.
+- Le YubiKey configurate con age-plugin-yubikey decifrano via NFC o USB-C.
+- Le chiavi di sicurezza FIDO firmano via NFC o USB-C.
 
 PERCHÉ AGEPONY
-- Cifratura age standard. AgePony legge e scrive lo stesso formato della CLI di age, quindi i tuoi file funzionano con gli altri strumenti age su computer e server.
-- Chiave pubblica o passphrase. Cifra per la chiave pubblica di qualcuno, oppure proteggi un file con una passphrase da comunicare a parte.
-- Firme SSH fatte bene. Firma e verifica file dalla scheda File con chiavi SSH Ed25519 o RSA, una chiave hardware o una chiave di sicurezza via NFC, e tieni un elenco di firmatari attendibili. Le firme usano lo standard SSHSIG, quindi ssh-keygen le verifica.
-- Tutto sul dispositivo. Cifratura, decifratura, firma e generazione delle chiavi avvengono in locale sul telefono, e le tue chiavi private non lasciano mai il dispositivo.
-- Un solo passaggio online, facoltativo. Quando importi un destinatario da GitHub, AgePony scarica le chiavi SSH pubbliche di quella persona da github.com. È l'unica richiesta di rete che l'app fa, avviene solo quando tocchi Recupera e non invia nulla su di te.
-- Niente tracciamento, niente pubblicità, nessun account. AgePony non raccoglie statistiche né dati personali.
-- Open source. Il codice sorgente completo è disponibile per chi vuole esaminarlo.
+- age standard. I tuoi file funzionano con la riga di comando di age e con gli altri strumenti age, compresi i file che age 1.4 scrive per le chiavi hardware.
+- Chiave pubblica o passphrase. Cifra per la chiave di qualcuno, oppure proteggi un file con una passphrase che condividi a parte.
+- Firme che altri strumenti possono controllare. Firma file e testo con chiavi SSH Ed25519 o RSA, una chiave hardware o una chiave di sicurezza. Le firme usano SSHSIG, quindi ssh-keygen le verifica. Verifica un file o un'intera cartella e tieni un elenco di firmatari attendibili.
+- Sul tuo dispositivo. Cifratura, decifratura, firma e generazione delle chiavi avvengono sul telefono.
+- Un solo passaggio online, facoltativo. Importare un destinatario da GitHub scarica le chiavi SSH pubbliche di quella persona da github.com, solo quando tocchi Recupera. Su di te non viene inviato nulla.
+- Open source, senza statistiche d'uso.
 
 FUNZIONI
-- Genera e conserva coppie di chiavi age in una cassaforte nell'app, sbloccata con la biometria del dispositivo.
-- Chiavi ibride post-quantistiche (ML-KEM-768 + X25519) accanto alle classiche chiavi X25519.
-- Cifra e decifra file e messaggi di testo.
-- Cifratura con passphrase per condividere al volo, senza chiavi.
-- Firma e verifica file (SSHSIG) con chiavi SSH Ed25519 o RSA, chiavi hardware o una chiave di sicurezza via NFC, con un elenco di firmatari attendibili.
-- Sblocco con biometria, password o PIN, così l'app funziona anche senza un blocco schermo impostato.
-- Password di coercizione facoltativa che, se inserita, cancella la cassaforte.
-- Scansiona con la fotocamera le chiavi dei destinatari tramite codice QR.
-- Importa un destinatario da un nome utente GitHub, scaricando le sue chiavi SSH pubbliche da github.com.
-- Aggiorna in blocco i file esistenti alla cifratura post-quantistica.
+- Cifra e decifra file e testo, per chiavi o con passphrase
+- Cifra e firma in un solo passaggio
+- Nascondi nome file: il vero nome va dentro il file cifrato
+- «Cifra anche per» aggiunge le tue chiavi di backup a tutto ciò che cifri
+- Cassaforte sbloccata con biometria, password o PIN, con una modalità Solo biometria
+- Password di coercizione facoltativa che cancella la cassaforte
+- Sposta le chiavi su un altro telefono tramite il Wi-Fi locale, o stampa un backup cartaceo
+- Scansiona la chiave di un destinatario come codice QR, o importala da un nome utente GitHub
+- Note cifrate
+- Condividi file con AgePony da altre app
+- Italiano, inglese, tedesco, spagnolo, francese, portoghese brasiliano, russo e cinese semplificato
 
-Che tu sia giornalista, attivista, sviluppatore o semplicemente una persona che vuole avere davvero il controllo dei propri file privati, AgePony ti offre una cifratura solida e standard, senza complicazioni.
-
-AgePony è un'app indipendente basata sul formato aperto di cifratura age e non è affiliata al progetto age.
+AgePony è un'app indipendente basata sul formato aperto age e non è affiliata al progetto age.
