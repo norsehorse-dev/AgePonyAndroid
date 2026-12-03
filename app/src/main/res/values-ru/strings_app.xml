@@ -309,4 +309,7 @@
     <string name="batch_verify_title_invalid">Некоторые подписи не прошли проверку</string>
     <string name="batch_verify_title_ok">Все подписи проверены</string>
     <string name="batch_verify_title_checked">Проверено</string>
+
+    <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
+    <string name="sign_verify_namespace_label">Пространство имён</string>
 </resources>

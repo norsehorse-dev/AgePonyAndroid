@@ -54,6 +54,8 @@ class FileVerifier {
         val untrustedSignerName: String? = null,
         /** Why the matching trusted-signer entry did not accept the signature, as a whole sentence. */
         val untrustedReason: UiText? = null,
+        /** The namespace the signature was made under, present when the signature verified (#20). */
+        val namespace: String? = null,
     )
 
     fun verify(
@@ -61,7 +63,7 @@ class FileVerifier {
         message: ByteArray,
         knownIdentities: List<StoredIdentity>,
         knownSigners: List<StoredSigner> = emptyList(),
-        namespace: String = SSHSig.NAMESPACE_AGEPONY,
+        namespace: String? = SSHSig.NAMESPACE_AGEPONY,
     ): Result = verifyHashed(signature, knownIdentities, knownSigners, namespace) { alg ->
         SSHSig.hashMessage(message, alg)
     }
@@ -70,12 +72,18 @@ class FileVerifier {
      * The same checks as [verify] for a message too large to hold: [messageHashFor] supplies the
      * message hash under the envelope's hash algorithm, which a streaming decrypt computes while
      * the payload goes past on its way to disk.
+     *
+     * [namespace] is the one the signature has to carry. Null is for a detached signature someone
+     * hands you (#20): there is no standard namespace for signing a file, so any is accepted and
+     * reported in [Result.namespace], except the two AgePony keeps for signatures inside
+     * encrypted files, which mean something else and stay refused here. A trusted signer's own
+     * `namespaces=` restriction still applies.
      */
     fun verifyHashed(
         signature: ByteArray,
         knownIdentities: List<StoredIdentity>,
         knownSigners: List<StoredSigner> = emptyList(),
-        namespace: String = SSHSig.NAMESPACE_AGEPONY,
+        namespace: String? = SSHSig.NAMESPACE_AGEPONY,
         messageHashFor: (String) -> ByteArray,
     ): Result {
         // Look at the envelope's key first so a trusted-signer entry with no-touch-required can
@@ -102,23 +110,38 @@ class FileVerifier {
         if (!result.valid) {
             return Result(Trust.INVALID, result.keyType, null, failureReason(result))
         }
+        if (namespace == null && result.namespace in RESERVED_NAMESPACES) {
+            return Result(
+                Trust.INVALID, result.keyType, null, UiText.res(R.string.sign_reason_namespace, result.namespace),
+            )
+        }
         if (ownMatch != null && ownMatch.hasWire(result.signerPublicWire)) {
-            return Result(Trust.TRUSTED, result.keyType, ownMatch.name, null, result.signerPublicWire)
+            return Result(
+                Trust.TRUSTED, result.keyType, ownMatch.name, null, result.signerPublicWire,
+                namespace = result.namespace,
+            )
         }
         if (signerMatch != null && entry != null &&
             b64dOrNull(signerMatch.publicKeyWireB64)?.contentEquals(result.signerPublicWire) == true
         ) {
             val now = Instant.now()
             if (entry.accepts(result, now)) {
-                return Result(Trust.TRUSTED, result.keyType, signerMatch.name, null, result.signerPublicWire)
+                return Result(
+                    Trust.TRUSTED, result.keyType, signerMatch.name, null, result.signerPublicWire,
+                    namespace = result.namespace,
+                )
             }
             return Result(
                 Trust.VALID_UNKNOWN, result.keyType, null, null, result.signerPublicWire,
                 untrustedSignerName = signerMatch.name,
                 untrustedReason = rejectionReason(entry, result, now),
+                namespace = result.namespace,
             )
         }
-        return Result(Trust.VALID_UNKNOWN, result.keyType, null, null, result.signerPublicWire)
+        return Result(
+            Trust.VALID_UNKNOWN, result.keyType, null, null, result.signerPublicWire,
+            namespace = result.namespace,
+        )
     }
 
     private fun StoredIdentity.hasWire(wire: ByteArray): Boolean =
@@ -198,6 +221,10 @@ class FileVerifier {
     }
 
     companion object {
+        /** The namespaces of signatures inside encrypted files. Never accepted on a detached one. */
+        private val RESERVED_NAMESPACES: List<String> =
+            StoredSigner.AGEPONY_NAMESPACES - SSHSig.NAMESPACE_AGEPONY
+
         /** OpenSSH-style SHA256 fingerprint for display; see [StoredSigner.sshFingerprint]. */
         fun sshFingerprint(wireBlob: ByteArray): String = StoredSigner.sshFingerprint(wireBlob)
     }

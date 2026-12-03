@@ -1,0 +1,4 @@
+AgePony 5.2.1
+
+- Verificar acepta firmas hechas con cualquier espacio de nombres, como «file» de ssh-keygen, y muestra cuál lleva
+- Los nombres de las pestañas ya no se parten en dos líneas en alemán, portugués y ruso

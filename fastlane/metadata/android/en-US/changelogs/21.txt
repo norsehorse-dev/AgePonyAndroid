@@ -1,0 +1,4 @@
+AgePony 5.2.1
+
+- Verify accepts a signature made under any namespace, such as the "file" one ssh-keygen users pick, and shows which one it carries
+- Tab names no longer break across two lines in German, Portuguese and Russian

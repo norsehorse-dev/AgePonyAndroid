@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -13,11 +14,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.isSpecified
+import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
 import com.agepony.app.review.ReviewPrompt
 import com.agepony.app.ui.files.FilesScreen
@@ -92,7 +96,7 @@ fun AgePonyApp(vm: VaultViewModel) {
                         selected = selectedTab == tab,
                         onClick = { selectedTab = tab },
                         icon = { Icon(tab.icon, contentDescription = null) },
-                        label = { Text(stringResource(tab.labelRes)) },
+                        label = { TabLabel(stringResource(tab.labelRes)) },
                     )
                 }
             }
@@ -132,4 +136,25 @@ fun AgePonyApp(vm: VaultViewModel) {
             )
         }
     }
+}
+
+/**
+ * A tab label on one line. A long word in some languages ("Einstellungen", "Configurações",
+ * "Идентичности") is wider than a fifth of a narrow screen and used to break in the middle, so
+ * the label steps its size down until it fits, to a floor of 9sp.
+ */
+@Composable
+private fun TabLabel(text: String) {
+    val style = LocalTextStyle.current
+    val start = if (style.fontSize.isSpecified) style.fontSize.value else 12f
+    var size by remember(text, start) { mutableStateOf(start) }
+    Text(
+        text,
+        maxLines = 1,
+        softWrap = false,
+        style = style.copy(fontSize = size.sp),
+        onTextLayout = { layout ->
+            if (layout.hasVisualOverflow && size > 9f) size -= 0.5f
+        },
+    )
 }

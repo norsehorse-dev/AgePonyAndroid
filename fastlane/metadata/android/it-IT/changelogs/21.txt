@@ -1,0 +1,4 @@
+AgePony 5.2.1
+
+- Verifica accetta firme fatte con qualsiasi namespace, come «file» di ssh-keygen, e mostra quale è stato usato
+- I nomi delle schede non vanno più a capo su due righe in tedesco, portoghese e russo

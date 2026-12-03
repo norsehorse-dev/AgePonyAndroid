@@ -1,0 +1,4 @@
+AgePony 5.2.1
+
+- Signatur prüfen akzeptiert Signaturen mit beliebigem Namespace, etwa „file“ von ssh-keygen, und zeigt an, welcher verwendet wurde
+- Tab-Namen werden auf Deutsch, Portugiesisch und Russisch nicht mehr auf zwei Zeilen umbrochen

@@ -302,4 +302,7 @@
     <string name="batch_verify_title_invalid">Algumas assinaturas falharam</string>
     <string name="batch_verify_title_ok">Todas as assinaturas verificadas</string>
     <string name="batch_verify_title_checked">Verificado</string>
+
+    <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
+    <string name="sign_verify_namespace_label">Namespace</string>
 </resources>

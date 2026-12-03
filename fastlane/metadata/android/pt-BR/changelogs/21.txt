@@ -1,0 +1,4 @@
+AgePony 5.2.1
+
+- Verificar aceita assinaturas feitas com qualquer namespace, como o "file" do ssh-keygen, e mostra qual foi usado
+- Os nomes das abas não quebram mais em duas linhas em alemão, português e russo

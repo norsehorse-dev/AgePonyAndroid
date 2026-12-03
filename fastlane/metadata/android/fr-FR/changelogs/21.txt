@@ -1,0 +1,4 @@
+AgePony 5.2.1
+
+- Vérifier accepte une signature faite avec n'importe quel espace de noms, comme « file » avec ssh-keygen, et indique lequel elle porte
+- Les noms des onglets ne sont plus coupés sur deux lignes en allemand, portugais et russe

@@ -288,4 +288,7 @@
     <string name="batch_verify_title_invalid">Alcune firme non sono valide</string>
     <string name="batch_verify_title_ok">Tutte le firme verificate</string>
     <string name="batch_verify_title_checked">Verificato</string>
+
+    <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
+    <string name="sign_verify_namespace_label">Namespace</string>
 </resources>

@@ -111,6 +111,38 @@ class FileVerifierTest {
         assertEquals(FileVerifier.Trust.INVALID, huge.trust)
     }
 
+    // #20: a detached signature from another tool carries whatever namespace it was given.
+    @Test
+    fun anyNamespaceVerifiesWhenNoneIsExpected() {
+        val sig = SSHSigner.signEd25519(seed32, pub32, message, "file").toByteArray(Charsets.UTF_8)
+        val strict = FileVerifier().verify(sig, message, listOf(identity("Work key")))
+        assertEquals(FileVerifier.Trust.INVALID, strict.trust)
+        val open = FileVerifier().verify(sig, message, listOf(identity("Work key")), namespace = null)
+        assertEquals(FileVerifier.Trust.TRUSTED, open.trust)
+        assertEquals("file", open.namespace)
+        val unknown = FileVerifier().verify(sig, message, emptyList(), namespace = null)
+        assertEquals(FileVerifier.Trust.VALID_UNKNOWN, unknown.trust)
+        assertEquals("file", unknown.namespace)
+    }
+
+    @Test
+    fun aRestrictedSignerStillRefusesAnotherNamespace() {
+        val sig = SSHSigner.signEd25519(seed32, pub32, message, "file").toByteArray(Charsets.UTF_8)
+        val r = FileVerifier().verify(sig, message, emptyList(), listOf(signer("namespaces=\"agepony\"")), namespace = null)
+        assertEquals(FileVerifier.Trust.VALID_UNKNOWN, r.trust)
+        assertEquals("Alice", r.untrustedSignerName)
+        val unrestricted = FileVerifier().verify(sig, message, emptyList(), listOf(signer(null)), namespace = null)
+        assertEquals(FileVerifier.Trust.TRUSTED, unrestricted.trust)
+    }
+
+    @Test
+    fun theNamespacesOfInnerSignaturesAreNeverAcceptedDetached() {
+        val sig = SSHSigner.signEd25519(seed32, pub32, message, SignatureStanza.NAMESPACE_V2).toByteArray(Charsets.UTF_8)
+        val r = FileVerifier().verify(sig, message, listOf(identity("Work key")), namespace = null)
+        assertEquals(FileVerifier.Trust.INVALID, r.trust)
+        assertNotNull(r.reason)
+    }
+
     @Test
     fun wrongNamespaceIsInvalid() {
         val r = FileVerifier().verify(signature(), message, listOf(identity("Work key")), namespace = SignatureStanza.NAMESPACE_V2)

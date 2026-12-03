@@ -193,7 +193,7 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
             try {
                 result = withContext(Dispatchers.IO) {
                     val sigBytes = SafIo.openInput(context, uri).use { it.readBytes() }
-                    FileVerifier().verifyHashed(sigBytes, identities, signers) { alg ->
+                    FileVerifier().verifyHashed(sigBytes, identities, signers, namespace = null) { alg ->
                         SafIo.openInput(context, src.uri).use { SSHSig.hashStream(it, alg) }
                     }
                 }
@@ -485,7 +485,7 @@ private fun verifyPair(
             return VerifyItem(pair, error = context.getString(R.string.sign_verify_not_ssh_signature))
         }
         val sigBytes = SafIo.openInput(context, pair.signature.handle).use { it.readBytes() }
-        val result = FileVerifier().verifyHashed(sigBytes, identities, signers) { alg ->
+        val result = FileVerifier().verifyHashed(sigBytes, identities, signers, namespace = null) { alg ->
             SafIo.openInput(context, pair.entry.handle).use { SSHSig.hashStream(it, alg) }
         }
         VerifyItem(pair, result = result)
@@ -553,6 +553,12 @@ internal fun VerifyResultDetails(vault: Vault, r: FileVerifier.Result, forText: 
     // since it is what people compare.
     Column(Modifier.fillMaxWidth()) {
         ValueRow(stringResource(R.string.sign_verify_key_type_label), r.keyType, mono = true)
+        // A signature made outside AgePony carries whatever namespace its tool was given (#20).
+        val namespace = r.namespace
+        if (namespace != null && namespace != SSHSig.NAMESPACE_AGEPONY) {
+            ListDivider()
+            ValueRow(stringResource(R.string.sign_verify_namespace_label), namespace, mono = true)
+        }
         r.signerPublicWire?.let { wire ->
             ListDivider()
             Text(

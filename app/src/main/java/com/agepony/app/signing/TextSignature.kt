@@ -45,7 +45,7 @@ object TextSignature {
         return if (end < 0) pasted.substring(start) else pasted.substring(start, end + SIG_END.length)
     }
 
-    /** Check [signatureArmored] over [text] the way Verify a file checks a file. */
+    /** Check [signatureArmored] over [text] the way Verify a file checks a file: any namespace (#20). */
     fun verify(
         text: String,
         signatureArmored: String,
@@ -56,7 +56,7 @@ object TextSignature {
         bytes(text),
         knownIdentities,
         knownSigners,
-        SSHSig.NAMESPACE_AGEPONY,
+        namespace = null,
     )
 
     // ---- Sign while encrypting ----

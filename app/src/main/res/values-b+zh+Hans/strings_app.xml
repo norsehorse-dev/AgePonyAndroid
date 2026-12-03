@@ -288,4 +288,7 @@
     <string name="batch_verify_title_invalid">部分签名未通过验证</string>
     <string name="batch_verify_title_ok">所有签名均已验证</string>
     <string name="batch_verify_title_checked">已检查</string>
+
+    <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
+    <string name="sign_verify_namespace_label">命名空间</string>
 </resources>
