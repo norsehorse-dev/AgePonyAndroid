@@ -57,3 +57,5 @@ shipped on its own. Your existing files, keys and vault are not changed.
 
 - Signing certificate, SHA-256:
   `1B:28:44:FA:FC:B9:B1:71:97:B8:8E:AD:54:E4:22:79:56:1C:D4:F9:A3:3E:C8:F1:E8:0A:AD:DA:9A:06:83:58`
+- SHA-256 of `AgePony-5.2.0-foss.apk`:
+  `dffb250f0cfd63f6696748539f24f2ec32c2dcb102c28cbba7db36a6888357d8`
