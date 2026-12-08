@@ -1,3 +1,4 @@
 AgePony 5.3.0
 
 - Criptografe uma pasta inteira de uma vez. Ela vira um único pacote criptografado que mantém as subpastas
+- Extraia uma pasta criptografada direto para uma pasta ao descriptografá-la

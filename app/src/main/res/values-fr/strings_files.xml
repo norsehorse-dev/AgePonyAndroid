@@ -300,4 +300,7 @@
         <item quantity="many">%1$d d\'éléments n\'ont pas de contenu de fichier qui leur soit propre et sont laissés de côté :</item>
         <item quantity="other">%1$d éléments n\'ont pas de contenu de fichier qui leur soit propre et sont laissés de côté :</item>
     </plurals>
+    <string name="files_decrypt_save_tar">Enregistrer en un seul fichier .tar…</string>
+    <string name="files_decrypt_unpack_refused">Ce lot contient une entrée qui serait écrite en dehors du dossier (%1$s). AgePony ne l\'extrait donc pas. Rien n\'a été extrait.</string>
+    <string name="files_decrypt_unpack_untrusted">La vérification de la signature a échoué, rien n\'a donc été extrait.</string>
 </resources>

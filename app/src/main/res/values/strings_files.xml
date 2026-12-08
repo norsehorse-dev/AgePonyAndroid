@@ -308,4 +308,8 @@
         <item quantity="one">%1$d item has no file contents of its own and is left out:</item>
         <item quantity="other">%1$d items have no file contents of their own and are left out:</item>
     </plurals>
+    <!-- Extract an archive into a folder as it decrypts (5.3.0) -->
+    <string name="files_decrypt_save_tar">Save as one .tar file…</string>
+    <string name="files_decrypt_unpack_refused">This archive has an entry that would be written outside the folder (%1$s), so AgePony won\'t extract it. Nothing was extracted.</string>
+    <string name="files_decrypt_unpack_untrusted">The signature check failed, so nothing was extracted.</string>
 </resources>

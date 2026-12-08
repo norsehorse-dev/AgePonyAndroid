@@ -1,3 +1,4 @@
 AgePony 5.3.0
 
 - Cifra un'intera cartella in un solo passaggio. Diventa un unico archivio cifrato che conserva le sottocartelle
+- Estrai una cartella cifrata direttamente in una cartella quando la decifri

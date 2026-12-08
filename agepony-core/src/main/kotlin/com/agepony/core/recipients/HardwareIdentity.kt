@@ -17,4 +17,12 @@ interface HardwareIdentity : AgeIdentity {
      * that fails still leaves the tap on offer (5.1.0, M-4).
      */
     val isExternalDevice: Boolean get() = false
+
+    /**
+     * True when [unwrap] needs nothing from the user: a key in the phone's own hardware that
+     * was made without per-use unlock. Only such a key may be used for a peek (5.3.0), which
+     * must never cost a prompt or a tap that the real decrypt will ask for again. False unless
+     * whoever builds the identity knows better.
+     */
+    val opensSilently: Boolean get() = false
 }

@@ -189,6 +189,7 @@ class TagIdentity private constructor(
     val recipient: TagRecipient,
     private val p256: P256KeyAgreement,
     private val mlkem: MLKEM768.KeyPair?,
+    override val opensSilently: Boolean = false,
 ) : HardwareIdentity {
 
     /** True if [stanza] is a tag stanza addressed to this identity. Needs no private-key operation. */
@@ -229,16 +230,30 @@ class TagIdentity private constructor(
 
     companion object {
         /** A classic identity whose P-256 key sits behind [p256]; [compressedPublicKey] is its public point. */
-        fun classic(compressedPublicKey: ByteArray, p256: P256KeyAgreement): TagIdentity =
-            TagIdentity(TagRecipient(P256Curve.toCompressed(compressedPublicKey)), p256, null)
+        fun classic(
+            compressedPublicKey: ByteArray,
+            p256: P256KeyAgreement,
+            opensSilently: Boolean = false,
+        ): TagIdentity =
+            TagIdentity(TagRecipient(P256Curve.toCompressed(compressedPublicKey)), p256, null, opensSilently)
 
         /**
          * A hybrid identity: ML-KEM-768 from [mlkemSeed] (64 bytes, `d || z`) in software, P-256
          * behind [p256] with public point [p256Public] (any SEC1 encoding).
          */
-        fun hybrid(mlkemSeed: ByteArray, p256Public: ByteArray, p256: P256KeyAgreement): TagIdentity {
+        fun hybrid(
+            mlkemSeed: ByteArray,
+            p256Public: ByteArray,
+            p256: P256KeyAgreement,
+            opensSilently: Boolean = false,
+        ): TagIdentity {
             val kp = MLKEM768.keyPairFromSeed(mlkemSeed)
-            return TagIdentity(TagRecipient(kp.encapsulationKey + P256Curve.toUncompressed(p256Public)), p256, kp)
+            return TagIdentity(
+                TagRecipient(kp.encapsulationKey + P256Curve.toUncompressed(p256Public)),
+                p256,
+                kp,
+                opensSilently,
+            )
         }
 
         /** Fully software classic identity (tests, and platforms without a hardware key). */

@@ -1,6 +1,7 @@
 package com.agepony.app.ui.files
 
 import com.agepony.app.vault.ShownMessageException
+import com.agepony.app.batch.FolderUnpack
 import com.agepony.app.ui.UserMessage
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -97,7 +98,7 @@ import com.agepony.app.ui.theme.AgeStatus
 // offered for extraction.
 //
 
-private enum class DecryptStage { PICK, PROBING, NEED_PASSPHRASE, WORKING, DONE }
+private enum class DecryptStage { PICK, PROBING, NEED_PASSPHRASE, CHOOSE, WORKING, DONE }
 
 @Composable
 fun DecryptFlow(
@@ -130,6 +131,11 @@ fun DecryptFlow(
     var nameNote by remember { mutableStateOf<NameNote>(NameNote.None) }
     // The name the save picker offered: the hidden real name when it could be read first.
     var offeredName by remember { mutableStateOf<String?>(null) }
+    // The file is a folder archive or a bundle, seen in the first chunk (5.3.0): offer to
+    // extract it before anything is saved.
+    var archive by remember { mutableStateOf(false) }
+    // What an extract-as-it-decrypts run did, for the result screen.
+    var unpackNote by remember { mutableStateOf<String?>(null) }
 
     val sourceName = source?.name ?: "file.age"
 
@@ -138,7 +144,11 @@ fun DecryptFlow(
     ) { dest: Uri? ->
         val ref = source
         if (dest == null || ref == null) {
-            stage = if (usePassphrase) DecryptStage.NEED_PASSPHRASE else DecryptStage.PICK
+            stage = when {
+                archive && ref != null -> DecryptStage.CHOOSE
+                usePassphrase -> DecryptStage.NEED_PASSPHRASE
+                else -> DecryptStage.PICK
+            }
             return@rememberLauncherForActivityResult
         }
         val pass = if (usePassphrase) passphrase else null
@@ -198,6 +208,71 @@ fun DecryptFlow(
         }
     }
 
+    // Extract a folder archive or a bundle straight into a folder as it decrypts (5.3.0). The
+    // .tar itself is never written anywhere.
+    val pickUnpackTree = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { tree: Uri? ->
+        val ref = source
+        if (tree == null || ref == null) {
+            stage = if (ref != null) DecryptStage.CHOOSE else DecryptStage.PICK
+            return@rememberLauncherForActivityResult
+        }
+        val pass = if (usePassphrase) passphrase else null
+        val identities = vault.identities.mapNotNull { runCatching { it.toAgeIdentity() }.getOrNull() }
+        val known = vault.identities.toList()
+        val signers = vault.signers.toList()
+        val offered = offeredName ?: FileEncryptor.decryptedName(ref.name)
+        error = null
+        bytesDone = 0L
+        stage = DecryptStage.WORKING
+        scope.launch {
+            try {
+                val done = withContext(Dispatchers.IO) {
+                    decryptToFolder(
+                        context = context,
+                        source = ref,
+                        tree = tree,
+                        fallbackFolder = folderNameFor(offered),
+                        identities = identities,
+                        passphrase = pass,
+                        known = known,
+                        signers = signers,
+                        onBytes = { delta -> bytesDone += delta },
+                    )
+                }
+                val outcome = done.outcome
+                originalName = null
+                verdict = outcome.verdict
+                signatureFailed = outcome.signatureFailed
+                nameCovered = true
+                signatureNote = outcome.note
+                nameNote = NameNote.None
+                savedName = done.folder ?: offered
+                savedDest = null
+                isBundle = false
+                unpackNote = if (outcome.signatureFailed) {
+                    context.getString(R.string.files_decrypt_unpack_untrusted)
+                } else {
+                    context.resources.getQuantityString(R.plurals.files_decrypt_extracted, done.files, done.files)
+                }
+                stage = DecryptStage.DONE
+            } catch (e: WrongPassphraseException) {
+                error = UserMessage.text(context, e, R.string.files_decrypt_failed)
+                stage = DecryptStage.NEED_PASSPHRASE
+            } catch (e: FolderUnpack.Refused) {
+                error = context.getString(R.string.files_decrypt_unpack_refused, e.path)
+                stage = DecryptStage.CHOOSE
+            } catch (e: OutOfMemoryError) {
+                error = context.getString(decryptOutOfMemoryMessage(pass != null))
+                stage = DecryptStage.CHOOSE
+            } catch (e: Exception) {
+                error = UserMessage.textUnlessCancelled(context, e, R.string.files_decrypt_extract_failed)
+                stage = DecryptStage.CHOOSE
+            }
+        }
+    }
+
     // Shared in from another app, or picked here: probe the header, then save or ask for a passphrase.
     fun beginDecrypt(uri: Uri) {
         error = null
@@ -211,6 +286,8 @@ fun DecryptFlow(
         signatureNote = null
         nameNote = NameNote.None
         offeredName = null
+        archive = false
+        unpackNote = null
         stage = DecryptStage.PROBING
         scope.launch {
             try {
@@ -221,14 +298,18 @@ fun DecryptFlow(
                     headerOpensWith(context, ref, identities)
                 }
                 if (opens) {
-                    val offered = withContext(Dispatchers.IO) {
-                        val found = peekHidden(context, ref, identities, null)
-                        nameLog(context, "key file: peek=$found")
-                        offerName(ref, found)
-                    }
+                    val peek = withContext(Dispatchers.IO) { peekStart(context, ref, identities, null) }
+                    nameLog(context, "key file: peek=${peek?.hidden} archive=${peek?.archive}")
+                    val offered = offerName(ref, peek?.hidden)
                     offeredName = offered
-                    vault.autoLockSuppressed = true
-                    createOutput.launch(offered)
+                    if (peek?.archive == true) {
+                        // An archive: ask whether to extract it or keep the .tar, before any picker.
+                        archive = true
+                        stage = DecryptStage.CHOOSE
+                    } else {
+                        vault.autoLockSuppressed = true
+                        createOutput.launch(offered)
+                    }
                 } else {
                     usePassphrase = true
                     stage = DecryptStage.NEED_PASSPHRASE
@@ -263,7 +344,8 @@ fun DecryptFlow(
         extractResult = null
         scope.launch {
             try {
-                val msg = withContext(Dispatchers.IO) { extractBundleToTree(context, src, tree) }
+                val folder = folderNameFor(savedName ?: FileEncryptor.decryptedName(sourceName))
+                val msg = withContext(Dispatchers.IO) { extractBundleToTree(context, src, tree, folder) }
                 extractResult = msg
             } catch (e: Exception) {
                 extractResult = UserMessage.text(context, e, R.string.files_decrypt_extract_failed)
@@ -280,6 +362,7 @@ fun DecryptFlow(
         nameNote = NameNote.None
         bytesDone = 0L
         isBundle = false; savedDest = null; extracting = false; extractResult = null
+        archive = false; unpackNote = null; offeredName = null
         stage = DecryptStage.PICK
     }
 
@@ -317,6 +400,34 @@ fun DecryptFlow(
                     onClick = { error = null; vault.autoLockSuppressed = true; openInput.launch(arrayOf("*/*")) },
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text(stringResource(R.string.files_pick_file)) }
+                TextButton(onClick = onClose) { Text(stringResource(R.string.action_cancel)) }
+            }
+
+            // A folder archive or a bundle (5.3.0): extract it straight into a folder, or keep
+            // the .tar. Nothing has been written yet.
+            DecryptStage.CHOOSE -> Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                OneLineValue(offeredName ?: FileEncryptor.decryptedName(sourceName))
+                Text(
+                    stringResource(R.string.files_decrypt_bundle),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (error != null) ErrorText(error!!)
+                PrimaryAction(
+                    stringResource(R.string.files_decrypt_extract),
+                    onClick = { error = null; vault.autoLockSuppressed = true; pickUnpackTree.launch(null) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                TextButton(
+                    onClick = {
+                        error = null
+                        vault.autoLockSuppressed = true
+                        createOutput.launch(offeredName ?: FileEncryptor.decryptedName(sourceName))
+                    },
+                ) { Text(stringResource(R.string.files_decrypt_save_tar)) }
                 TextButton(onClick = onClose) { Text(stringResource(R.string.action_cancel)) }
             }
 
@@ -373,11 +484,16 @@ fun DecryptFlow(
                                     error = context.getString(R.string.files_decrypt_wrong_passphrase)
                                     stage = DecryptStage.NEED_PASSPHRASE
                                 } else {
-                                    nameLog(context, "passphrase file: peek=$probe")
-                                    val offered = offerName(ref, probe)
+                                    nameLog(context, "passphrase file: peek=${probe.hidden} archive=${probe.archive}")
+                                    val offered = offerName(ref, probe.hidden)
                                     offeredName = offered
-                                    vault.autoLockSuppressed = true
-                                    createOutput.launch(offered)
+                                    if (probe.archive) {
+                                        archive = true
+                                        stage = DecryptStage.CHOOSE
+                                    } else {
+                                        vault.autoLockSuppressed = true
+                                        createOutput.launch(offered)
+                                    }
                                 }
                             } catch (e: OutOfMemoryError) {
                                 error = context.getString(decryptOutOfMemoryMessage(true))
@@ -473,6 +589,14 @@ fun DecryptFlow(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 16.dp),
+                    )
+                }
+                unpackNote?.let { note ->
+                    Text(
+                        note,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (signatureFailed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 8.dp),
                     )
                 }
                 if (isBundle && signatureFailed) {
@@ -627,18 +751,18 @@ private fun restoreName(
  * The hidden name (5.2.0) read from the header and first chunk, or [HideFileName.Found.None]
  * when it can't be read up front. Best effort: a damaged file is reported by the decrypt itself.
  */
-private fun peekHidden(
+private fun peekStart(
     context: android.content.Context,
     source: SourceRef,
     identities: List<AgeIdentity>,
     passphrase: String?,
-): HideFileName.Found? =
+): FileEncryptor.StartPeek? =
     try {
         val (armored, input) = FileEncryptor.sniffArmored(SafIo.openInput(context, source.uri))
-        input.use { FileEncryptor.peekHiddenName(it, armored, identities, passphrase) }
+        input.use { FileEncryptor.peekStart(it, armored, identities, passphrase) }
     } catch (e: Exception) {
         nameLog(context, "peek failed: $e")
-        HideFileName.Found.None
+        FileEncryptor.StartPeek(HideFileName.Found.None, archive = false)
     }
 
 /**
@@ -650,16 +774,20 @@ private fun probePassphrase(
     context: android.content.Context,
     source: SourceRef,
     passphrase: String,
-): HideFileName.Found? {
+): FileEncryptor.StartPeek? {
     val peeked = try {
         val (armored, input) = FileEncryptor.sniffArmored(SafIo.openInput(context, source.uri))
-        input.use { FileEncryptor.peekHiddenName(it, armored, emptyList(), passphrase) ?: return null }
+        input.use { FileEncryptor.peekStart(it, armored, emptyList(), passphrase) ?: return null }
     } catch (e: Exception) {
         nameLog(context, "passphrase peek failed: $e")
         null
     }
     if (peeked != null) return peeked
-    return if (headerOpensWith(context, source, listOf(ScryptIdentity(passphrase)))) HideFileName.Found.None else null
+    return if (headerOpensWith(context, source, listOf(ScryptIdentity(passphrase)))) {
+        FileEncryptor.StartPeek(HideFileName.Found.None, archive = false)
+    } else {
+        null
+    }
 }
 
 /** Debug builds only: how a hidden name was found and applied (5.2.0 RC3 diagnosis). */
@@ -708,10 +836,12 @@ private fun headerHasSignatureStanza(context: android.content.Context, source: S
  */
 private fun stanzaOutcome(
     context: android.content.Context,
-    recovered: Age.DecryptedWithSignature,
+    opening: SignatureStanza.Opening,
+    /** The decrypted file's hash under an SSHSIG algorithm name, taken while it streamed. */
+    plaintextHash: (String) -> ByteArray,
     known: List<StoredIdentity>,
     signers: List<StoredSigner>,
-): DecryptOutcome = when (val opening = recovered.signature) {
+): DecryptOutcome = when (opening) {
     is SignatureStanza.Opening.Absent -> DecryptOutcome(null, null)
     is SignatureStanza.Opening.Unreadable ->
         DecryptOutcome(
@@ -723,17 +853,24 @@ private fun stanzaOutcome(
             signatureFailed = true,
         )
     is SignatureStanza.Opening.Opened -> {
-        val plaintext = recovered.plaintext
         val result = FileVerifier().verifyHashed(
             opening.signatureArmored.toByteArray(Charsets.UTF_8),
             known,
             signers,
             opening.namespace,
-        ) { alg -> opening.messageHash(alg) { hashAlg -> SSHSig.hashMessage(plaintext, hashAlg) } }
+        ) { alg -> opening.messageHash(alg, plaintextHash) }
+        val failed = result.trust == FileVerifier.Trust.INVALID
+        val checked = verdictFor(context, result)
         DecryptOutcome(
             originalName = null,
-            verdict = verdictFor(context, result),
-            signatureFailed = result.trust == FileVerifier.Trust.INVALID,
+            // The file streams out before its signature can be checked (5.3.0), as a signed
+            // bundle's always has, so a failed check says the copy is already there.
+            verdict = if (failed) {
+                SignatureVerdict(checked.kind, context.getString(R.string.files_decrypt_saved_before_check, checked.text))
+            } else {
+                checked
+            },
+            signatureFailed = failed,
             note = if (opening.coversRecipients) null else context.getString(R.string.files_decrypt_v1_stanza_note),
         )
     }
@@ -753,46 +890,123 @@ private fun decryptToDocument(
     signers: List<StoredSigner>,
     onBytes: (Long) -> Unit,
 ): DecryptOutcome = try {
-    writeDecrypted(context, source, dest, identities, passphrase, known, signers, onBytes)
+    writeDecrypted(context, source, { SafIo.openOutput(context, dest) }, identities, passphrase, known, signers, onBytes)
 } catch (t: Throwable) {
     // The picker already created [dest]; don't leave a partial or empty plaintext file there.
     SafIo.discard(context, dest)
     throw t
 }
 
+/** What an extract-as-it-decrypts run did. */
+private class UnpackDone(val outcome: DecryptOutcome, val files: Int, val folder: String?)
+
+/**
+ * Decrypt [source] and extract it into [tree] as it streams (5.3.0): the plaintext goes through
+ * a pipe into the tar reader, so no .tar is written anywhere. A run that fails, and a run whose
+ * signature fails, removes everything it created. The verdict of a signed file only exists once
+ * the last byte is through, so the files are written first and taken back if it is bad.
+ */
+private fun decryptToFolder(
+    context: android.content.Context,
+    source: SourceRef,
+    tree: Uri,
+    fallbackFolder: String,
+    identities: List<AgeIdentity>,
+    passphrase: String?,
+    known: List<StoredIdentity>,
+    signers: List<StoredSigner>,
+    onBytes: (Long) -> Unit,
+): UnpackDone {
+    val target = SafUnpackTarget(context, tree, fallbackFolder)
+    val sink = FolderUnpack.Sink(target)
+    try {
+        val outcome = writeDecrypted(context, source, { sink }, identities, passphrase, known, signers, onBytes)
+        val files = sink.finish()
+        if (outcome.signatureFailed) {
+            target.removeEverything()
+            return UnpackDone(outcome, 0, null)
+        }
+        if (files == 0) throw ShownMessageException(context.getString(R.string.files_decrypt_bundle_empty))
+        return UnpackDone(outcome, files, target.topName)
+    } catch (t: Throwable) {
+        // When the decrypt failed only because the reader refused an entry or the destination
+        // gave out, that is the cause worth showing.
+        val cause = sink.abort()
+        target.removeEverything()
+        throw cause ?: t
+    }
+}
+
+/** The folder a flat bundle is extracted into: the archive's name without `.tar`. */
+private fun folderNameFor(archiveName: String): String {
+    val base = if (archiveName.lowercase().endsWith(".tar")) archiveName.dropLast(4) else archiveName
+    return base.ifBlank { "files" }
+}
+
+/** Passes bytes through and keeps the SHA-512 and SHA-256 of everything written. */
+private class HashingOutputStream(private val out: java.io.OutputStream) : java.io.OutputStream() {
+    private val sha512 = java.security.MessageDigest.getInstance("SHA-512")
+    private val sha256 = java.security.MessageDigest.getInstance("SHA-256")
+    private var digest512: ByteArray? = null
+    private var digest256: ByteArray? = null
+
+    override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)
+
+    override fun write(b: ByteArray, off: Int, len: Int) {
+        sha512.update(b, off, len)
+        sha256.update(b, off, len)
+        out.write(b, off, len)
+    }
+
+    override fun flush() = out.flush()
+
+    /** The hash of everything written, under an SSHSIG algorithm name. Call after the last write. */
+    fun hash(alg: String): ByteArray = when (alg) {
+        SSHSig.HASH_SHA512 -> digest512 ?: sha512.digest().also { digest512 = it }
+        SSHSig.HASH_SHA256 -> digest256 ?: sha256.digest().also { digest256 = it }
+        else -> throw IllegalArgumentException("unsupported hash algorithm: $alg")
+    }
+}
+
 private fun writeDecrypted(
     context: android.content.Context,
     source: SourceRef,
-    dest: Uri,
+    openOut: () -> java.io.OutputStream,
     identities: List<AgeIdentity>,
     passphrase: String?,
     known: List<StoredIdentity>,
     signers: List<StoredSigner>,
     onBytes: (Long) -> Unit,
 ): DecryptOutcome {
+    val (armored, rawInput) = FileEncryptor.sniffArmored(SafIo.openInput(context, source.uri))
+
     // New-format signed files (agepony.com/sig) hold the signature in the header over a bare
-    // payload, so plain age reads them. Decrypt buffered and verify against the recovered
-    // plaintext; old SignedBundle files and unsigned files take the streaming path below.
+    // payload, so plain age reads them. They stream like any other file (5.3.0; until then the
+    // whole file was held in memory): the plaintext is hashed on its way out and the signature
+    // is checked against that hash once the last byte is written. No wrapper sinks here: the
+    // signature covers the payload exactly as it is.
     if (passphrase == null && headerHasSignatureStanza(context, source)) {
-        val rawBytes = CountingInputStream(SafIo.openInput(context, source.uri), onBytes)
-            .use { it.readBytes() }
-        val recovered = FileEncryptor.decryptSignedBytes(FileEncryptor.toBinary(rawBytes), identities)
-        // Everything is in memory, so the verdict is settled before a byte is written.
-        val outcome = stanzaOutcome(context, recovered, known, signers)
-            .withHidden(HideFileName.found(null, recovered.name))
-        BufferedOutputStream(SafIo.openOutput(context, dest)).use { out ->
-            out.write(recovered.plaintext)
-            out.flush()
+        var extras: Age.HeaderExtras? = null
+        var hashing: HashingOutputStream? = null
+        CountingInputStream(rawInput, onBytes).use { input ->
+            BufferedOutputStream(openOut()).use { fileOut ->
+                val hashed = HashingOutputStream(fileOut)
+                hashing = hashed
+                extras = FileEncryptor.decryptStreamWithIdentities(input, armored, identities, hashed)
+                fileOut.flush()
+            }
         }
-        return outcome
+        val read = extras ?: throw IllegalStateException("decrypt produced no result")
+        val hashes = hashing ?: throw IllegalStateException("decrypt produced no result")
+        return stanzaOutcome(context, read.signature, { alg -> hashes.hash(alg) }, known, signers)
+            .withHidden(HideFileName.found(null, read.name))
     }
 
-    val (armored, rawInput) = FileEncryptor.sniffArmored(SafIo.openInput(context, source.uri))
     var unwrapped: FileEncryptor.UnwrappedDecrypt? = null
 
     // Signed bundle and (passphrase files only) named bundle wrappers are stripped as it streams.
     CountingInputStream(rawInput, onBytes).use { input ->
-        BufferedOutputStream(SafIo.openOutput(context, dest)).use { fileOut ->
+        BufferedOutputStream(openOut()).use { fileOut ->
             unwrapped = FileEncryptor.decryptStreamUnwrapping(input, armored, identities, passphrase, fileOut)
             fileOut.flush()
         }
@@ -838,40 +1052,44 @@ private fun peekIsBundle(context: android.content.Context, uri: Uri): Boolean =
                 if (r < 0) break
                 read += r
             }
-            read >= block.size && com.agepony.core.archive.TarArchive.looksLikeTar(block)
+            // A folder archive opens with a directory entry, which the strict test turns away.
+            read >= block.size && com.agepony.core.archive.TarArchive.startsPathArchive(block)
         }
     } catch (_: Exception) {
         false
     }
 
 /**
- * Extract a decrypted tar bundle into a folder the user granted. Entry names are
- * sanitised to their final path component so a crafted bundle cannot write outside
- * the chosen folder, and collisions are de-duplicated.
+ * Extract a saved tar into a folder the user granted, for a file that was saved whole (a
+ * hardware key gives no peek, so there was no choice to offer before the save). Same rules as
+ * extracting while decrypting: the layout is kept, a path that would leave the folder stops
+ * the run, links are refused, nothing existing is replaced, and a failed run removes what it
+ * created.
  */
-private fun extractBundleToTree(context: android.content.Context, src: Uri, tree: Uri): String {
-    val used = mutableSetOf<String>()
+private fun extractBundleToTree(context: android.content.Context, src: Uri, tree: Uri, fallbackFolder: String): String {
+    val target = SafUnpackTarget(context, tree, fallbackFolder)
     var count = 0
-    java.io.BufferedInputStream(SafIo.openInput(context, src)).use { input ->
-        com.agepony.core.archive.TarArchive.forEachEntry(input) { name, _, data ->
-            val unique = SafIo.uniqueName(sanitizeEntryName(name), used)
-            val out = SafIo.createInTree(context, tree, unique)
-            try {
-                SafIo.openOutput(context, out).use { o -> data.copyTo(o, 64 * 1024) }
-            } catch (t: Throwable) {
-                SafIo.discard(context, out) // no truncated entry left in the folder (audit L-18)
-                throw t
+    try {
+        java.io.BufferedInputStream(SafIo.openInput(context, src)).use { input ->
+            com.agepony.core.archive.TarArchive.forEachPathEntry(input) { entry, data ->
+                val parts = FolderUnpack.components(entry.path)
+                if (entry.isDirectory) {
+                    target.directory(parts)
+                } else {
+                    target.file(parts.dropLast(1), parts.last(), data)
+                    count++
+                }
             }
-            count++
         }
+        if (count == 0) throw ShownMessageException(context.getString(R.string.files_decrypt_bundle_empty))
+    } catch (e: FolderUnpack.Refused) {
+        target.removeEverything()
+        throw ShownMessageException(context.getString(R.string.files_decrypt_unpack_refused, e.path))
+    } catch (t: Throwable) {
+        target.removeEverything()
+        throw t
     }
-    if (count == 0) throw ShownMessageException(context.getString(R.string.files_decrypt_bundle_empty))
     return context.resources.getQuantityString(R.plurals.files_decrypt_extracted, count, count)
-}
-
-private fun sanitizeEntryName(name: String): String {
-    val base = name.substringAfterLast('/').substringAfterLast('\\').trim()
-    return if (base.isEmpty() || base == "." || base == "..") "file" else base
 }
 
 /**

@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import java.io.ByteArrayInputStream
@@ -73,6 +74,21 @@ class PeekStreamTest {
         }
         assertNull(peek(ct, listOf(hardware)))
         assertFalse(asked)
+    }
+
+    /** A key in the phone's own hardware with no per-use unlock costs nothing to use (5.3.0). */
+    @Test
+    fun usesHardwareThatOpensSilently() {
+        val id = X25519Identity.generate()
+        val ct = encrypt(pattern(10), listOf(X25519Recipient(id.publicKey)))
+        var asked = false
+        val hardware = object : HardwareIdentity {
+            override val opensSilently: Boolean get() = true
+            override fun matches(stanza: Stanza) = true
+            override fun unwrap(stanza: Stanza): ByteArray? { asked = true; return id.unwrap(stanza) }
+        }
+        assertArrayEquals(pattern(10), requireNotNull(peek(ct, listOf(hardware))).prefix)
+        assertTrue(asked)
     }
 
     @Test

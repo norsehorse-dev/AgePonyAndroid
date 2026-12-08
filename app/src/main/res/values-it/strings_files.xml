@@ -300,4 +300,7 @@
         <item quantity="many">%1$d di elementi non hanno un contenuto proprio come file e vengono esclusi:</item>
         <item quantity="other">%1$d elementi non hanno un contenuto proprio come file e vengono esclusi:</item>
     </plurals>
+    <string name="files_decrypt_save_tar">Salva come un unico file .tar…</string>
+    <string name="files_decrypt_unpack_refused">Questo archivio contiene una voce che verrebbe scritta fuori dalla cartella (%1$s), quindi AgePony non lo estrae. Non è stato estratto nulla.</string>
+    <string name="files_decrypt_unpack_untrusted">La verifica della firma non è riuscita, quindi non è stato estratto nulla.</string>
 </resources>

@@ -292,4 +292,7 @@
         <item quantity="one">%1$d Element hat keinen eigenen Dateiinhalt und wird ausgelassen:</item>
         <item quantity="other">%1$d Elemente haben keinen eigenen Dateiinhalt und werden ausgelassen:</item>
     </plurals>
+    <string name="files_decrypt_save_tar">Als einzelne .tar-Datei speichern…</string>
+    <string name="files_decrypt_unpack_refused">Dieses Bündel enthält einen Eintrag, der außerhalb des Ordners geschrieben würde (%1$s). AgePony entpackt es deshalb nicht. Es wurde nichts entpackt.</string>
+    <string name="files_decrypt_unpack_untrusted">Die Signaturprüfung ist fehlgeschlagen, deshalb wurde nichts entpackt.</string>
 </resources>

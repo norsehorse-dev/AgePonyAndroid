@@ -278,4 +278,7 @@
     <plurals name="files_encrypt_folder_skipped">
         <item quantity="other">有 %1$d 项没有自己的文件内容，未包含在内：</item>
     </plurals>
+    <string name="files_decrypt_save_tar">保存为单个 .tar 文件…</string>
+    <string name="files_decrypt_unpack_refused">该文件包中有一个条目会被写到文件夹之外（%1$s），因此 AgePony 不会解压它。没有解压任何内容。</string>
+    <string name="files_decrypt_unpack_untrusted">签名验证失败，因此没有解压任何内容。</string>
 </resources>

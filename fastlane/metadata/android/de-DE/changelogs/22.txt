@@ -1,3 +1,4 @@
 AgePony 5.3.0
 
 - Einen ganzen Ordner in einem Schritt verschlüsseln. Er wird zu einem verschlüsselten Archiv, die Unterordner bleiben erhalten
+- Einen verschlüsselten Ordner beim Entschlüsseln direkt wieder in einen Ordner entpacken

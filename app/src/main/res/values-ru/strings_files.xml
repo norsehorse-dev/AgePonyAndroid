@@ -320,4 +320,7 @@
         <item quantity="many">%1$d элементов не имеют собственного содержимого файла и пропущены:</item>
         <item quantity="other">%1$d элемента не имеют собственного содержимого файла и пропущены:</item>
     </plurals>
+    <string name="files_decrypt_save_tar">Сохранить одним файлом .tar…</string>
+    <string name="files_decrypt_unpack_refused">В этом пакете есть запись, которая оказалась бы за пределами папки (%1$s), поэтому AgePony не будет его распаковывать. Ничего не извлечено.</string>
+    <string name="files_decrypt_unpack_untrusted">Проверка подписи не прошла, поэтому ничего не извлечено.</string>
 </resources>

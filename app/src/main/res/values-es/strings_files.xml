@@ -306,4 +306,7 @@
         <item quantity="many">%1$d elementos no tienen contenido propio de archivo y se dejan fuera:</item>
         <item quantity="other">%1$d elementos no tienen contenido propio de archivo y se dejan fuera:</item>
     </plurals>
+    <string name="files_decrypt_save_tar">Guardar como un solo archivo .tar…</string>
+    <string name="files_decrypt_unpack_refused">Este paquete contiene una entrada que se escribiría fuera de la carpeta (%1$s), así que AgePony no lo extraerá. No se ha extraído nada.</string>
+    <string name="files_decrypt_unpack_untrusted">La comprobación de la firma falló, así que no se ha extraído nada.</string>
 </resources>

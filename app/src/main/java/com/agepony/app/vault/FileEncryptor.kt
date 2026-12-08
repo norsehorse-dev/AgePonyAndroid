@@ -473,6 +473,39 @@ object FileEncryptor {
         return HideFileName.found(named, peek.extras.name)
     }
 
+    /** What [peekStart] learned from the header and the first chunk of a file. */
+    class StartPeek(
+        /** A name hidden inside the file (5.2.0). */
+        val hidden: HideFileName.Found,
+        /** The plaintext is an archive that can be extracted straight into a folder (5.3.0). */
+        val archive: Boolean,
+    )
+
+    /**
+     * [peekHiddenName], and whether the plaintext is a folder archive or a multi-file bundle
+     * (5.3.0), so the Decrypt screen can offer to extract it before anything is saved. Same
+     * cost and the same rules: the header and the first chunk only, hardware identities skipped.
+     * Null when nothing here opens the file.
+     */
+    fun peekStart(
+        ciphertext: InputStream,
+        armored: Boolean,
+        identities: List<AgeIdentity>,
+        passphrase: String?,
+    ): StartPeek? {
+        val ids = if (passphrase != null) listOf(ScryptIdentity(passphrase)) else identities
+        val peek = Age.peekStream(
+            guardedPassphraseSource(binarySource(ciphertext, armored)),
+            ids,
+            com.agepony.app.batch.FolderUnpack.PEEK_BYTES,
+        ) ?: return null
+        val named = if (passphrase != null) NamedBundle.peekName(peek.prefix) else null
+        return StartPeek(
+            HideFileName.found(named, peek.extras.name),
+            com.agepony.app.batch.FolderUnpack.startsArchive(peek.prefix, passphrase != null),
+        )
+    }
+
     /** What [decryptStreamUnwrapping] found besides the bytes it wrote. */
     class UnwrappedDecrypt(
         /** The signed bundle the plaintext turned out to be, or null. Verify it before trusting it. */

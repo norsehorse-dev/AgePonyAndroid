@@ -220,10 +220,11 @@ object Age {
      * The header MAC and the chunk are checked as in a full decrypt.
      *
      * Hardware identities are left out: a peek must never cost a tap or a PIN that the real
-     * decrypt will ask for again.
+     * decrypt will ask for again. The exception (5.3.0) is one that says it [opens silently]
+     * [HardwareIdentity.opensSilently]: a key in the phone's own hardware with no per-use unlock.
      */
     fun peekStream(ciphertext: InputStream, identities: List<AgeIdentity>, prefixBytes: Int): Peek? {
-        val software = identities.filter { it !is HardwareIdentity }
+        val software = identities.filter { it !is HardwareIdentity || it.opensSilently }
         if (software.isEmpty()) return null
         val headerBytes = readHeaderBytes(ciphertext)
         val parsed = AgeHeader.parse(headerBytes)

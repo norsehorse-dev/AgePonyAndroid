@@ -16,7 +16,7 @@ Keep reporter correspondence out of this plan. Credit is by issue number.
 | --- | --- | --- | --- |
 | 1. Encrypt a whole folder | User request, 2026-12-04 | RC1 | Done, green Dec 7 (`3061e6a`) |
 | 2. Long paths in the tar writer and reader | Needed by 1 | RC1 | Done, green Dec 7 (`3061e6a`) |
-| 3. Unpack to a folder on decrypt | Needed by 1 | RC2 | Not started |
+| 3. Unpack to a folder on decrypt | Needed by 1 | RC2 | Done, green Dec 8 |
 | 4. Decrypt with a hybrid YubiKey key (age-plugin-yubikey 0.6.0) | #10 | RC3 | Not started |
 | 5. Import a passphrase-encrypted identity file | #18 | RC3 | Not started |
 | 6. FIDO2 hmac-secret identities (age-plugin-fido2-hmac) | #10 | RC4 | Not started |
@@ -192,6 +192,31 @@ it reads the saved `.tar`, so the archive is on storage before anything is unpac
   limit when its RC2 starts.
 - With Hide file name on, the outer name stays `.age` only, for folders as for files. Adding
   `.tar` would tell an onlooker it is an archive.
+
+**As built.**
+
+- The choice screen reuses the wording the app already had: "This is a bundle of files. You can
+  extract them into a folder.", "Extract files into a folder…", and a new "Save as one .tar
+  file…". iOS takes its wording from here.
+- `FolderUnpack.Sink` (`batch/FolderUnpack.kt`) joins the decrypt, which pushes plaintext, to
+  the tar reader, which pulls it, with a pipe and a reader thread. `SafUnpackTarget` writes the
+  entries. Each top-level folder of the archive is created new, and the provider numbers it
+  when the name is taken. Files at the top of a flat bundle go into one new folder named after
+  the archive.
+- A run that fails removes what it created. So does a run whose signature fails: a signed
+  file's verdict only exists after the last byte, so the files are written and then taken back.
+- A signed file saved as one file is kept when its signature fails, with the verdict saying it
+  was saved before the check, as a signed bundle always has been.
+- The peek uses software keys and a key in the phone's own hardware that was made without
+  per-use unlock (`HardwareIdentity.opensSilently`, set in `HardwareTagKeyService` from the
+  Keystore's own answer). Before this the default key type got no peek at all, so neither the
+  choice screen nor the hidden name showed before the save picker.
+- A file opened with a YubiKey, or with a phone key that asks for unlock on each use, gets no
+  peek: it would cost a second tap or prompt. It is saved whole as before, and its "Extract
+  files into a folder…" button keeps the layout and follows the same rules.
+- There is no cancel during the run. Back is held while a decrypt works, as it was.
+- The hostile fixtures are three files: `hostile-dotdot.tar`, `hostile-absolute.tar`,
+  `hostile-symlink.tar`.
 
 **Tests.** Round trip of the RC1 tree. `hostile.tar`. Truncated archive. Cancel mid-entry leaves
 nothing behind.

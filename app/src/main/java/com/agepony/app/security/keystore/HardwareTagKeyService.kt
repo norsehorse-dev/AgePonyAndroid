@@ -209,12 +209,16 @@ object HardwareTagKeyService {
     fun toTagIdentity(stored: StoredIdentity): TagIdentity {
         val alias = stored.keystoreAlias ?: throw HardwareTagException("hardware identity has no keystore alias")
         val pub = java.util.Base64.getDecoder().decode(stored.publicKeyB64)
+        // A key made without per-use unlock answers with no prompt, so the Decrypt screen may
+        // look inside a file with it before asking where to save (5.3.0). Unknown counts as no.
+        val silent = runCatching { !keyInfo(alias).isUserAuthenticationRequired }.getOrDefault(false)
         return when (stored.type) {
-            StoredIdentityType.HARDWARE_TAG -> TagIdentity.classic(pub, keyAgreement(alias))
+            StoredIdentityType.HARDWARE_TAG -> TagIdentity.classic(pub, keyAgreement(alias), opensSilently = silent)
             StoredIdentityType.HARDWARE_TAG_PQ -> TagIdentity.hybrid(
                 mlkemSeed = java.util.Base64.getDecoder().decode(stored.privateKeyB64),
                 p256Public = pub.copyOfRange(MLKEM768.ENCAPS_KEY_SIZE, pub.size),
                 p256 = keyAgreement(alias),
+                opensSilently = silent,
             )
             else -> throw HardwareTagException("not a hardware tag identity")
         }

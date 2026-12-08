@@ -1,3 +1,4 @@
 AgePony 5.3.0
 
 - Chiffrez un dossier entier en une seule étape. Il devient une seule archive chiffrée qui conserve ses sous-dossiers
+- Extrayez un dossier chiffré directement dans un dossier lors du déchiffrement
