@@ -170,8 +170,15 @@ fun DecryptFlow(
                 // The save picker offered the real name when it could be read first; otherwise
                 // the outer one. Put the real one back now (5.2.0), unless the user typed their own.
                 val offered = offeredName ?: FileEncryptor.decryptedName(ref.name)
+                // The file is decrypted and saved by now. Putting its name back is a nicety, so
+                // nothing in it may turn a finished decrypt into an error (5.3.0).
                 val restored = withContext(Dispatchers.IO) {
-                    restoreName(context, dest, offered, outcome)
+                    try {
+                        restoreName(context, dest, offered, outcome)
+                    } catch (e: Exception) {
+                        nameLog(context, "restore failed after a good decrypt: $e")
+                        RestoredName(dest, null, NameNote.None)
+                    }
                 }
                 nameNote = restored.note
                 savedName = restored.savedName
@@ -564,7 +571,12 @@ private fun restoreName(
     offered: String,
     outcome: DecryptOutcome,
 ): RestoredName {
-    val saved = SafIo.queryNameSize(context, dest).first
+    val saved = try {
+        SafIo.queryNameSize(context, dest).first
+    } catch (e: Exception) {
+        nameLog(context, "could not read the saved name: $e")
+        offered
+    }
     val hidden = outcome.hidden
     val target = when {
         hidden is HideFileName.Found.Name -> hidden.safeName
@@ -578,10 +590,17 @@ private fun restoreName(
     if (target != null && HideFileName.shouldRename(offered, saved, target)) {
         SafIo.rename(context, dest, target)?.let { uri ->
             finalDest = uri
-            val now = SafIo.queryNameSize(context, uri).first
-            finalName = now
+            // Some providers hand back a new uri for the renamed document that this app holds
+            // no grant for, so asking it for its name throws. The rename itself went through.
+            val now = try {
+                SafIo.queryNameSize(context, uri).first
+            } catch (e: Exception) {
+                nameLog(context, "renamed, but the new uri can't be read: $e")
+                null
+            }
+            finalName = now ?: target
             // A provider that answers without renaming leaves the old name: not restored.
-            renamed = now != null && HideFileName.keptOffered(target, now)
+            renamed = now == null || HideFileName.keptOffered(target, now)
         }
     }
     val landed = finalName

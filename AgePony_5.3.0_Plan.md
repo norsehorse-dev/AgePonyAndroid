@@ -14,8 +14,8 @@ Keep reporter correspondence out of this plan. Credit is by issue number.
 
 | Item | Source | RC | State |
 | --- | --- | --- | --- |
-| 1. Encrypt a whole folder | User request, 2026-12-04 | RC1 | Code done, waiting on build and device pass |
-| 2. Long paths in the tar writer and reader | Needed by 1 | RC1 | Code done, waiting on build and device pass |
+| 1. Encrypt a whole folder | User request, 2026-12-04 | RC1 | Done, green Dec 7 (`3061e6a`) |
+| 2. Long paths in the tar writer and reader | Needed by 1 | RC1 | Done, green Dec 7 (`3061e6a`) |
 | 3. Unpack to a folder on decrypt | Needed by 1 | RC2 | Not started |
 | 4. Decrypt with a hybrid YubiKey key (age-plugin-yubikey 0.6.0) | #10 | RC3 | Not started |
 | 5. Import a passphrase-encrypted identity file | #18 | RC3 | Not started |
@@ -76,7 +76,8 @@ SHA-256 that both suites assert against:
   names.
 - `gnutar-ustar.tar`, `gnutar-pax.tar` and `gnutar-gnu.tar` (GNU long names), the same tree
   from GNU tar.
-- `ios-folder.tar` and `android-folder.tar`, the same tree written by each app.
+- `android-folder.tar`, the same tree written by this app. The iOS writer follows the same rules
+  and its tests hold it to this file byte for byte, so there is no separate iOS archive.
 - From RC2, `hostile.tar`: `../`, an absolute path, a symlink entry.
 
 `tools/make-tar-fixtures.sh` makes the tree, the manifest and the tar ones, and is run once on
@@ -177,6 +178,20 @@ it reads the saved `.tar`, so the archive is on storage before anything is unpac
   named after the archive, numbered if that name is taken.
 - Cancel removes what the run wrote.
 - Applies to multi-file "One archive" bundles too, since it is the same reader.
+
+**Decided Dec 7.**
+
+- The choice comes before the save picker. The probe already decrypts the first chunk to read a
+  hidden name (`peekHidden`, `ui/files/DecryptFlow.kt:611`). It also checks whether the plaintext,
+  with any wrapper stripped, starts a folder archive (`TarArchive.startsPathArchive`), and then
+  offers "Unpack to a folder" or "Save the .tar". Nothing is written before that choice.
+- Signed files sent to key recipients are decrypted in memory today
+  (`FileEncryptor.decryptSignedBytes`), so a large signed folder archive cannot be opened. RC2
+  makes that decrypt streaming: the plaintext is hashed as it is written, the signature is
+  checked at the end, and a failed check removes what was written. iOS is checked for the same
+  limit when its RC2 starts.
+- With Hide file name on, the outer name stays `.age` only, for folders as for files. Adding
+  `.tar` would tell an onlooker it is an archive.
 
 **Tests.** Round trip of the RC1 tree. `hostile.tar`. Truncated archive. Cancel mid-entry leaves
 nothing behind.
