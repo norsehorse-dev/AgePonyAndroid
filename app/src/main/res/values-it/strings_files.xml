@@ -20,7 +20,7 @@
     <string name="files_decrypting">Decifratura in corso…</string>
     <string name="files_decrypt_another">Decifra un altro file</string>
     <string name="files_encrypting">Cifratura in corso…</string>
-    <string name="files_encrypt_pick_intro">Scegli uno o più file. Se ne scegli diversi, decidi tu se diventano un unico archivio cifrato o un file cifrato ciascuno. I file vengono elaborati in streaming, quindi la dimensione non è un limite.</string>
+    <string name="files_encrypt_pick_intro">Scegli uno o più file, oppure un\'intera cartella. Se scegli diversi file, decidi tu se diventano un unico archivio cifrato o un file cifrato ciascuno. Una cartella diventa un unico archivio cifrato che conserva le sottocartelle. I file vengono elaborati in streaming, quindi la dimensione non è un limite.</string>
     <string name="files_encrypt_still_set">Ancora impostati dall\'ultima volta: %1$s, %2$s.</string>
     <string name="files_encrypt_output_armored">testo armor</string>
     <string name="files_encrypt_output_binary">binario</string>
@@ -286,5 +286,18 @@
         <item quantity="one">%1$d file, %2$s</item>
         <item quantity="many">%1$d file, %2$s</item>
         <item quantity="other">%1$d file, %2$s</item>
+    </plurals>
+    <string name="files_pick_folder">Scegli una cartella…</string>
+    <string name="files_encrypt_folder_empty">In quella cartella non ci sono file.</string>
+    <string name="files_encrypt_folder_too_many">Quella cartella contiene più di %1$d file. Cifrala in parti più piccole.</string>
+    <string name="files_encrypt_folder_too_deep">Quella cartella ha più di %1$d livelli di sottocartelle, più di quanti un archivio ne accetti.</string>
+    <string name="files_encrypt_folder_file_too_large">%1$s supera gli 8 GB, il massimo per un singolo file in un archivio.</string>
+    <string name="files_encrypt_folder_unreadable">Impossibile leggere %1$s. Non è stato cifrato nulla.</string>
+    <string name="files_encrypt_folder_changed">Un file della cartella è cambiato durante la lettura. Non è stato salvato nulla.</string>
+    <string name="files_encrypt_folder_no_space">Su questo telefono non c\'è abbastanza spazio libero per leggere %1$s.</string>
+    <plurals name="files_encrypt_folder_skipped">
+        <item quantity="one">%1$d elemento non ha un contenuto proprio come file e viene escluso:</item>
+        <item quantity="many">%1$d di elementi non hanno un contenuto proprio come file e vengono esclusi:</item>
+        <item quantity="other">%1$d elementi non hanno un contenuto proprio come file e vengono esclusi:</item>
     </plurals>
 </resources>

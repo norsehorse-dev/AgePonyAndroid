@@ -21,7 +21,7 @@
     <string name="files_decrypt_another">Weitere Datei entschlüsseln</string>
     <string name="files_encrypting">Wird verschlüsselt…</string>
 
-    <string name="files_encrypt_pick_intro">Wähle eine oder mehrere Dateien aus. Bei mehreren entscheidest du, ob daraus ein verschlüsseltes Archiv oder je eine verschlüsselte Datei wird. Dateien werden gestreamt, die Größe spielt also keine Rolle.</string>
+    <string name="files_encrypt_pick_intro">Wähle eine oder mehrere Dateien oder einen ganzen Ordner aus. Bei mehreren Dateien entscheidest du, ob daraus ein verschlüsseltes Archiv oder je eine verschlüsselte Datei wird. Ein Ordner wird zu einem verschlüsselten Archiv, seine Unterordner bleiben erhalten. Dateien werden gestreamt, die Größe spielt also keine Rolle.</string>
     <string name="files_encrypt_still_set">Noch vom letzten Mal eingestellt: %1$s, %2$s.</string>
     <string name="files_encrypt_output_armored">Textformat</string>
     <string name="files_encrypt_output_binary">binär</string>
@@ -279,5 +279,17 @@
     <plurals name="batch_files_total">
         <item quantity="one">%1$d Datei, %2$s</item>
         <item quantity="other">%1$d Dateien, %2$s</item>
+    </plurals>
+    <string name="files_pick_folder">Ordner auswählen…</string>
+    <string name="files_encrypt_folder_empty">In diesem Ordner gibt es keine Dateien.</string>
+    <string name="files_encrypt_folder_too_many">Dieser Ordner enthält mehr als %1$d Dateien. Verschlüssele ihn in kleineren Teilen.</string>
+    <string name="files_encrypt_folder_too_deep">Dieser Ordner ist mehr als %1$d Unterordner tief verschachtelt. Das ist mehr, als ein Archiv aufnimmt.</string>
+    <string name="files_encrypt_folder_file_too_large">%1$s ist größer als 8 GB. Größer darf eine einzelne Datei in einem Archiv nicht sein.</string>
+    <string name="files_encrypt_folder_unreadable">%1$s konnte nicht gelesen werden. Es wurde nichts verschlüsselt.</string>
+    <string name="files_encrypt_folder_changed">Eine Datei im Ordner hat sich beim Lesen geändert. Es wurde nichts gespeichert.</string>
+    <string name="files_encrypt_folder_no_space">Auf diesem Telefon ist nicht genug Speicherplatz frei, um %1$s zu lesen.</string>
+    <plurals name="files_encrypt_folder_skipped">
+        <item quantity="one">%1$d Element hat keinen eigenen Dateiinhalt und wird ausgelassen:</item>
+        <item quantity="other">%1$d Elemente haben keinen eigenen Dateiinhalt und werden ausgelassen:</item>
     </plurals>
 </resources>

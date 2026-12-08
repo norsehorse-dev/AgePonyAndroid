@@ -26,7 +26,7 @@
     <string name="files_encrypting">Encrypting…</string>
 
     <!-- Encrypt a file -->
-    <string name="files_encrypt_pick_intro">Pick one or more files. With several, you choose whether they become one encrypted archive or one encrypted file each. Files are streamed, so size is not a limit.</string>
+    <string name="files_encrypt_pick_intro">Pick one or more files, or a whole folder. With several files, you choose whether they become one encrypted archive or one encrypted file each. A folder becomes one encrypted archive with its subfolders kept. Files are streamed, so size is not a limit.</string>
     <string name="files_encrypt_still_set">Still set from last time: %1$s, %2$s.</string>
     <string name="files_encrypt_output_armored">armored</string>
     <string name="files_encrypt_output_binary">binary</string>
@@ -294,5 +294,18 @@
     <plurals name="batch_files_total">
         <item quantity="one">%1$d file, %2$s</item>
         <item quantity="other">%1$d files, %2$s</item>
+    </plurals>
+    <!-- Encrypt a whole folder (5.3.0) -->
+    <string name="files_pick_folder">Choose a folder…</string>
+    <string name="files_encrypt_folder_empty">There are no files in that folder.</string>
+    <string name="files_encrypt_folder_too_many">That folder has more than %1$d files. Encrypt it in smaller parts.</string>
+    <string name="files_encrypt_folder_too_deep">That folder goes more than %1$d subfolders deep, which is more than one archive takes.</string>
+    <string name="files_encrypt_folder_file_too_large">%1$s is larger than 8 GB, the most one file in an archive can be.</string>
+    <string name="files_encrypt_folder_unreadable">Couldn\'t read %1$s. Nothing was encrypted.</string>
+    <string name="files_encrypt_folder_changed">A file in the folder changed while it was being read. Nothing was saved.</string>
+    <string name="files_encrypt_folder_no_space">Not enough free space on this phone to read %1$s.</string>
+    <plurals name="files_encrypt_folder_skipped">
+        <item quantity="one">%1$d item has no file contents of its own and is left out:</item>
+        <item quantity="other">%1$d items have no file contents of their own and are left out:</item>
     </plurals>
 </resources>

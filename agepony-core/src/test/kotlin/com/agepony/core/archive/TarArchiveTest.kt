@@ -46,10 +46,15 @@ class TarArchiveTest {
         assertThrows<TarArchive.TarException> { TarArchive.extract(archive) }
     }
 
+    /**
+     * Until 5.3.0 a name over 100 bytes was refused. It now travels in a pax record, which the
+     * strict reader still turns away and the path reader takes (see [TarPathArchiveTest]).
+     */
     @Test
-    fun rejectsOverlongName() {
-        assertThrows<TarArchive.TarException> {
-            TarArchive.create(listOf(TarArchive.Entry("a".repeat(101), ByteArray(1))))
-        }
+    fun overlongNameIsWrittenWithAPaxRecord_andTheStrictReaderRefusesIt() {
+        val name = "a".repeat(101)
+        val archive = TarArchive.create(listOf(TarArchive.Entry(name, ByteArray(1))))
+        assertThrows<TarArchive.TarException> { TarArchive.extract(archive) }
+        assertEquals(name, TarArchive.extractPaths(archive).single().first.path)
     }
 }

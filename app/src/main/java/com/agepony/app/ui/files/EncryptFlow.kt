@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.annotation.StringRes
 import com.agepony.app.R
+import com.agepony.app.batch.FolderArchive
+import com.agepony.app.vault.ShownMessageException
 import com.agepony.app.ui.security.securityKeyWorkingText
 import com.agepony.app.signing.FileSigner
 import com.agepony.app.share.ShareOut
@@ -91,6 +93,9 @@ import com.agepony.app.ui.theme.AgeStatus
 //   pick inputs (SAF) -> choose one archive or one file each -> configure -> pick destination
 //   -> stream -> done.
 //
+// 5.3.0: a whole folder can be the input. It is walked when it is picked (FolderArchive.plan),
+// always becomes one archive, `<folder>.tar.age`, and keeps its subfolders as paths in the tar.
+//
 // Nothing is held in memory. The destination is chosen *before* the work starts, because
 // streaming needs somewhere to write as it goes; the old order (encrypt into a ByteArray, then
 // ask where to save) is what made a 130 MB file impossible on a phone.
@@ -118,6 +123,9 @@ private enum class EncryptPhase { SIGNING, KEY_TAP, ENCRYPTING }
 
 /** One line of the per-file results list. */
 private class EncryptResult(val name: String, val ok: Boolean, val detail: String)
+
+/** A folder picked as the input (5.3.0), already walked into the entries its archive will hold. */
+private class FolderJob(val plan: FolderArchive.Plan<Uri>)
 
 /**
  * The chosen signing identity plus the FileSigner that routes it. Hardware keys prompt
@@ -159,6 +167,9 @@ fun EncryptFlow(
 
     var stage by remember { mutableStateOf(EncryptStage.PICK) }
     var sources by remember { mutableStateOf<List<SourceRef>>(emptyList()) }
+    // A folder as the input (5.3.0). Set instead of [sources], never alongside them.
+    var folder by remember { mutableStateOf<FolderJob?>(null) }
+    var scanning by remember { mutableStateOf(false) }
     var mode by remember { mutableStateOf(OutputMode.BUNDLE) }
 
     // Recipient state is hoisted into a RecipientSelection so collapsing the inline picker — or
@@ -187,7 +198,7 @@ fun EncryptFlow(
     var savedName by remember { mutableStateOf<String?>(null) }
     var savedUri by remember { mutableStateOf<Uri?>(null) }
 
-    val totalSize = sources.sumOf { it.size }
+    val totalSize = folder?.plan?.knownBytes ?: sources.sumOf { it.size }
     val separate = sources.size > 1 && mode == OutputMode.SEPARATE
     val hasRecipientChoice = recipients.isNotEmpty() || !passphrase.isNullOrEmpty()
 
@@ -206,6 +217,7 @@ fun EncryptFlow(
         scope.launch {
             try {
                 val refs = withContext(Dispatchers.IO) { uris.map { SafIo.sourceRef(context, it) } }
+                folder = null
                 sources = refs
                 stage = if (refs.size > 1) EncryptStage.MODE else EncryptStage.CONFIGURE
             } catch (e: Exception) {
@@ -217,6 +229,37 @@ fun EncryptFlow(
     val openInput = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenMultipleDocuments()
     ) { uris: List<Uri> -> beginEncrypt(uris) }
+
+    // A whole folder as the input (5.3.0). It is walked here, before the form, so the form can
+    // say what is in it and a folder that can't be archived whole is refused before any setup.
+    val openFolder = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { tree: Uri? ->
+        if (tree == null) return@rememberLauncherForActivityResult
+        error = null
+        scanning = true
+        scope.launch {
+            try {
+                val plan = withContext(Dispatchers.IO) {
+                    FolderArchive.plan(
+                        SafTree.rootName(context, tree),
+                        SafTree.root(tree),
+                        SafTree.folderSource(context, tree),
+                    )
+                }
+                sources = emptyList()
+                mode = OutputMode.BUNDLE
+                folder = FolderJob(plan)
+                stage = EncryptStage.CONFIGURE
+            } catch (e: FolderArchive.Refused) {
+                error = folderRefusal(context, e)
+            } catch (e: Exception) {
+                error = UserMessage.text(context, e, R.string.files_encrypt_read_failed)
+            } finally {
+                scanning = false
+            }
+        }
+    }
 
     var initialConsumed by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(initialUris) {
@@ -232,7 +275,8 @@ fun EncryptFlow(
             return@rememberLauncherForActivityResult
         }
         val picked = sources
-        val bundle = picked.size > 1
+        val job = folder
+        val bundle = job != null || picked.size > 1
         val signer = signerKey()
         val recips = recipients
         val pass = passphrase
@@ -248,20 +292,28 @@ fun EncryptFlow(
         scope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    encryptToDocument(
-                        context = context,
-                        sources = picked,
-                        dest = uri,
-                        bundle = bundle,
-                        recipients = recips,
-                        passphrase = pass,
-                        signer = signer,
-                        armor = useArmor,
-                        workFactor = workFactor,
-                        hideName = hide,
-                        onPhase = { phase = it },
-                        onBytes = { delta -> bytesDone += delta },
-                    )
+                    try {
+                        encryptToDocument(
+                            context = context,
+                            sources = picked,
+                            dest = uri,
+                            bundle = bundle,
+                            recipients = recips,
+                            passphrase = pass,
+                            signer = signer,
+                            armor = useArmor,
+                            workFactor = workFactor,
+                            hideName = hide,
+                            folder = job,
+                            onPhase = { phase = it },
+                            onBytes = { delta -> bytesDone += delta },
+                        )
+                    } catch (t: Throwable) {
+                        // A folder archive is all or nothing: a run that stops part way leaves
+                        // no file that looks like the whole folder (5.3.0).
+                        if (job != null) SafIo.discard(context, uri)
+                        throw t
+                    }
                 }
                 savedName = withContext(Dispatchers.IO) { SafIo.queryNameSize(context, uri).first }
                 savedUri = uri
@@ -274,7 +326,8 @@ fun EncryptFlow(
                 error = context.getString(outOfMemoryMessage(!pass.isNullOrEmpty()))
                 stage = EncryptStage.CONFIGURE
             } catch (e: Exception) {
-                error = UserMessage.textUnlessCancelled(context, e, R.string.files_encrypt_failed)
+                error = (if (job != null) folderFailure(context, e) else null)
+                    ?: UserMessage.textUnlessCancelled(context, e, R.string.files_encrypt_failed)
                 stage = EncryptStage.CONFIGURE
             }
         }
@@ -357,6 +410,7 @@ fun EncryptFlow(
     /** Clear only what belongs to the files just handled; recipients and settings stay. */
     fun clearJob() {
         sources = emptyList()
+        folder = null
         mode = OutputMode.BUNDLE
         results = emptyList()
         savedName = null
@@ -438,8 +492,20 @@ fun EncryptFlow(
                 if (error != null) ErrorText(error!!)
                 Button(
                     onClick = { vault.autoLockSuppressed = true; openInput.launch(arrayOf("*/*")) },
+                    enabled = !scanning,
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text(stringResource(R.string.files_pick_files)) }
+                TextButton(
+                    onClick = { vault.autoLockSuppressed = true; openFolder.launch(null) },
+                    enabled = !scanning,
+                ) { Text(stringResource(R.string.files_pick_folder)) }
+                if (scanning) {
+                    Text(
+                        stringResource(R.string.files_migrate_scanning),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 if (hasRecipientChoice) {
                     TextButton(onClick = { startOver() }) { Text(stringResource(R.string.files_encrypt_clear_choices)) }
                 }
@@ -480,7 +546,16 @@ fun EncryptFlow(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 SectionHeader(stringResource(R.string.files_encrypt_section_source))
-                if (sources.size > 1) {
+                val folderPlan = folder?.plan
+                if (folderPlan != null) {
+                    // A folder: its name, then how many files the walk found in it.
+                    OneLineValue(folderPlan.rootName, color = MaterialTheme.colorScheme.onSurface)
+                    Text(
+                        pluralStringResource(R.plurals.files_encrypt_file_count, folderPlan.fileCount, folderPlan.fileCount),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else if (sources.size > 1) {
                     Text(
                         if (separate) {
                             pluralStringResource(R.plurals.files_encrypt_source_separate, sources.size, sources.size)
@@ -501,12 +576,22 @@ fun EncryptFlow(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                if (folderPlan != null) SkippedDocuments(folderPlan.skipped)
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    TextButton(onClick = { vault.autoLockSuppressed = true; openInput.launch(arrayOf("*/*")) }) {
+                    TextButton(
+                        onClick = { vault.autoLockSuppressed = true; openInput.launch(arrayOf("*/*")) },
+                        enabled = !scanning,
+                    ) {
                         Text(stringResource(R.string.files_encrypt_change_files))
                     }
                     if (sources.size > 1) {
                         TextButton(onClick = { stage = EncryptStage.MODE }) { Text(stringResource(R.string.files_encrypt_change_output)) }
+                    }
+                    if (folderPlan != null) {
+                        TextButton(
+                            onClick = { vault.autoLockSuppressed = true; openFolder.launch(null) },
+                            enabled = !scanning,
+                        ) { Text(stringResource(R.string.files_pick_folder)) }
                     }
                 }
 
@@ -647,7 +732,7 @@ fun EncryptFlow(
                 // on the same screen as unconfirmed edits, and encrypting from here would use the
                 // last *confirmed* choice — quietly sending a file to the previous recipient, or
                 // to a passphrase the user was in the middle of replacing with a key.
-                val canEncrypt = sources.isNotEmpty() && hasRecipientChoice && !pickerOpen
+                val canEncrypt = (sources.isNotEmpty() || folder != null) && hasRecipientChoice && !pickerOpen && !scanning
                 if (pickerOpen && hasRecipientChoice) {
                     Text(
                         stringResource(R.string.files_encrypt_confirm_picker_first),
@@ -662,7 +747,8 @@ fun EncryptFlow(
                         if (separate) {
                             pickFolder.launch(null)
                         } else {
-                            val base = if (sources.size > 1) "bundle.tar" else (sources.firstOrNull()?.name ?: "file")
+                            val base = folder?.plan?.archiveName
+                                ?: if (sources.size > 1) "bundle.tar" else (sources.firstOrNull()?.name ?: "file")
                             // A hidden name goes inside; the picker offers the outer one.
                             createOutput.launch(
                                 if (hideName) HideFileName.outerName(customOuterName) else FileEncryptor.encryptedName(base),
@@ -737,6 +823,7 @@ fun EncryptFlow(
                     )
                     savedName?.let { name -> OneLineValue(name) }
                     if (outputHidesName) SectionFooter(stringResource(R.string.files_encrypt_done_hidden_name))
+                    folder?.plan?.let { SkippedDocuments(it.skipped) }
                     // The output is ciphertext, so it can go straight out to another app. Sharing
                     // it is the result's action, so it is the filled button (5.1.0, U4).
                     savedUri?.let { out ->
@@ -814,13 +901,15 @@ private suspend fun encryptToDocument(
     armor: Boolean,
     workFactor: Int,
     hideName: Boolean = false,
+    /** A folder as the input (5.3.0). [sources] is empty then, and [bundle] is true. */
+    folder: FolderJob? = null,
     onPhase: (EncryptPhase) -> Unit,
     onBytes: (Long) -> Unit,
 ) {
     // A tar header carries each entry's size ahead of its bytes, and a signature covers a payload
     // of declared length, so those paths need exact sizes; a plain single-file encrypt does not.
     // A hidden name on a passphrase file travels in a tar wrapper, so that needs one too.
-    if (sources.isEmpty()) throw IllegalStateException("No files chosen.")
+    if (sources.isEmpty() && folder == null) throw IllegalStateException("No files chosen.")
     val needSizes = bundle || signer != null || (hideName && !passphrase.isNullOrEmpty())
     // Staging copies are collected inside the try, so one that fails part way through a batch
     // still has every earlier copy removed in the finally (audit L-19).
@@ -828,7 +917,9 @@ private suspend fun encryptToDocument(
     try {
         sources.forEach { prepared += SafIo.prepare(context, it, needSizes) }
 
-        val entries = if (bundle) {
+        val entries = if (folder != null) {
+            folderEntries(context, folder, prepared, onBytes)
+        } else if (bundle) {
             val used = HashSet<String>()
             prepared.map { p ->
                 TarArchive.StreamEntry(SafIo.uniqueName(p.name, used), p.size) {
@@ -839,10 +930,19 @@ private suspend fun encryptToDocument(
             emptyList()
         }
 
-        val payloadName = if (bundle) "bundle.tar" else prepared.first().name
+        val payloadName = when {
+            folder != null -> folder.plan.archiveName
+            bundle -> "bundle.tar"
+            else -> prepared.first().name
+        }
         val payloadSize = if (bundle) TarArchive.sizeOf(entries) else prepared.first().size
         // Hide file name (5.2.0): the name sealed inside. The outer name is the destination's.
-        val hiddenName = if (hideName) HideFileName.hiddenName(payloadName, bundle) else null
+        // A folder archive keeps its own name, `<folder>.tar`, so a decrypt gives that back.
+        val hiddenName = when {
+            !hideName -> null
+            folder != null -> payloadName
+            else -> HideFileName.hiddenName(payloadName, bundle)
+        }
         fun openPayload(counting: Boolean): InputStream = when {
             bundle -> TarArchive.source(entries)
             counting -> CountingInputStream(prepared.first().open(), onBytes)
@@ -908,6 +1008,69 @@ private suspend fun encryptToDocument(
     } finally {
         prepared.forEach { it.cleanup() }
     }
+}
+
+/**
+ * The tar entries of a folder archive (5.3.0), in the plan's order. A file streams straight
+ * from its provider under the size the walk recorded, with a check that it has not grown. A file
+ * whose provider reported no size is copied into the app cache first to learn it, and that copy
+ * joins [prepared] so the caller's cleanup removes it.
+ */
+private fun folderEntries(
+    context: Context,
+    folder: FolderJob,
+    prepared: MutableList<PreparedSource>,
+    onBytes: (Long) -> Unit,
+): List<TarArchive.StreamEntry> = folder.plan.items.map { item ->
+    val uri = item.handle
+    val known = item.size
+    if (item.isDirectory || uri == null) {
+        TarArchive.StreamEntry.directory(item.path)
+    } else if (known != null) {
+        TarArchive.StreamEntry(item.path, known) {
+            CountingInputStream(FolderArchive.SizeChecked(SafIo.openInput(context, uri), known, item.path), onBytes)
+        }
+    } else {
+        if (context.cacheDir.usableSpace < STAGING_FREE_FLOOR) {
+            throw ShownMessageException(context.getString(R.string.files_encrypt_folder_no_space, item.path))
+        }
+        val staged = SafIo.prepare(context, SourceRef(uri, item.path, 0L), needSize = true)
+        prepared += staged
+        if (staged.size > TarArchive.MAX_ENTRY_SIZE) {
+            throw ShownMessageException(context.getString(R.string.files_encrypt_folder_file_too_large, item.path))
+        }
+        TarArchive.StreamEntry(item.path, staged.size) { CountingInputStream(staged.open(), onBytes) }
+    }
+}
+
+/** A staging copy is not started with less than this free in the app cache. */
+private const val STAGING_FREE_FLOOR = 64L * 1024 * 1024
+
+/** Why a folder was refused when it was picked, as a sentence for the screen. */
+private fun folderRefusal(context: Context, e: FolderArchive.Refused): String = when (e) {
+    is FolderArchive.Refused.TooManyFiles -> context.getString(R.string.files_encrypt_folder_too_many, e.limit)
+    is FolderArchive.Refused.TooDeep -> context.getString(R.string.files_encrypt_folder_too_deep, e.limit)
+    is FolderArchive.Refused.FileTooLarge -> context.getString(R.string.files_encrypt_folder_file_too_large, e.path)
+    is FolderArchive.Refused.Unreadable -> context.getString(R.string.files_encrypt_folder_unreadable, e.path)
+    is FolderArchive.Refused.Empty -> context.getString(R.string.files_encrypt_folder_empty)
+}
+
+/**
+ * A folder run that stopped because a file was not the size the walk recorded: it grew
+ * ([FolderArchive.ChangedWhileReading]) or ran out early (the tar writer's own check). Null for
+ * any other failure, which the usual error mapping words.
+ */
+private fun folderFailure(context: Context, e: Throwable): String? {
+    var cause: Throwable? = e
+    var depth = 0
+    while (cause != null && depth < 8) {
+        if (cause is FolderArchive.ChangedWhileReading || cause is TarArchive.TarException) {
+            return context.getString(R.string.files_encrypt_folder_changed)
+        }
+        cause = cause.cause
+        depth++
+    }
+    return null
 }
 
 /**
@@ -994,6 +1157,17 @@ private fun outOfMemoryMessage(usingPassphrase: Boolean): Int =
     if (usingPassphrase) R.string.files_encrypt_oom_passphrase else R.string.files_encrypt_oom
 
 // ---- Small pieces ----
+
+/** Documents a folder archive leaves out because they have no bytes of their own (5.3.0). */
+@Composable
+private fun SkippedDocuments(paths: List<String>) {
+    if (paths.isEmpty()) return
+    SectionFooter(pluralStringResource(R.plurals.files_encrypt_folder_skipped, paths.size, paths.size))
+    paths.take(SKIPPED_SHOWN).forEach { path -> OneLineValue(path) }
+}
+
+/** The most left-out documents listed by name; the count line covers the rest. */
+private const val SKIPPED_SHOWN = 20
 
 @Composable
 private fun recipientSummary(count: Int, passphrase: String?): String = when {

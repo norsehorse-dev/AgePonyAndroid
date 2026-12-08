@@ -21,7 +21,7 @@
     <string name="files_decrypt_another">解密另一个文件</string>
     <string name="files_encrypting">正在加密…</string>
 
-    <string name="files_encrypt_pick_intro">选择一个或多个文件。选择多个文件时，你可以决定将它们打包成一个加密文件包，还是每个文件单独加密。文件以流式方式处理，因此大小不受限制。</string>
+    <string name="files_encrypt_pick_intro">选择一个或多个文件，或整个文件夹。选择多个文件时，你可以决定将它们打包成一个加密文件包，还是每个文件单独加密。文件夹会变成一个加密文件包，并保留其中的子文件夹。文件以流式方式处理，因此大小不受限制。</string>
     <string name="files_encrypt_still_set">沿用上次的设置：%1$s，%2$s。</string>
     <string name="files_encrypt_output_armored">文本格式</string>
     <string name="files_encrypt_output_binary">二进制</string>
@@ -266,5 +266,16 @@
     <string name="batch_retry_failed">重试失败项</string>
     <plurals name="batch_files_total">
         <item quantity="other">%1$d 个文件，%2$s</item>
+    </plurals>
+    <string name="files_pick_folder">选择文件夹…</string>
+    <string name="files_encrypt_folder_empty">该文件夹中没有文件。</string>
+    <string name="files_encrypt_folder_too_many">该文件夹中的文件超过 %1$d 个。请分成几部分加密。</string>
+    <string name="files_encrypt_folder_too_deep">该文件夹的子文件夹超过 %1$d 层，超出了一个文件包所能容纳的层数。</string>
+    <string name="files_encrypt_folder_file_too_large">%1$s 超过 8 GB，这是文件包中单个文件的上限。</string>
+    <string name="files_encrypt_folder_unreadable">无法读取 %1$s。没有加密任何内容。</string>
+    <string name="files_encrypt_folder_changed">文件夹中的某个文件在读取过程中发生了变化。没有保存任何内容。</string>
+    <string name="files_encrypt_folder_no_space">本手机的可用空间不足，无法读取 %1$s。</string>
+    <plurals name="files_encrypt_folder_skipped">
+        <item quantity="other">有 %1$d 项没有自己的文件内容，未包含在内：</item>
     </plurals>
 </resources>

@@ -20,7 +20,7 @@
     <string name="files_decrypting">Déchiffrement…</string>
     <string name="files_decrypt_another">Déchiffrer un autre fichier</string>
     <string name="files_encrypting">Chiffrement…</string>
-    <string name="files_encrypt_pick_intro">Choisissez un ou plusieurs fichiers. S\'il y en a plusieurs, vous décidez s\'ils forment une seule archive chiffrée ou un fichier chiffré chacun. Les fichiers sont traités en flux, la taille n\'est donc pas une limite.</string>
+    <string name="files_encrypt_pick_intro">Choisissez un ou plusieurs fichiers, ou un dossier entier. S\'il y a plusieurs fichiers, vous décidez s\'ils forment une seule archive chiffrée ou un fichier chiffré chacun. Un dossier devient une seule archive chiffrée qui conserve ses sous-dossiers. Les fichiers sont traités en flux, la taille n\'est donc pas une limite.</string>
     <string name="files_encrypt_still_set">Repris de la dernière fois : %1$s, %2$s.</string>
     <string name="files_encrypt_output_armored">format texte</string>
     <string name="files_encrypt_output_binary">binaire</string>
@@ -286,5 +286,18 @@
         <item quantity="one">%1$d fichier, %2$s</item>
         <item quantity="many">%1$d fichiers, %2$s</item>
         <item quantity="other">%1$d fichiers, %2$s</item>
+    </plurals>
+    <string name="files_pick_folder">Choisir un dossier…</string>
+    <string name="files_encrypt_folder_empty">Ce dossier ne contient aucun fichier.</string>
+    <string name="files_encrypt_folder_too_many">Ce dossier contient plus de %1$d fichiers. Chiffrez-le en plusieurs parties.</string>
+    <string name="files_encrypt_folder_too_deep">Ce dossier compte plus de %1$d niveaux de sous-dossiers, plus que ce qu\'une archive accepte.</string>
+    <string name="files_encrypt_folder_file_too_large">%1$s dépasse 8 Go, la taille maximale d\'un fichier dans une archive.</string>
+    <string name="files_encrypt_folder_unreadable">Impossible de lire %1$s. Rien n\'a été chiffré.</string>
+    <string name="files_encrypt_folder_changed">Un fichier du dossier a changé pendant sa lecture. Rien n\'a été enregistré.</string>
+    <string name="files_encrypt_folder_no_space">Il n\'y a pas assez d\'espace libre sur ce téléphone pour lire %1$s.</string>
+    <plurals name="files_encrypt_folder_skipped">
+        <item quantity="one">%1$d élément n\'a pas de contenu de fichier qui lui soit propre et est laissé de côté :</item>
+        <item quantity="many">%1$d d\'éléments n\'ont pas de contenu de fichier qui leur soit propre et sont laissés de côté :</item>
+        <item quantity="other">%1$d éléments n\'ont pas de contenu de fichier qui leur soit propre et sont laissés de côté :</item>
     </plurals>
 </resources>

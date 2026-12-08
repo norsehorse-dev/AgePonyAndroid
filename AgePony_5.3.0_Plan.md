@@ -1,0 +1,430 @@
+# AgePony Android 5.3.0 plan (Rev 1)
+
+5.3.0 is the folder release: pick a folder on the Encrypt screen and get one `.tar.age` with the
+subfolder layout kept, and unpack it back to a folder on decrypt. It is the same release as iOS
+5.3.0, with the same nine items in the same six RCs. versionName 5.3.0, versionCode 22. Line
+numbers are at `2df18bf` (`v5.2.1`).
+
+One RC at a time, and one platform at a time inside an RC. RC1 is built here first, then on iOS. The next RC starts when the current
+one is built and device-tested on both platforms.
+
+Keep reporter correspondence out of this plan. Credit is by issue number.
+
+## Status
+
+| Item | Source | RC | State |
+| --- | --- | --- | --- |
+| 1. Encrypt a whole folder | User request, 2026-12-04 | RC1 | Code done, waiting on build and device pass |
+| 2. Long paths in the tar writer and reader | Needed by 1 | RC1 | Code done, waiting on build and device pass |
+| 3. Unpack to a folder on decrypt | Needed by 1 | RC2 | Not started |
+| 4. Decrypt with a hybrid YubiKey key (age-plugin-yubikey 0.6.0) | #10 | RC3 | Not started |
+| 5. Import a passphrase-encrypted identity file | #18 | RC3 | Not started |
+| 6. FIDO2 hmac-secret identities (age-plugin-fido2-hmac) | #10 | RC4 | Not started |
+| 7. Full backup file (keys, recipients, signers, notes, settings) | #21 | RC5 | Not started |
+| 8. Ukrainian | Decided Dec 6 | RC6 | Not started |
+| 9. Right-to-left layout, with Persian and Arabic | Decided Dec 6 | RC6 | Not started |
+
+RC1 is the encrypt side and can be checked against `age -d | tar -x` on a computer before the app
+unpacks folders itself. RC2 is unpacking. RC3 and RC4 are the key items and do not depend on the
+folder work. RC5 is the backup file and reuses the passphrase file import from item 5. RC6 is
+languages and comes last, so every string from RC1 to RC5 exists before it is translated.
+
+## Shared with iOS: the tar rules
+
+Both apps keep their own tar code (`agepony-core/.../archive/TarArchive.kt` here,
+`AgePonyCore/Archive/TarArchive.swift` on iOS). From 5.3.0 they follow the same rules, and each
+app reads prefix paths and PAX path records no later than the first release of the other that
+writes them. Both land in 5.3.0 RC1.
+
+**Write.**
+
+- A path of 100 bytes or less (UTF-8) goes in the `name` field alone. Archives that only hold
+  short names come out byte for byte as they do in 5.2.x.
+- A longer path is split at a `/` into `prefix` (155 bytes at most) and `name` (100 at most).
+  When more than one split fits, the last one that fits is used, so the prefix is as long as it
+  can be.
+- A path that cannot be split that way gets a PAX extended header ahead of its entry: typeflag
+  `x`, one record `path=<full path>`, and the entry's own header carries the path cut to fit.
+- A directory is its own entry: typeflag `5`, the path ending in `/`, size 0, mode 0755. Files
+  stay mode 0644. uid, gid and mtime stay 0, and the archive stays compact (two zero blocks, no
+  record padding).
+- Entries are written folder by folder: a directory, then what is inside it, with the names in
+  each folder sorted by their UTF-8 bytes.
+- The pax header block is named `PaxHeader`. The entry header that follows it carries the last
+  path component, cut to 100 bytes on a character boundary (99 and a `/` for a directory).
+- GNU long-name entries are never written.
+
+**Read, for folder archives and the multi-file bundle.**
+
+- Regular files (typeflag `0` or NUL) and directories (`5`).
+- `prefix` joined to `name` with a `/` when the header says `ustar`.
+- PAX `x` headers: the `path` record replaces the next entry's path. Other records are ignored.
+  A PAX global header (`g`) is skipped.
+- GNU long names (`L`) are read.
+- Links, devices, FIFOs and anything else stop the run.
+
+**Read, for AgePony's own small wrappers.** The signed bundle, the named bundle and the key
+transfer bundle keep today's strict parse: regular files with short names only. Nothing about
+their formats changes in 5.3.0.
+
+**Fixtures.** One set of archives, checked into both test suites
+(`agepony-core/src/test/resources/fixtures/tar/` here), with a manifest of every path, size and
+SHA-256 that both suites assert against:
+
+- `bsdtar-ustar.tar` and `bsdtar-pax.tar`, made by macOS `tar` from one tree with paths of 100,
+  101, 255 and 256+ bytes, an empty folder, same-named files in different folders and non-ASCII
+  names.
+- `gnutar-ustar.tar`, `gnutar-pax.tar` and `gnutar-gnu.tar` (GNU long names), the same tree
+  from GNU tar.
+- `ios-folder.tar` and `android-folder.tar`, the same tree written by each app.
+- From RC2, `hostile.tar`: `../`, an absolute path, a symlink entry.
+
+`tools/make-tar-fixtures.sh` makes the tree, the manifest and the tar ones, and is run once on
+a Mac and once with GNU tar. The outputs are committed, so the tests need no tools installed.
+The ustar archives leave out the three folders whose paths only fit a pax record.
+
+## RC1
+
+### 1. Encrypt a whole folder
+
+**The request.** Selecting several files and bundling them works, but a large folder with many
+nested subfolders means selecting everything by hand. Zipping first is slow and needs about as
+much free space again as the data. Encrypt a folder directly and keep its structure.
+
+**Now.**
+
+- The Encrypt picker takes files only: `OpenMultipleDocuments` at `ui/files/EncryptFlow.kt:217`.
+  The screen already has an `OpenDocumentTree` launcher (`:284`), but it picks the folder that
+  one-file-each output is written into, not a source.
+- "One archive" is flat. The entries are built from each file's display name through
+  `SafIo.uniqueName` (`EncryptFlow.kt:834`), so the layout is lost and same-named files are
+  renamed `name-1`.
+- Batch re-encrypt and batch verify, new in 5.2.0, already walk a picked tree:
+  `BatchWalk.walk` (`batch/Batch.kt:70`) over `SafTree` (`ui/files/SafTree.kt`). It skips names
+  that start with a dot, visits a folder once, stops at 32 levels and at 5000 files, and reports
+  a cut-off walk as `truncated`.
+- The archive is never built on disk. `TarArchive.source` streams it into the encryptor, so the
+  only extra space is the `.age` output. The exception is a file whose provider reports no
+  size: `SafIo.prepare` (`ui/files/SafIo.kt:141`) copies it into the app cache first, because
+  the tar header needs the size before the bytes.
+
+**Change.**
+
+- "Choose a folder" next to the file picker on the Encrypt screen. One folder per run.
+- Walk it with `FolderArchive.plan` (`batch/FolderArchive.kt`), which follows the batch walk's
+  rules: hidden entries skipped, a folder never entered twice. The walk
+  totals sizes before the first byte, because the tar length has to be known up front. For
+  folder encryption a walk that hits a limit fails the run with a message. It never encrypts
+  part of a folder.
+- Entry names are paths relative to the picked folder, with the folder's own name as the top
+  level. Empty subfolders get directory entries so the layout round-trips.
+- Output is `<folder>.tar.age`. The multi-file choice ("One archive" or one each) is not shown
+  for a folder pick.
+- Hide file name, signing and "Also encrypt to" apply to the folder archive the way they apply
+  to "One archive" now.
+- Read permission on the tree is held for the whole run. A file whose size turns out different
+  from what the walk recorded stops the run and removes the output.
+- Wording on the screen matches iOS.
+
+**Tests.** Folder walk into entries, over an in-memory `BatchWalk.Source`: nested folders, an
+empty folder, same-named files in different subfolders, hidden files, a folder reachable twice,
+a walk over the limit. Byte-identical output between the streaming and in-memory tar paths for
+the same tree.
+
+**Device.** A folder of a few hundred files several levels deep, encrypted on the phone, moved
+to a computer, decrypted with `age -d | tar -x`, compared with `diff -r`. Once from internal
+storage and once from a cloud provider in the system picker.
+
+### 2. Long paths in the tar writer and reader
+
+**Now.** `TarArchive.header` (`archive/TarArchive.kt:355`) writes the 100-byte `name` field only
+and throws on anything longer. `parseHeaderBlock` (`:241`) reads `name` only and refuses every
+typeflag but a regular file, so a directory entry or a PAX header stops the read. Entries cap at
+just under 8 GiB (`MAX_ENTRY_SIZE`, `:38`).
+
+**Change.** The shared rules above. The writer (`writeEntry`, `writeDirectory`, `source`,
+`sizeOf`) takes any path. The strict reader keeps its names (`parseHeaderBlock`, `extract`,
+`forEachEntry`, `looksLikeTar`), so the wrappers (`NamedBundle`, `SignedBundle`, `KeyTransfer`)
+and the flat bundle extract are untouched. Folder archives are read by the new
+`forEachPathEntry`, `extractPaths` and `startsPathArchive`. Until RC2 the decrypt screen does
+not offer to extract a folder archive; it saves the `.tar`. The 8 GiB entry cap stays. A file over it fails the run
+before any output with a message naming the file.
+
+**Tests.** Paths of 100, 101, 255 and 256+ bytes round-trip through the streaming and in-memory
+paths. The shared fixtures read to their manifest. Non-ASCII path components. The existing
+`TarArchiveStreamTests`, `TarHardeningTest`, `NamedBundleTest` and `SignedBundle*` tests pass
+unchanged, which shows short-name archives and the wrappers did not move. One test in
+`TarArchiveTest` changed: a 101-byte name used to be refused and is now written with a pax
+record.
+
+## RC2
+
+### 3. Unpack to a folder on decrypt
+
+**Now.** Android already offers to extract a decrypted bundle: `peekIsBundle`
+(`ui/files/DecryptFlow.kt:812`) and `extractBundleToTree` (`:833`). It is flat. Every entry name
+is cut to its last path component (`sanitizeEntryName`, `:853`) and collisions are renamed, and
+it reads the saved `.tar`, so the archive is on storage before anything is unpacked.
+
+**Change.**
+
+- The result screen offers "Unpack to a folder" beside saving the `.tar` as is, with the layout
+  kept. Folders are made with `SafTree`'s directory writer (`SafTree.kt:78`).
+- Entries stream from the decrypt straight to the picked location. No intermediate `.tar`.
+- Refused on unpack: absolute paths, `..` components, link entries, device entries. One bad
+  entry stops the run and nothing is written outside the chosen folder.
+- An existing file at the destination is never replaced. The unpack goes into a new folder
+  named after the archive, numbered if that name is taken.
+- Cancel removes what the run wrote.
+- Applies to multi-file "One archive" bundles too, since it is the same reader.
+
+**Tests.** Round trip of the RC1 tree. `hostile.tar`. Truncated archive. Cancel mid-entry leaves
+nothing behind.
+
+**Device.** A folder archive made on iOS unpacks on Android and the other way round. The RC1
+folder encrypted and unpacked on the phone, then compared with `diff -r` against the original
+on a computer. A folder larger than half the free space still encrypts and unpacks.
+
+## RC3
+
+### 4. Decrypt with a hybrid YubiKey key
+
+**The request.** age-plugin-yubikey 0.6.0 generates hybrid keys on the YubiKey and prints an
+`age1tagpq1` recipient for them. Decrypting with one was promised for the next Android release
+on #10.
+
+**Now.**
+
+- Encrypting to any `age1tagpq1` recipient works and writes `mlkem768p256tagv2`.
+- `YubiKeyIdentity` (`recipients/YubiKey.kt:110`) answers `piv-p256`, `p256tag` and `p256tagv2`
+  only. A file sent to a hybrid YubiKey key finds no identity.
+- `YubiKeyIdentityFile.parse` (`piv/YubiKeyIdentityFile.kt:27`) expects the 0.5.x identity line.
+- The PIV session runs over NFC and over USB-C (`security/usb/UsbCcidCard.kt`), behind one
+  prompt.
+
+**Spike first.** Read the 0.6.0 source before any code: the new stub layout, where the ML-KEM
+seed is kept on the key, and what reading it takes, over NFC and over USB-C. The spike settles
+whether it is one tap or two (Q6).
+
+**Change.**
+
+- Parse both stub versions. A 0.6.0 identity file imports with its type (tag or tagpq) and its
+  recipient.
+- A tagpq YubiKey identity reads the ML-KEM seed from the key in the same session as the P-256
+  key agreement, after the PIN, and answers `mlkem768p256tag` and `mlkem768p256tagv2`. The seed
+  is used for the one decrypt and is not kept in the vault.
+- The identity shows its `age1tagpq1` recipient, and encrypting to yourself uses it.
+- Classic keys keep working unchanged, including ones made by 0.5.x.
+
+**Tests.** Stub round trips for both versions. A recorded session for a tagpq slot decrypts
+fixtures made by age 1.4 and by the plugin. Wrong PIN and a missing seed fail with a clear
+message.
+
+**Device.** A YubiKey with a 0.6.0 tagpq key in a spare slot: a file made by `age` on a computer
+opens on the phone over NFC and over USB-C, and a file made on the phone opens with `age -d`.
+The existing 0.5.1 slot still decrypts.
+
+### 5. Import a passphrase-encrypted identity file
+
+**The request.** A key made with `age-keygen -pq -o key.txt` and wrapped with
+`age -p -o key.age key.txt`. Picking the `.age` file from storage was promised on #18.
+
+**Now.** Import identity takes pasted text only (`ui/identities/IdentitiesScreen.kt`, the import
+dialog around `:831`); it has no file picker. Restore from a paper backup opens an armored
+passphrase file pasted as text, so a binary `key.age` cannot be brought in at all.
+
+**Change.**
+
+- A file picker on Import identity and on setup's import step. A plain identity or key file
+  goes down the existing paste path.
+- A picked file that is an age file with a scrypt stanza, binary or armored, asks for its
+  passphrase and then goes down the same path as a sealed paper backup: show what was found,
+  then add it. Every identity line in the file is offered.
+- The scrypt memory guard (`FileEncryptor.ensurePassphraseFileFits`) applies before the
+  passphrase is tried.
+
+**Tests.** Binary and armored `key.age` for an X25519 and a post-quantum key. A file with two
+identities. Wrong passphrase. A work factor over the cap is refused before allocation.
+
+**Device.** The two commands above run on a computer, `key.age` moved to the phone, imported
+from storage, and a file encrypted to that key on the computer opens.
+
+## RC4
+
+### 6. FIDO2 hmac-secret identities
+
+**The request.** Support for age-plugin-fido2-hmac, asked for on #10 and planned there after the
+YubiKey work. The plugin calls itself experimental until its 1.0.
+
+**Now.** Security keys are signing only. `fido/Ctap2.kt` builds makeCredential (`:82`),
+getAssertion (`:115`) and the clientPin key agreement and PIN token (`:169`, `:180`) with PIN
+protocol 1, and sends no extensions. It runs over NFC (`security/nfc/SecurityKeyTransport.kt`)
+and USB-C (`security/usb/CtapHidTransport.kt`).
+
+**Spike first.** Read the plugin's spec: the recipient and identity encodings, the stanza, and
+how the credential id and salt travel. Check that the test keys return hmac-secret over NFC and
+over USB-C.
+
+**Change.**
+
+- CTAP2: the hmac-secret extension on getAssertion, using the key agreement that is already
+  there.
+- Import an `AGE-PLUGIN-FIDO2-HMAC-1` identity and decrypt its stanzas with a tap or a touch.
+- Encrypt to the plugin's recipients where that needs no key present.
+- Generating new identities in the app is decided after the spike (Q7).
+
+**Tests.** The plugin's own test vectors if it ships any, otherwise fixtures made with the
+plugin on a computer and a recorded CTAP session.
+
+**Device.** An identity made with the plugin on a computer: a file encrypted there opens on the
+phone over NFC and over USB-C, and the other way round.
+
+## RC5
+
+### 7. Full backup file
+
+**The request.** The only backup is for keys. Notes and settings stay behind. One encrypted
+backup of everything, protected by a key or a passphrase (#21).
+
+**Now.**
+
+- Send keys to another device moves identities, recipients and signers: the
+  `agepony.com/transfer v1` tar (`portability/KeyTransfer.kt`), packed and merged by
+  `KeyPortability.buildBundle` and `import` (`vault/KeyPortability.kt:77`, `:234`). It is live,
+  phone to phone, and leaves no file to keep.
+- Paper backup covers age identities only.
+- Notes live in the vault as `StoredNote` (`vault/VaultModels.kt:152`), each one already an age
+  file under its own passphrase. Nothing exports them, and nothing exports settings.
+
+**Change.**
+
+- Settings > Back up everything writes one file, `AgePony-backup-<date>.age`. It is a standard
+  age file, so `age -d` opens it without AgePony.
+- Inside is the key transfer bundle with two more entries: the notes, still sealed under their
+  own passphrases, and the settings that are safe to carry (theme, language, clipboard,
+  auto-lock time, encrypt-to-self, armor, proxy choice, Also encrypt to). Recently deleted
+  items are left out.
+- Protected by a passphrase (scrypt, the same work factor and memory guard as passphrase
+  files), with the diceware generator offered. The passphrase is asked for twice.
+- Settings > Restore from a backup picks the file, asks for the passphrase, shows what it
+  holds, and merges: nothing already in the vault is replaced, duplicates are skipped by key,
+  notes with the same id are skipped. Restored keys never become the encrypt-to-self key on
+  their own, as with a transfer.
+- Keystore-bound keys cannot leave the device and are listed on the export screen as not
+  included. YubiKey and security key entries are pointers and are included.
+- Never in the file: the app password, the duress password, lock mode, biometric settings.
+- The same file restores on either platform.
+
+**Tests.** Round trip of a vault with every identity type. Merge into a non-empty vault. A
+backup from the other platform. Wrong passphrase. A file with an unknown entry or a newer
+format line is read as far as it is understood. `age -d` on a computer yields the bundle.
+
+**Device.** Back up on the phone, erase the vault, restore, and compare identities, recipients,
+signers, notes and settings. Restore the same file on iOS.
+
+## RC6
+
+The app has seven languages besides English: German, Spanish, French, Italian, Brazilian
+Portuguese, Russian and Simplified Chinese. RC6 adds three.
+
+### 8. Ukrainian
+
+**Now.** Eight entries in `AppLanguageOption` (`i18n/AppLanguage.kt:17`) and in
+`res/xml/locales_config.xml`, seven `values-xx` folders, 1256 strings and 51 plurals across six
+`strings*.xml` files. The Play listing has eight locale folders under `fastlane/metadata/android`.
+
+**Change.**
+
+- `values-uk`, the picker entry and the locale config line.
+- Translated from English, not from the Russian set. Ukrainian plurals need `one`, `few`,
+  `many` and `other`.
+- Play listing in Ukrainian: title, short and full description, What's new `22.txt`, and the
+  captioned screenshot set from `tools/play-frames.py`.
+
+**Check.** The script pass used for the other seven: every key present, none left equal to
+English without a reason, format specifiers matching, no dashes. Plural forms checked by key.
+
+### 9. Right-to-left layout, with Persian and Arabic
+
+**Now.** `android:supportsRtl="true"` is set in the manifest, and Compose mirrors rows, lists
+and navigation on its own. No screen has been looked at mirrored. Back arrows already use the
+auto-mirrored icons.
+
+**Layout pass, before any translation.** Android's own pass, separate from the iOS one.
+
+- Run every screen with "Force RTL layout direction" from developer options and fix what
+  breaks: `left`/`right` and absolute padding or alignment where `start`/`end` is meant,
+  hand-placed offsets, custom rows, the onboarding pages, the tab bar.
+- Directional icons mirror. Icons that are not directional do not.
+- Keys, recipients, fingerprints, file names, hashes, commands and URLs stay left-to-right
+  inside right-to-left text, in monospaced runs with an explicit left-to-right direction, so
+  an `age1...` string never reorders.
+- Numbers: Western digits everywhere a value can be copied or compared. Localized digits only
+  in plain prose, if at all (Q13).
+- QR screens, the paper backup sheet and the printed page keep their layout.
+- The screenshot script gets one right-to-left run so regressions show.
+
+**Languages.**
+
+- `values-fa` and `values-ar`, the picker entries and the locale config lines.
+- Arabic has six plural forms. Every plural needs all six, and the check script has to know
+  that.
+- The caption frames need a Persian and an Arabic font and right-aligned captions in
+  `tools/play-frames.py`.
+- Play listing in Arabic and, if Play Console offers it for the app, Persian.
+
+**Review.** No native reader is on hand for any of the three. Translations are done in several
+passes with a separate check pass, and the release notes ask for corrections by issue. The
+lock, duress, erase and backup strings get a second independent pass.
+
+**Device.** Each new language switched live in the picker and through setup, encrypt, decrypt,
+sign, the YubiKey and security key prompts over NFC and USB-C, and Settings.
+
+## Out of scope
+
+PGP for the backup file (suggested on #21). AgePony has no OpenPGP code. A passphrase, or an age
+key if Q9 goes that way, does the same job.
+
+age-plugin-relay (asked on #10). It sends decrypt requests over HTTP to a server that holds the
+key. Decryption in AgePony stays offline.
+
+## Strings
+
+Every new or changed string lands in all seven languages in the RC that adds it, with the same
+wording as iOS for the same screen, checked by script: every key present in every `values-xx`
+folder, nothing left in English, format specifiers matching. The three new languages are
+translated once, in RC6, over the whole set.
+
+## Open questions
+
+Q numbers match the iOS plan. A numbers are Android only.
+
+| # | Question | Proposed |
+| --- | --- | --- |
+| Q1 | Packages inside a folder: directories or flattened? | iOS only, decided Dec 6: kept as directories. Android has no packages; a folder is a folder. |
+| Q3 | More than one folder, or files plus a folder, in one run? | Decided Dec 6: not in 5.3.0. One folder per run. |
+| Q4 | Passphrase files with Hide file name already use a tar wrapper. A folder archive inside it is a tar in a tar. | Decided Dec 6: keep the two layers. The 5.2.x reader treats a wrapper with more than one payload entry as damaged (`archive/NamedBundle.kt:292`), and "One archive" with Hide file name and a passphrase is already a tar in the wrapper. One wrapper would be a format change. |
+| Q6 | Does a tagpq YubiKey decrypt take one tap or two? | One, if the seed read and the ECDH fit one session. The spike in item 4 settles it. |
+| Q7 | Generate fido2-hmac identities in the app, or import only? | Import and decrypt first. Generation after the spike. |
+| Q9 | Backup file: passphrase only, or also "encrypt to one of my age keys"? | Passphrase in 5.3.0. The key option needs a clear warning and can follow. |
+| Q10 | Restore: merge only, or also "replace everything"? | Merge only. |
+| Q11 | Scheduled or automatic backups? | No. Manual only. |
+| Q12 | Right-to-left: Persian, Arabic, or both? | Both. Drop one if RC6 runs long. |
+| Q13 | Localized digits in Persian and Arabic prose? | Western digits throughout. |
+| Q14 | Does RC6 hold the release if the right-to-left pass is not clean? | No. Ukrainian ships, and Persian and Arabic move to 5.3.1. |
+| A1 | A file in the folder whose provider reports no size, or a virtual document with no bytes of its own. | Decided Dec 6: no-size files are copied to the app cache one at a time as they are today, and the free space is checked first. Virtual documents are skipped and named on the result screen. |
+| A2 | The batch walk stops at 5000 files and 32 levels. | Decided Dec 6: 50,000 files and 32 levels for folder encryption. A folder over either fails before any output, with a message. It never writes a partial archive. |
+
+## Release
+
+- `versionName` 5.3.0 and `versionCode` 22 in `app/build.gradle.kts` when RC1 starts.
+- What's new is `fastlane/metadata/android/<locale>/changelogs/22.txt`, in every listing
+  language, and grows with each RC. Draft: "Encrypt a whole folder in one step, with its
+  subfolders kept. Unpack an encrypted folder straight back to a folder when you decrypt it.
+  Decrypt with a post-quantum key on a YubiKey. Import a key from a passphrase-protected file."
+- Play listing text and screenshots with `fastlane metadata`; What's new alone with
+  `fastlane whats_new version_code:22`. Ukrainian and Arabic (and Persian, if offered) are new
+  listing languages and need the full listing, not only What's new.
+- GitHub release from tag `v5.3.0` with the signed APK, its `.asc` and `.sha256`. F-Droid picks
+  the release up from the tag.
+- Unit tests: `./gradlew :agepony-core:test :app:testFossDebugUnitTest`.

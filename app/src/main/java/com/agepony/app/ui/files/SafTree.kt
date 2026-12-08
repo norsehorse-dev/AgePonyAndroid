@@ -5,6 +5,7 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import com.agepony.app.batch.BatchEntry
 import com.agepony.app.batch.BatchWalk
+import com.agepony.app.batch.FolderArchive
 
 /**
  * A folder the user granted, for batch runs (5.2.0 items 8 and 9): listing what is in it, and
@@ -25,6 +26,62 @@ object SafTree {
     /** Every file under the granted folder that [accept]s, subfolders included. */
     fun walk(context: Context, treeUri: Uri, accept: (String) -> Boolean): BatchWalk.Result<Uri> =
         BatchWalk.walk(root(treeUri), source(context, treeUri), accept)
+
+    /**
+     * The granted folder's own name, for the top level of a folder archive (5.3.0). Empty when
+     * the provider gives none; [FolderArchive.plan] has a fallback for that.
+     */
+    fun rootName(context: Context, treeUri: Uri): String =
+        try {
+            context.contentResolver.query(
+                root(treeUri),
+                arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME),
+                null,
+                null,
+                null,
+            )?.use { c -> if (c.moveToFirst() && !c.isNull(0)) c.getString(0) else null } ?: ""
+        } catch (_: Exception) {
+            ""
+        }
+
+    /**
+     * Folder contents for [FolderArchive.plan] (5.3.0). Unlike [source], a folder the provider
+     * will not list throws, because an archive that silently lacked a subfolder would look
+     * whole. A missing size stays missing, and documents with no bytes of their own are marked.
+     */
+    fun folderSource(context: Context, treeUri: Uri): FolderArchive.Source<Uri> = FolderArchive.Source { dir ->
+        val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(
+            treeUri,
+            DocumentsContract.getDocumentId(dir),
+        )
+        val projection = arrayOf(
+            DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+            DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+            DocumentsContract.Document.COLUMN_MIME_TYPE,
+            DocumentsContract.Document.COLUMN_SIZE,
+            DocumentsContract.Document.COLUMN_FLAGS,
+        )
+        val cursor = context.contentResolver.query(childrenUri, projection, null, null, null)
+            ?: throw java.io.IOException("provider returned no listing")
+        val out = ArrayList<FolderArchive.Node<Uri>>()
+        cursor.use { c ->
+            while (c.moveToNext()) {
+                val id = c.getString(0) ?: continue
+                val name = c.getString(1) ?: continue
+                val flags = if (c.isNull(4)) 0 else c.getInt(4)
+                out.add(
+                    FolderArchive.Node(
+                        handle = DocumentsContract.buildDocumentUriUsingTree(treeUri, id),
+                        name = name,
+                        size = if (c.isNull(3)) null else c.getLong(3),
+                        isDirectory = c.getString(2) == DocumentsContract.Document.MIME_TYPE_DIR,
+                        isVirtual = flags and DocumentsContract.Document.FLAG_VIRTUAL_DOCUMENT != 0,
+                    ),
+                )
+            }
+        }
+        out
+    }
 
     /** The picked documents as batch entries, with no folder path. */
     fun entries(context: Context, uris: List<Uri>): List<BatchEntry<Uri>> = uris.map { uri ->
