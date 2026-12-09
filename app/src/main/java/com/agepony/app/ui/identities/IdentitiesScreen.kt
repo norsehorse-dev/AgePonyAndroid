@@ -14,7 +14,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Tab
@@ -45,6 +48,7 @@ import com.agepony.app.ui.components.PostQuantumBadge
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import com.agepony.app.ui.files.SafIo
 import com.agepony.app.vault.IdentityImport
 import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.StoredIdentityType
@@ -835,6 +839,116 @@ private fun ImportIdentity(vault: Vault, onDone: () -> Unit, onCancel: () -> Uni
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    // A picked passphrase-encrypted identity file (5.3.0, #18): its bytes wait here for the
+    // passphrase. Like the pasted key, they stay out of the saved-state Bundle.
+    var sealedFile by remember { mutableStateOf<ByteArray?>(null) }
+    var sealedFileName by remember { mutableStateOf("") }
+    // What a file held, shown before anything is added, and the ones the user unticked.
+    var found by remember { mutableStateOf<List<StoredIdentity>?>(null) }
+    var unticked by remember { mutableStateOf(setOf<String>()) }
+
+    val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        error = null
+        scope.launch {
+            try {
+                val (fileName, bytes) = withContext(Dispatchers.IO) {
+                    val fileName = runCatching { SafIo.queryNameSize(context, uri).first }.getOrDefault("")
+                    fileName to SafIo.openInput(context, uri).use { IdentityImport.readFile(it) }
+                }
+                when (IdentityImport.fileKind(bytes)) {
+                    IdentityImport.FileKind.PASSPHRASE_FILE -> {
+                        sealedFile = bytes
+                        sealedFileName = fileName
+                        keyText = ""
+                        passphrase = ""
+                    }
+                    IdentityImport.FileKind.KEY_ENCRYPTED_FILE ->
+                        error = context.getString(R.string.identities_import_file_not_passphrase)
+                    // A key file or an OpenSSH key: the same as pasting it.
+                    IdentityImport.FileKind.TEXT -> {
+                        sealedFile = null
+                        keyText = String(bytes, Charsets.UTF_8)
+                    }
+                }
+            } catch (e: Exception) {
+                error = UserMessage.textUnlessCancelled(context, e, R.string.identities_error_import_failed)
+            }
+        }
+    }
+
+    // Every identity in a text: a YubiKey stub, the secret key lines of an identity file, or
+    // one OpenSSH key. Runs off the main thread; a YubiKey stub without its recipient taps.
+    val identitiesIn: (String, String?) -> List<StoredIdentity> = { text, pemPassphrase ->
+        if (IdentityImport.isYubiKeyIdentity(text)) {
+            // A bare stub or a full age-plugin-yubikey identity file; the import reads the
+            // slot's PIN policy too (5.1.0 item 1).
+            listOf(
+                IdentityImport.fromYubiKey(text, name, defaultName = { serial ->
+                    context.getString(R.string.identities_default_name_yubikey, serial.toString())
+                }),
+            )
+        } else {
+            // Covers both AGE-SECRET-KEY-1… and AGE-SECRET-KEY-PQ-1…, alone or as the lines
+            // of a key file with its comments; anything else is read as an OpenSSH key.
+            IdentityImport.allFrom(text, name, pemPassphrase, DefaultKeyNames.from(context))
+        }
+    }
+
+    val offered = found
+    if (offered != null) {
+        // Show what the file held, then add what stays ticked.
+        Column(
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                stringResource(R.string.identities_import_found),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            offered.forEach { identity ->
+                val ticked = identity.id !in unticked
+                val toggle = { unticked = if (ticked) unticked + identity.id else unticked - identity.id }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth().clickable(onClick = toggle),
+                ) {
+                    Checkbox(checked = ticked, onCheckedChange = { toggle() })
+                    Column(Modifier.weight(1f)) {
+                        Text(identity.name, style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            identity.publicDisplayString(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+            if (error != null) ErrorText(error!!)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                Button(
+                    onClick = {
+                        try {
+                            offered.filter { it.id !in unticked }.forEach { vault.addIdentity(it) }
+                            onDone()
+                        } catch (e: Exception) {
+                            error = UserMessage.textUnlessCancelled(context, e, R.string.identities_error_import_failed)
+                        }
+                    },
+                    enabled = offered.any { it.id !in unticked },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(stringResource(R.string.identities_import)) }
+                QuietAction(stringResource(R.string.action_cancel), onClick = { found = null; error = null })
+            }
+        }
+        return
+    }
 
     Column(
         Modifier
@@ -856,17 +970,36 @@ private fun ImportIdentity(vault: Vault, onDone: () -> Unit, onCancel: () -> Uni
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
-        OutlinedTextField(
-            value = keyText,
-            onValueChange = { keyText = it; error = null },
-            label = { Text(stringResource(R.string.identities_import_key_label)) },
-            minLines = 4,
-            modifier = Modifier.fillMaxWidth(),
+        if (sealedFile == null) {
+            OutlinedTextField(
+                value = keyText,
+                onValueChange = { keyText = it; error = null },
+                label = { Text(stringResource(R.string.identities_import_key_label)) },
+                minLines = 4,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
+            // The key field gives way to the file: there is nothing to paste beside it.
+            Text(
+                stringResource(R.string.identities_import_file_sealed, sealedFileName),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        QuietAction(
+            stringResource(R.string.identities_import_choose_file),
+            onClick = { if (!busy) pickFile.launch(arrayOf("*/*")) },
         )
         OutlinedTextField(
             value = passphrase,
             onValueChange = { passphrase = it; error = null },
-            label = { Text(stringResource(R.string.identities_import_passphrase_label)) },
+            label = {
+                Text(
+                    stringResource(
+                        if (sealedFile == null) R.string.identities_import_passphrase_label
+                        else R.string.identities_import_file_passphrase_label,
+                    ),
+                )
+            },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -878,30 +1011,31 @@ private fun ImportIdentity(vault: Vault, onDone: () -> Unit, onCancel: () -> Uni
             Button(
                 onClick = {
                     if (busy) return@Button
+                    val sealed = sealedFile
                     val txt = keyText.trim()
-                    if (txt.isEmpty()) { error = context.getString(R.string.identities_error_paste_key); return@Button }
+                    if (sealed == null && txt.isEmpty()) { error = context.getString(R.string.identities_error_paste_key); return@Button }
+                    val typed = passphrase
                     busy = true
                     error = null
                     scope.launch {
                         try {
-                            val stored = withContext(Dispatchers.IO) {
-                                // Covers both AGE-SECRET-KEY-1… and AGE-SECRET-KEY-PQ-1…;
-                                // fromAgeSecretKey routes on the -PQ- marker.
-                                // A bare stub or a full age-plugin-yubikey identity file; the
-                                // import reads the slot's PIN policy too (5.1.0 item 1).
-                                if (IdentityImport.isYubiKeyIdentity(txt)) {
-                                    IdentityImport.fromYubiKey(txt, name, defaultName = { serial ->
-                                        context.getString(R.string.identities_default_name_yubikey, serial.toString())
-                                    })
-                                } else if (txt.startsWith("AGE-SECRET-KEY-", ignoreCase = true)) {
-                                    IdentityImport.fromAgeSecretKey(txt, name, DefaultKeyNames.from(context))
+                            val identities = withContext(Dispatchers.IO) {
+                                if (sealed != null) {
+                                    // The passphrase opens the file; a key inside it isn't asked for one.
+                                    identitiesIn(IdentityImport.openPassphraseFile(sealed, typed), null)
                                 } else {
-                                    IdentityImport.fromOpenSSHPem(txt, passphrase, name, DefaultKeyNames.from(context))
+                                    identitiesIn(txt, typed)
                                 }
                             }
-                            vault.addIdentity(stored)
                             busy = false
-                            onDone()
+                            if (sealed == null && identities.size == 1) {
+                                // One pasted key: added straight away, as before.
+                                vault.addIdentity(identities[0])
+                                onDone()
+                            } else {
+                                unticked = emptySet()
+                                found = identities
+                            }
                         } catch (e: Exception) {
                             busy = false
                             error = UserMessage.textUnlessCancelled(context, e, R.string.identities_error_import_failed)

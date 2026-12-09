@@ -6,7 +6,6 @@ import com.agepony.core.crypto.P256Curve
 import com.agepony.core.portability.KeyTransfer
 import com.agepony.core.portability.PaperBackup
 import com.agepony.core.recipients.HybridIdentity
-import com.agepony.core.recipients.P256Recipient
 import com.agepony.core.recipients.SSHEd25519Identity
 import com.agepony.core.recipients.YubiKeyStub
 import com.agepony.core.recipients.X25519Identity
@@ -66,7 +65,7 @@ object KeyPortability {
             val pub = b64d(identity.publicKeyB64)
             KeyTransfer.IdentityLine(
                 identity.name,
-                P256Recipient(pub).toBech32(),
+                yubiKeyRecipientString(pub),
                 YubiKeyStub.fromBytes(b64d(identity.privateKeyB64)).encode(),
                 iso(identity.createdAt),
             )
@@ -161,11 +160,12 @@ object KeyPortability {
                 priv is OpenSSHPrivateKey.RSA && pub is OpenSSHPublicKey.RSA &&
                     priv.n == pub.modulus && priv.e == pub.exponent
             }
-            // No secret travels: the stub points at a YubiKey slot. Its tag is a hash of the
-            // slot's public key, so the stored key must be a valid P-256 point with that hash.
+            // No secret travels: the stub points at a YubiKey slot. Its binding is a hash of the
+            // slot's public key, so the stored key must be a valid key with that hash: a P-256
+            // point, or for a hybrid identity (5.3.0) the whole age1tagpq1 key.
             StoredIdentityType.YUBIKEY_PIV -> {
                 val pub = b64d(identity.publicKeyB64)
-                P256Recipient(pub)
+                yubiKeyRecipient(pub)
                 YubiKeyStub.fromBytes(b64d(identity.privateKeyB64)).matchesKey(pub)
             }
             // A security key's credential id is opaque, so nothing ties it to the public key

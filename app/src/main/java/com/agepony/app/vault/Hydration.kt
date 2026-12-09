@@ -14,6 +14,9 @@ import com.agepony.core.recipients.SSHRSARecipient
 import com.agepony.core.recipients.TagRecipient
 import com.agepony.app.security.keystore.HardwareTagKeyService
 import com.agepony.app.security.piv.YubiKeyBroker
+import com.agepony.core.crypto.HpkeP256
+import com.agepony.core.crypto.MLKEM768
+import com.agepony.core.recipients.YubiKeyHybridIdentity
 import com.agepony.core.recipients.YubiKeyIdentity
 import com.agepony.core.recipients.YubiKeyStub
 import com.agepony.core.recipients.X25519Identity
@@ -87,10 +90,29 @@ fun StoredIdentity.toAgeIdentity(): AgeIdentity = when (type) {
         HardwareTagKeyService.toTagIdentity(this)
     StoredIdentityType.YUBIKEY_PIV -> {
         val stub = YubiKeyStub.fromBytes(b64d(privateKeyB64))
+        val pub = b64d(publicKeyB64)
         // The stored PIN policy decides whether the PIN is asked before the tap (5.1.0 item 1).
-        YubiKeyIdentity(stub, b64d(publicKeyB64), YubiKeyBroker.keyAgreement(stub, id, yubiKeyPinPolicy))
+        if (stub.hybrid) {
+            // A hybrid key from age-plugin-yubikey 0.6.0 (5.3.0): the record holds the whole
+            // age1tagpq1 public key, and the ML-KEM seed stays on the YubiKey.
+            val p256 = pub.copyOfRange(MLKEM768.ENCAPS_KEY_SIZE, pub.size)
+            YubiKeyHybridIdentity(stub, pub, YubiKeyBroker.hybridAgreement(stub, p256, id, yubiKeyPinPolicy))
+        } else {
+            YubiKeyIdentity(stub, pub, YubiKeyBroker.keyAgreement(stub, id, yubiKeyPinPolicy))
+        }
     }
 }
+
+/**
+ * A `yubikeyPiv` record's public key as a recipient. A hybrid key (5.3.0) is the 1249-byte
+ * `age1tagpq1` encoding; a classic one is a P-256 point, written as `age1yubikey1` because
+ * every age-plugin-yubikey version decrypts `piv-p256` for a classic key.
+ */
+internal fun yubiKeyRecipient(publicKey: ByteArray): AgeRecipient =
+    if (publicKey.size == HpkeP256.HYBRID_PUBLIC_KEY_SIZE) TagRecipient(publicKey) else P256Recipient(publicKey)
+
+internal fun yubiKeyRecipientString(publicKey: ByteArray): String =
+    if (publicKey.size == HpkeP256.HYBRID_PUBLIC_KEY_SIZE) TagRecipient(publicKey).toBech32() else P256Recipient(publicKey).toBech32()
 
 fun StoredIdentity.toAgeRecipient(): AgeRecipient = when (type) {
     StoredIdentityType.X25519 -> X25519Recipient(b64d(publicKeyB64))
@@ -107,8 +129,8 @@ fun StoredIdentity.toAgeRecipient(): AgeRecipient = when (type) {
     StoredIdentityType.SK_ED25519 -> throw SigningOnlyKeyException(type)
     StoredIdentityType.SK_ECDSA_P256 -> throw SigningOnlyKeyException(type)
     StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ -> TagRecipient(b64d(publicKeyB64))
-    // piv-p256, which every age-plugin-yubikey version can decrypt.
-    StoredIdentityType.YUBIKEY_PIV -> P256Recipient(b64d(publicKeyB64))
+    // piv-p256, which every age-plugin-yubikey version can decrypt; the tag stanza for a hybrid key.
+    StoredIdentityType.YUBIKEY_PIV -> yubiKeyRecipient(b64d(publicKeyB64))
 }
 
 fun StoredIdentity.publicDisplayString(): String = when (type) {
@@ -125,7 +147,7 @@ fun StoredIdentity.publicDisplayString(): String = when (type) {
     StoredIdentityType.SK_ECDSA_P256 -> skLine("sk-ecdsa-sha2-nistp256@openssh.com")
     StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ ->
         TagRecipient(b64d(publicKeyB64)).toBech32()
-    StoredIdentityType.YUBIKEY_PIV -> P256Recipient(b64d(publicKeyB64)).toBech32()
+    StoredIdentityType.YUBIKEY_PIV -> yubiKeyRecipientString(b64d(publicKeyB64))
 }
 
 fun StoredIdentity.privateDisplayString(context: Context): String = when (type) {

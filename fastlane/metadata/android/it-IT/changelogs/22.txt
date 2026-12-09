@@ -2,3 +2,5 @@ AgePony 5.3.0
 
 - Cifra un'intera cartella in un solo passaggio. Diventa un unico archivio cifrato che conserva le sottocartelle
 - Estrai una cartella cifrata direttamente in una cartella quando la decifri
+- Decifra con le chiavi YubiKey post-quantistiche create da age-plugin-yubikey 0.6.0 e importa le identità che genera
+- Importa un'identità da un file, anche da un file di chiavi cifrato con una passphrase

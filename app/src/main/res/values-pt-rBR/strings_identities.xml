@@ -299,4 +299,9 @@
     <string name="identities_stored_software">Armazenamento de chaves por software</string>
     <string name="identities_caption_tied_biometrics">Vinculada às digitais e rostos configurados agora</string>
     <string name="identities_caption_gone">Não pode mais ser usada: a chave não está mais neste dispositivo</string>
+    <string name="identities_import_choose_file">Escolher um arquivo…</string>
+    <string name="identities_import_file_sealed">%1$s está criptografado com uma frase secreta. Digite-a para ver o que há dentro.</string>
+    <string name="identities_import_file_passphrase_label">Frase secreta do arquivo</string>
+    <string name="identities_import_found">Isto é o que o arquivo contém. Desmarque o que você não quer importar.</string>
+    <string name="identities_import_file_not_passphrase">Esse arquivo foi criptografado para uma chave, não com uma frase secreta. Descriptografe-o primeiro e depois importe o arquivo descriptografado.</string>
 </resources>

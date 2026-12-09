@@ -156,4 +156,7 @@
     <string name="error_usb_busy">Outro app está usando esta chave. Feche-o e tente de novo.</string>
     <string name="error_usb_not_supported">O AgePony não consegue usar esse dispositivo USB como chave. Tente aproximar a chave da parte de trás do celular.</string>
     <string name="error_usb_timeout">A chave não respondeu a tempo. Tente de novo e toque na chave quando ela piscar.</string>
+    <string name="error_piv_hybrid_missing">Esta YubiKey não tem a parte pós-quântica desta chave, então não consegue abrir o arquivo.</string>
+    <string name="error_piv_hybrid_damaged">Não foi possível ler a parte pós-quântica desta chave na YubiKey. Ela pode estar danificada ou pertencer a outra chave.</string>
+    <string name="error_import_file_too_large">Esse arquivo é grande demais para ser um arquivo de chaves.</string>
 </resources>

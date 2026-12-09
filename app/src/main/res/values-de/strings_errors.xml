@@ -155,4 +155,7 @@
     <string name="error_usb_busy">Eine andere App verwendet diesen Schlüssel. Schließe sie und versuche es noch einmal.</string>
     <string name="error_usb_not_supported">AgePony kann dieses USB-Gerät nicht als Schlüssel verwenden. Halte den Schlüssel stattdessen an die Rückseite des Telefons.</string>
     <string name="error_usb_timeout">Der Schlüssel hat nicht rechtzeitig geantwortet. Versuche es noch einmal und berühre den Schlüssel, wenn er blinkt.</string>
+    <string name="error_piv_hybrid_missing">Dieser YubiKey hat den quantensicheren Teil dieses Schlüssels nicht und kann die Datei deshalb nicht öffnen.</string>
+    <string name="error_piv_hybrid_damaged">Der quantensichere Teil dieses Schlüssels auf dem YubiKey lässt sich nicht lesen. Er ist vielleicht beschädigt oder gehört zu einem anderen Schlüssel.</string>
+    <string name="error_import_file_too_large">Diese Datei ist zu groß für eine Schlüsseldatei.</string>
 </resources>

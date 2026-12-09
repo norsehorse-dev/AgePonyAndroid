@@ -299,4 +299,9 @@
     <string name="identities_stored_software">Magasin de clés logiciel</string>
     <string name="identities_caption_tied_biometrics">Liée aux empreintes et visages enregistrés actuellement</string>
     <string name="identities_caption_gone">Inutilisable : la clé n\'est plus sur cet appareil</string>
+    <string name="identities_import_choose_file">Choisir un fichier…</string>
+    <string name="identities_import_file_sealed">%1$s est chiffré avec une phrase secrète. Saisissez-la pour voir ce qu\'il contient.</string>
+    <string name="identities_import_file_passphrase_label">Phrase secrète du fichier</string>
+    <string name="identities_import_found">Voici ce que contient le fichier. Décochez ce que vous ne voulez pas importer.</string>
+    <string name="identities_import_file_not_passphrase">Ce fichier est chiffré pour une clé, pas avec une phrase secrète. Déchiffrez-le d\'abord, puis importez le fichier déchiffré.</string>
 </resources>

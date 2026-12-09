@@ -299,4 +299,9 @@
     <string name="identities_stored_software">Archivio chiavi software</string>
     <string name="identities_caption_tied_biometrics">Legata alle impronte e ai volti configurati ora</string>
     <string name="identities_caption_gone">Non più utilizzabile: la chiave non è più su questo dispositivo</string>
+    <string name="identities_import_choose_file">Scegli un file…</string>
+    <string name="identities_import_file_sealed">%1$s è cifrato con una passphrase. Inseriscila per vedere cosa contiene.</string>
+    <string name="identities_import_file_passphrase_label">Passphrase del file</string>
+    <string name="identities_import_found">Ecco cosa contiene il file. Deseleziona quello che non vuoi importare.</string>
+    <string name="identities_import_file_not_passphrase">Questo file è cifrato per una chiave, non con una passphrase. Decifralo prima, poi importa il file decifrato.</string>
 </resources>

@@ -157,4 +157,7 @@
     <string name="error_usb_busy">Этот ключ использует другое приложение. Закройте его и повторите попытку.</string>
     <string name="error_usb_not_supported">AgePony не может использовать это USB-устройство как ключ. Попробуйте приложить ключ к задней панели телефона.</string>
     <string name="error_usb_timeout">Ключ не ответил вовремя. Повторите попытку и коснитесь ключа, когда он замигает.</string>
+    <string name="error_piv_hybrid_missing">На этом YubiKey нет постквантовой части этого ключа, поэтому он не может открыть файл.</string>
+    <string name="error_piv_hybrid_damaged">Не удаётся прочитать постквантовую часть этого ключа на YubiKey. Возможно, она повреждена или относится к другому ключу.</string>
+    <string name="error_import_file_too_large">Этот файл слишком большой для файла ключей.</string>
 </resources>

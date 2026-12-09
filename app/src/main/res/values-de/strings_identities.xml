@@ -301,4 +301,9 @@
     <string name="identities_stored_software">Software-Schlüsselspeicher</string>
     <string name="identities_caption_tied_biometrics">An die jetzt eingerichteten Fingerabdrücke und Gesichter gebunden</string>
     <string name="identities_caption_gone">Nicht mehr verwendbar: Der Schlüssel ist von diesem Gerät verschwunden</string>
+    <string name="identities_import_choose_file">Datei auswählen…</string>
+    <string name="identities_import_file_sealed">%1$s ist mit einer Passphrase verschlüsselt. Gib sie ein, um zu sehen, was darin ist.</string>
+    <string name="identities_import_file_passphrase_label">Passphrase für die Datei</string>
+    <string name="identities_import_found">Die Datei enthält Folgendes. Entferne das Häkchen bei allem, was du nicht importieren möchtest.</string>
+    <string name="identities_import_file_not_passphrase">Diese Datei ist für einen Schlüssel verschlüsselt, nicht mit einer Passphrase. Entschlüssle sie zuerst und importiere dann die entschlüsselte Datei.</string>
 </resources>

@@ -190,4 +190,7 @@
     <string name="error_usb_busy">Another app is using this key. Close that app and try again.</string>
     <string name="error_usb_not_supported">AgePony can\'t use that USB device as a key. Try holding the key to the back of the phone.</string>
     <string name="error_usb_timeout">The key didn\'t answer in time. Try again, and touch the key when it blinks.</string>
+    <string name="error_piv_hybrid_missing">This YubiKey doesn\'t have the quantum-safe part of this key, so it can\'t open the file.</string>
+    <string name="error_piv_hybrid_damaged">The quantum-safe part of this key on the YubiKey can\'t be read. It may be damaged, or belong to another key.</string>
+    <string name="error_import_file_too_large">That file is too large to be a key file.</string>
 </resources>

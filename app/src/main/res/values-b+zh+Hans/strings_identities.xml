@@ -299,4 +299,9 @@
     <string name="identities_stored_software">软件密钥库</string>
     <string name="identities_caption_tied_biometrics">与当前已设置的指纹和面部绑定</string>
     <string name="identities_caption_gone">已无法使用：密钥已不在本设备上</string>
+    <string name="identities_import_choose_file">选择文件…</string>
+    <string name="identities_import_file_sealed">%1$s 已用密码短语加密。输入密码短语以查看其中的内容。</string>
+    <string name="identities_import_file_passphrase_label">文件的密码短语</string>
+    <string name="identities_import_found">以下是文件中的内容。取消勾选不想导入的项。</string>
+    <string name="identities_import_file_not_passphrase">这个文件是用密钥加密的，而不是用密码短语加密的。请先解密，再导入解密后的文件。</string>
 </resources>

@@ -48,6 +48,8 @@ import com.agepony.core.crypto.RSAOAEP
 import com.agepony.core.fido.Cbor
 import com.agepony.core.fido.Ctap2
 import com.agepony.core.piv.Piv
+import com.agepony.core.piv.PivData
+import com.agepony.core.recipients.YubiKeyHybridSeedMismatch
 import com.agepony.core.portability.KeyTransfer
 import com.agepony.core.portability.LanTransfer
 import com.agepony.core.portability.PaperBackup
@@ -179,6 +181,7 @@ object UserMessage {
             IdentityImportException.Kind.WRONG_PASSPHRASE -> res(R.string.error_import_wrong_passphrase)
             IdentityImportException.Kind.UNSUPPORTED -> res(R.string.error_import_unsupported)
             IdentityImportException.Kind.MALFORMED -> res(R.string.error_import_malformed)
+            IdentityImportException.Kind.FILE_TOO_LARGE -> res(R.string.error_import_file_too_large)
         }
         is RecipientImportException -> recipientImport(e)
 
@@ -232,6 +235,13 @@ object UserMessage {
             if (e.retriesLeft <= 0) res(R.string.error_piv_pin_blocked)
             else UiText.plural(R.plurals.error_piv_wrong_pin, e.retriesLeft, e.retriesLeft)
         is Piv.PivException -> piv(e)
+        // A hybrid YubiKey key's ML-KEM seed (5.3.0)
+        is PivData.HybridKeyException -> when (e.reason) {
+            PivData.HybridKeyException.Reason.MISSING,
+            PivData.HybridKeyException.Reason.NO_SEALING_KEY -> res(R.string.error_piv_hybrid_missing)
+            PivData.HybridKeyException.Reason.DAMAGED -> res(R.string.error_piv_hybrid_damaged)
+        }
+        is YubiKeyHybridSeedMismatch -> res(R.string.error_piv_hybrid_damaged)
 
         // age format
         is Age.NoMatchingIdentityException -> res(R.string.error_no_matching_identity)

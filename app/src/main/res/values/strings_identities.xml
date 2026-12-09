@@ -308,4 +308,9 @@
     <string name="identities_stored_software">Software keystore</string>
     <string name="identities_caption_tied_biometrics">Tied to the fingerprints and faces set up now</string>
     <string name="identities_caption_gone">No longer usable: the key is gone from this device</string>
+    <string name="identities_import_choose_file">Choose a file…</string>
+    <string name="identities_import_file_sealed">%1$s is encrypted with a passphrase. Enter it to see what is inside.</string>
+    <string name="identities_import_file_passphrase_label">Passphrase for the file</string>
+    <string name="identities_import_found">This is what the file holds. Untick anything you don\'t want to import.</string>
+    <string name="identities_import_file_not_passphrase">That file is encrypted to a key, not with a passphrase. Decrypt it first, then import the decrypted file.</string>
 </resources>

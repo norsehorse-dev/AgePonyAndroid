@@ -22,8 +22,15 @@ sealed class YubiKeyPinNote {
     data class WrongPin(val triesLeft: Int) : YubiKeyPinNote()
 }
 
-/** What one decrypt tap gave: the shared x-coordinate, and the slot's PIN policy when the tap read it. */
-class YubiKeyTap(val sharedX: ByteArray, val pinPolicy: YubiKeyPinPolicy = YubiKeyPinPolicy.UNKNOWN)
+/**
+ * What one decrypt tap gave: the shared x-coordinate, the slot's PIN policy when the tap read
+ * it, and for a hybrid key the ML-KEM seed read in the same tap (5.3.0).
+ */
+class YubiKeyTap(
+    val sharedX: ByteArray,
+    val pinPolicy: YubiKeyPinPolicy = YubiKeyPinPolicy.UNKNOWN,
+    val mlkemSeed: ByteArray? = null,
+)
 
 /**
  * The PIN-before-the-tap decision for one YubiKey ECDH (5.1.0 item 1). Pure, so it is tested on
@@ -51,7 +58,10 @@ class YubiKeyPinFlow(
     var policy: YubiKeyPinPolicy = initialPolicy
         private set
 
-    fun run(): ByteArray {
+    fun run(): ByteArray = runTap().sharedX
+
+    /** [run], returning everything the tap gave. */
+    fun runTap(): YubiKeyTap {
         var entry: YubiKeyPinEntry? =
             if (policy == YubiKeyPinPolicy.NOT_REQUIRED) null else askPin(null, policy == YubiKeyPinPolicy.UNKNOWN)
         while (true) {
@@ -71,7 +81,7 @@ class YubiKeyPinFlow(
                 } else if (result.pinPolicy != YubiKeyPinPolicy.UNKNOWN) {
                     remember(result.pinPolicy)
                 }
-                return result.sharedX
+                return result
             } catch (e: Piv.PinRequiredException) {
                 // Tapped without a PIN and the key wants one after all (its policy changed, or
                 // "This key has no PIN" was wrong): ask, then tap again.

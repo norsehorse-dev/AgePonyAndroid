@@ -48,6 +48,7 @@ object Piv {
     const val SW_OK = 0x9000
     const val SW_SECURITY_STATUS = 0x6982
     const val SW_AUTH_BLOCKED = 0x6983
+    const val SW_NOT_FOUND = 0x6A82
     private const val ALG_ECC_P256 = 0x11
     const val INS_VERIFY = 0x20
     const val INS_GET_METADATA = 0xF7
@@ -120,6 +121,50 @@ object Piv {
         }
         return compressed
     }
+
+    /**
+     * The contents of data object [objectId] (GET DATA), or null when the card has no such
+     * object. Throws [PinRequiredException] for an object the card keeps behind the PIN.
+     */
+    fun readObject(card: Card, objectId: ByteArray): ByteArray? {
+        val data = byteArrayOf(0x5C, objectId.size.toByte()) + objectId
+        val (resp, sw) = transceive(card, apdu(0x00, 0xCB, 0x3F, 0xFF, data, le = true))
+        when (sw) {
+            SW_OK -> Unit
+            SW_NOT_FOUND -> return null
+            SW_SECURITY_STATUS -> throw PinRequiredException()
+            else -> throw PivException("The YubiKey refused to give a data object (SW %04X).".format(sw), sw, PivException.Reason.REFUSED)
+        }
+        return Tlv.find(resp, 0x53) ?: throw PivException("Unexpected data object layout.")
+    }
+
+    /**
+     * The public keys in [slot]'s certificate: the P-256 key and, for a hybrid identity, the
+     * ML-KEM-768 key beside it (5.3.0). Unlike [readPublicKey] this takes an unsigned
+     * certificate and the piv-hybrid extension, which age-plugin-yubikey 0.6.0 writes.
+     */
+    fun readSlotCertificate(card: Card, slot: Int): SlotCertificate {
+        val outer = try {
+            readObject(card, certObjectId(slot))
+        } catch (e: PivException) {
+            throw PivException("No age key in slot %02X of this YubiKey (SW %04X).".format(slot, e.sw), e.sw, PivException.Reason.NO_KEY_IN_SLOT)
+        } ?: throw PivException("No age key in slot %02X of this YubiKey.".format(slot), reason = PivException.Reason.NO_KEY_IN_SLOT)
+        val der = Tlv.find(outer, 0x70) ?: throw PivException("Slot %02X holds no certificate.".format(slot), reason = PivException.Reason.NO_KEY_IN_SLOT)
+        return SlotCertificate.parse(der)
+    }
+
+    /**
+     * The ML-KEM seed of the hybrid key in [slot] (5.3.0), read from the slot's data object and
+     * unsealed with the YubiKey's sealing key when it is sealed. Call it after the PIN and after
+     * the slot's ECDH: the sealing key is behind the PIN, and a PIN-always slot spends its PIN
+     * check on the next private-key operation. Throws [PinRequiredException] when the sealing
+     * key is needed and the PIN hasn't been given, and [PivData.HybridKeyException] for a seed
+     * that is missing or doesn't read.
+     */
+    fun readHybridSeed(card: Card, slot: Int, p256PublicKey: ByteArray): ByteArray =
+        PivData.hybridSeed(slot, p256PublicKey, readObject(card, PivData.slotObjectId(slot))) {
+            readObject(card, PivData.IRIS_OBJECT)?.let { PivData.sealingKey(it) }
+        }
 
     /**
      * True only for secp256r1 itself: same prime field, coefficients, generator, order and

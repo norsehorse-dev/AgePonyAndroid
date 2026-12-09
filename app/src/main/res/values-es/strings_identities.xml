@@ -303,4 +303,9 @@
     <string name="identities_stored_software">Almacén de claves por software</string>
     <string name="identities_caption_tied_biometrics">Ligada a las huellas y rostros configurados ahora</string>
     <string name="identities_caption_gone">Ya no se puede usar: la clave ha desaparecido de este dispositivo</string>
+    <string name="identities_import_choose_file">Elegir un archivo…</string>
+    <string name="identities_import_file_sealed">%1$s está cifrado con una frase de contraseña. Escríbela para ver qué contiene.</string>
+    <string name="identities_import_file_passphrase_label">Frase de contraseña del archivo</string>
+    <string name="identities_import_found">Esto es lo que contiene el archivo. Desmarca lo que no quieras importar.</string>
+    <string name="identities_import_file_not_passphrase">Ese archivo está cifrado para una clave, no con una frase de contraseña. Descífralo primero y luego importa el archivo descifrado.</string>
 </resources>

@@ -19,6 +19,8 @@ import com.agepony.app.vault.setYubiKeyPinPolicy
 import com.agepony.core.crypto.P256KeyAgreement
 import com.agepony.core.piv.Piv
 import com.agepony.core.piv.YubiKeyPinPolicy
+import com.agepony.core.recipients.YubiKeyHybridAgreement
+import com.agepony.core.recipients.YubiKeyHybridSecrets
 import com.agepony.core.recipients.YubiKeyStub
 import com.agepony.core.usb.UsbLinkException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -103,6 +105,33 @@ object YubiKeyBroker {
         }
     }
 
+    /**
+     * The hardware half of a hybrid identity (5.3.0): one tap that runs the ECDH and then reads
+     * the ML-KEM seed from the slot's data object. [p256PublicKey] is the slot's P-256 key, which
+     * the data object is bound to. Same PIN handling as [keyAgreement]; a sealed seed that turns
+     * out to need the PIN asks for it and taps again.
+     */
+    fun hybridAgreement(
+        stub: YubiKeyStub,
+        p256PublicKey: ByteArray,
+        identityId: String? = null,
+        pinPolicy: YubiKeyPinPolicy = YubiKeyPinPolicy.UNKNOWN,
+    ): YubiKeyHybridAgreement {
+        var policy = pinPolicy
+        return YubiKeyHybridAgreement { peer ->
+            val tap = YubiKeyPinFlow(
+                initialPolicy = policy,
+                askPin = ::askPin,
+                tap = { pin, readPolicy -> tapEcdh(stub, peer, pin, readPolicy, seedFor = p256PublicKey) },
+                learn = { learned ->
+                    policy = learned
+                    if (identityId != null) storePolicy(identityId, learned)
+                },
+            ).runTap()
+            YubiKeyHybridSecrets(tap.sharedX, tap.mlkemSeed ?: throw Piv.PivException("the tap read no seed"))
+        }
+    }
+
     /** Tap once to read the public key behind [stub]; checks it matches the stub's tag. */
     fun readPublicKey(stub: YubiKeyStub): ByteArray = readPublicKeyAndPinPolicy(stub).first
 
@@ -113,16 +142,35 @@ object YubiKeyBroker {
      */
     fun readPublicKeyAndPinPolicy(stub: YubiKeyStub): Pair<ByteArray, YubiKeyPinPolicy> =
         withCard(R.string.core_yubikey_tap_read, R.string.core_yubikey_tap_read_usb, stub) { card ->
-            val pub = Piv.readPublicKey(card, stub.slot)
+            // A hybrid identity's public key is two keys, both in the slot certificate: the
+            // P-256 key and the ML-KEM key in its piv-hybrid extension (5.3.0).
+            val pub = if (stub.hybrid) {
+                Piv.readSlotCertificate(card, stub.slot).hybridPublicKey
+                    ?: throw Piv.PivException("slot holds no hybrid key", reason = Piv.PivException.Reason.KEY_MISMATCH)
+            } else {
+                Piv.readPublicKey(card, stub.slot)
+            }
             if (!stub.matchesKey(pub)) throw Piv.PivException("slot key doesn't match the stub", reason = Piv.PivException.Reason.KEY_MISMATCH)
             pub to readPinPolicy(card, stub.slot)
         }
 
-    private fun tapEcdh(stub: YubiKeyStub, peer: ByteArray, pin: String?, readPolicy: Boolean): YubiKeyTap =
+    /**
+     * One decrypt tap. With [seedFor] (a hybrid key's P-256 public key) the ML-KEM seed is read
+     * too, after the ECDH: the sealing key is behind the PIN, and a PIN-always slot spends its
+     * PIN check on the next private-key operation, so that operation has to come first.
+     */
+    private fun tapEcdh(
+        stub: YubiKeyStub,
+        peer: ByteArray,
+        pin: String?,
+        readPolicy: Boolean,
+        seedFor: ByteArray? = null,
+    ): YubiKeyTap =
         withCard(R.string.core_yubikey_tap_decrypt, R.string.core_yubikey_tap_decrypt_usb, stub) { card ->
             pin?.let { Piv.verifyPin(card, it) }
             val shared = Piv.ecdh(card, stub.slot, peer)
-            YubiKeyTap(shared, if (readPolicy) readPinPolicy(card, stub.slot) else YubiKeyPinPolicy.UNKNOWN)
+            val seed = seedFor?.let { Piv.readHybridSeed(card, stub.slot, it) }
+            YubiKeyTap(shared, if (readPolicy) readPinPolicy(card, stub.slot) else YubiKeyPinPolicy.UNKNOWN, seed)
         }
 
     private fun readPinPolicy(card: Piv.Card, slot: Int): YubiKeyPinPolicy =

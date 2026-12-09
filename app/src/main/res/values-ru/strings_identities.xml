@@ -305,4 +305,9 @@
     <string name="identities_stored_software">Программное хранилище ключей</string>
     <string name="identities_caption_tied_biometrics">Привязан к отпечаткам и лицам, настроенным сейчас</string>
     <string name="identities_caption_gone">Больше не работает: ключа нет на этом устройстве</string>
+    <string name="identities_import_choose_file">Выбрать файл…</string>
+    <string name="identities_import_file_sealed">Файл %1$s зашифрован парольной фразой. Введите её, чтобы увидеть, что внутри.</string>
+    <string name="identities_import_file_passphrase_label">Парольная фраза файла</string>
+    <string name="identities_import_found">Вот что содержится в файле. Снимите отметки с того, что не нужно импортировать.</string>
+    <string name="identities_import_file_not_passphrase">Этот файл зашифрован для ключа, а не парольной фразой. Сначала расшифруйте его, а затем импортируйте расшифрованный файл.</string>
 </resources>

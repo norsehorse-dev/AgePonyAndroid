@@ -154,4 +154,7 @@
     <string name="error_usb_busy">另一个应用正在使用此密钥。请关闭该应用并重试。</string>
     <string name="error_usb_not_supported">AgePony 无法将该 USB 设备用作密钥。请尝试将密钥贴近手机背面。</string>
     <string name="error_usb_timeout">密钥未及时响应。请重试，并在密钥闪烁时触摸它。</string>
+    <string name="error_piv_hybrid_missing">这个 YubiKey 上没有此密钥的抗量子部分，因此无法打开该文件。</string>
+    <string name="error_piv_hybrid_damaged">无法读取 YubiKey 上此密钥的抗量子部分。它可能已损坏，或属于另一个密钥。</string>
+    <string name="error_import_file_too_large">这个文件太大，不可能是密钥文件。</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.agepony.core.piv
 
 import com.agepony.core.recipients.P256Recipient
+import com.agepony.core.recipients.TagRecipient
 import com.agepony.core.recipients.YubiKeyStub
 
 /**
@@ -9,10 +10,16 @@ import com.agepony.core.recipients.YubiKeyStub
  * the slot's PIN policy from its `#    PIN policy:` comment, [YubiKeyPinPolicy.UNKNOWN] without
  * one. A recipient that doesn't belong to the stub is ignored. Mirrors iOS
  * `YubiKeyStub.parseIdentityFile`.
+ *
+ * The recipient comes as `age1yubikey1` (through 0.5.x, and as the "Legacy recipient" comment
+ * later), `age1tag1` (0.6.0, classic) or `age1tagpq1` (0.6.0, hybrid).
  */
 class YubiKeyIdentityFile(
     val stub: YubiKeyStub,
-    /** 33-byte compressed point from the `Recipient:` comment, or null when the file has none. */
+    /**
+     * The key from a recipient comment that belongs to the stub, or null when the file has
+     * none: a 33-byte compressed point, or the 1249-byte hybrid key for a hybrid stub.
+     */
     val publicKey: ByteArray?,
     val pinPolicy: YubiKeyPinPolicy,
 ) {
@@ -32,10 +39,9 @@ class YubiKeyIdentityFile(
                 val line = raw.trim()
                 if (line.isEmpty()) continue
                 if (line.startsWith("#")) {
-                    val at = line.indexOf("age1yubikey1", ignoreCase = true)
-                    if (at >= 0) {
-                        val token = line.substring(at).takeWhile { !it.isWhitespace() }.lowercase()
-                        runCatching { P256Recipient(token).compressedPublicKey }.getOrNull()?.let { recipientKeys.add(it) }
+                    val key = recipientKey(line)
+                    if (key != null) {
+                        recipientKeys.add(key)
                     } else if (stub == null) {
                         // Comments come before their stub: only the first identity's block counts,
                         // as only the first stub is read.
@@ -47,6 +53,20 @@ class YubiKeyIdentityFile(
             }
             val found = stub ?: throw IllegalArgumentException("expected an AGE-PLUGIN-YUBIKEY-1… identity")
             return YubiKeyIdentityFile(found, recipientKeys.firstOrNull { found.matchesKey(it) }, pinPolicy)
+        }
+
+        /** The public key of the first age recipient a comment line names, or null when it names none that reads. */
+        private fun recipientKey(line: String): ByteArray? {
+            for (prefix in listOf("age1yubikey1", "age1tagpq1", "age1tag1")) {
+                val at = line.indexOf(prefix, ignoreCase = true)
+                if (at < 0) continue
+                val token = line.substring(at).takeWhile { !it.isWhitespace() }.lowercase()
+                val key = runCatching {
+                    if (prefix == "age1yubikey1") P256Recipient(token).compressedPublicKey else TagRecipient(token).publicKey
+                }.getOrNull()
+                if (key != null) return key
+            }
+            return null
         }
 
         /** The text after `PIN policy:` in a comment line, or null for any other line. */

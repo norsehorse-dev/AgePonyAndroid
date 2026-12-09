@@ -156,4 +156,7 @@
     <string name="error_usb_busy">Otra aplicación está usando esta llave. Ciérrala e inténtalo de nuevo.</string>
     <string name="error_usb_not_supported">AgePony no puede usar ese dispositivo USB como llave. Prueba a acercar la llave a la parte trasera del teléfono.</string>
     <string name="error_usb_timeout">La llave no respondió a tiempo. Inténtalo de nuevo y toca la llave cuando parpadee.</string>
+    <string name="error_piv_hybrid_missing">Esta YubiKey no tiene la parte poscuántica de esta clave, así que no puede abrir el archivo.</string>
+    <string name="error_piv_hybrid_damaged">No se puede leer la parte poscuántica de esta clave en la YubiKey. Puede que esté dañada o que pertenezca a otra clave.</string>
+    <string name="error_import_file_too_large">Ese archivo es demasiado grande para ser un archivo de claves.</string>
 </resources>

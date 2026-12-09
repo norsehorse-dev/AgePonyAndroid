@@ -1,6 +1,7 @@
 package com.agepony.app.vault
 
 import com.agepony.app.security.piv.YubiKeyBroker
+import com.agepony.core.Age
 import com.agepony.core.piv.YubiKeyIdentityFile
 import com.agepony.core.piv.YubiKeyPinPolicy
 import com.agepony.core.recipients.HybridIdentity
@@ -10,6 +11,8 @@ import com.agepony.core.recipients.X25519Identity
 import com.agepony.core.signing.SSHSig
 import com.agepony.core.ssh.OpenSSHEncryptedKey
 import com.agepony.core.ssh.OpenSSHPrivateKey
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 import java.util.UUID
 
 //
@@ -20,7 +23,7 @@ import java.util.UUID
 
 /** [kind] is what the app shows; the message is internal and never shown (5.1.0, UI plan U5). */
 class IdentityImportException(val kind: Kind, message: String, cause: Throwable? = null) : Exception(message, cause) {
-    enum class Kind { PASSPHRASE_REQUIRED, WRONG_PASSPHRASE, UNSUPPORTED, MALFORMED }
+    enum class Kind { PASSPHRASE_REQUIRED, WRONG_PASSPHRASE, UNSUPPORTED, MALFORMED, FILE_TOO_LARGE }
 }
 
 object IdentityImport {
@@ -75,6 +78,77 @@ object IdentityImport {
             privateKeyB64 = b64e(identity.seed),
             createdAt = System.currentTimeMillis(),
         )
+    }
+
+    // ---- Import from a file (5.3.0, #18) ----
+
+    /** What a picked file is, as far as importing an identity from it goes. */
+    enum class FileKind {
+        /** Not an age file: a key file, an OpenSSH key, anything else. It goes down the paste path. */
+        TEXT,
+
+        /** An age file encrypted with a passphrase, binary or armored: `age -p -o key.age key.txt`. */
+        PASSPHRASE_FILE,
+
+        /** An age file encrypted to keys. Not something to import; decrypt it first. */
+        KEY_ENCRYPTED_FILE,
+    }
+
+    /** Identity files are a few lines. Anything past this is some other file. */
+    const val MAX_FILE_BYTES = 1 shl 20
+
+    /** Read a picked file whole, up to [MAX_FILE_BYTES]. Does not close [input]. */
+    fun readFile(input: InputStream): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(16 * 1024)
+        while (true) {
+            val n = input.read(buffer)
+            if (n < 0) break
+            out.write(buffer, 0, n)
+            if (out.size() > MAX_FILE_BYTES) {
+                throw IdentityImportException(IdentityImportException.Kind.FILE_TOO_LARGE, "file is too large to be an identity file")
+            }
+        }
+        return out.toByteArray()
+    }
+
+    /** Reads only the age header, so nothing is derived and no passphrase is needed. */
+    fun fileKind(bytes: ByteArray): FileKind {
+        val header = try {
+            Age.parseHeaderStream(FileEncryptor.toBinary(bytes).inputStream())
+        } catch (e: Exception) {
+            return FileKind.TEXT
+        }
+        return if (header.stanzas.any { it.type == "scrypt" }) FileKind.PASSPHRASE_FILE else FileKind.KEY_ENCRYPTED_FILE
+    }
+
+    /**
+     * Open a passphrase-encrypted identity file and return the text inside. The scrypt memory
+     * guard runs before the passphrase is tried, so a work factor this device can't hold is
+     * refused instead of taking the app down. Throws [WrongPassphraseException] on a mismatch.
+     */
+    fun openPassphraseFile(bytes: ByteArray, passphrase: String): String =
+        String(FileEncryptor.decryptWithPassphrase(FileEncryptor.toBinary(bytes), passphrase), Charsets.UTF_8)
+
+    /** The age secret key lines of an identity file: every line that isn't a comment and starts as one. */
+    fun ageSecretKeyLines(text: String): List<String> =
+        text.lineSequence()
+            .map { it.trim() }
+            .filter { !it.startsWith("#") && it.startsWith("AGE-SECRET-KEY-", ignoreCase = true) }
+            .toList()
+
+    /**
+     * Every identity in [text]: one for each age secret key line of an identity file, or the
+     * one OpenSSH key when it has none. With several keys, [name] is numbered; left blank, each
+     * key gets its type's default name.
+     */
+    fun allFrom(text: String, name: String, pemPassphrase: String?, names: DefaultKeyNames): List<StoredIdentity> {
+        val lines = ageSecretKeyLines(text)
+        if (lines.isEmpty()) return listOf(fromOpenSSHPem(text, pemPassphrase, name, names))
+        val base = name.trim()
+        return lines.mapIndexed { i, line ->
+            fromAgeSecretKey(line, if (lines.size == 1 || base.isEmpty()) base else "$base ${i + 1}", names)
+        }
     }
 
     /** True when [text] is an age-plugin-yubikey identity file or a bare AGE-PLUGIN-YUBIKEY-1 line. */

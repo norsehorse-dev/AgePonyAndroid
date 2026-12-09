@@ -16,9 +16,9 @@ Keep reporter correspondence out of this plan. Credit is by issue number.
 | --- | --- | --- | --- |
 | 1. Encrypt a whole folder | User request, 2026-12-04 | RC1 | Done, green Dec 7 (`3061e6a`) |
 | 2. Long paths in the tar writer and reader | Needed by 1 | RC1 | Done, green Dec 7 (`3061e6a`) |
-| 3. Unpack to a folder on decrypt | Needed by 1 | RC2 | Done, green Dec 8 |
-| 4. Decrypt with a hybrid YubiKey key (age-plugin-yubikey 0.6.0) | #10 | RC3 | Not started |
-| 5. Import a passphrase-encrypted identity file | #18 | RC3 | Not started |
+| 3. Unpack to a folder on decrypt | Needed by 1 | RC2 | Done, green Dec 8 (`37ebca3`) |
+| 4. Decrypt with a hybrid YubiKey key (age-plugin-yubikey 0.6.0) | #10 | RC3 | Done, green Dec 8 |
+| 5. Import a passphrase-encrypted identity file | #18 | RC3 | Done, green Dec 8 |
 | 6. FIDO2 hmac-secret identities (age-plugin-fido2-hmac) | #10 | RC4 | Not started |
 | 7. Full backup file (keys, recipients, signers, notes, settings) | #21 | RC5 | Not started |
 | 8. Ukrainian | Decided Dec 6 | RC6 | Not started |
@@ -256,6 +256,48 @@ whether it is one tap or two (Q6).
 - The identity shows its `age1tagpq1` recipient, and encrypting to yourself uses it.
 - Classic keys keep working unchanged, including ones made by 0.5.x.
 
+**Spike result (Dec 8, from the 0.6.0 source, released Dec 3).**
+
+- Three stub layouts. Legacy, 9 bytes, as before. Typed classic: serial, slot, `01`, SHA-256 of
+  the compressed point. Typed hybrid: serial, slot, `02`, SHA-256 of the hybrid public key,
+  then the first 4 bytes of SHA-256 of the uncompressed point. 0.6.0 writes typed stubs for
+  classic keys too, and 5.2.x misread those as a key mismatch, so this fixes classic 0.6.0
+  identities as well.
+- The seed is not in the certificate. It is in a data object beside the slot, `5FA1xx`, in the
+  C2SP piv-data layout, bound to the slot key by a hash of its SubjectPublicKeyInfo. The
+  entry `c2sp.org/piv-hybrid` holds a seed-only ML-KEM-768 private key, sealed with
+  AES-256-GCM unless the slot's PIN policy is "never". The sealing key is one per YubiKey, in
+  the Printed Information object, which the card gives out only after the PIN.
+- The slot certificate is unsigned (RFC 9925) and carries the ML-KEM public key in a critical
+  extension, `1.3.6.1.4.1.64829.3.1`.
+- Q6: one tap. The PIN, the ECDH, then the two object reads, all in one session. The order
+  matters: a PIN-always slot spends its PIN check on the next private-key operation.
+- The seed can be read off the YubiKey by anyone who has the PIN, and touch does not protect
+  it. That is the plugin's design for keys without post-quantum hardware.
+- A classic key still decrypts `piv-p256`, so "encrypt to yourself" keeps writing that for
+  classic keys. A hybrid key takes only the hybrid tag stanzas.
+
+**As built.**
+
+- `YubiKeyStub` reads and writes all three layouts and gives a stub back in the layout it came
+  in. `PivData` (`piv/PivData.kt`) parses the data object, the sealing key and the seed, and
+  `SlotCertificate` reads the two public keys with a small DER walk of its own, so nothing
+  depends on how an Android version treats an unsigned certificate or an unknown critical
+  extension.
+- `YubiKeyHybridIdentity` checks the stanza's tag first, taps once, and wipes the seed when
+  the unwrap is done. A seed that is not this key's is refused.
+- A hybrid key is stored as a `yubikeyPiv` record whose public key is the whole 1249-byte
+  `age1tagpq1` key and whose stub is the typed hybrid one. No new record type, so the vault
+  and transfer formats are unchanged. A 5.2.x app that receives such a record cannot use it.
+- Import takes the recipient from the identity file when it is there (`age1yubikey1`,
+  `age1tag1` or `age1tagpq1`), and otherwise taps once to read the certificate.
+- The fixed test data for the data object, the sealing key and the certificate was made
+  outside the app's code, with Python, from the specification. No session with a real 0.6.0
+  key was recorded. The device pass on Dec 8 used a real one: a hybrid key made by 0.6.0
+  opened a file from `age` on the phone, and `age` opened a file from the phone.
+- Not checked: the plugin refuses a seed whose sealing does not match the slot's PIN policy.
+  AgePony reads whichever form is there.
+
 **Tests.** Stub round trips for both versions. A recorded session for a tagpq slot decrypts
 fixtures made by age 1.4 and by the plugin. Wrong PIN and a missing seed fail with a clear
 message.
@@ -282,6 +324,17 @@ passphrase file pasted as text, so a binary `key.age` cannot be brought in at al
   then add it. Every identity line in the file is offered.
 - The scrypt memory guard (`FileEncryptor.ensurePassphraseFileFits`) applies before the
   passphrase is tried.
+
+**As built.**
+
+- "Choose a file…" on Import identity. A passphrase file swaps the key field for the file's
+  name and asks for its passphrase; the keys inside are listed with a tick each before
+  anything is added. A plain key file or OpenSSH key fills the key field, as if pasted.
+- A key file pasted or picked whole now imports: comment lines are skipped, and several keys
+  are listed the same way. One pasted key is added straight away, as before.
+- A file encrypted to a key, not a passphrase, says to decrypt it first. A file over 1 MiB is
+  refused as not a key file.
+- Setup has no import step of its own on Android: it uses the same Import identity screen.
 
 **Tests.** Binary and armored `key.age` for an X25519 and a post-quantum key. A file with two
 identities. Wrong passphrase. A work factor over the cap is refused before allocation.
