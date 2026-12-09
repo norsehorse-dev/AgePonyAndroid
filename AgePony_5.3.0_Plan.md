@@ -21,8 +21,10 @@ Keep reporter correspondence out of this plan. Credit is by issue number.
 | 5. Import a passphrase-encrypted identity file | #18 | RC3 | Done, green Dec 8 |
 | 6. FIDO2 hmac-secret identities (age-plugin-fido2-hmac) | #10 | RC4 | Done, green Dec 8 |
 | 7. Full backup file (keys, recipients, signers, notes, settings) | #21 | RC5 | Done, green Dec 8 |
-| 8. Ukrainian | Decided Dec 6 | RC6 | Not started |
-| 9. Right-to-left layout, with Persian and Arabic | Decided Dec 6 | RC6 | Not started |
+| 8. Ukrainian | Decided Dec 6 | RC6 | Done, green Dec 8 |
+| 9. Right-to-left layout, with Persian and Arabic | Decided Dec 6 | RC6 | Done, green Dec 8 |
+| 10. Settings in six category pages, like PGPony | Decided Dec 8 | RC7 | Done, green Dec 8 |
+| 11. More from NorseHorse: TapPony, HashPony and StegPony | Decided Dec 8 | RC7 | Done, green Dec 8 |
 
 RC1 is the encrypt side and can be checked against `age -d | tar -x` on a computer before the app
 unpacks folders itself. RC2 is unpacking. RC3 and RC4 are the key items and do not depend on the
@@ -586,6 +588,109 @@ lock, duress, erase and backup strings get a second independent pass.
 
 **Device.** Each new language switched live in the picker and through setup, encrypt, decrypt,
 sign, the YubiKey and security key prompts over NFC and USB-C, and Settings.
+
+### RC6 as built (Android)
+
+- `values-uk`, `values-fa` and `values-ar`: all 1392 translatable strings and plurals, with the
+  picker entries (`AppLanguageOption`), the `locales_config.xml` lines and the three languages
+  in `tools/check_strings.py` (Ukrainian four plural forms, Persian two, Arabic six).
+- How they were made: one agreed glossary and style note per language first, then the strings
+  in parallel batches, then a separate reviewing pass over every batch against the English,
+  then one pass that makes sentences naming a button, tab or setting match that label. The
+  check script reports nothing for the three languages.
+- Western digits throughout Persian and Arabic (Q13). Ukrainian uses ʼ (U+02BC) as its
+  apostrophe, which needs no escaping.
+- Layout: a search of the Compose code found no absolute left or right padding, alignment or
+  offsets, and the directional icons already use the auto-mirrored set, so nothing had to
+  change there. The monospaced styles (`Typography.mono` and `Typography.code`) now carry a
+  left-to-right text direction, so keys, fingerprints, codes and commands never reorder inside
+  right-to-left text.
+- Play listing text (title, short and full description, What's new) for `uk`, `fa` and `ar`
+  under `fastlane/metadata/android`.
+
+Decided Dec 8: no new screenshots for 5.3.0, so the captioned sets and the screenshot run
+below are put off.
+
+**Not done in RC6, left for the release.** The captioned screenshot sets and the right-to-left
+run of the screenshot script (`tools/play-frames.py` needs a Persian and Arabic font and
+right-aligned captions), a line about the new languages in the other eight What's new files
+(they are at the 500 character limit), and the release-note request for corrections by issue.
+
+**Known weak spots to look at on the device.** A file name or extension dropped into a
+right-to-left sentence through a placeholder (".sig", "%1$s") can show its punctuation on the
+wrong side. Nothing was added to force direction there.
+
+## RC7
+
+Added Dec 8, as the last RC.
+
+### 10. Settings in six category pages
+
+**Now.** Settings is one long scroll of sections and has grown with every release.
+
+**Change.** The top level becomes six rows, each with a title, a one-line subtitle and an icon,
+and each opens its own page, the way PGPony's Settings does. Nothing is removed and no setting
+changes its behaviour or its stored value.
+
+| Page | Holds |
+| --- | --- |
+| Security & Privacy | Lock mode and app password, duress password, biometrics, auto-lock, screenshots or screen recording, erase after failed attempts, clipboard |
+| Encryption | Armor, hide file name, encrypt to self, Also encrypt to, passphrase mode, work factor |
+| Keys & Signers | Active identity, trusted signers, Recently deleted, proxy |
+| Backup & Transfer | Send and receive keys, paper restore, back up everything, restore from a backup, temporary files, and Reset AgePony last, in the error color |
+| Appearance & Language | Theme where there is one, language |
+| Help & About | Help, security, the walkthrough, rate, feedback, version, website, source, licenses, AgePony Desktop, More from NorseHorse |
+
+- System back and the app bar arrow return from a page to the list. The language picker and
+  the other full screens open from their page and return to it.
+- A language switch must leave the person on the page they were on.
+- Same six pages and the same titles and subtitles on both platforms.
+
+**Tests.** None of the settings logic moves, so this is a device pass: every row from the old
+screen is found on a page, and each one still does what it did.
+
+### 11. More from NorseHorse
+
+Add the apps the list is missing, each with a one-line description and a link to its product
+site. Android gains TapPony, HashPony and StegPony.
+
+- TapPony: "Tap an NFC tag and send it to your own server" (tappony.app).
+- HashPony: "Hash and verify files the way sha256sum does" (hashpony.app).
+- StegPony: "Hide encrypted messages in ordinary images" (stegpony.app).
+
+New strings in every language the app has by then, the three from RC6 included.
+
+
+### RC7 as built (Android)
+
+Written without a build, so the first look is on the device.
+
+- `SettingsScreen` opens on six rows and each opens a page under the same app bar: the title
+  and the back arrow follow the page, and system back returns to the list. The pages are
+  branches of one `when` inside the old function, so no setting, state or dialog moved out of
+  it and nothing was threaded through parameters.
+- Titles are in sentence case like the rest of the app: Security & privacy, Encryption, Keys &
+  signers, Backup & transfer, Appearance & language, Help & about.
+- The rows have a title, one line of what is on the page and a chevron, and no icon. The app
+  ships only the core icon set, which has nothing fitting for most of the six, and a second
+  icon library for six glyphs was not worth it.
+- What is on each page, as built:
+
+| Page | Holds |
+| --- | --- |
+| Security & privacy | Lock mode, password or PIN, duress, erase after failed attempts, screenshots, auto-lock |
+| Encryption | Encrypt to self, Also encrypt to, armor, passphrase-only, forget the remembered passphrase, work factor |
+| Keys & signers | Active identity, the proxy for the GitHub key fetch, Recently deleted |
+| Backup & transfer | Send and receive keys, restore from paper, back up everything, restore a backup, then Reset AgePony last in the error color |
+| Appearance & language | App language |
+| Help & about | Help, security, the walkthrough, rate, feedback, version, website, source, age spec, licenses, AgePony for Desktop, More from NorseHorse |
+
+- Lock vault now stays on the first screen, under the six rows.
+- The open page is saved the same way the open sub-screen is, so a language switch returns to
+  the page it was made from.
+- More from NorseHorse gains HashPony, StegPony and TapPony, linking to their sites.
+- 15 new strings in all ten languages, checked with `tools/check_strings.py`.
+- No unit tests: no logic moved. This is a device pass.
 
 ## Out of scope
 

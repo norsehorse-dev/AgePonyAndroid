@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tabs (Files reuses files_title) -->
+    <string name="app_tab_notes">الملاحظات</string>
+    <string name="app_tab_text">النص</string>
+    <string name="app_tab_identities">الهويات</string>
+    <string name="app_tab_settings">الإعدادات</string>
+
+    <!-- Vault gate: welcome and create -->
+    <string name="app_welcome_title">مرحبًا بك في AgePony</string>
+    <string name="app_welcome_body_biometric">يحفظ AgePony مفاتيحك ومستلِميك وملاحظاتك في خزنة مختومة على هذا الجهاز. افتح قفلها بالمقاييس الحيوية أو بكلمة مرور أو بكليهما.</string>
+    <string name="app_welcome_body_no_lock">يحفظ AgePony مفاتيحك ومستلِميك وملاحظاتك في خزنة مختومة على هذا الجهاز. لم يُضبط قفل للشاشة، فاحمِ الخزنة بكلمة مرور أو رمز PIN. لفتح القفل ببصمة الإصبع بدلًا من ذلك، اضبط قفل الشاشة في إعدادات Android أولًا ثم أنشئ الخزنة.</string>
+    <string name="app_create_with_biometrics">الإنشاء بالمقاييس الحيوية</string>
+    <string name="app_create_use_password_instead">استخدام كلمة مرور بدلًا من ذلك</string>
+    <string name="app_create_use_device_credential">استخدام رمز PIN أو كلمة مرور الجهاز</string>
+    <string name="app_create_use_app_password_instead">استخدام كلمة مرور التطبيق بدلًا من ذلك</string>
+    <string name="app_create_with_password">الإنشاء بكلمة مرور</string>
+    <string name="app_create_secret_title">حماية الخزنة</string>
+    <string name="app_create_secret_body">اختر كلمة مرور أو رمز PIN لفتح قفل AgePony. إن نسيت ما اخترته فلا سبيل إلى الاستعادة: الخزنة مختومة به.</string>
+    <string name="app_password">كلمة المرور</string>
+    <string name="app_pin">رمز PIN</string>
+    <plurals name="app_min_pin_digits">
+        <item quantity="zero">%1$d أرقام على الأقل.</item>
+        <item quantity="one">%1$d رقم على الأقل.</item>
+        <item quantity="two">%1$d رقمان على الأقل.</item>
+        <item quantity="few">%1$d أرقام على الأقل.</item>
+        <item quantity="many">%1$d رقمًا على الأقل.</item>
+        <item quantity="other">%1$d رقم على الأقل.</item>
+    </plurals>
+    <plurals name="app_min_password_chars">
+        <item quantity="zero">%1$d أحرف على الأقل.</item>
+        <item quantity="one">%1$d حرف على الأقل.</item>
+        <item quantity="two">%1$d حرفان على الأقل.</item>
+        <item quantity="few">%1$d أحرف على الأقل.</item>
+        <item quantity="many">%1$d حرفًا على الأقل.</item>
+        <item quantity="other">%1$d حرف على الأقل.</item>
+    </plurals>
+    <string name="app_confirm_secret">تأكيد</string>
+    <string name="app_secret_mismatch">الإدخالان غير متطابقين.</string>
+    <string name="app_create_vault">إنشاء الخزنة</string>
+
+    <!-- Vault gate: locked -->
+    <string name="app_locked_title">AgePony مقفل</string>
+    <string name="app_locked_enter_pin">أدخل رمز PIN لفتح القفل.</string>
+    <string name="app_locked_enter_password">أدخل كلمة المرور لفتح القفل.</string>
+    <string name="app_locked_biometric">افتح قفل خزنتك للوصول إلى مفاتيحك وملاحظاتك.</string>
+    <string name="app_locked_device_credential">أكِّد رمز PIN أو النقش أو كلمة المرور الخاصة بجهازك لفتح القفل.</string>
+    <string name="app_unlock">فتح القفل</string>
+    <string name="app_no_device_credential">لم يُضبط للجهاز رمز PIN ولا نقش ولا كلمة مرور.</string>
+    <string name="app_unlock_with_pin">فتح القفل برمز PIN</string>
+    <string name="app_unlock_with_password">فتح القفل بكلمة المرور</string>
+    <!-- %1$s: a wait such as "30 seconds" -->
+    <string name="app_lockout_wait">محاولات خاطئة كثيرة. حاول مجددًا بعد %1$s.</string>
+    <string name="app_legacy_open_pin">نسيته؟ الفتح بدون رمز PIN</string>
+    <string name="app_legacy_open_password">نسيتها؟ الفتح بدون كلمة المرور</string>
+    <string name="app_legacy_open_title_pin">الفتح بدون رمز PIN؟</string>
+    <string name="app_legacy_open_title_password">الفتح بدون كلمة المرور؟</string>
+    <string name="app_legacy_open_body_pin">حتى هذا التحديث، كان خيار «بلا قفل» يفتح الخزنة دون طلب رمز PIN. سيفتحها هذا الإجراء بتلك الطريقة مرة أخيرة ويزيل رمز PIN، فتبقى الخزنة على «بلا قفل» دون أي شيء يُطلب تأكيده. يمكنك ضبط رمز جديد في «الإعدادات».</string>
+    <string name="app_legacy_open_body_password">حتى هذا التحديث، كان خيار «بلا قفل» يفتح الخزنة دون طلب كلمة المرور. سيفتحها هذا الإجراء بتلك الطريقة مرة أخيرة ويزيل كلمة المرور، فتبقى الخزنة على «بلا قفل» دون أي شيء يُطلب تأكيده. يمكنك ضبط كلمة مرور جديدة في «الإعدادات».</string>
+    <string name="app_legacy_open_confirm">فتح وإزالة</string>
+    <string name="app_use_pin_instead">استخدام رمز PIN بدلًا من ذلك</string>
+    <string name="app_use_password_instead">استخدام كلمة المرور بدلًا من ذلك</string>
+    <string name="app_passphrase_only_entry">تحتاج إلى عبارة مرور فقط؟ المتابعة دون فتح القفل</string>
+
+    <!-- System unlock prompts -->
+    <string name="security_prompt_unlock_title">فتح قفل AgePony</string>
+    <string name="security_device_credential_subtitle">أكِّد رمز PIN أو النقش أو كلمة المرور</string>
+
+    <!-- Components -->
+    <string name="app_qr_recipient_description">رمز QR لهذا المستلِم</string>
+
+    <!-- Common -->
+    <string name="app_done">تم</string>
+
+    <!-- Sign a file -->
+    <string name="sign_sk_pin_needed">يتطلب مفتاح الأمان هذا رمز PIN. أدخله أدناه ثم وقِّع مجددًا.</string>
+    <string name="sign_sk_pin_wrong">رمز PIN غير صحيح. حاول مجددًا.</string>
+    <string name="sign_failed">تعذَّر توقيع الملف.</string>
+    <string name="sign_intro">ينتج توقيعًا منفصلًا يُحفظ في ملف صغير مستقل بجوار الملف الأصلي. أرسل الاثنين معًا؛ فالملف نفسه لا يتغير ولا يُشفَّر.</string>
+    <string name="sign_no_keys">لا توجد مفاتيح توقيع في خزنتك بعد. أضف أولًا مفتاح SSH أو مفتاحًا عتاديًا أو مفتاح أمان من «الهويات».</string>
+    <string name="sign_with">التوقيع باستخدام</string>
+    <string name="sign_sk_pin_label">رمز PIN لمفتاح الأمان</string>
+    <string name="sign_pick_file">اختيار ملف لتوقيعه…</string>
+    <string name="sign_working_security_key">أبقِ مفتاح الأمان ملامسًا لظهر الهاتف…</string>
+    <string name="sign_working_hardware">جارٍ التوقيع داخل العتاد الآمن للجهاز…</string>
+    <string name="sign_working">جارٍ التوقيع…</string>
+    <string name="sign_done_title">تم التوقيع</string>
+    <string name="sign_done_body">أرسل ملف التوقيع مع الملف الأصلي. التوقيعات مقيَّدة بنطاق الأسماء الخاص بـ AgePony؛ وللتحقق من توقيع عبر سطر الأوامر:</string>
+    <string name="sign_another">توقيع ملف آخر</string>
+
+    <!-- Trusted signers -->
+    <string name="sign_signers_none_in_file">لم يُعثر على موقِّعين في هذا الملف.</string>
+    <!-- %1$s: the error detail -->
+    <string name="sign_signers_import_failed">تعذَّر استيراد ملف الموقِّعين هذا.</string>
+    <string name="sign_signers_export_failed">تعذَّر تصدير الموقِّعين الموثوقين.</string>
+    <plurals name="sign_signers_imported_sentence">
+        <item quantity="zero">تم استيراد %1$d موقِّعين.</item>
+        <item quantity="one">تم استيراد %1$d موقِّع.</item>
+        <item quantity="two">تم استيراد %1$d موقِّعَين.</item>
+        <item quantity="few">تم استيراد %1$d موقِّعين.</item>
+        <item quantity="many">تم استيراد %1$d موقِّعًا.</item>
+        <item quantity="other">تم استيراد %1$d موقِّع.</item>
+    </plurals>
+    <plurals name="sign_signers_already_present">
+        <item quantity="zero">%1$d موجودون في القائمة من قبل.</item>
+        <item quantity="one">%1$d موجود في القائمة من قبل.</item>
+        <item quantity="two">%1$d موجودان في القائمة من قبل.</item>
+        <item quantity="few">%1$d موجودون في القائمة من قبل.</item>
+        <item quantity="many">%1$d موجودون في القائمة من قبل.</item>
+        <item quantity="other">%1$d موجودون في القائمة من قبل.</item>
+    </plurals>
+    <plurals name="sign_signers_not_imported">
+        <item quantity="zero">%1$d لم يُستورَدوا.</item>
+        <item quantity="one">%1$d لم يُستورَد.</item>
+        <item quantity="two">%1$d لم يُستورَدا.</item>
+        <item quantity="few">%1$d لم يُستورَدوا.</item>
+        <item quantity="many">%1$d لم يُستورَدوا.</item>
+        <item quantity="other">%1$d لم يُستورَدوا.</item>
+    </plurals>
+    <string name="sign_signers_nothing_imported">لم يُستورَد شيء.</string>
+    <string name="sign_signers_intro">عند التحقق، تظهر التوقيعات الصادرة عن هذه المفاتيح بالاسم الذي أعطيته لكل منها. تُستورَد القائمة من ملف موقِّعين بصيغة OpenSSH (allowed_signers) وتُصدَّر إليه، وهو الملف الذي يقرؤه ssh-keygen -Y verify.</string>
+    <string name="sign_signers_empty_title">لا يوجد موقِّعون موثوقون بعد</string>
+    <string name="sign_signers_empty">الموقِّع الموثوق هو مفتاح عام يخص شخصًا آخر وقد تحققت منه، فتظهر توقيعاته باسمه. أضف واحدًا أدناه، أو استورِد ملف موقِّعين، أو أضف الموقِّع من نتيجة تحقق.</string>
+    <string name="sign_signers_paste">لصق مفتاح عام…</string>
+    <string name="sign_signers_import">استيراد ملف موقِّعين…</string>
+    <string name="sign_signers_promote">اعتماد مستلِم محفوظ…</string>
+    <string name="sign_signers_export">تصدير بصيغة ملف موقِّعين…</string>
+    <string name="sign_signers_not_ssh_line">لا يبدو هذا سطر مفتاح SSH عام.</string>
+    <!-- %1$s: the signer name -->
+    <string name="sign_signers_added">تمت إضافة «%1$s».</string>
+    <string name="sign_signers_already_listed">هذا المفتاح موجود في القائمة من قبل.</string>
+    <string name="sign_signers_recipient_unreadable">تعذَّرت قراءة مفتاح هذا المستلِم.</string>
+    <string name="sign_signer_delete_body">عند التحقق، ستظهر التوقيعات الصادرة عن هذا المفتاح صالحة لكن مجهولة الموقِّع، بدلًا من أن تحمل هذا الاسم.</string>
+    <string name="sign_signers_import_title">استيراد الموقِّعين</string>
+    <string name="sign_signers_review_intro">حدِّد الموقِّعين الذين تثق بهم. الملفات التي يوقِّعها موقِّع موثوق تظهر موقَّعة باسمه.</string>
+    <string name="sign_signers_unreadable_key">(مفتاح غير مقروء)</string>
+    <string name="sign_signers_review_present">موجود في قائمتك من قبل.</string>
+    <!-- %1$s: why the entry is blocked, a full sentence -->
+    <string name="sign_signers_review_blocked">%1$s لم يُستورَد.</string>
+    <plurals name="sign_signers_import_count">
+        <item quantity="zero">استيراد %1$d</item>
+        <item quantity="one">استيراد %1$d</item>
+        <item quantity="two">استيراد %1$d</item>
+        <item quantity="few">استيراد %1$d</item>
+        <item quantity="many">استيراد %1$d</item>
+        <item quantity="other">استيراد %1$d</item>
+    </plurals>
+    <string name="sign_signers_import_action">استيراد</string>
+    <string name="sign_signers_paste_title">لصق مفتاح عام</string>
+    <string name="sign_signers_paste_body">سطر مفتاح SSH عام، مثل محتوى ملف id_ed25519.pub.</string>
+    <string name="sign_signers_name_label">الاسم</string>
+    <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… أو ssh-rsa AAAA…</string>
+    <string name="sign_signers_add">إضافة</string>
+    <string name="sign_signers_promote_title">اعتماد مستلِم محفوظ</string>
+    <string name="sign_signers_promote_body">المستلِم المحفوظ للتشفير ليس موثوقًا للتوقيعات بعد. اختر مستلِمًا لإضافة مفتاحه إلى موقِّعيك الموثوقين.</string>
+
+    <!-- Verify a signature -->
+    <string name="sign_verify_not_ssh_signature">لا يبدو هذا توقيع SSH.</string>
+    <string name="sign_verify_intro">اختر الملف أولًا ثم توقيعه (ملف .sig المرفق به). يُقرأ الملف فقط ولا يُغيَّر أبدًا.</string>
+    <string name="sign_verify_pick_file">اختيار الملف…</string>
+    <string name="sign_verify_working">جارٍ التحقق من التوقيع…</string>
+    <!-- %1$s: the trusted signer name -->
+    <string name="sign_verify_signed_by">وقَّعه %1$s</string>
+    <string name="sign_verify_signed_by_known_key">موقَّع بمفتاح معروف</string>
+    <string name="sign_verify_untrusted_title">توقيع صالح، لكنه غير موثوق</string>
+    <!-- %1$s: signer name; %2$s: why the entry rejects it, one of the sign_entry_ sentences -->
+    <string name="sign_verify_untrusted_detail">المفتاح يخص «%1$s» في قائمة موقِّعيك الموثوقين. %2$s</string>
+    <string name="sign_verify_untrusted_default_reason">قيده لا يسمح بهذا التوقيع.</string>
+    <string name="sign_verify_unknown_title">توقيع صالح، والموقِّع ليس في خزنتك</string>
+    <string name="sign_verify_unknown_detail">التوقيع سليم رياضيًا، لكن هذا المفتاح ليس من مفاتيحك وليس في قائمة موقِّعيك الموثوقين. إن كنت تعرف صاحبه فأضفه لتحمل توقيعاته القادمة اسمه.</string>
+    <string name="sign_verify_invalid_title">التوقيع غير صالح</string>
+    <string name="sign_verify_failed">التوقيع لا يطابق هذا الملف.</string>
+    <!-- Why a signature failed (5.1.0, U5). Whole sentences, shown under the verdict. -->
+    <string name="sign_reason_malformed">التوقيع تالف أو ليس توقيع SSH.</string>
+    <string name="sign_reason_unchecked">تعذَّر التحقق من التوقيع.</string>
+    <!-- %1$s: the namespace the signature was made under -->
+    <string name="sign_reason_namespace">أُنشئ هذا التوقيع لغرض آخر (نطاق الأسماء %1$s).</string>
+    <string name="sign_reason_rsa_key">مفتاح RSA للموقِّع ليس مما يقبله AgePony: فهو أصغر أو أكبر مما ينبغي، أو أُسّه غير مألوف.</string>
+    <string name="sign_reason_no_touch">أُنشئ التوقيع دون لمس مفتاح الأمان، فلا يُعتدّ به.</string>
+    <string name="sign_reason_mismatch">التوقيع لا يطابق هذا الملف.</string>
+    <!-- Why a trusted signer entry refuses a valid signature (5.1.0, U5). Whole sentences. -->
+    <string name="sign_entry_options_unreadable">في قيده خيارات لا يستطيع AgePony قراءتها.</string>
+    <!-- %1$s: the option names, as written in the entry -->
+    <string name="sign_entry_options_unsupported">في قيده خيارات لا يدعمها AgePony: %1$s.</string>
+    <string name="sign_entry_cert_authority">قيده هيئة إصدار شهادات، وهذا ما لا يدعمه AgePony.</string>
+    <!-- %1$s: a date and time -->
+    <string name="sign_entry_not_yet_valid">قيده لا يصبح صالحًا قبل %1$s.</string>
+    <!-- %1$s: a date and time -->
+    <string name="sign_entry_expired">انتهت صلاحية قيده في %1$s.</string>
+    <!-- %1$s: the namespace the signature was made under -->
+    <string name="sign_entry_namespace">قيده لا يسمح بنطاق الأسماء «%1$s».</string>
+    <string name="sign_entry_needs_touch">قيده يشترط لمس مفتاح الأمان.</string>
+    <string name="sign_entry_needs_verify">قيده يشترط رمز PIN أو تحققًا بالمقاييس الحيوية على مفتاح الأمان.</string>
+    <string name="sign_entry_refuses">قيده لا يسمح بهذا التوقيع.</string>
+    <!-- %1$s: the name just given -->
+    <string name="sign_verify_added_signer">تمت إضافته إلى الموقِّعين الموثوقين باسم «%1$s».</string>
+    <string name="sign_verify_add_signer">إضافة هذا الموقِّع…</string>
+    <string name="sign_verify_another">التحقق من ملف آخر</string>
+    <string name="sign_verify_add_signer_title">إضافة موقِّع موثوق</string>
+    <string name="sign_verify_add_signer_body">سمِّ الشخص أو النظام الذي يخصه هذا المفتاح.</string>
+
+    <!-- Notes -->
+    <string name="notes_new">ملاحظة جديدة</string>
+    <string name="notes_empty_title">لا توجد ملاحظات بعد</string>
+    <string name="notes_empty_body">الملاحظة نص يُحفظ مشفَّرًا بعبارة مرور خاصة به، بمعزل عن مفاتيحك. لا يستطيع قراءته إلا من يعرف عبارة المرور.</string>
+    <string name="notes_untitled">بلا عنوان</string>
+    <!-- %1$s: relative time, such as "5 minutes ago" -->
+    <string name="notes_edited">آخر تعديل: %1$s</string>
+    <string name="notes_create_title_label">العنوان (يُحفظ في الخزنة ويمكن البحث فيه)</string>
+    <string name="notes_create_body_label">المحتوى (يُشفَّر بعبارة مرور هذه الملاحظة)</string>
+    <string name="notes_passphrase_warning">معامل الجهد 2^18 في scrypt يجعل التخمين بالقوة الغاشمة مكلفًا، لكن عبارة المرور السهلة التخمين تبقى سهلة التخمين. وإن نسيتها فلا سبيل إلى الاستعادة.</string>
+    <string name="notes_oom_encrypt">الذاكرة لا تكفي لتشفير هذه الملاحظة على هذا الجهاز.</string>
+    <string name="notes_create_failed">تعذَّر إنشاء الملاحظة.</string>
+    <string name="notes_encrypting">جارٍ التشفير…</string>
+    <string name="notes_create">إنشاء الملاحظة</string>
+    <string name="notes_not_found">الملاحظة غير موجودة.</string>
+    <string name="notes_passphrase">عبارة المرور</string>
+    <string name="notes_show_passphrase">إظهار عبارة المرور</string>
+    <string name="notes_wrong_passphrase">عبارة المرور غير صحيحة.</string>
+    <string name="notes_oom_decrypt">الذاكرة لا تكفي لفك تشفير هذه الملاحظة.</string>
+    <string name="notes_unlock_failed">تعذَّر فتح قفل الملاحظة.</string>
+    <string name="notes_decrypting">جارٍ فك التشفير…</string>
+    <string name="notes_delete">حذف الملاحظة</string>
+    <string name="notes_title_label">العنوان</string>
+    <string name="notes_body_label">المحتوى</string>
+    <string name="notes_oom_save">الذاكرة لا تكفي لحفظ هذه الملاحظة.</string>
+    <string name="notes_save_failed">تعذَّر حفظ الملاحظة.</string>
+    <string name="notes_save">حفظ</string>
+    <string name="notes_lock">قفل</string>
+    <string name="notes_unsaved">توجد تغييرات غير محفوظة. انقر على «حفظ» لإعادة التشفير.</string>
+    <string name="notes_confirm_passphrase">تأكيد عبارة المرور</string>
+    <string name="notes_passphrase_mismatch">عبارتا المرور غير متطابقتين.</string>
+
+    <!-- Passphrase only (from the lock screen) -->
+    <string name="app_passphrase_only_title">عبارة المرور فقط</string>
+    <string name="app_passphrase_only_intro">تبقى خزنتك مقفلة. لا شيء هنا يستطيع الاطلاع على مفاتيحك أو مستلِميك أو ملاحظاتك.</string>
+    <string name="app_passphrase_decrypted_text">النص بعد فك التشفير</string>
+    <string name="app_passphrase_armored_output">الناتج المدرَّع</string>
+    <string name="app_passphrase_share_chooser">مشاركة النص المشفَّر</string>
+    <string name="app_share_ellipsis">مشاركة…</string>
+    <string name="app_start_over">البدء من جديد</string>
+    <string name="app_passphrase_input_label">نص للتشفير، أو كتلة age مدرَّعة لفك تشفيرها</string>
+    <string name="app_passphrase_oom">الذاكرة على هذا الجهاز لا تكفي لمعامل الجهد الخاص بعبارة المرور هذه.</string>
+    <string name="app_decrypt_failed">فشل فك التشفير.</string>
+    <string name="app_encrypt_failed">فشل التشفير.</string>
+    <string name="app_passphrase_decrypt_action">فك التشفير بعبارة مرور</string>
+    <string name="app_passphrase_encrypt_action">التشفير بعبارة مرور</string>
+
+    <!-- Onboarding (the first page reuses app_welcome_title) -->
+    <string name="app_onboarding_welcome_body">يشفِّر AgePony الملفات والنصوص والملاحظات بمعيار التشفير الحديث age. كل شيء يجري هنا على جهازك.</string>
+    <string name="app_onboarding_identity_title">هويتك</string>
+    <string name="app_onboarding_identity_body">الهوية هي زوج مفاتيحك الشخصي. المفتاح الخاص مختوم في خزنتك ولا يغادر هذا الجهاز أبدًا. أنشئ هوية الآن، أو أحضر هوية لديك من قبل، أو تخطَّ هذه الخطوة وعُد إليها لاحقًا من تبويب «الهويات».</string>
+    <string name="app_onboarding_recipients_title">المستلِمون</string>
+    <string name="app_onboarding_recipients_body">أضف المستلِمين بمفاتيحهم العامة أو بأسماء مستخدميهم على GitHub. شفِّر لشخص واحد أو لعدة أشخاص دفعة واحدة، ولنفسك أيضًا لتتمكن دائمًا من فتح ملفاتك.</string>
+    <string name="app_onboarding_files_title">الملفات والنصوص والملاحظات</string>
+    <string name="app_onboarding_files_body">شفِّر الملفات وفُكَّ تشفيرها من تبويب «الملفات»، وشفِّر الرسائل القصيرة من تبويب «النص»، واحفظ ملاحظاتك الخاصة مقفلة داخل خزنتك.</string>
+    <string name="app_onboarding_private_title">بلا حسابات ولا خوادم</string>
+    <string name="app_onboarding_private_body">لا حسابات في AgePony ولا خوادم ولا تتبُّع. خزنتك مختومة على هذا الجهاز ولا تُفتح إلا بالمقاييس الحيوية أو رمز PIN الخاص بجهازك أو كلمة مرور. مفاتيحك وبياناتك تبقى معك.</string>
+    <string name="app_onboarding_skip">تخطي</string>
+    <string name="app_onboarding_next">التالي</string>
+
+    <!-- Security prompts -->
+    <string name="security_yubikey_title">YubiKey</string>
+    <string name="security_yubikey_pin_title">رمز PIN لـ YubiKey</string>
+    <string name="security_continue">متابعة</string>
+    <string name="security_ok">موافق</string>
+    <string name="security_confirm_pin">تأكيد رمز PIN</string>
+    <string name="security_confirm_password">تأكيد كلمة المرور</string>
+    <string name="security_check_pin_failed">تعذَّر التحقق من رمز PIN.</string>
+    <string name="security_check_password_failed">تعذَّر التحقق من كلمة المرور.</string>
+    <string name="security_wrong_pin">رمز PIN غير صحيح.</string>
+    <string name="security_wrong_password">كلمة المرور غير صحيحة.</string>
+    <string name="security_confirm_failed_title">تعذَّر التأكد من أنك أنت</string>
+    <string name="security_confirm_subtitle">أكِّد أنك أنت</string>
+    <string name="security_sk_pin_body">أدخل رمز PIN لمفتاح الأمان للإذن بالتوقيع.</string>
+    <string name="security_sk_decrypt_pin_body">أدخل رمز PIN لمفتاح الأمان لفك التشفير.</string>
+
+    <!-- QR scanner -->
+    <string name="app_scan_hint">وجِّه الكاميرا نحو رمز QR يحتوي على مستلِم age أو مفتاح SSH عام.</string>
+    <string name="app_scan_permission_needed">يلزم الوصول إلى الكاميرا لمسح رموز QR ضوئيًا.</string>
+    <string name="app_scan_allow_camera">السماح بالوصول إلى الكاميرا</string>
+
+    <!-- Share sheet -->
+    <string name="app_share_replace_unavailable">التطبيق الذي حدَّدت فيه النص يسمح لـ AgePony بقراءته فقط لا بتغييره. انسخ النتيجة والصقها فوق ما حدَّدته.</string>
+    <!-- 5.1.0: Biometrics only lock screen and in-app checks (iOS E6, M-3, H-1) -->
+    <string name="app_locked_biometric_only_pin">افتح قفل خزنتك بالمقاييس الحيوية أو برمز PIN.</string>
+    <string name="app_locked_biometric_only_password">افتح قفل خزنتك بالمقاييس الحيوية أو بكلمة المرور.</string>
+    <string name="app_locked_screen_lock_note">قفل شاشة الهاتف لا يفتح AgePony.</string>
+    <string name="app_use_biometrics">استخدام المقاييس الحيوية</string>
+    <string name="app_use_fingerprint">استخدام بصمة الإصبع</string>
+    <string name="app_biometric_refresh_title">إعادة تفعيل فتح القفل بالمقاييس الحيوية؟</string>
+    <string name="app_biometric_refresh_body">أُضيفت بصمة إصبع أو وجه، أو أُزيل أحدهما، فتوقفت المقاييس الحيوية عن فتح AgePony. أكِّد بالمقاييس الحيوية الآن لتفتح القفل بها مجددًا. وحتى ذلك الحين، لا يفتح الخزنة إلا كلمة مرور التطبيق أو رمز PIN.</string>
+    <string name="app_biometric_refresh_confirm">تفعيل</string>
+    <string name="app_biometric_refresh_later">ليس الآن</string>
+    <string name="security_biometric_unavailable">المقاييس الحيوية غير متاحة الآن.</string>
+    <string name="security_biometric_changed">أُضيفت بصمة إصبع أو وجه، أو أُزيل أحدهما، على هذا الهاتف.</string>
+    <string name="security_biometric_changed_note_pin">أُضيفت بصمة إصبع أو وجه، أو أُزيل أحدهما، على هذا الهاتف منذ رُبط قفل الخزنة بالمقاييس الحيوية، ولذلك يطلب AgePony رمز PIN هنا بدلًا منها. إن لم تُجرِ هذا التغيير بنفسك، فقبل أن تُدخل رمز PIN تحقَّق في إعدادات الأمان بهاتفك من عدم وجود بصمة إصبع أو وجه لم تضفه أنت.</string>
+    <string name="security_biometric_changed_note_password">أُضيفت بصمة إصبع أو وجه، أو أُزيل أحدهما، على هذا الهاتف منذ رُبط قفل الخزنة بالمقاييس الحيوية، ولذلك يطلب AgePony كلمة المرور هنا بدلًا منها. إن لم تُجرِ هذا التغيير بنفسك، فقبل أن تُدخل كلمة المرور تحقَّق في إعدادات الأمان بهاتفك من عدم وجود بصمة إصبع أو وجه لم تضفه أنت.</string>
+    <string name="security_biometric_unavailable_note_pin">المقاييس الحيوية غير متاحة الآن، ولذلك يطلب AgePony رمز PIN بدلًا منها. قفل شاشة الهاتف لا يُستخدم لهذا الغرض أبدًا.</string>
+    <string name="security_biometric_unavailable_note_password">المقاييس الحيوية غير متاحة الآن، ولذلك يطلب AgePony كلمة المرور بدلًا منها. قفل شاشة الهاتف لا يُستخدم لهذا الغرض أبدًا.</string>
+    <string name="security_owner_check_unavailable">لا يستطيع AgePony التأكد من أنك أنت الآن، لتعذُّر استخدام المقاييس الحيوية وقفل الشاشة كليهما. حاول مجددًا بعد لحظات.</string>
+    <!-- 5.1.0: Text decrypt paste and signature checks (iOS L-1, L-3) -->
+    <string name="text_paste">لصق</string>
+    <string name="text_signature">التوقيع</string>
+    <string name="text_bundle_damaged">فُكَّ تشفير النص، لكن الحزمة الموقَّعة بداخله تالفة.</string>
+    <string name="files_decrypt_done_signature_failed">تم فك التشفير، وفشل التحقق من التوقيع</string>
+    <string name="app_secret_type">النوع</string>
+    <string name="sign_verify_key_type_label">نوع المفتاح</string>
+    <string name="sign_verify_fingerprint_label">بصمة المفتاح</string>
+    <string name="text_decrypt_another">فك تشفير نص آخر</string>
+    <!-- 5.2.0: onboarding identity page, shown on a replay when the vault already has identities -->
+    <plurals name="onboarding_identity_count">
+        <item quantity="zero">لديك %1$d هويات في خزنتك.</item>
+        <item quantity="one">لديك %1$d هوية في خزنتك.</item>
+        <item quantity="two">لديك %1$d هويتان في خزنتك.</item>
+        <item quantity="few">لديك %1$d هويات في خزنتك.</item>
+        <item quantity="many">لديك %1$d هوية في خزنتك.</item>
+        <item quantity="other">لديك %1$d هوية في خزنتك.</item>
+    </plurals>
+
+    <!-- 5.2.0: Sign text -->
+    <string name="text_sign">توقيع نص</string>
+    <string name="text_verify">التحقق من نص</string>
+    <string name="text_sign_home_footer">يبيّن توقيع النص مَن كتبه وأنه لم يتغير. ويبقى النص نفسه مقروءًا.</string>
+    <string name="text_sign_input_label">النص المراد توقيعه</string>
+    <string name="text_sign_input_footer">يشمل التوقيع النص كما هو هنا تمامًا، بمسافاته وفواصل أسطره. إن تغيَّر حرف واحد فشل التحقق منه.</string>
+    <!-- %1$s: the signature namespace, agepony -->
+    <string name="text_sign_cli_footer">للتحقق منه على حاسوب، احفظ النص في ملف كما هو تمامًا ثم نفِّذ ssh-keygen -Y verify -n %1$s.</string>
+    <string name="text_sign_action">توقيع</string>
+    <string name="text_sign_failed">تعذَّر توقيع النص.</string>
+    <string name="text_share_signature">مشاركة التوقيع</string>
+    <string name="text_sign_result_footer">أرسل هذا مع النص. يتحقق منه الطرف الآخر عبر «التحقق من نص»، أو على حاسوب باستخدام ssh-keygen وملف موقِّعين:</string>
+    <string name="text_sign_another">توقيع نص آخر</string>
+    <string name="text_verify_input_label">النص الموقَّع</string>
+    <string name="text_verify_input_footer">الصق النص كما وُقِّع تمامًا. تغيُّر مسافة واحدة أو فاصل سطر يُفشل التحقق من التوقيع.</string>
+    <string name="text_verify_signature_label">التوقيع (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_paste_signature">لصق التوقيع</string>
+    <string name="text_verify_action">التحقق</string>
+    <string name="text_verify_mismatch">التوقيع لا يطابق هذا النص.</string>
+    <string name="text_verify_another">التحقق من نص آخر</string>
+    <string name="text_encrypt_sign_offer">يمكنك اختياريًا توقيع النص ليعرف المستلِم أنه منك.</string>
+    <string name="text_encrypt_sign_detail">التوقيع مختوم داخل النص المشفَّر، فلا يرى مَن وقَّعه إلا من يستطيع فك تشفيره. يتحقق AgePony منه عند فك تشفير النص.</string>
+    <string name="sign_sk_pin_in_flow">يتطلب مفتاح الأمان هذا رمز PIN الخاص به. أدخله ثم قرِّب المفتاح من الهاتف مجددًا.</string>
+    <string name="sign_sk_pin_continue">متابعة</string>
+    <string name="sign_working_security_key_usb">أبقِ مفتاح الأمان ملامسًا لظهر الهاتف، أو وصِّله…</string>
+    <string name="sign_working_security_key_touch">المس مفتاح الأمان…</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="sign_verify_batch_intro">للتحقق من عدة ملفات دفعة واحدة، اختر الملفات مع ملفات .sig الخاصة بها، أو اختر مجلدًا. الملف المسمى X يُتحقق منه مقابل X.sig في المجلد نفسه.</string>
+    <string name="sign_verify_pick_many">اختيار عدة ملفات…</string>
+    <string name="sign_verify_pick_folder">اختيار مجلد…</string>
+    <string name="sign_verify_batch_progress">جارٍ التحقق: %1$d من %2$d…</string>
+    <string name="batch_verify_nothing">لا يوجد هناك ما يُتحقق منه.</string>
+    <string name="batch_verify_summary">تم التحقق: %1$d، صالحة لكن غير موثوقة: %2$d، فشلت: %3$d، بلا قرين: %4$d.</string>
+    <string name="batch_verify_orphan">توقيع بلا ملف.</string>
+    <string name="batch_verify_no_detached">لا يوجد توقيع منفصل. التوقيع الموجود داخل ملف مشفَّر يُتحقق منه عند فك تشفيره.</string>
+    <string name="batch_verify_no_signature">لم يُعثر على توقيع.</string>
+    <string name="batch_verify_unreadable">تعذَّرت قراءة الملف أو توقيعه.</string>
+    <string name="batch_verify_title_invalid">فشلت بعض التوقيعات</string>
+    <string name="batch_verify_title_ok">تم التحقق من كل التوقيعات</string>
+    <string name="batch_verify_title_checked">اكتمل الفحص</string>
+
+    <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
+    <string name="sign_verify_namespace_label">نطاق الأسماء</string>
+</resources>

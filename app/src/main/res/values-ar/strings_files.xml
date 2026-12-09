@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 5.1.0 RC1 U1: Files flows (encrypt, decrypt, inspect, upgrade, recipient picker) and the Text tab -->
+
+    <!-- Shared across the file flows -->
+    <string name="files_action_done">تم</string>
+    <string name="files_action_continue">متابعة</string>
+    <string name="files_pick_file">اختيار ملف…</string>
+    <string name="files_pick_files">اختيار ملفات…</string>
+    <string name="files_reading_header">جارٍ قراءة الترويسة…</string>
+    <string name="files_progress_bytes">%1$s من %2$s</string>
+    <string name="files_passphrase">عبارة المرور</string>
+    <string name="files_enter_passphrase">أدخل عبارة المرور.</string>
+    <string name="files_encrypt_failed">تعذَّر تشفير الملف.</string>
+    <string name="files_decrypt_failed">تعذَّر فك تشفير الملف.</string>
+    <!-- %1$s: the file name -->
+    <string name="files_create_in_folder_failed">تعذَّر إنشاء %1$s في ذلك المجلد.</string>
+    <string name="files_not_age_file">لا يبدو أن هذا ملف age.</string>
+    <string name="files_passphrase_only_scrypt">عبارة مرور فقط (scrypt)</string>
+    <string name="files_recipients_none">لم يُختر أحد بعد</string>
+    <string name="files_section_recipients">المستلِمون</string>
+    <string name="files_choose_recipients">اختيار المستلِمين</string>
+    <string name="files_decrypt_action">فك التشفير</string>
+    <string name="files_decrypting">جارٍ فك التشفير…</string>
+    <string name="files_decrypt_another">فك تشفير ملف آخر</string>
+    <string name="files_encrypting">جارٍ التشفير…</string>
+
+    <!-- Encrypt a file -->
+    <string name="files_encrypt_pick_intro">اختر ملفًا واحدًا أو أكثر، أو مجلدًا كاملًا. عند اختيار عدة ملفات، تحدِّد أنت هل تصير أرشيفًا مشفَّرًا واحدًا أم ملفًا مشفَّرًا لكل منها. أما المجلد فيصير أرشيفًا مشفَّرًا واحدًا مع الإبقاء على مجلداته الفرعية. تُعالَج الملفات جزءًا بعد جزء، فلا حدَّ لحجمها.</string>
+    <string name="files_encrypt_still_set">ما زال محدَّدًا من المرة السابقة: %1$s، %2$s.</string>
+    <string name="files_encrypt_output_armored">مدرَّع</string>
+    <string name="files_encrypt_output_binary">ثنائي</string>
+    <string name="files_encrypt_clear_choices">إزالة المستلِمين وعبارة المرور</string>
+    <plurals name="files_encrypt_file_count">
+        <item quantity="zero">%1$d ملفات</item>
+        <item quantity="one">%1$d ملف</item>
+        <item quantity="two">%1$d ملفان</item>
+        <item quantity="few">%1$d ملفات</item>
+        <item quantity="many">%1$d ملفًا</item>
+        <item quantity="other">%1$d ملف</item>
+    </plurals>
+    <string name="files_encrypt_mode_question">كيف تريد إخراجها؟</string>
+    <string name="files_encrypt_mode_bundle">أرشيف مشفَّر واحد</string>
+    <plurals name="files_encrypt_mode_bundle_detail">
+        <item quantity="zero">توضع %1$d ملفات في ملف .tar.age واحد. فك التشفير يعيد الأرشيف، وأي أداة tar تفتحه.</item>
+        <item quantity="one">يوضع %1$d ملف في ملف .tar.age واحد. فك التشفير يعيد الأرشيف، وأي أداة tar تفتحه.</item>
+        <item quantity="two">يوضع %1$d ملفان معًا في ملف .tar.age واحد. فك التشفير يعيد الأرشيف، وأي أداة tar تفتحه.</item>
+        <item quantity="few">توضع %1$d ملفات كلها في ملف .tar.age واحد. فك التشفير يعيد الأرشيف، وأي أداة tar تفتحه.</item>
+        <item quantity="many">يوضع %1$d ملفًا كلها في ملف .tar.age واحد. فك التشفير يعيد الأرشيف، وأي أداة tar تفتحه.</item>
+        <item quantity="other">يوضع %1$d ملف كلها في ملف .tar.age واحد. فك التشفير يعيد الأرشيف، وأي أداة tar تفتحه.</item>
+    </plurals>
+    <string name="files_encrypt_mode_separate">ملف مشفَّر لكل ملف</string>
+    <plurals name="files_encrypt_mode_separate_detail">
+        <item quantity="zero">تُكتب %1$d ملفات .age مستقلة في مجلد تختاره. شارِك كلًّا منها أو فُكَّ تشفيره على حدة.</item>
+        <item quantity="one">يُكتب %1$d ملف .age مستقل في مجلد تختاره. شارِكه أو فُكَّ تشفيره على حدة.</item>
+        <item quantity="two">يُكتب %1$d ملفا .age مستقلان في مجلد تختاره. شارِك كلًّا منهما أو فُكَّ تشفيره على حدة.</item>
+        <item quantity="few">تُكتب %1$d ملفات .age مستقلة في مجلد تختاره. شارِك كلًّا منها أو فُكَّ تشفيره على حدة.</item>
+        <item quantity="many">يُكتب %1$d ملف .age مستقلًا في مجلد تختاره. شارِك كلًّا منها أو فُكَّ تشفيره على حدة.</item>
+        <item quantity="other">يُكتب %1$d ملف .age مستقل في مجلد تختاره. شارِك كلًّا منها أو فُكَّ تشفيره على حدة.</item>
+    </plurals>
+    <string name="files_encrypt_section_source">المصدر</string>
+    <plurals name="files_encrypt_source_separate">
+        <item quantity="zero">%1$d ملفات، لكل منها ملف .age</item>
+        <item quantity="one">%1$d ملف، في ملف .age خاص به</item>
+        <item quantity="two">%1$d ملفان، لكل منهما ملف .age</item>
+        <item quantity="few">%1$d ملفات، لكل منها ملف .age</item>
+        <item quantity="many">%1$d ملفًا، لكل منها ملف .age</item>
+        <item quantity="other">%1$d ملف، لكل منها ملف .age</item>
+    </plurals>
+    <plurals name="files_encrypt_source_bundle">
+        <item quantity="zero">%1$d ملفات في أرشيف واحد</item>
+        <item quantity="one">%1$d ملف في أرشيف واحد</item>
+        <item quantity="two">%1$d ملفان في أرشيف واحد</item>
+        <item quantity="few">%1$d ملفات في أرشيف واحد</item>
+        <item quantity="many">%1$d ملفًا في أرشيف واحد</item>
+        <item quantity="other">%1$d ملف في أرشيف واحد</item>
+    </plurals>
+    <string name="files_encrypt_change_files">تغيير الملفات</string>
+    <string name="files_encrypt_change_output">تغيير الإخراج</string>
+    <string name="files_encrypt_passphrase_kept">تبقى محفوظة حتى تُقفل الخزنة، فلا تُطلب منك مع الملف التالي.</string>
+    <string name="files_encrypt_change_recipients">تغيير المستلِمين</string>
+    <string name="files_encrypt_forget_passphrase">نسيان عبارة المرور</string>
+    <string name="files_encrypt_section_sign">التوقيع (اختياري)</string>
+    <string name="files_encrypt_dont_sign">بلا توقيع</string>
+    <string name="files_encrypt_sign_detail">يوقَّع الملف بالمفتاح المختار ثم يشفَّر. يستطيع المستلِم التحقق من أنه صادر عنك، ويبقى الموقِّع مخفيًا داخل النص المشفَّر. تُقرأ الملفات الموقَّعة مرتين، لذا يستغرق ذلك وقتًا أطول قليلًا.</string>
+    <string name="files_encrypt_armor">التدريع كنص</string>
+    <string name="files_encrypt_armor_on">الناتج نص بين علامتي BEGIN و END. يصلح للصق في أي مكان، وحجمه أكبر بنحو الثلث.</string>
+    <string name="files_encrypt_armor_off">الناتج بيانات ثنائية خام. حجمه أصغر، لكنه يتلف إذا لُصق كنص.</string>
+    <string name="files_encrypt_confirm_picker_first">أكِّد قائمة المستلِمين أعلاه أو ألغِها للمتابعة.</string>
+    <string name="files_encrypt_folder_and_encrypt">اختيار المجلد والتشفير</string>
+    <string name="files_encrypt_sign_and_encrypt">التوقيع والتشفير</string>
+    <string name="files_encrypt_destination_and_encrypt">اختيار الوجهة والتشفير</string>
+    <string name="files_encrypt_signing">جارٍ التوقيع…</string>
+    <string name="files_encrypt_encrypting_n">جارٍ تشفير %1$d من %2$d…</string>
+    <string name="files_encrypt_signing_n">جارٍ توقيع %1$d من %2$d…</string>
+    <string name="files_encrypt_done">تم التشفير</string>
+    <string name="files_encrypt_share">مشاركة الملف المشفَّر…</string>
+    <plurals name="files_encrypt_batch_result">
+        <item quantity="zero">تم تشفير %1$d من أصل %2$d من الملفات.</item>
+        <item quantity="one">تم تشفير %1$d من أصل %2$d من الملفات.</item>
+        <item quantity="two">تم تشفير %1$d من أصل %2$d من الملفات.</item>
+        <item quantity="few">تم تشفير %1$d من أصل %2$d من الملفات.</item>
+        <item quantity="many">تم تشفير %1$d من أصل %2$d من الملفات.</item>
+        <item quantity="other">تم تشفير %1$d من أصل %2$d من الملفات.</item>
+    </plurals>
+    <string name="files_encrypt_more">تشفير ملفات أخرى</string>
+    <string name="files_encrypt_more_detail">يُبقي على اختياراتك للمستلِمين والإخراج وينتقل مباشرة إلى اختيار الملفات.</string>
+    <string name="files_encrypt_item_signed">تم التوقيع والتشفير.</string>
+    <string name="files_encrypt_item_done">تم التشفير.</string>
+    <string name="files_encrypt_read_failed">تعذَّرت قراءة الملفات.</string>
+    <string name="files_encrypt_oom_passphrase">لا تكفي الذاكرة في هذا الجهاز لاشتقاق المفتاح من عبارة المرور. يحتاج scrypt إلى نحو 256 ميغابايت أثناء عمله أيًّا كان حجم الملف، فلن يفيد اختيار ملف أصغر. أما التشفير إلى مفتاح مستلِم فلا يكاد يحتاج إلى ذاكرة.</string>
+    <string name="files_encrypt_oom">لا تكفي الذاكرة لإتمام هذا التشفير. تُعالَج الملفات جزءًا بعد جزء، لذا فهذا أمر غير معتاد. أغلق التطبيقات الأخرى وأعد المحاولة، ويُفترض أن يزول الخلل.</string>
+
+    <!-- Decrypt a file -->
+    <string name="files_decrypt_pick_intro">اختر ملف age (.age، ثنائيًا كان أو مدرَّعًا). يجرِّب AgePony هوياتك أولًا، ثم يطلب عبارة مرور إن احتاج الملف إليها. تُعالَج الملفات جزءًا بعد جزء، فلا حدَّ لحجمها.</string>
+    <string name="files_decrypt_no_identity">لا توجد في خزنتك هوية مطابقة. إن كان هذا الملف مشفَّرًا بعبارة مرور فأدخلها.</string>
+    <string name="files_decrypt_security_key_hint">إن كان هذا الملف معدًّا لمفتاح أمان FIDO2 (age-plugin-fido2-hmac)، فيمكنك تجربة مفتاحك.</string>
+    <string name="files_decrypt_try_security_key">تجربة مفتاح أمان</string>
+    <string name="files_decrypt_security_key_no_match">مفتاح الأمان هذا لا يفتح هذا الملف.</string>
+    <string name="files_decrypt_fido2_old_format">يستخدم هذا الملف صيغة age-plugin-fido2-hmac الأقدم، ولا يستطيع AgePony فتحها.</string>
+    <string name="files_decrypt_wrong_passphrase">عبارة المرور غير صحيحة، أو أن هذا الملف غير مشفَّر بعبارة مرور.</string>
+    <string name="files_decrypt_done">تم فك التشفير</string>
+    <string name="files_decrypt_original_name">الاسم الأصلي داخل الملف الموقَّع: %1$s</string>
+    <string name="files_decrypt_name_not_covered">الاسم داخل الملف (لا يشمله التوقيع): %1$s</string>
+    <string name="files_decrypt_bundle_failed">هذه حزمة ملفات، لكن التحقق من توقيعها فشل، لذا لن يستخرجها AgePony. لا تفتح الملف المحفوظ إلا إذا كنت تثق بمصدره.</string>
+    <string name="files_decrypt_bundle">هذه حزمة ملفات. يمكنك استخراجها إلى مجلد.</string>
+    <string name="files_decrypt_extracting">جارٍ الاستخراج…</string>
+    <string name="files_decrypt_extract">استخراج الملفات إلى مجلد…</string>
+    <string name="files_decrypt_bundle_empty">لم يُعثر على ملفات في الحزمة.</string>
+    <string name="files_decrypt_extract_failed">تعذَّر استخراج الملفات من الحزمة.</string>
+    <plurals name="files_decrypt_extracted">
+        <item quantity="zero">تم استخراج %1$d ملفات إلى المجلد.</item>
+        <item quantity="one">تم استخراج %1$d ملف إلى المجلد.</item>
+        <item quantity="two">تم استخراج %1$d ملفين إلى المجلد.</item>
+        <item quantity="few">تم استخراج %1$d ملفات إلى المجلد.</item>
+        <item quantity="many">تم استخراج %1$d ملفًا إلى المجلد.</item>
+        <item quantity="other">تم استخراج %1$d ملف إلى المجلد.</item>
+    </plurals>
+    <string name="files_decrypt_signed_by">موقَّع من %1$s</string>
+    <string name="files_decrypt_signed_by_known">موقَّع بمفتاح معروف</string>
+    <string name="files_decrypt_not_trusted">توقيع صالح من «%1$s»، لكنه غير موثوق. %2$s</string>
+    <string name="files_decrypt_not_trusted_default">توقيع صالح من «%1$s»، لكنه غير موثوق. قيده لا يسمح بهذا التوقيع.</string>
+    <string name="files_decrypt_valid_unknown">توقيع صالح (الموقِّع ليس في خزنتك)</string>
+    <string name="files_decrypt_invalid">التوقيع غير صالح. %1$s</string>
+    <string name="files_decrypt_invalid_default">التوقيع غير صالح. لا يطابق هذا الملف.</string>
+    <string name="files_decrypt_unreadable">يوجد توقيع مرفق لكن تتعذَّر قراءته، فلا يمكن التحقق من الموقِّع.</string>
+    <string name="files_decrypt_saved_before_check">%1$s. حُفظ الملف قبل أن يتسنى التحقق من التوقيع: عُدَّ محتواه غير موثوق.</string>
+    <string name="files_decrypt_v1_stanza_note">صيغة توقيع أقدم (v1): تغطي المحتوى، لكنها لا تغطي مَن شُفِّر الملف إليهم.</string>
+    <string name="files_decrypt_v1_bundle_note">صيغة توقيع أقدم (v1): تغطي المحتوى، لكنها لا تغطي اسم الملف.</string>
+    <string name="files_decrypt_oom_passphrase">لا تكفي الذاكرة لاشتقاق المفتاح من عبارة المرور هذه. معامل الجهد في scrypt الخاص بالملف هو ما يحدِّد مقدار الذاكرة اللازمة أيًّا كان حجم الملف، وهذا الملف يتطلب أكثر مما يتوفر في هذا الجهاز.</string>
+    <string name="files_decrypt_oom">لا تكفي الذاكرة لإتمام فك التشفير هذا. تُعالَج الملفات جزءًا بعد جزء، لذا فهذا أمر غير معتاد. أغلق التطبيقات الأخرى وأعد المحاولة، ويُفترض أن يزول الخلل.</string>
+
+    <!-- Inspect a file -->
+    <string name="files_inspect_intro">يعرض الجهات التي شُفِّر ملف age إليها دون فك تشفيره. لا تُقرأ إلا الترويسة، لذا يتم ذلك فورًا حتى مع الملفات الكبيرة جدًا، ولا يكشف شيئًا غير ما هو مكشوف أصلًا في الملف.</string>
+    <string name="files_inspect_summary_armored">%1$s، نص مدرَّع، ترويسة من %2$d بايت</string>
+    <string name="files_inspect_summary_binary">%1$s، ثنائي، ترويسة من %2$d بايت</string>
+    <string name="files_inspect_summary_armored_no_size">نص مدرَّع، ترويسة من %1$d بايت</string>
+    <string name="files_inspect_summary_binary_no_size">ثنائي، ترويسة من %1$d بايت</string>
+    <string name="files_inspect_can_decrypt">يمكنك فك تشفيره</string>
+    <string name="files_inspect_needs_passphrase">يحتاج إلى عبارة المرور التي شُفِّر بها</string>
+    <string name="files_inspect_cannot_open">لا توجد في خزنتك هوية تستطيع فتحه</string>
+    <plurals name="files_inspect_encrypted_to">
+        <item quantity="zero">مشفَّر إلى %1$d مستلِمين</item>
+        <item quantity="one">مشفَّر إلى %1$d مستلِم</item>
+        <item quantity="two">مشفَّر إلى %1$d مستلِمَين</item>
+        <item quantity="few">مشفَّر إلى %1$d مستلِمين</item>
+        <item quantity="many">مشفَّر إلى %1$d مستلِمًا</item>
+        <item quantity="other">مشفَّر إلى %1$d مستلِم</item>
+    </plurals>
+    <string name="files_inspect_stanza_row">%1$d. %2$s</string>
+    <string name="files_inspect_footer">مقاطع المستلِمين ليست سرية: يستطيع كل من يملك الملف قراءتها. وهي تبيِّن أي المفاتيح تستطيع فتحه، لا ما بداخله.</string>
+    <string name="files_inspect_another">فحص ملف آخر</string>
+    <string name="files_inspect_scrypt">عبارة مرور (scrypt)</string>
+    <string name="files_inspect_scrypt_detail">معامل الجهد 2^%1$d، ويلزم نحو %2$d ميغابايت من الذاكرة لاشتقاق المفتاح</string>
+    <string name="files_inspect_scrypt_unreadable">تعذَّرت قراءة معامل الجهد</string>
+    <string name="files_inspect_x25519">مستلِم age (X25519)</string>
+    <string name="files_inspect_ephemeral_share">الحصة المؤقتة</string>
+    <string name="files_inspect_mlkem">مستلِم age لما بعد الكمّ (ML-KEM-768 مع X25519)</string>
+    <string name="files_inspect_encapsulation">التغليف</string>
+    <string name="files_inspect_ssh_ed25519">مستلِم SSH Ed25519</string>
+    <string name="files_inspect_ssh_rsa">مستلِم SSH RSA</string>
+    <string name="files_inspect_key_tag">وسم المفتاح</string>
+    <string name="files_inspect_p256tag">مستلِم بمفتاح عتادي (age1tag، P-256)</string>
+    <string name="files_inspect_mlkem_p256tag">مستلِم بمفتاح عتادي لما بعد الكمّ (age1tagpq، ML-KEM-768 مع P-256)</string>
+    <string name="files_inspect_signature">توقيع AgePony (مشفَّر)</string>
+    <string name="files_inspect_signature_detail">لا يستطيع معرفة الموقِّع إلا مستلِم. أما age الأصلي فيتجاهل هذا المقطع.</string>
+    <string name="files_inspect_piv">مستلِم YubiKey (PIV P-256)</string>
+    <string name="files_inspect_unknown">مقطع غير معروف: %1$s</string>
+    <plurals name="files_inspect_unknown_detail">
+        <item quantity="zero">كتبه تنفيذ أحدث أو مختلف لصيغة age. %1$d وسائط.</item>
+        <item quantity="one">كتبه تنفيذ أحدث أو مختلف لصيغة age. %1$d وسيط.</item>
+        <item quantity="two">كتبه تنفيذ أحدث أو مختلف لصيغة age. %1$d وسيطان.</item>
+        <item quantity="few">كتبه تنفيذ أحدث أو مختلف لصيغة age. %1$d وسائط.</item>
+        <item quantity="many">كتبه تنفيذ أحدث أو مختلف لصيغة age. %1$d وسيطًا.</item>
+        <item quantity="other">كتبه تنفيذ أحدث أو مختلف لصيغة age. %1$d وسيط.</item>
+    </plurals>
+    <string name="files_inspect_arg_none">(لا شيء)</string>
+
+    <!-- Upgrade files to quantum-safe -->
+    <string name="files_migrate_intro">أعد تشفير ملفات age الموجودة لديك إلى هويتك المقاومة للحوسبة الكمّية. يفك AgePony تشفير كل ملف بهوياتك (أو بعبارة المرور أدناه) ثم يعيد تشفيره إلى الهوية التي تختارها.</string>
+    <string name="files_migrate_section_identity">الهوية المقاومة للحوسبة الكمّية</string>
+    <string name="files_migrate_no_identity">ليست لديك بعد هوية مقاومة للحوسبة الكمّية. أنشئ واحدة من تبويب «الهويات» («إضافة» ثم «توليد» ثم «مقاوم للحوسبة الكمّية») ثم عد إلى هنا.</string>
+    <string name="files_migrate_none_chosen">لم يُختر شيء</string>
+    <string name="files_migrate_choose_files">اختيار ملفات…</string>
+    <string name="files_migrate_section_destination">مجلد الوجهة</string>
+    <string name="files_migrate_folder_chosen">تم اختيار المجلد</string>
+    <string name="files_migrate_choose_folder">اختيار مجلد…</string>
+    <string name="files_migrate_section_passphrase">عبارة المرور (اختيارية)</string>
+    <string name="files_migrate_passphrase_label">للملفات المشفَّرة بعبارة مرور، إن وُجدت</string>
+    <string name="files_migrate_upgrade">ترقية الملفات</string>
+    <string name="files_migrate_progress">جارٍ ترقية %1$d من %2$d…</string>
+    <string name="files_migrate_done">اكتملت الترقية</string>
+    <plurals name="files_migrate_result">
+        <item quantity="zero">تمت ترقية %1$d من أصل %2$d من الملفات إلى تشفير مقاوم للحوسبة الكمّية.</item>
+        <item quantity="one">تمت ترقية %1$d من أصل %2$d من الملفات إلى تشفير مقاوم للحوسبة الكمّية.</item>
+        <item quantity="two">تمت ترقية %1$d من أصل %2$d من الملفات إلى تشفير مقاوم للحوسبة الكمّية.</item>
+        <item quantity="few">تمت ترقية %1$d من أصل %2$d من الملفات إلى تشفير مقاوم للحوسبة الكمّية.</item>
+        <item quantity="many">تمت ترقية %1$d من أصل %2$d من الملفات إلى تشفير مقاوم للحوسبة الكمّية.</item>
+        <item quantity="other">تمت ترقية %1$d من أصل %2$d من الملفات إلى تشفير مقاوم للحوسبة الكمّية.</item>
+    </plurals>
+    <string name="files_migrate_more">ترقية ملفات أخرى</string>
+    <string name="files_migrate_open_failed">تعذَّر فتح الملف.</string>
+    <string name="files_migrate_read_failed">تعذَّرت قراءة الملف.</string>
+    <string name="files_migrate_not_age">ليس ملف age.</string>
+    <string name="files_migrate_no_match">لا توجد هوية مطابقة، ولم تُدخَل عبارة مرور.</string>
+    <string name="files_migrate_other_passphrase">يحتاج إلى عبارة مرور مختلفة. تم تخطيه.</string>
+    <string name="files_migrate_reencrypt_failed">تعذَّرت إعادة تشفيره.</string>
+    <string name="files_migrate_item_done">أُعيد تشفيره إلى هويتك المقاومة للحوسبة الكمّية.</string>
+    <string name="files_migrate_save_failed">تعذَّر حفظه في المجلد.</string>
+
+    <!-- Recipient picker -->
+    <string name="files_picker_confirm_passphrase">تأكيد عبارة المرور</string>
+    <string name="files_picker_mismatch">عبارتا المرور غير متطابقتين.</string>
+    <string name="files_picker_suggest">اقتراح عبارة مرور</string>
+    <plurals name="files_picker_suggestion_detail">
+        <item quantity="zero">%1$d كلمات عشوائية، نحو %2$d بت. دوِّن العبارة قبل استخدامها: إن ضاعت فلا شيء يستطيع استعادة الملف.</item>
+        <item quantity="one">%1$d كلمة عشوائية، نحو %2$d بت. دوِّن العبارة قبل استخدامها: إن ضاعت فلا شيء يستطيع استعادة الملف.</item>
+        <item quantity="two">%1$d كلمتان عشوائيتان، نحو %2$d بت. دوِّن العبارة قبل استخدامها: إن ضاعت فلا شيء يستطيع استعادة الملف.</item>
+        <item quantity="few">%1$d كلمات عشوائية، نحو %2$d بت. دوِّن العبارة قبل استخدامها: إن ضاعت فلا شيء يستطيع استعادة الملف.</item>
+        <item quantity="many">%1$d كلمة عشوائية، نحو %2$d بت. دوِّن العبارة قبل استخدامها: إن ضاعت فلا شيء يستطيع استعادة الملف.</item>
+        <item quantity="other">%1$d كلمة عشوائية، نحو %2$d بت. دوِّن العبارة قبل استخدامها: إن ضاعت فلا شيء يستطيع استعادة الملف.</item>
+    </plurals>
+    <string name="files_picker_use_it">استخدامها</string>
+    <string name="files_picker_scrypt_detail">يستطيع كل من يعرف عبارة المرور فك التشفير، ولا يستطيعه أحد غيره. إن نسيتها فلا سبيل إلى الاستعادة. معامل الجهد 2^%1$d، ويحتاج إلى نحو %2$d ميغابايت من الذاكرة أثناء اشتقاق المفتاح أيًّا كان حجم الملف (يمكنك تغييره في «الإعدادات»).</string>
+    <string name="files_picker_scrypt_low_memory">لا يتوفر في هذا الجهاز هذا القدر من الذاكرة الحرة الآن. خفِّض معامل الجهد في «الإعدادات»، أو شفِّر إلى مفتاح مستلِم بدلًا من ذلك.</string>
+    <string name="files_picker_section_self">التشفير لنفسك</string>
+    <string name="files_picker_no_identities">لا توجد هويات في هذه الخزنة.</string>
+    <string name="files_picker_section_saved">المستلِمون المحفوظون</string>
+    <string name="files_picker_section_one_time">مستلِم لمرة واحدة</string>
+    <string name="files_picker_save">حفظ</string>
+    <string name="files_picker_remove">إزالة</string>
+    <string name="files_picker_save_name">اسم هذا المستلِم</string>
+    <string name="files_picker_save_failed">تعذَّر حفظ هذا المستلِم.</string>
+    <string name="files_picker_save_to_recipients">حفظ في المستلِمين</string>
+    <string name="files_picker_paste_label">الصق age1… / age1pq… أو ssh-* AAAA… (لمرة واحدة)</string>
+    <string name="files_picker_parse_failed">تعذَّر تفسير هذا النص على أنه مستلِم.</string>
+    <string name="files_picker_add_one_time">إضافة مستلِم لمرة واحدة</string>
+    <string name="files_picker_load_failed">تعذَّر تحميل أحد المستلِمين المحدَّدين.</string>
+    <string name="files_picker_use_passphrase">استخدام عبارة مرور</string>
+    <string name="files_picker_pick_recipient">اختيار مستلِم</string>
+    <plurals name="files_picker_use_recipients">
+        <item quantity="zero">استخدام %1$d مستلِمين</item>
+        <item quantity="one">استخدام %1$d مستلِم</item>
+        <item quantity="two">استخدام %1$d مستلِمَين</item>
+        <item quantity="few">استخدام %1$d مستلِمين</item>
+        <item quantity="many">استخدام %1$d مستلِمًا</item>
+        <item quantity="other">استخدام %1$d مستلِم</item>
+    </plurals>
+    <string name="files_picker_nothing_to_add">لا يوجد ما يُضاف.</string>
+    <string name="files_picker_ssh_ed25519_one_time">SSH Ed25519 (لمرة واحدة)</string>
+    <string name="files_picker_ssh_rsa_one_time">SSH RSA (لمرة واحدة)</string>
+    <string name="files_picker_rsa_too_small">طول مفتاح ssh-rsa هذا %1$d بت. يشترط age ألا يقل الطول عن %2$d بت للتشفير إليه.</string>
+    <string name="files_picker_unrecognised">المتوقع مستلِم بصيغة age1… / age1pq… / age1tag1… / age1yubikey1… أو سطر ssh-ed25519 / ssh-rsa.</string>
+    <string name="files_picker_cant_encrypt_to">يتعذَّر التشفير إلى: %1$s. ألغِ تحديده وأعد المحاولة.</string>
+
+    <!-- Key type labels in the recipient picker -->
+
+    <!-- Text tab -->
+    <string name="text_title">النص</string>
+    <string name="text_intro">شفِّر نصًا أو فُكَّ تشفيره، للمحادثات أو البريد الإلكتروني أو أي موضع يصعب فيه إرفاق ملف.</string>
+    <string name="text_encrypt">تشفير نص</string>
+    <string name="text_decrypt">فك تشفير نص</string>
+    <string name="text_armored_output">إخراج مدرَّع</string>
+    <string name="text_replace_selection">استبدال النص المحدَّد</string>
+    <string name="text_share_encrypted">مشاركة النص المشفَّر</string>
+    <string name="text_share">مشاركة…</string>
+    <string name="text_encrypt_another">تشفير نص آخر</string>
+    <string name="text_input_label">النص المراد تشفيره</string>
+    <string name="text_encrypt_action">تشفير</string>
+    <string name="text_oom_encrypt">لا تكفي الذاكرة في هذا الجهاز للتشفير بعبارة مرور.</string>
+    <string name="text_share_decrypted_title">مشاركة النص بعد فك تشفيره؟</string>
+    <string name="text_share_decrypted_body">سيُرسَل النص الصريح إلى تطبيق آخر. وبعد أن يغادر AgePony، تصبح خصوصيته رهنًا بالتطبيق الذي تختاره وبالموضع الذي يخزِّنه فيه ذلك التطبيق أو يزامنه إليه.</string>
+    <string name="text_share_decrypted">مشاركة النص بعد فك تشفيره</string>
+    <string name="text_share_anyway">مشاركة على أي حال</string>
+    <string name="text_decrypted">النص بعد فك التشفير</string>
+    <string name="text_paste_label">الصق نص age المدرَّع (-----BEGIN AGE ENCRYPTED FILE-----)</string>
+    <string name="text_no_identity">لا توجد هوية مطابقة. إن كان هذا النص مشفَّرًا بعبارة مرور فأدخلها.</string>
+    <string name="text_oom_derive">لا تكفي الذاكرة لاشتقاق المفتاح. معامل الجهد مرتفع جدًا.</string>
+    <string name="text_decrypt_with_passphrase">فك التشفير بعبارة المرور</string>
+    <string name="text_paste_first">الصق نصًا أولًا.</string>
+    <string name="text_oom_decrypt">لا تكفي الذاكرة لفك تشفير هذا النص.</string>
+    <string name="text_not_armored">لا يبدو أن هذا كتلة age مدرَّعة.</string>
+    <string name="text_encrypt_failed">تعذَّر تشفير النص.</string>
+    <string name="text_decrypt_failed">تعذَّر فك تشفير النص.</string>
+    <string name="files_picker_word_count">عدد الكلمات</string>
+    <string name="files_picker_new_suggestion">اقتراح عبارة أخرى</string>
+    <!-- 5.2.0: Also encrypt to -->
+    <string name="files_picker_also_encrypt_to_note">المفاتيح المختارة ضمن «التشفير أيضًا إلى» في «الإعدادات» تكون محدَّدة مسبقًا. ألغِ تحديد أي منها لاستبعاده من هذا التشفير فقط.</string>
+    <!-- 5.2.0: Hide file name -->
+    <string name="files_encrypt_hide_name">إخفاء اسم الملف</string>
+    <string name="files_encrypt_hide_name_off">يحتفظ الملف المشفَّر باسمه مع إضافة .age، فيستطيع كل من يراه قراءة الاسم.</string>
+    <string name="files_encrypt_hide_name_on">الاسم الحقيقي مشفَّر داخل الملف. يعيده AgePony عند فك التشفير. تطبيقات age الأخرى تفك تشفيره أيضًا، لكنك تسمِّي الناتج بنفسك.</string>
+    <string name="files_encrypt_hide_name_on_wrapper">يوضع الاسم الحقيقي في الداخل، ضمن غلاف tar صغير. يفك AgePony الغلاف عند فك التشفير. ومع سطر أوامر age، مرِّر ناتج age -d إلى tar -x لاسترجاع الملف باسمه.</string>
+    <string name="files_encrypt_outer_name">اسم الملف المشفَّر</string>
+    <string name="files_encrypt_outer_name_random">عشوائي</string>
+    <string name="files_encrypt_outer_name_hint">اترك الاسم فارغًا ليُختار اسم عشوائي. تُضاف .age تلقائيًا.</string>
+    <string name="files_encrypt_outer_name_hint_batch">اترك الاسم فارغًا لتُختار أسماء عشوائية، أو اكتب اسمًا فتُرقَّم الملفات بترتيب اختيارك لها، مثل box-1.age و box-2.age.</string>
+    <string name="files_encrypt_done_hidden_name">الاسم الحقيقي مشفَّر في الداخل. يعيده AgePony عند فك تشفير الملف.</string>
+    <string name="files_decrypt_name_restored">كان الاسم الحقيقي للملف مخفيًا بداخله، وقد أُعيد إليه.</string>
+    <string name="files_decrypt_name_unreadable">يخفي هذا الملف اسمه الحقيقي بداخله، لكن تعذَّرت على AgePony قراءته، لذا تحتفظ النسخة بالاسم الذي حفظتها به.</string>
+    <string name="files_decrypt_hidden_name">الاسم الحقيقي المخفي داخل الملف: %1$s</string>
+    <string name="files_decrypt_name_wrapper_damaged">تعذَّر فك تشفير الملف. الغلاف الذي يحمل اسمه تالف، لذا لم يُحفظ شيء.</string>
+    <string name="files_inspect_hidden_name">اسم ملف AgePony (مشفَّر)</string>
+    <string name="files_inspect_hidden_name_detail">لا يستطيع قراءته إلا مستلِم. أما age الأصلي فيتجاهل هذا المقطع.</string>
+
+    <!-- 5.2.0: Sign text -->
+    <string name="files_encrypt_sign_sk_detail">يقرأ AgePony الملف أولًا، ثم يطلب منك إبقاء مفتاح الأمان ملامسًا لظهر الهاتف، ثم يكتب الملف المشفَّر.</string>
+    <string name="files_encrypt_sign_sk_detail_each">يقرأ AgePony كل ملف، ثم يطلب منك إبقاء مفتاح الأمان ملامسًا لظهر الهاتف، ثم يكتبه. أي تقريب واحد لكل ملف.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="files_migrate_choose_source_folder">اختيار مجلد ملفات…</string>
+    <string name="files_migrate_scanning">جارٍ فحص ما اخترته…</string>
+    <string name="files_migrate_folder_none">لا توجد ملفات .age في ذلك المجلد.</string>
+    <string name="files_migrate_folder_note">يُبحث في المجلد وفي مجلداته الفرعية عن ملفات .age، وتُنشأ المجلدات الفرعية نفسها في الوجهة. ملفاتك الأصلية لا تُغيَّر أبدًا.</string>
+    <string name="files_migrate_stopped">تم الإيقاف</string>
+    <string name="files_migrate_needs_yubikey">يحتاج إلى YubiKey. رقِّ هذا الملف منفردًا.</string>
+    <string name="files_migrate_too_large">أكبر من أن يُرقَّى على هذا الهاتف.</string>
+    <string name="files_migrate_retry_note">«إعادة محاولة ما فشل» تعود إلى الخطوة الأولى مع الملفات التي فشلت فقط، لتتمكن من إدخال عبارة مرور مختلفة.</string>
+    <string name="batch_failed_only">عرض ما فشل فقط</string>
+    <string name="batch_summary">اكتمل %1$d، وفشل %2$d، وتُخطِّي %3$d.</string>
+    <string name="batch_not_started">لم يبدأ %1$d.</string>
+    <string name="batch_truncated">عدد الملفات في ذلك المجلد يزيد على %1$d. أُخذ أول %1$d منها فقط.</string>
+    <string name="batch_stop">إيقاف بعد هذا الملف</string>
+    <string name="batch_stopping">جارٍ الإيقاف بعد هذا الملف…</string>
+    <string name="batch_retry_failed">إعادة محاولة ما فشل</string>
+    <plurals name="batch_files_total">
+        <item quantity="zero">%1$d ملفات، %2$s</item>
+        <item quantity="one">%1$d ملف، %2$s</item>
+        <item quantity="two">%1$d ملفان، %2$s</item>
+        <item quantity="few">%1$d ملفات، %2$s</item>
+        <item quantity="many">%1$d ملفًا، %2$s</item>
+        <item quantity="other">%1$d ملف، %2$s</item>
+    </plurals>
+    <!-- Encrypt a whole folder (5.3.0) -->
+    <string name="files_pick_folder">اختيار مجلد…</string>
+    <string name="files_encrypt_folder_empty">لا توجد ملفات في ذلك المجلد.</string>
+    <string name="files_encrypt_folder_too_many">عدد الملفات في ذلك المجلد يزيد على %1$d. شفِّره على أجزاء أصغر.</string>
+    <string name="files_encrypt_folder_too_deep">يزيد عمق المجلدات الفرعية في ذلك المجلد على %1$d من المستويات، وهذا أكثر مما يتسع له أرشيف واحد.</string>
+    <string name="files_encrypt_folder_file_too_large">حجم %1$s أكبر من 8 غيغابايت، وهو الحد الأقصى لملف واحد داخل أرشيف.</string>
+    <string name="files_encrypt_folder_unreadable">تعذَّرت قراءة %1$s. لم يُشفَّر شيء.</string>
+    <string name="files_encrypt_folder_changed">تغيَّر أحد ملفات المجلد أثناء قراءته. لم يُحفظ شيء.</string>
+    <string name="files_encrypt_folder_no_space">لا توجد مساحة حرة كافية على هذا الهاتف لقراءة %1$s.</string>
+    <plurals name="files_encrypt_folder_skipped">
+        <item quantity="zero">%1$d عناصر ليس لها محتوى ملفات خاص بها، وقد استُبعدت:</item>
+        <item quantity="one">%1$d عنصر ليس له محتوى ملف خاص به، وقد استُبعد:</item>
+        <item quantity="two">%1$d عنصران ليس لهما محتوى ملف خاص بهما، وقد استُبعدا:</item>
+        <item quantity="few">%1$d عناصر ليس لها محتوى ملفات خاص بها، وقد استُبعدت:</item>
+        <item quantity="many">%1$d عنصرًا ليس لها محتوى ملفات خاص بها، وقد استُبعدت:</item>
+        <item quantity="other">%1$d عنصر ليس لها محتوى ملفات خاص بها، وقد استُبعدت:</item>
+    </plurals>
+    <!-- Extract an archive into a folder as it decrypts (5.3.0) -->
+    <string name="files_decrypt_save_tar">حفظ كملف .tar واحد…</string>
+    <string name="files_decrypt_unpack_refused">في هذا الأرشيف مدخل كان سيُكتب خارج المجلد (%1$s)، لذا لن يستخرجه AgePony. لم يُستخرج شيء.</string>
+    <string name="files_decrypt_unpack_untrusted">فشل التحقق من التوقيع، لذا لم يُستخرج شيء.</string>
+</resources>

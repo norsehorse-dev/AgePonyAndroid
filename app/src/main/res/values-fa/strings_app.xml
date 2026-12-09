@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tabs (Files reuses files_title) -->
+    <string name="app_tab_notes">یادداشت‌ها</string>
+    <string name="app_tab_text">متن</string>
+    <string name="app_tab_identities">هویت‌ها</string>
+    <string name="app_tab_settings">تنظیمات</string>
+
+    <!-- Vault gate: welcome and create -->
+    <string name="app_welcome_title">به AgePony خوش آمدید</string>
+    <string name="app_welcome_body_biometric">AgePony کلیدها، گیرنده‌ها و یادداشت‌های شما را در گاوصندوقی نگه می‌دارد که روی همین دستگاه مهروموم شده است. قفل آن را با زیست‌سنجی، گذرواژه یا هر دو باز کنید.</string>
+    <string name="app_welcome_body_no_lock">AgePony کلیدها، گیرنده‌ها و یادداشت‌های شما را در گاوصندوقی نگه می‌دارد که روی همین دستگاه مهروموم شده است. قفل صفحه‌ای تنظیم نشده است، پس با گذرواژه یا PIN از آن محافظت کنید. اگر می‌خواهید به‌جای آن با اثر انگشت قفل را باز کنید، نخست در تنظیمات Android قفل صفحه را تنظیم کنید و سپس گاوصندوق را بسازید.</string>
+    <string name="app_create_with_biometrics">ساخت با زیست‌سنجی</string>
+    <string name="app_create_use_password_instead">استفاده از گذرواژه به‌جای آن</string>
+    <string name="app_create_use_device_credential">استفاده از PIN یا گذرواژهٔ دستگاه</string>
+    <string name="app_create_use_app_password_instead">استفاده از گذرواژهٔ برنامه به‌جای آن</string>
+    <string name="app_create_with_password">ساخت با گذرواژه</string>
+    <string name="app_create_secret_title">محافظت از گاوصندوق</string>
+    <string name="app_create_secret_body">برای باز کردن قفل AgePony یک گذرواژه یا PIN انتخاب کنید. اگر آن را فراموش کنید هیچ راهی برای بازیابی نیست: گاوصندوق با همان مهروموم می‌شود.</string>
+    <string name="app_password">گذرواژه</string>
+    <string name="app_pin">PIN</string>
+    <plurals name="app_min_pin_digits">
+        <item quantity="one">دست‌کم %1$d رقم.</item>
+        <item quantity="other">دست‌کم %1$d رقم.</item>
+    </plurals>
+    <plurals name="app_min_password_chars">
+        <item quantity="one">دست‌کم %1$d نویسه.</item>
+        <item quantity="other">دست‌کم %1$d نویسه.</item>
+    </plurals>
+    <string name="app_confirm_secret">تأیید</string>
+    <string name="app_secret_mismatch">با هم یکی نیستند.</string>
+    <string name="app_create_vault">ساخت گاوصندوق</string>
+
+    <!-- Vault gate: locked -->
+    <string name="app_locked_title">AgePony قفل است</string>
+    <string name="app_locked_enter_pin">برای باز کردن قفل، PIN خود را وارد کنید.</string>
+    <string name="app_locked_enter_password">برای باز کردن قفل، گذرواژهٔ خود را وارد کنید.</string>
+    <string name="app_locked_biometric">برای دسترسی به کلیدها و یادداشت‌هایتان قفل گاوصندوق را باز کنید.</string>
+    <string name="app_locked_device_credential">برای باز کردن قفل، PIN، الگو یا گذرواژهٔ دستگاه را تأیید کنید.</string>
+    <string name="app_unlock">باز کردن قفل</string>
+    <string name="app_no_device_credential">هیچ PIN، الگو یا گذرواژه‌ای برای دستگاه تنظیم نشده است.</string>
+    <string name="app_unlock_with_pin">باز کردن قفل با PIN</string>
+    <string name="app_unlock_with_password">باز کردن قفل با گذرواژه</string>
+    <!-- %1$s: a wait such as "30 seconds" -->
+    <string name="app_lockout_wait">تلاش‌های نادرست بیش از حد بود. پس از %1$s دوباره تلاش کنید.</string>
+    <string name="app_legacy_open_pin">فراموشش کرده‌اید؟ باز کردن بدون PIN</string>
+    <string name="app_legacy_open_password">فراموشش کرده‌اید؟ باز کردن بدون گذرواژه</string>
+    <string name="app_legacy_open_title_pin">بدون PIN باز شود؟</string>
+    <string name="app_legacy_open_title_password">بدون گذرواژه باز شود؟</string>
+    <string name="app_legacy_open_body_pin">تا پیش از این به‌روزرسانی، حالت «بدون قفل» گاوصندوق را بدون پرسیدن PIN باز می‌کرد. این گزینه یک بار دیگر به همان شیوه آن را باز می‌کند و PIN را برمی‌دارد؛ در نتیجه گاوصندوق روی «بدون قفل» می‌ماند و چیزی برای تأیید کردن نخواهد بود. می‌توانید در «تنظیمات» PIN تازه‌ای تنظیم کنید.</string>
+    <string name="app_legacy_open_body_password">تا پیش از این به‌روزرسانی، حالت «بدون قفل» گاوصندوق را بدون پرسیدن گذرواژه باز می‌کرد. این گزینه یک بار دیگر به همان شیوه آن را باز می‌کند و گذرواژه را برمی‌دارد؛ در نتیجه گاوصندوق روی «بدون قفل» می‌ماند و چیزی برای تأیید کردن نخواهد بود. می‌توانید در «تنظیمات» گذرواژهٔ تازه‌ای تنظیم کنید.</string>
+    <string name="app_legacy_open_confirm">باز کردن و برداشتن</string>
+    <string name="app_use_pin_instead">استفاده از PIN به‌جای آن</string>
+    <string name="app_use_password_instead">استفاده از گذرواژه به‌جای آن</string>
+    <string name="app_passphrase_only_entry">فقط عبارت عبور لازم دارید؟ بدون باز کردن قفل ادامه دهید</string>
+
+    <!-- System unlock prompts -->
+    <string name="security_prompt_unlock_title">باز کردن قفل AgePony</string>
+    <string name="security_device_credential_subtitle">PIN، الگو یا گذرواژهٔ خود را تأیید کنید</string>
+
+    <!-- Components -->
+    <string name="app_qr_recipient_description">کد QR این گیرنده</string>
+
+    <!-- Common -->
+    <string name="app_done">تمام</string>
+
+    <!-- Sign a file -->
+    <string name="sign_sk_pin_needed">این کلید امنیتی PIN لازم دارد. آن را در پایین وارد کنید و دوباره امضا کنید.</string>
+    <string name="sign_sk_pin_wrong">PIN نادرست است. دوباره تلاش کنید.</string>
+    <string name="sign_failed">امضای فایل ممکن نشد.</string>
+    <string name="sign_intro">یک امضای جدا می‌سازد که به‌صورت فایلی کوچک و مستقل کنار فایل اصلی ذخیره می‌شود. هر دو را بفرستید؛ خود فایل نه تغییر می‌کند و نه رمزگذاری می‌شود.</string>
+    <string name="sign_no_keys">هنوز هیچ کلید امضایی در گاوصندوق شما نیست. نخست در «هویت‌ها» یک کلید SSH، کلید سخت‌افزاری یا کلید امنیتی اضافه کنید.</string>
+    <string name="sign_with">امضا با</string>
+    <string name="sign_sk_pin_label">PIN کلید امنیتی</string>
+    <string name="sign_pick_file">انتخاب فایل برای امضا…</string>
+    <string name="sign_working_security_key">کلید امنیتی‌تان را به پشت تلفن بچسبانید و نگه دارید…</string>
+    <string name="sign_working_hardware">در حال امضا در سخت‌افزار امن دستگاه…</string>
+    <string name="sign_working">در حال امضا…</string>
+    <string name="sign_done_title">امضا شد</string>
+    <string name="sign_done_body">فایل امضا را همراه با فایل اصلی بفرستید. امضاها به فضای نام AgePony محدودند؛ برای بررسی یک امضا در خط فرمان:</string>
+    <string name="sign_another">امضای فایلی دیگر</string>
+
+    <!-- Trusted signers -->
+    <string name="sign_signers_none_in_file">هیچ امضاکننده‌ای در آن فایل پیدا نشد.</string>
+    <!-- %1$s: the error detail -->
+    <string name="sign_signers_import_failed">وارد کردن آن فایل امضاکنندگان ممکن نشد.</string>
+    <string name="sign_signers_export_failed">صادر کردن امضاکنندگان مورد اعتماد ممکن نشد.</string>
+    <plurals name="sign_signers_imported_sentence">
+        <item quantity="one">%1$d امضاکننده وارد شد.</item>
+        <item quantity="other">%1$d امضاکننده وارد شد.</item>
+    </plurals>
+    <plurals name="sign_signers_already_present">
+        <item quantity="one">%1$d مورد از قبل در فهرست بود.</item>
+        <item quantity="other">%1$d مورد از قبل در فهرست بود.</item>
+    </plurals>
+    <plurals name="sign_signers_not_imported">
+        <item quantity="one">%1$d مورد وارد نشد.</item>
+        <item quantity="other">%1$d مورد وارد نشد.</item>
+    </plurals>
+    <string name="sign_signers_nothing_imported">چیزی وارد نشد.</string>
+    <string name="sign_signers_intro">امضاهای این کلیدها با نامی که به آن‌ها داده‌اید راستی‌آزمایی می‌شوند. این فهرست از یک فایل امضاکنندگان OpenSSH (allowed_signers) وارد و به آن صادر می‌شود؛ همان فایلی که ssh-keygen -Y verify می‌خواند.</string>
+    <string name="sign_signers_empty_title">هنوز امضاکنندهٔ مورد اعتمادی ندارید</string>
+    <string name="sign_signers_empty">امضاکنندهٔ مورد اعتماد کلید عمومی شخص دیگری است که خودتان آن را بررسی کرده‌اید تا امضاهایش با نام او نشان داده شود. در پایین یکی اضافه کنید، یک فایل امضاکنندگان وارد کنید یا امضاکننده را از نتیجهٔ یک راستی‌آزمایی اضافه کنید.</string>
+    <string name="sign_signers_paste">جای‌گذاری کلید عمومی…</string>
+    <string name="sign_signers_import">وارد کردن فایل امضاکنندگان…</string>
+    <string name="sign_signers_promote">افزودن از گیرنده‌های ذخیره‌شده…</string>
+    <string name="sign_signers_export">صادر کردن به‌صورت فایل امضاکنندگان…</string>
+    <string name="sign_signers_not_ssh_line">این شبیه یک خط کلید عمومی SSH نیست.</string>
+    <!-- %1$s: the signer name -->
+    <string name="sign_signers_added">«%1$s» اضافه شد.</string>
+    <string name="sign_signers_already_listed">این کلید از قبل در فهرست است.</string>
+    <string name="sign_signers_recipient_unreadable">خواندن کلید آن گیرنده ممکن نشد.</string>
+    <string name="sign_signer_delete_body">امضاهای این کلید دیگر این نام را نخواهند داشت و به‌صورت معتبر ولی ناشناس راستی‌آزمایی می‌شوند.</string>
+    <string name="sign_signers_import_title">وارد کردن امضاکنندگان</string>
+    <string name="sign_signers_review_intro">امضاکنندگانی را که می‌خواهید به آن‌ها اعتماد کنید علامت بزنید. فایل‌هایی که یک امضاکنندهٔ مورد اعتماد امضا کرده باشد، با نام همان امضاکننده نشان داده می‌شوند.</string>
+    <string name="sign_signers_unreadable_key">(کلید ناخوانا)</string>
+    <string name="sign_signers_review_present">از قبل در فهرست شماست.</string>
+    <!-- %1$s: why the entry is blocked, a full sentence -->
+    <string name="sign_signers_review_blocked">%1$s وارد نشد.</string>
+    <plurals name="sign_signers_import_count">
+        <item quantity="one">وارد کردن %1$d مورد</item>
+        <item quantity="other">وارد کردن %1$d مورد</item>
+    </plurals>
+    <string name="sign_signers_import_action">وارد کردن</string>
+    <string name="sign_signers_paste_title">جای‌گذاری کلید عمومی</string>
+    <string name="sign_signers_paste_body">یک خط کلید عمومی SSH، مانند محتوای فایل id_ed25519.pub.</string>
+    <string name="sign_signers_name_label">نام</string>
+    <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… یا ssh-rsa AAAA…</string>
+    <string name="sign_signers_add">افزودن</string>
+    <string name="sign_signers_promote_title">افزودن از گیرنده‌های ذخیره‌شده</string>
+    <string name="sign_signers_promote_body">گیرنده‌ای که برای رمزگذاری ذخیره شده هنوز برای امضا مورد اعتماد نیست. یکی را انتخاب کنید تا کلیدش به امضاکنندگان مورد اعتماد شما اضافه شود.</string>
+
+    <!-- Verify a signature -->
+    <string name="sign_verify_not_ssh_signature">این شبیه یک امضای SSH نیست.</string>
+    <string name="sign_verify_intro">نخست فایل و سپس امضای آن را انتخاب کنید (فایل .sig که همراهش آمده است). فایل فقط خوانده می‌شود و هرگز تغییر نمی‌کند.</string>
+    <string name="sign_verify_pick_file">انتخاب فایل…</string>
+    <string name="sign_verify_working">در حال بررسی امضا…</string>
+    <!-- %1$s: the trusted signer name -->
+    <string name="sign_verify_signed_by">امضاشده به‌دست %1$s</string>
+    <string name="sign_verify_signed_by_known_key">امضاشده با یک کلید شناخته‌شده</string>
+    <string name="sign_verify_untrusted_title">امضا معتبر است، ولی مورد اعتماد نیست</string>
+    <!-- %1$s: signer name; %2$s: why the entry rejects it, one of the sign_entry_ sentences -->
+    <string name="sign_verify_untrusted_detail">این کلید در فهرست امضاکنندگان مورد اعتماد شما متعلق به «%1$s» است. %2$s</string>
+    <string name="sign_verify_untrusted_default_reason">مدخل آن این امضا را مجاز نمی‌داند.</string>
+    <string name="sign_verify_unknown_title">امضا معتبر است، امضاکننده در گاوصندوق شما نیست</string>
+    <string name="sign_verify_unknown_detail">امضا از نظر ریاضی درست است، ولی این کلید نه از کلیدهای خودتان است و نه در فهرست امضاکنندگان مورد اعتماد شما. اگر می‌دانید کلید چه کسی است، آن را اضافه کنید تا امضاهای بعدی نام او را داشته باشند.</string>
+    <string name="sign_verify_invalid_title">امضا نامعتبر است</string>
+    <string name="sign_verify_failed">امضا با این فایل مطابقت ندارد.</string>
+    <!-- Why a signature failed (5.1.0, U5). Whole sentences, shown under the verdict. -->
+    <string name="sign_reason_malformed">امضا آسیب دیده است یا امضای SSH نیست.</string>
+    <string name="sign_reason_unchecked">بررسی امضا ممکن نشد.</string>
+    <!-- %1$s: the namespace the signature was made under -->
+    <string name="sign_reason_namespace">این امضا برای کار دیگری ساخته شده است (فضای نام %1$s).</string>
+    <string name="sign_reason_rsa_key">کلید RSA امضاکننده از آن‌هایی نیست که AgePony می‌پذیرد: یا بیش از حد کوچک است، یا بیش از حد بزرگ، یا توان غیرمعمولی دارد.</string>
+    <string name="sign_reason_no_touch">این امضا بدون لمس کلید امنیتی ساخته شده است و برای همین پذیرفته نمی‌شود.</string>
+    <string name="sign_reason_mismatch">امضا با این فایل مطابقت ندارد.</string>
+    <!-- Why a trusted signer entry refuses a valid signature (5.1.0, U5). Whole sentences. -->
+    <string name="sign_entry_options_unreadable">مدخل آن گزینه‌هایی دارد که AgePony نمی‌تواند بخواند.</string>
+    <!-- %1$s: the option names, as written in the entry -->
+    <string name="sign_entry_options_unsupported">مدخل آن گزینه‌هایی دارد که AgePony پشتیبانی نمی‌کند: %1$s.</string>
+    <string name="sign_entry_cert_authority">مدخل آن یک مرجع صدور گواهی است که AgePony از آن پشتیبانی نمی‌کند.</string>
+    <!-- %1$s: a date and time -->
+    <string name="sign_entry_not_yet_valid">مدخل آن تا %1$s معتبر نیست.</string>
+    <!-- %1$s: a date and time -->
+    <string name="sign_entry_expired">مدخل آن در %1$s منقضی شده است.</string>
+    <!-- %1$s: the namespace the signature was made under -->
+    <string name="sign_entry_namespace">مدخل آن فضای نام «%1$s» را مجاز نمی‌داند.</string>
+    <string name="sign_entry_needs_touch">مدخل آن لمس کلید امنیتی را لازم می‌داند.</string>
+    <string name="sign_entry_needs_verify">مدخل آن وارد کردن PIN یا تأیید زیست‌سنجی روی کلید امنیتی را لازم می‌داند.</string>
+    <string name="sign_entry_refuses">مدخل آن این امضا را مجاز نمی‌داند.</string>
+    <!-- %1$s: the name just given -->
+    <string name="sign_verify_added_signer">با نام «%1$s» به امضاکنندگان مورد اعتماد اضافه شد.</string>
+    <string name="sign_verify_add_signer">افزودن این امضاکننده…</string>
+    <string name="sign_verify_another">راستی‌آزمایی فایلی دیگر</string>
+    <string name="sign_verify_add_signer_title">افزودن امضاکنندهٔ مورد اعتماد</string>
+    <string name="sign_verify_add_signer_body">نام شخص یا سامانه‌ای را که صاحب این کلید است وارد کنید.</string>
+
+    <!-- Notes -->
+    <string name="notes_new">یادداشت تازه</string>
+    <string name="notes_empty_title">هنوز یادداشتی ندارید</string>
+    <string name="notes_empty_body">یادداشت متنی است که جدا از کلیدهایتان و با عبارت عبور خودش رمزگذاری‌شده نگه داشته می‌شود. فقط کسی که عبارت عبور را بداند می‌تواند آن را بخواند.</string>
+    <string name="notes_untitled">بدون عنوان</string>
+    <!-- %1$s: relative time, such as "5 minutes ago" -->
+    <string name="notes_edited">آخرین ویرایش: %1$s</string>
+    <string name="notes_create_title_label">عنوان (در گاوصندوق ذخیره می‌شود، قابل جست‌وجو)</string>
+    <string name="notes_create_body_label">متن (با عبارت عبور همین یادداشت رمزگذاری می‌شود)</string>
+    <string name="notes_passphrase_warning">ضریب کار 2^18 در scrypt حملهٔ جست‌وجوی فراگیر را پرهزینه می‌کند، ولی عبارت عبوری که بشود حدسش زد همچنان حدس‌زدنی است. اگر آن را فراموش کنید هیچ راهی برای بازیابی نیست.</string>
+    <string name="notes_oom_encrypt">حافظهٔ این دستگاه برای رمزگذاری این یادداشت کافی نیست.</string>
+    <string name="notes_create_failed">ساخت یادداشت ممکن نشد.</string>
+    <string name="notes_encrypting">در حال رمزگذاری…</string>
+    <string name="notes_create">ساخت یادداشت</string>
+    <string name="notes_not_found">یادداشت پیدا نشد.</string>
+    <string name="notes_passphrase">عبارت عبور</string>
+    <string name="notes_show_passphrase">نمایش عبارت عبور</string>
+    <string name="notes_wrong_passphrase">عبارت عبور نادرست است.</string>
+    <string name="notes_oom_decrypt">حافظه برای رمزگشایی این یادداشت کافی نیست.</string>
+    <string name="notes_unlock_failed">باز کردن قفل یادداشت ممکن نشد.</string>
+    <string name="notes_decrypting">در حال رمزگشایی…</string>
+    <string name="notes_delete">حذف یادداشت</string>
+    <string name="notes_title_label">عنوان</string>
+    <string name="notes_body_label">متن</string>
+    <string name="notes_oom_save">حافظه برای ذخیرهٔ این یادداشت کافی نیست.</string>
+    <string name="notes_save_failed">ذخیرهٔ یادداشت ممکن نشد.</string>
+    <string name="notes_save">ذخیره</string>
+    <string name="notes_lock">قفل کردن</string>
+    <string name="notes_unsaved">تغییرات ذخیره نشده‌اند. برای رمزگذاری دوباره روی «ذخیره» ضربه بزنید.</string>
+    <string name="notes_confirm_passphrase">تأیید عبارت عبور</string>
+    <string name="notes_passphrase_mismatch">عبارت‌های عبور یکسان نیستند.</string>
+
+    <!-- Passphrase only (from the lock screen) -->
+    <string name="app_passphrase_only_title">فقط عبارت عبور</string>
+    <string name="app_passphrase_only_intro">گاوصندوق شما قفل می‌ماند. هیچ‌چیز در اینجا به کلیدها، گیرنده‌ها یا یادداشت‌های شما دسترسی ندارد.</string>
+    <string name="app_passphrase_decrypted_text">متن رمزگشایی‌شده</string>
+    <string name="app_passphrase_armored_output">خروجی با زره متنی</string>
+    <string name="app_passphrase_share_chooser">هم‌رسانی متن رمزگذاری‌شده</string>
+    <string name="app_share_ellipsis">هم‌رسانی…</string>
+    <string name="app_start_over">شروع دوباره</string>
+    <string name="app_passphrase_input_label">متنی برای رمزگذاری، یا یک بلوک age با زره متنی برای رمزگشایی</string>
+    <string name="app_passphrase_oom">حافظهٔ این دستگاه برای ضریب کار این عبارت عبور کافی نیست.</string>
+    <string name="app_decrypt_failed">رمزگشایی ناموفق بود.</string>
+    <string name="app_encrypt_failed">رمزگذاری ناموفق بود.</string>
+    <string name="app_passphrase_decrypt_action">رمزگشایی با عبارت عبور</string>
+    <string name="app_passphrase_encrypt_action">رمزگذاری با عبارت عبور</string>
+
+    <!-- Onboarding (the first page reuses app_welcome_title) -->
+    <string name="app_onboarding_welcome_body">AgePony فایل‌ها، متن و یادداشت‌ها را با استاندارد نوین رمزگذاری age رمزگذاری می‌کند. همه‌چیز همین‌جا روی دستگاه خودتان انجام می‌شود.</string>
+    <string name="app_onboarding_identity_title">هویت شما</string>
+    <string name="app_onboarding_identity_body">هویت جفت‌کلید شخصی شماست. کلید خصوصی در گاوصندوق شما مهروموم می‌شود و هرگز از این دستگاه بیرون نمی‌رود. همین حالا یکی بسازید، هویتی را که از قبل دارید بیاورید، یا از این مرحله بگذرید و بعداً در زبانهٔ «هویت‌ها» انجامش دهید.</string>
+    <string name="app_onboarding_recipients_title">گیرنده‌ها</string>
+    <string name="app_onboarding_recipients_body">گیرنده‌ها را با کلید عمومی یا نام کاربری GitHub آن‌ها اضافه کنید. برای یک نفر یا هم‌زمان برای چند نفر رمزگذاری کنید، و برای خودتان هم، تا همیشه بتوانید فایل‌های خودتان را باز کنید.</string>
+    <string name="app_onboarding_files_title">فایل‌ها، متن و یادداشت‌ها</string>
+    <string name="app_onboarding_files_body">در زبانهٔ «فایل‌ها» فایل‌ها را رمزگذاری و رمزگشایی کنید، در زبانهٔ «متن» پیام‌های کوتاه را رمزگذاری کنید و یادداشت‌های خصوصی را پشت قفل گاوصندوق خود نگه دارید.</string>
+    <string name="app_onboarding_private_title">بدون حساب کاربری و سرور</string>
+    <string name="app_onboarding_private_body">AgePony نه حساب کاربری دارد، نه سرور و نه ردیابی. گاوصندوق شما روی همین دستگاه مهروموم شده است و فقط با زیست‌سنجی، PIN دستگاه یا گذرواژه باز می‌شود. کلیدها و داده‌هایتان پیش خودتان می‌مانند.</string>
+    <string name="app_onboarding_skip">رد کردن</string>
+    <string name="app_onboarding_next">بعدی</string>
+
+    <!-- Security prompts -->
+    <string name="security_yubikey_title">YubiKey</string>
+    <string name="security_yubikey_pin_title">PIN کلید YubiKey</string>
+    <string name="security_continue">ادامه</string>
+    <string name="security_ok">تأیید</string>
+    <string name="security_confirm_pin">PIN خود را تأیید کنید</string>
+    <string name="security_confirm_password">گذرواژهٔ خود را تأیید کنید</string>
+    <string name="security_check_pin_failed">بررسی PIN ممکن نشد.</string>
+    <string name="security_check_password_failed">بررسی گذرواژه ممکن نشد.</string>
+    <string name="security_wrong_pin">PIN نادرست است.</string>
+    <string name="security_wrong_password">گذرواژه نادرست است.</string>
+    <string name="security_confirm_failed_title">تأیید هویت شما ممکن نشد</string>
+    <string name="security_confirm_subtitle">تأیید کنید که خودتان هستید</string>
+    <string name="security_sk_pin_body">برای اجازه دادن به امضا، PIN کلید امنیتی‌تان را وارد کنید.</string>
+    <string name="security_sk_decrypt_pin_body">برای رمزگشایی، PIN کلید امنیتی‌تان را وارد کنید.</string>
+
+    <!-- QR scanner -->
+    <string name="app_scan_hint">دوربین را رو به یک کد QR حاوی گیرندهٔ age یا کلید عمومی SSH بگیرید.</string>
+    <string name="app_scan_permission_needed">برای اسکن کدهای QR دسترسی به دوربین لازم است.</string>
+    <string name="app_scan_allow_camera">اجازهٔ دسترسی به دوربین</string>
+
+    <!-- Share sheet -->
+    <string name="app_share_replace_unavailable">برنامه‌ای که این متن را در آن انتخاب کرده‌اید فقط اجازهٔ خواندن متن را به AgePony می‌دهد، نه تغییر دادنش را. نتیجه را کپی کنید و روی متن انتخاب‌شده جای‌گذاری کنید.</string>
+    <!-- 5.1.0: Biometrics only lock screen and in-app checks (iOS E6, M-3, H-1) -->
+    <string name="app_locked_biometric_only_pin">قفل گاوصندوق را با زیست‌سنجی یا PIN خود باز کنید.</string>
+    <string name="app_locked_biometric_only_password">قفل گاوصندوق را با زیست‌سنجی یا گذرواژهٔ خود باز کنید.</string>
+    <string name="app_locked_screen_lock_note">قفل صفحهٔ تلفن AgePony را باز نمی‌کند.</string>
+    <string name="app_use_biometrics">استفاده از زیست‌سنجی</string>
+    <string name="app_use_fingerprint">استفاده از اثر انگشت</string>
+    <string name="app_biometric_refresh_title">باز کردن قفل با زیست‌سنجی دوباره روشن شود؟</string>
+    <string name="app_biometric_refresh_body">یک اثر انگشت یا چهره اضافه یا حذف شده است و برای همین زیست‌سنجی دیگر AgePony را باز نمی‌کند. همین حالا با زیست‌سنجی تأیید کنید تا دوباره بتوانید قفل را با آن باز کنید. تا آن زمان، فقط گذرواژهٔ برنامه یا PIN شما گاوصندوق را باز می‌کند.</string>
+    <string name="app_biometric_refresh_confirm">روشن کردن</string>
+    <string name="app_biometric_refresh_later">حالا نه</string>
+    <string name="security_biometric_unavailable">زیست‌سنجی در حال حاضر در دسترس نیست.</string>
+    <string name="security_biometric_changed">یک اثر انگشت یا چهره در این تلفن اضافه یا حذف شده است.</string>
+    <string name="security_biometric_changed_note_pin">از زمانی که قفل گاوصندوق روی زیست‌سنجی تنظیم شد، یک اثر انگشت یا چهره در این تلفن اضافه یا حذف شده است؛ برای همین AgePony اینجا به‌جای آن PIN شما را می‌خواهد. اگر خودتان این تغییر را نداده‌اید، پیش از وارد کردن PIN، تنظیمات امنیتی تلفن را بررسی کنید که اثر انگشت یا چهره‌ای که خودتان اضافه نکرده‌اید در آن نباشد.</string>
+    <string name="security_biometric_changed_note_password">از زمانی که قفل گاوصندوق روی زیست‌سنجی تنظیم شد، یک اثر انگشت یا چهره در این تلفن اضافه یا حذف شده است؛ برای همین AgePony اینجا به‌جای آن گذرواژهٔ شما را می‌خواهد. اگر خودتان این تغییر را نداده‌اید، پیش از وارد کردن گذرواژه، تنظیمات امنیتی تلفن را بررسی کنید که اثر انگشت یا چهره‌ای که خودتان اضافه نکرده‌اید در آن نباشد.</string>
+    <string name="security_biometric_unavailable_note_pin">زیست‌سنجی در حال حاضر در دسترس نیست؛ برای همین AgePony به‌جای آن PIN شما را می‌خواهد. قفل صفحهٔ تلفن هرگز برای این کار به کار نمی‌رود.</string>
+    <string name="security_biometric_unavailable_note_password">زیست‌سنجی در حال حاضر در دسترس نیست؛ برای همین AgePony به‌جای آن گذرواژهٔ شما را می‌خواهد. قفل صفحهٔ تلفن هرگز برای این کار به کار نمی‌رود.</string>
+    <string name="security_owner_check_unavailable">AgePony در حال حاضر نمی‌تواند تأیید کند که خودتان هستید، چون نه زیست‌سنجی قابل استفاده است و نه قفل صفحه. چند لحظهٔ دیگر دوباره تلاش کنید.</string>
+    <!-- 5.1.0: Text decrypt paste and signature checks (iOS L-1, L-3) -->
+    <string name="text_paste">جای‌گذاری</string>
+    <string name="text_signature">امضا</string>
+    <string name="text_bundle_damaged">متن رمزگشایی شد، ولی بستهٔ امضاشدهٔ درون آن آسیب دیده است.</string>
+    <string name="files_decrypt_done_signature_failed">رمزگشایی شد، امضا ناموفق بود</string>
+    <string name="app_secret_type">نوع</string>
+    <string name="sign_verify_key_type_label">نوع کلید</string>
+    <string name="sign_verify_fingerprint_label">اثر انگشت کلید</string>
+    <string name="text_decrypt_another">رمزگشایی متنی دیگر</string>
+    <!-- 5.2.0: onboarding identity page, shown on a replay when the vault already has identities -->
+    <plurals name="onboarding_identity_count">
+        <item quantity="one">%1$d هویت در گاوصندوق خود دارید.</item>
+        <item quantity="other">%1$d هویت در گاوصندوق خود دارید.</item>
+    </plurals>
+
+    <!-- 5.2.0: Sign text -->
+    <string name="text_sign">امضای متن</string>
+    <string name="text_verify">راستی‌آزمایی متن</string>
+    <string name="text_sign_home_footer">امضای متن نشان می‌دهد متن را چه کسی نوشته و تغییری نکرده است. خود متن خوانا می‌ماند.</string>
+    <string name="text_sign_input_label">متن برای امضا</string>
+    <string name="text_sign_input_footer">امضا متن را دقیقاً به همان شکلی که اینجاست در بر می‌گیرد، همراه با فاصله‌ها و شکست‌های خط. اگر حتی یک نویسه تغییر کند، دیگر راستی‌آزمایی نمی‌شود.</string>
+    <!-- %1$s: the signature namespace, agepony -->
+    <string name="text_sign_cli_footer">برای بررسی آن در رایانه، متن را دقیقاً به همان شکلی که هست در یک فایل ذخیره کنید و فرمان ssh-keygen -Y verify -n %1$s را اجرا کنید.</string>
+    <string name="text_sign_action">امضا</string>
+    <string name="text_sign_failed">امضای متن ممکن نشد.</string>
+    <string name="text_share_signature">هم‌رسانی امضا</string>
+    <string name="text_sign_result_footer">این را همراه با متن بفرستید. طرف مقابل آن را با «راستی‌آزمایی متن» بررسی می‌کند، یا در رایانه با ssh-keygen و یک فایل امضاکنندگان:</string>
+    <string name="text_sign_another">امضای متنی دیگر</string>
+    <string name="text_verify_input_label">متن امضاشده</string>
+    <string name="text_verify_input_footer">متن را دقیقاً به همان شکلی که امضا شده است جای‌گذاری کنید. تغییر حتی یک فاصله یا شکست خط باعث می‌شود راستی‌آزمایی امضا ناموفق شود.</string>
+    <string name="text_verify_signature_label">امضا (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_paste_signature">جای‌گذاری امضا</string>
+    <string name="text_verify_action">راستی‌آزمایی</string>
+    <string name="text_verify_mismatch">امضا با این متن مطابقت ندارد.</string>
+    <string name="text_verify_another">راستی‌آزمایی متنی دیگر</string>
+    <string name="text_encrypt_sign_offer">اگر بخواهید می‌توانید متن را امضا کنید تا گیرنده ببیند که از طرف شما آمده است.</string>
+    <string name="text_encrypt_sign_detail">امضا درون متن رمزگذاری‌شده مهروموم می‌شود؛ پس فقط کسی که بتواند آن را رمزگشایی کند می‌بیند چه کسی امضایش کرده است. AgePony هنگام رمزگشایی متن، امضا را بررسی می‌کند.</string>
+    <string name="sign_sk_pin_in_flow">این کلید امنیتی PIN خودش را لازم دارد. آن را وارد کنید و سپس کلید را دوباره به تلفن بچسبانید و نگه دارید.</string>
+    <string name="sign_sk_pin_continue">ادامه</string>
+    <string name="sign_working_security_key_usb">کلید امنیتی‌تان را به پشت تلفن بچسبانید و نگه دارید، یا آن را وصل کنید…</string>
+    <string name="sign_working_security_key_touch">کلید امنیتی‌تان را لمس کنید…</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="sign_verify_batch_intro">برای بررسی هم‌زمان چند فایل، فایل‌ها را همراه با فایل‌های .sig آن‌ها انتخاب کنید، یا یک پوشه انتخاب کنید. فایلی با نام X با X.sig در همان پوشه بررسی می‌شود.</string>
+    <string name="sign_verify_pick_many">انتخاب چند فایل…</string>
+    <string name="sign_verify_pick_folder">انتخاب پوشه…</string>
+    <string name="sign_verify_batch_progress">در حال بررسی %1$d از %2$d…</string>
+    <string name="batch_verify_nothing">چیزی برای بررسی در آنجا نیست.</string>
+    <string name="batch_verify_summary">%1$d راستی‌آزمایی‌شده، %2$d معتبر ولی غیر مورد اعتماد، %3$d ناموفق، %4$d بدون جفت.</string>
+    <string name="batch_verify_orphan">امضای بدون فایل.</string>
+    <string name="batch_verify_no_detached">امضای جدا ندارد. امضای درون فایل رمزگذاری‌شده هنگام رمزگشایی آن بررسی می‌شود.</string>
+    <string name="batch_verify_no_signature">امضایی پیدا نشد.</string>
+    <string name="batch_verify_unreadable">خواندن فایل یا امضای آن ممکن نشد.</string>
+    <string name="batch_verify_title_invalid">برخی امضاها ناموفق بودند</string>
+    <string name="batch_verify_title_ok">همهٔ امضاها راستی‌آزمایی شدند</string>
+    <string name="batch_verify_title_checked">بررسی شد</string>
+
+    <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
+    <string name="sign_verify_namespace_label">فضای نام</string>
+</resources>

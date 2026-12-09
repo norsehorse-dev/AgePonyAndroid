@@ -343,4 +343,21 @@
     <string name="restore_settings_restored">Восстановлены</string>
     <string name="restore_error_read">Не удалось прочитать этот файл.</string>
     <string name="restore_error_too_big">Этот файл слишком велик для резервной копии AgePony.</string>
+
+    <!-- 5.3.0 RC7: Settings opens on six pages. -->
+    <string name="settings_category_security">Безопасность и конфиденциальность</string>
+    <string name="settings_category_security_summary">Блокировка, пароль или PIN-код, тревожный пароль, автоблокировка, скриншоты</string>
+    <string name="settings_category_encryption">Шифрование</string>
+    <string name="settings_category_encryption_summary">Параметры по умолчанию для новых файлов, «Также шифровать для», коэффициент сложности парольной фразы</string>
+    <string name="settings_category_keys">Ключи и подписанты</string>
+    <string name="settings_category_keys_summary">Активная идентичность, прокси для загрузки ключей с GitHub, недавно удалённые</string>
+    <string name="settings_category_backup">Резервное копирование и перенос</string>
+    <string name="settings_category_backup_summary">Отправка и получение ключей, восстановление из бумажной копии, резервная копия всех данных, сброс</string>
+    <string name="settings_category_appearance">Оформление и язык</string>
+    <string name="settings_category_appearance_summary">Язык приложения</string>
+    <string name="settings_category_help">Справка и сведения о приложении</string>
+    <string name="settings_category_help_summary">Справка, отзывы, версия, лицензии, другие приложения</string>
+    <string name="settings_more_hashpony_detail">Вычисляет и проверяет хеши файлов, как sha256sum</string>
+    <string name="settings_more_stegpony_detail">Прячет зашифрованные сообщения в обычных изображениях</string>
+    <string name="settings_more_tappony_detail">Считывает NFC-метку и отправляет её данные на ваш собственный сервер</string>
 </resources>

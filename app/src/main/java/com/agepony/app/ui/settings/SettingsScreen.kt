@@ -3,6 +3,7 @@ package com.agepony.app.ui.settings
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -85,8 +87,23 @@ import com.agepony.app.i18n.AppLanguageOption
 // password can't be removed while it is the mode. Setting the first password asks the owner to
 // confirm with a biometric or the screen lock first (iOS H-1).
 //
+// 5.3.0 RC7: the screen opens on six rows (Security & privacy, Encryption, Keys & signers,
+// Backup & transfer, Appearance & language, Help & about) and each row opens a page under the
+// same app bar, whose title and back arrow follow it. Reset sits at the bottom of Backup &
+// transfer, and the proxy for the GitHub key fetch is with the keys. Nothing was added or removed besides three apps under More from NorseHorse.
+//
 private enum class SettingsSub { HELP, SECURITY, LICENSES, TRASH, SEND_KEYS, RECEIVE_KEYS, PAPER_RESTORE, LANGUAGE, ALSO_ENCRYPT_TO, BACKUP, RESTORE_BACKUP }
 private enum class ProxyMode { OFF, ORBOT, CUSTOM }
+
+/** The pages Settings is split into (5.3.0 RC7), in the order the list shows them. */
+private enum class SettingsCategory(@StringRes val title: Int, @StringRes val summary: Int) {
+    SECURITY(R.string.settings_category_security, R.string.settings_category_security_summary),
+    ENCRYPTION(R.string.settings_category_encryption, R.string.settings_category_encryption_summary),
+    KEYS(R.string.settings_category_keys, R.string.settings_category_keys_summary),
+    BACKUP(R.string.settings_category_backup, R.string.settings_category_backup_summary),
+    APPEARANCE(R.string.settings_category_appearance, R.string.settings_category_appearance_summary),
+    HELP(R.string.settings_category_help, R.string.settings_category_help_summary),
+}
 
 @Composable
 fun SettingsScreen(
@@ -177,672 +194,704 @@ fun SettingsScreen(
         null -> {}
     }
 
-    AgeScreen(title = stringResource(R.string.settings_title), modifier = modifier) { padding ->
+    // Saveable for the same reason as subScreen: the open page survives a language switch.
+    var category by rememberSaveable { mutableStateOf<SettingsCategory?>(null) }
+    val closeCategory: (() -> Unit)? = if (category != null) { { category = null } } else null
+    // Each page starts at its top; the list of pages does too.
+    val scroll = key(category) { rememberScrollState() }
+
+    AgeScreen(
+        title = stringResource(category?.title ?: R.string.settings_title),
+        modifier = modifier,
+        onBack = closeCategory,
+    ) { padding ->
     Column(
         Modifier
             .fillMaxSize()
             .padding(padding)
             .imePadding()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scroll)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-
-        // Security
-        SectionHeader(stringResource(R.string.settings_section_security))
-        val activity = context as FragmentActivity
-        val hasBiometric = remember(vm.isBusy) { BiometricGate.hasBiometric(context) }
-        val deviceSecure = remember(vm.isBusy) { BiometricGate.isDeviceSecure(context) }
-        val legacy = Build.VERSION.SDK_INT < Build.VERSION_CODES.R
-        // A duress secret makes the vault PIN-only; hardware unlock would let a coercer with
-        // the phone's passcode skip the PIN field where the duress secret fires (audit H-1).
-        val pinOnly = vm.duressEnrolled
-        Text(
-            stringResource(R.string.settings_lock_intro),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 4.dp),
-        )
-        if (pinOnly) {
-            Text(
-                stringResource(
-                    if (isPin) R.string.settings_pin_only_note_pin else R.string.settings_pin_only_note_password
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        // Leaving Biometrics only lets the screen lock back in, and leaving password-only No lock
-        // adds the screen lock or a biometric as a way in: the app password first either way
-        // (L-15; iOS H-1).
-        fun switchLock(target: LockMode) {
-            if (target == vm.lockMode) return
-            if ((vm.lockMode == LockMode.BIOMETRIC_ONLY || vault.passwordIsOnlyUnlock()) && vm.passwordEnrolled) {
-                confirmWithPassword(confirmChangeLockTitle) { vm.applyLockMode(activity, target) }
-            } else {
-                vm.applyLockMode(activity, target)
-            }
-        }
-        LockModeRow(
-            selected = vm.lockMode == LockMode.BIOMETRIC,
-            title = stringResource(R.string.settings_lock_biometric),
-            subtitle = if (hasBiometric) {
-                stringResource(R.string.settings_lock_biometric_detail)
-            } else {
-                stringResource(R.string.settings_lock_biometric_unavailable)
-            },
-            enabled = !vm.isBusy && hasBiometric && !pinOnly,
-            onClick = { switchLock(LockMode.BIOMETRIC) },
-        )
-        // Biometrics only (5.1.0, iOS E6). Named after what the phone has.
-        val fingerprintOnly = remember { BiometricGate.fingerprintOnlyHardware(context) }
-        val biometricOnlyTitle = stringResource(
-            if (fingerprintOnly) R.string.settings_lock_fingerprint_only else R.string.settings_lock_biometric_only
-        )
-        if (LockMode.biometricOnlyListed(vm.lockMode, pinOnly, hasBiometric)) {
-            LockModeRow(
-                selected = vm.lockMode == LockMode.BIOMETRIC_ONLY,
-                title = biometricOnlyTitle,
-                subtitle = when {
-                    !hasBiometric -> stringResource(R.string.settings_lock_biometric_unavailable)
-                    !vm.passwordEnrolled -> stringResource(R.string.settings_lock_biometric_only_detail_none)
-                    isPin -> stringResource(R.string.settings_lock_biometric_only_detail_pin)
-                    else -> stringResource(R.string.settings_lock_biometric_only_detail_password)
-                },
-                enabled = !vm.isBusy && !pinOnly && (hasBiometric || vm.lockMode == LockMode.BIOMETRIC_ONLY),
-                onClick = { if (vm.lockMode != LockMode.BIOMETRIC_ONLY) showBiometricOnlyDialog = true },
-            )
-            // The mode's key stopped working (a biometric added or removed): offer a new one.
-            val biometricOnlyBroken = remember(vm.isBusy, vm.lockMode) {
-                vm.lockMode == LockMode.BIOMETRIC_ONLY && vault.isUnlocked &&
-                    !BiometricGate.biometricOnlyUsable(context)
-            }
-            if (biometricOnlyBroken) {
-                Text(
-                    stringResource(R.string.settings_biometric_only_off_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                TextButton(
-                    onClick = { vm.restoreBiometricOnly(activity) },
-                    enabled = !vm.isBusy && hasBiometric,
-                ) { Text(stringResource(R.string.settings_biometric_only_turn_on_again)) }
-            }
-        }
-        LockModeRow(
-            selected = vm.lockMode == LockMode.DEVICE_CREDENTIAL,
-            title = stringResource(R.string.settings_lock_device),
-            subtitle = when {
-                !deviceSecure -> stringResource(R.string.settings_lock_device_no_screen_lock)
-                legacy -> stringResource(R.string.settings_lock_device_legacy)
-                else -> stringResource(R.string.settings_lock_device_detail)
-            },
-            enabled = !vm.isBusy && deviceSecure && !pinOnly,
-            onClick = { switchLock(LockMode.DEVICE_CREDENTIAL) },
-        )
-        LockModeRow(
-            selected = vm.lockMode == LockMode.OFF,
-            title = stringResource(R.string.settings_lock_off),
-            subtitle = if (vm.passwordEnrolled) {
-                stringResource(
-                    if (isPin) R.string.settings_lock_off_detail_pin else R.string.settings_lock_off_detail_password
-                )
-            } else {
-                stringResource(R.string.settings_lock_off_detail_open)
-            },
-            enabled = !vm.isBusy && !pinOnly,
-            onClick = {
-                if (vm.lockMode != LockMode.OFF) {
-                    val confirm = if (vm.passwordEnrolled) confirmWithPassword else confirmIdentity
-                    confirm(confirmLockOffTitle) { vm.applyLockMode(activity, LockMode.OFF) }
-                }
-            },
-        )
-
-        // App-owned password / PIN unlock (4.0.0). Coexists with biometric; also the
-        // home of the duress password.
-        if (!vm.passwordEnrolled) {
-            OutlinedButton(
-                // The first password is a new way in, and later owner checks trust it: the owner
-                // confirms first, not just whoever holds the unlocked app (5.1.0, iOS H-1).
-                onClick = { confirmIdentity(confirmSetSecretTitle) { showSetPassword = true } },
-                enabled = vm.vault.isUnlocked && !vm.isBusy,
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            ) { Text(stringResource(R.string.settings_set_secret_button)) }
-            Text(
-                stringResource(R.string.settings_set_secret_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        } else {
-            Text(
-                stringResource(if (isPin) R.string.settings_secret_set_pin else R.string.settings_secret_set_password),
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.padding(top = 8.dp),
-            )
-            if (vm.secretBelowMinimum) {
-                Text(
-                    if (isPin) {
-                        stringResource(R.string.settings_pin_too_short, PasswordVault.MIN_PIN_LENGTH)
-                    } else {
-                        stringResource(R.string.settings_password_too_short, PasswordVault.MIN_PASSWORD_LENGTH)
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
-            Row {
-                TextButton(
-                    onClick = { confirmIdentity(confirmChangeTitle) { showSetPassword = true } },
-                    enabled = vm.vault.isUnlocked && !vm.isBusy,
-                ) {
-                    Text(stringResource(R.string.settings_action_change))
-                }
-                TextButton(
-                    onClick = {
-                        // Never strand the vault (audit L-16), and keep Biometrics only's way back in (E6).
-                        if (vm.passwordRemovalRefused()) {
-                            passwordOnlyNotice = vm.passwordOnlyMessage()
-                        } else {
-                            confirmRemovePassword = true
-                        }
-                    },
-                    enabled = !vm.isBusy,
-                ) {
-                    Text(stringResource(R.string.settings_action_remove), color = MaterialTheme.colorScheme.error)
-                }
-            }
-
-            if (!vm.duressEnrolled) {
-                OutlinedButton(
-                    onClick = { showSetDuress = true },
-                    enabled = vm.vault.isUnlocked && !vm.isBusy,
-                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-                ) {
-                    Text(
-                        stringResource(
-                            if (isPin) R.string.settings_set_duress_button_pin else R.string.settings_set_duress_button_password
-                        )
+        when (category) {
+            null -> {
+                // 5.3.0 RC7: six rows, each opening its own page, in place of one long scroll.
+                // The pages are the branches below, in this same scope, so every section still
+                // reaches the state and the dialogs at the bottom of this function.
+                SettingsCategory.values().forEach { item ->
+                    CategoryRow(
+                        title = stringResource(item.title),
+                        summary = stringResource(item.summary),
+                        onClick = { category = item },
                     )
                 }
+
+                ListDivider()
+
+                OutlinedButton(onClick = { vm.lock() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.settings_lock_now)) }
+
+                if (vm.error != null) {
+                    Text(vm.error!!, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                }
+            }
+
+            SettingsCategory.SECURITY -> {
+                // Security
+                SectionHeader(stringResource(R.string.settings_section_security))
+                val activity = context as FragmentActivity
+                val hasBiometric = remember(vm.isBusy) { BiometricGate.hasBiometric(context) }
+                val deviceSecure = remember(vm.isBusy) { BiometricGate.isDeviceSecure(context) }
+                val legacy = Build.VERSION.SDK_INT < Build.VERSION_CODES.R
+                // A duress secret makes the vault PIN-only; hardware unlock would let a coercer with
+                // the phone's passcode skip the PIN field where the duress secret fires (audit H-1).
+                val pinOnly = vm.duressEnrolled
                 Text(
-                    stringResource(if (isPin) R.string.settings_duress_hint_pin else R.string.settings_duress_hint_password),
+                    stringResource(R.string.settings_lock_intro),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                Text(
-                    stringResource(if (isPin) R.string.settings_duress_set_pin else R.string.settings_duress_set_password),
-                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp),
                 )
-                Row {
-                    TextButton(
-                        onClick = { showSetDuress = true },
-                        enabled = vm.vault.isUnlocked && !vm.isBusy,
-                    ) { Text(stringResource(R.string.settings_action_change)) }
-                    TextButton(
-                        onClick = { confirmIdentity(confirmRemoveDuressTitle) { vm.removeDuress() } },
-                        enabled = !vm.isBusy,
-                    ) {
-                        Text(stringResource(R.string.settings_action_remove), color = MaterialTheme.colorScheme.error)
+                if (pinOnly) {
+                    Text(
+                        stringResource(
+                            if (isPin) R.string.settings_pin_only_note_pin else R.string.settings_pin_only_note_password
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                // Leaving Biometrics only lets the screen lock back in, and leaving password-only No lock
+                // adds the screen lock or a biometric as a way in: the app password first either way
+                // (L-15; iOS H-1).
+                fun switchLock(target: LockMode) {
+                    if (target == vm.lockMode) return
+                    if ((vm.lockMode == LockMode.BIOMETRIC_ONLY || vault.passwordIsOnlyUnlock()) && vm.passwordEnrolled) {
+                        confirmWithPassword(confirmChangeLockTitle) { vm.applyLockMode(activity, target) }
+                    } else {
+                        vm.applyLockMode(activity, target)
                     }
                 }
+                LockModeRow(
+                    selected = vm.lockMode == LockMode.BIOMETRIC,
+                    title = stringResource(R.string.settings_lock_biometric),
+                    subtitle = if (hasBiometric) {
+                        stringResource(R.string.settings_lock_biometric_detail)
+                    } else {
+                        stringResource(R.string.settings_lock_biometric_unavailable)
+                    },
+                    enabled = !vm.isBusy && hasBiometric && !pinOnly,
+                    onClick = { switchLock(LockMode.BIOMETRIC) },
+                )
+                // Biometrics only (5.1.0, iOS E6). Named after what the phone has.
+                val fingerprintOnly = remember { BiometricGate.fingerprintOnlyHardware(context) }
+                val biometricOnlyTitle = stringResource(
+                    if (fingerprintOnly) R.string.settings_lock_fingerprint_only else R.string.settings_lock_biometric_only
+                )
+                if (LockMode.biometricOnlyListed(vm.lockMode, pinOnly, hasBiometric)) {
+                    LockModeRow(
+                        selected = vm.lockMode == LockMode.BIOMETRIC_ONLY,
+                        title = biometricOnlyTitle,
+                        subtitle = when {
+                            !hasBiometric -> stringResource(R.string.settings_lock_biometric_unavailable)
+                            !vm.passwordEnrolled -> stringResource(R.string.settings_lock_biometric_only_detail_none)
+                            isPin -> stringResource(R.string.settings_lock_biometric_only_detail_pin)
+                            else -> stringResource(R.string.settings_lock_biometric_only_detail_password)
+                        },
+                        enabled = !vm.isBusy && !pinOnly && (hasBiometric || vm.lockMode == LockMode.BIOMETRIC_ONLY),
+                        onClick = { if (vm.lockMode != LockMode.BIOMETRIC_ONLY) showBiometricOnlyDialog = true },
+                    )
+                    // The mode's key stopped working (a biometric added or removed): offer a new one.
+                    val biometricOnlyBroken = remember(vm.isBusy, vm.lockMode) {
+                        vm.lockMode == LockMode.BIOMETRIC_ONLY && vault.isUnlocked &&
+                            !BiometricGate.biometricOnlyUsable(context)
+                    }
+                    if (biometricOnlyBroken) {
+                        Text(
+                            stringResource(R.string.settings_biometric_only_off_note),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        TextButton(
+                            onClick = { vm.restoreBiometricOnly(activity) },
+                            enabled = !vm.isBusy && hasBiometric,
+                        ) { Text(stringResource(R.string.settings_biometric_only_turn_on_again)) }
+                    }
+                }
+                LockModeRow(
+                    selected = vm.lockMode == LockMode.DEVICE_CREDENTIAL,
+                    title = stringResource(R.string.settings_lock_device),
+                    subtitle = when {
+                        !deviceSecure -> stringResource(R.string.settings_lock_device_no_screen_lock)
+                        legacy -> stringResource(R.string.settings_lock_device_legacy)
+                        else -> stringResource(R.string.settings_lock_device_detail)
+                    },
+                    enabled = !vm.isBusy && deviceSecure && !pinOnly,
+                    onClick = { switchLock(LockMode.DEVICE_CREDENTIAL) },
+                )
+                LockModeRow(
+                    selected = vm.lockMode == LockMode.OFF,
+                    title = stringResource(R.string.settings_lock_off),
+                    subtitle = if (vm.passwordEnrolled) {
+                        stringResource(
+                            if (isPin) R.string.settings_lock_off_detail_pin else R.string.settings_lock_off_detail_password
+                        )
+                    } else {
+                        stringResource(R.string.settings_lock_off_detail_open)
+                    },
+                    enabled = !vm.isBusy && !pinOnly,
+                    onClick = {
+                        if (vm.lockMode != LockMode.OFF) {
+                            val confirm = if (vm.passwordEnrolled) confirmWithPassword else confirmIdentity
+                            confirm(confirmLockOffTitle) { vm.applyLockMode(activity, LockMode.OFF) }
+                        }
+                    },
+                )
+
+                // App-owned password / PIN unlock (4.0.0). Coexists with biometric; also the
+                // home of the duress password.
+                if (!vm.passwordEnrolled) {
+                    OutlinedButton(
+                        // The first password is a new way in, and later owner checks trust it: the owner
+                        // confirms first, not just whoever holds the unlocked app (5.1.0, iOS H-1).
+                        onClick = { confirmIdentity(confirmSetSecretTitle) { showSetPassword = true } },
+                        enabled = vm.vault.isUnlocked && !vm.isBusy,
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    ) { Text(stringResource(R.string.settings_set_secret_button)) }
+                    Text(
+                        stringResource(R.string.settings_set_secret_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    Text(
+                        stringResource(if (isPin) R.string.settings_secret_set_pin else R.string.settings_secret_set_password),
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                    if (vm.secretBelowMinimum) {
+                        Text(
+                            if (isPin) {
+                                stringResource(R.string.settings_pin_too_short, PasswordVault.MIN_PIN_LENGTH)
+                            } else {
+                                stringResource(R.string.settings_password_too_short, PasswordVault.MIN_PASSWORD_LENGTH)
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                    Row {
+                        TextButton(
+                            onClick = { confirmIdentity(confirmChangeTitle) { showSetPassword = true } },
+                            enabled = vm.vault.isUnlocked && !vm.isBusy,
+                        ) {
+                            Text(stringResource(R.string.settings_action_change))
+                        }
+                        TextButton(
+                            onClick = {
+                                // Never strand the vault (audit L-16), and keep Biometrics only's way back in (E6).
+                                if (vm.passwordRemovalRefused()) {
+                                    passwordOnlyNotice = vm.passwordOnlyMessage()
+                                } else {
+                                    confirmRemovePassword = true
+                                }
+                            },
+                            enabled = !vm.isBusy,
+                        ) {
+                            Text(stringResource(R.string.settings_action_remove), color = MaterialTheme.colorScheme.error)
+                        }
+                    }
+
+                    if (!vm.duressEnrolled) {
+                        OutlinedButton(
+                            onClick = { showSetDuress = true },
+                            enabled = vm.vault.isUnlocked && !vm.isBusy,
+                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                        ) {
+                            Text(
+                                stringResource(
+                                    if (isPin) R.string.settings_set_duress_button_pin else R.string.settings_set_duress_button_password
+                                )
+                            )
+                        }
+                        Text(
+                            stringResource(if (isPin) R.string.settings_duress_hint_pin else R.string.settings_duress_hint_password),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    } else {
+                        Text(
+                            stringResource(if (isPin) R.string.settings_duress_set_pin else R.string.settings_duress_set_password),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                        Row {
+                            TextButton(
+                                onClick = { showSetDuress = true },
+                                enabled = vm.vault.isUnlocked && !vm.isBusy,
+                            ) { Text(stringResource(R.string.settings_action_change)) }
+                            TextButton(
+                                onClick = { confirmIdentity(confirmRemoveDuressTitle) { vm.removeDuress() } },
+                                enabled = !vm.isBusy,
+                            ) {
+                                Text(stringResource(R.string.settings_action_remove), color = MaterialTheme.colorScheme.error)
+                            }
+                        }
+                    }
+
+                    SettingRow(
+                        title = pluralStringResource(
+                            R.plurals.settings_erase_title,
+                            UnlockAttempts.ERASE_AFTER,
+                            UnlockAttempts.ERASE_AFTER,
+                        ),
+                        subtitle = pluralStringResource(
+                            if (isPin) R.plurals.settings_erase_detail_pin else R.plurals.settings_erase_detail_password,
+                            UnlockAttempts.ERASE_AFTER,
+                            UnlockAttempts.ERASE_AFTER,
+                            UnlockAttempts.BACKOFF_AFTER,
+                        ),
+                        checked = vault.eraseAfterFailedAttempts,
+                        enabled = !vm.isBusy,
+                        onCheckedChange = { on ->
+                            if (on) {
+                                vault.eraseAfterFailedAttempts = true
+                            } else {
+                                confirmIdentity(confirmStopErasingTitle) { vault.eraseAfterFailedAttempts = false }
+                            }
+                        },
+                    )
+                }
+
+                // Screenshots (5.0.1). FLAG_SECURE is applied from this setting by the activities.
+                SettingRow(
+                    title = allowScreenshotsTitle,
+                    subtitle = stringResource(R.string.settings_screenshots_detail),
+                    checked = vault.allowScreenshots,
+                    enabled = true,
+                    onCheckedChange = { on ->
+                        if (on) {
+                            confirmIdentity(allowScreenshotsTitle) { vault.allowScreenshots = true }
+                        } else {
+                            vault.allowScreenshots = false
+                        }
+                    },
+                )
+
+                if (vm.error != null) {
+                    Text(
+                        vm.error!!,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
+
+                ListDivider()
+
+                // Auto-lock
+                SectionHeader(stringResource(R.string.settings_section_autolock))
+                ChoiceField(
+                    label = stringResource(R.string.settings_autolock_label),
+                    selected = vault.autoLockGraceSeconds,
+                    options = listOf(0, 15, 30, 60, 300),
+                    optionLabel = { autoLockLabel(it) },
+                    onSelect = { seconds ->
+                        // A longer delay loosens the lock: confirm it's you (audit L-15).
+                        if (seconds > vault.autoLockGraceSeconds) {
+                            confirmIdentity(confirmLockLessTitle) { vault.autoLockGraceSeconds = seconds }
+                        } else {
+                            vault.autoLockGraceSeconds = seconds
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                )
+                Text(
+                    stringResource(R.string.settings_autolock_detail),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
 
-            SettingRow(
-                title = pluralStringResource(
-                    R.plurals.settings_erase_title,
-                    UnlockAttempts.ERASE_AFTER,
-                    UnlockAttempts.ERASE_AFTER,
-                ),
-                subtitle = pluralStringResource(
-                    if (isPin) R.plurals.settings_erase_detail_pin else R.plurals.settings_erase_detail_password,
-                    UnlockAttempts.ERASE_AFTER,
-                    UnlockAttempts.ERASE_AFTER,
-                    UnlockAttempts.BACKOFF_AFTER,
-                ),
-                checked = vault.eraseAfterFailedAttempts,
-                enabled = !vm.isBusy,
-                onCheckedChange = { on ->
-                    if (on) {
-                        vault.eraseAfterFailedAttempts = true
+            SettingsCategory.ENCRYPTION -> {
+                // Encryption
+                SettingRow(
+                    title = stringResource(R.string.settings_encrypt_to_self),
+                    subtitle = stringResource(R.string.settings_encrypt_to_self_detail),
+                    checked = encryptToSelf,
+                    enabled = true,
+                    onCheckedChange = { encryptToSelf = it; vault.encryptToSelfDefault = it },
+                )
+
+                // Also encrypt to (5.2.0, iOS PLANNED_FEATURES item 4): saved recipients ticked on
+                // every encrypt as well, e.g. backups for a hardware key that can't be backed up.
+                val alsoEncryptToCount = vault.alsoEncryptToIds.size
+                ActionRow(
+                    label = stringResource(R.string.settings_also_encrypt_to),
+                    trailing = if (alsoEncryptToCount == 0) {
+                        stringResource(R.string.settings_also_encrypt_to_none)
                     } else {
-                        confirmIdentity(confirmStopErasingTitle) { vault.eraseAfterFailedAttempts = false }
-                    }
-                },
-            )
-        }
+                        pluralStringResource(R.plurals.settings_also_encrypt_to_count, alsoEncryptToCount, alsoEncryptToCount)
+                    },
+                    onClick = { subScreen = SettingsSub.ALSO_ENCRYPT_TO },
+                )
+                Text(
+                    stringResource(R.string.settings_also_encrypt_to_detail),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
 
-        // Screenshots (5.0.1). FLAG_SECURE is applied from this setting by the activities.
-        SettingRow(
-            title = allowScreenshotsTitle,
-            subtitle = stringResource(R.string.settings_screenshots_detail),
-            checked = vault.allowScreenshots,
-            enabled = true,
-            onCheckedChange = { on ->
-                if (on) {
-                    confirmIdentity(allowScreenshotsTitle) { vault.allowScreenshots = true }
+                SettingRow(
+                    title = stringResource(R.string.settings_armor_default),
+                    subtitle = stringResource(R.string.settings_armor_default_detail),
+                    checked = vault.armorDefault,
+                    enabled = true,
+                    onCheckedChange = { vault.armorDefault = it },
+                )
+
+                SettingRow(
+                    title = stringResource(R.string.settings_passphrase_default),
+                    subtitle = stringResource(R.string.settings_passphrase_default_detail),
+                    checked = vault.passphraseModeDefault,
+                    enabled = true,
+                    onCheckedChange = { vault.passphraseModeDefault = it },
+                )
+
+                if (vault.sessionPassphrase != null) {
+                    ActionRow(
+                        label = stringResource(R.string.settings_forget_passphrase),
+                        trailing = stringResource(R.string.settings_forget),
+                        onClick = { vault.forgetSessionPassphrase() },
+                    )
+                    Text(
+                        stringResource(R.string.settings_forget_passphrase_detail),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
+                var workFactor by remember { mutableStateOf(vault.scryptWorkFactor) }
+                // A menu of the allowed factors, as on iOS, instead of Less and More buttons squeezed
+                // beside the label (5.1.0, U4).
+                ChoiceField(
+                    label = stringResource(R.string.settings_work_factor),
+                    selected = workFactor,
+                    options = (FileEncryptor.MIN_SCRYPT_WORK_FACTOR..FileEncryptor.MAX_SCRYPT_WORK_FACTOR).toList(),
+                    optionLabel = { factor ->
+                        stringResource(
+                            if (factor == FileEncryptor.DEFAULT_SCRYPT_WORK_FACTOR) R.string.settings_work_factor_option_default
+                            else R.string.settings_work_factor_option,
+                            factor,
+                            FileEncryptor.scryptMemoryBytes(factor) shr 20,
+                        )
+                    },
+                    onSelect = { factor -> workFactor = factor; vault.scryptWorkFactor = factor },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                )
+                Text(
+                    if (workFactor == FileEncryptor.DEFAULT_SCRYPT_WORK_FACTOR) {
+                        stringResource(
+                            R.string.settings_work_factor_detail_default,
+                            workFactor,
+                            FileEncryptor.scryptMemoryBytes(workFactor) shr 20,
+                        )
+                    } else {
+                        stringResource(
+                            R.string.settings_work_factor_detail_custom,
+                            workFactor,
+                            FileEncryptor.scryptMemoryBytes(workFactor) shr 20,
+                            FileEncryptor.DEFAULT_SCRYPT_WORK_FACTOR,
+                        )
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            SettingsCategory.KEYS -> {
+                // Active identity
+                SectionHeader(stringResource(R.string.settings_section_active_identity))
+                if (vault.identities.isEmpty()) {
+                    Text(
+                        stringResource(R.string.settings_no_identities),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 } else {
-                    vault.allowScreenshots = false
+                    val active = vault.identities.firstOrNull { it.id == activeId } ?: vault.identities.first()
+                    ChoiceField(
+                        label = stringResource(R.string.settings_identity_label),
+                        selected = active,
+                        options = vault.identities.toList(),
+                        // Name, type and key, as every key picker shows them (5.1.0 item 3).
+                        optionLabel = { KeyPickerText.menuLine(LocalContext.current, it) },
+                        onSelect = { identity ->
+                            activeId = identity.id
+                            vault.activeIdentityId = identity.id
+                        },
+                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                    )
+                    Text(
+                        stringResource(R.string.settings_active_identity_detail),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
-            },
-        )
 
-        if (vm.error != null) {
-            Text(
-                vm.error!!,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
+                ListDivider()
 
-        ListDivider()
+                // Network
+                SectionHeader(stringResource(R.string.settings_section_network))
+                val proxyCtx = LocalContext.current
+                val orbotInstalled = remember { ProxyConfig.isOrbotInstalled(proxyCtx) }
 
-        // Encryption
-        SectionHeader(stringResource(R.string.files_section_encryption))
-        SettingRow(
-            title = stringResource(R.string.settings_encrypt_to_self),
-            subtitle = stringResource(R.string.settings_encrypt_to_self_detail),
-            checked = encryptToSelf,
-            enabled = true,
-            onCheckedChange = { encryptToSelf = it; vault.encryptToSelfDefault = it },
-        )
-
-        // Also encrypt to (5.2.0, iOS PLANNED_FEATURES item 4): saved recipients ticked on
-        // every encrypt as well, e.g. backups for a hardware key that can't be backed up.
-        val alsoEncryptToCount = vault.alsoEncryptToIds.size
-        ActionRow(
-            label = stringResource(R.string.settings_also_encrypt_to),
-            trailing = if (alsoEncryptToCount == 0) {
-                stringResource(R.string.settings_also_encrypt_to_none)
-            } else {
-                pluralStringResource(R.plurals.settings_also_encrypt_to_count, alsoEncryptToCount, alsoEncryptToCount)
-            },
-            onClick = { subScreen = SettingsSub.ALSO_ENCRYPT_TO },
-        )
-        Text(
-            stringResource(R.string.settings_also_encrypt_to_detail),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        SettingRow(
-            title = stringResource(R.string.settings_armor_default),
-            subtitle = stringResource(R.string.settings_armor_default_detail),
-            checked = vault.armorDefault,
-            enabled = true,
-            onCheckedChange = { vault.armorDefault = it },
-        )
-
-        SettingRow(
-            title = stringResource(R.string.settings_passphrase_default),
-            subtitle = stringResource(R.string.settings_passphrase_default_detail),
-            checked = vault.passphraseModeDefault,
-            enabled = true,
-            onCheckedChange = { vault.passphraseModeDefault = it },
-        )
-
-        if (vault.sessionPassphrase != null) {
-            ActionRow(
-                label = stringResource(R.string.settings_forget_passphrase),
-                trailing = stringResource(R.string.settings_forget),
-                onClick = { vault.forgetSessionPassphrase() },
-            )
-            Text(
-                stringResource(R.string.settings_forget_passphrase_detail),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-
-        var workFactor by remember { mutableStateOf(vault.scryptWorkFactor) }
-        // A menu of the allowed factors, as on iOS, instead of Less and More buttons squeezed
-        // beside the label (5.1.0, U4).
-        ChoiceField(
-            label = stringResource(R.string.settings_work_factor),
-            selected = workFactor,
-            options = (FileEncryptor.MIN_SCRYPT_WORK_FACTOR..FileEncryptor.MAX_SCRYPT_WORK_FACTOR).toList(),
-            optionLabel = { factor ->
-                stringResource(
-                    if (factor == FileEncryptor.DEFAULT_SCRYPT_WORK_FACTOR) R.string.settings_work_factor_option_default
-                    else R.string.settings_work_factor_option,
-                    factor,
-                    FileEncryptor.scryptMemoryBytes(factor) shr 20,
-                )
-            },
-            onSelect = { factor -> workFactor = factor; vault.scryptWorkFactor = factor },
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-        )
-        Text(
-            if (workFactor == FileEncryptor.DEFAULT_SCRYPT_WORK_FACTOR) {
-                stringResource(
-                    R.string.settings_work_factor_detail_default,
-                    workFactor,
-                    FileEncryptor.scryptMemoryBytes(workFactor) shr 20,
-                )
-            } else {
-                stringResource(
-                    R.string.settings_work_factor_detail_custom,
-                    workFactor,
-                    FileEncryptor.scryptMemoryBytes(workFactor) shr 20,
-                    FileEncryptor.DEFAULT_SCRYPT_WORK_FACTOR,
-                )
-            },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        ListDivider()
-
-        // Auto-lock
-        SectionHeader(stringResource(R.string.settings_section_autolock))
-        ChoiceField(
-            label = stringResource(R.string.settings_autolock_label),
-            selected = vault.autoLockGraceSeconds,
-            options = listOf(0, 15, 30, 60, 300),
-            optionLabel = { autoLockLabel(it) },
-            onSelect = { seconds ->
-                // A longer delay loosens the lock: confirm it's you (audit L-15).
-                if (seconds > vault.autoLockGraceSeconds) {
-                    confirmIdentity(confirmLockLessTitle) { vault.autoLockGraceSeconds = seconds }
-                } else {
-                    vault.autoLockGraceSeconds = seconds
+                var proxyMode by remember {
+                    mutableStateOf(
+                        when {
+                            vault.proxyType == ProxyType.NONE -> ProxyMode.OFF
+                            vault.proxyType == ProxyType.SOCKS &&
+                                vault.proxyHost.trim() == ProxyConfig.ORBOT_HOST &&
+                                vault.proxyPort == ProxyConfig.ORBOT_PORT -> ProxyMode.ORBOT
+                            else -> ProxyMode.CUSTOM
+                        }
+                    )
                 }
-            },
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-        )
-        Text(
-            stringResource(R.string.settings_autolock_detail),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        ListDivider()
-
-        // Network
-        SectionHeader(stringResource(R.string.settings_section_network))
-        val proxyCtx = LocalContext.current
-        val orbotInstalled = remember { ProxyConfig.isOrbotInstalled(proxyCtx) }
-
-        var proxyMode by remember {
-            mutableStateOf(
-                when {
-                    vault.proxyType == ProxyType.NONE -> ProxyMode.OFF
-                    vault.proxyType == ProxyType.SOCKS &&
-                        vault.proxyHost.trim() == ProxyConfig.ORBOT_HOST &&
-                        vault.proxyPort == ProxyConfig.ORBOT_PORT -> ProxyMode.ORBOT
-                    else -> ProxyMode.CUSTOM
+                var customIsSocks by remember { mutableStateOf(vault.proxyType != ProxyType.HTTP) }
+                var proxyHostField by remember { mutableStateOf(vault.proxyHost) }
+                var proxyPortField by remember {
+                    mutableStateOf(if (vault.proxyPort > 0) vault.proxyPort.toString() else "")
                 }
-            )
+                var proxyUserField by remember { mutableStateOf(vault.proxyUsername) }
+                var proxyPassField by remember { mutableStateOf(vault.proxyPassword) }
+
+                Text(
+                    stringResource(R.string.settings_network_intro),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                LockModeRow(
+                    selected = proxyMode == ProxyMode.OFF,
+                    title = stringResource(R.string.settings_proxy_off),
+                    subtitle = stringResource(R.string.settings_proxy_off_detail),
+                    enabled = true,
+                ) {
+                    proxyMode = ProxyMode.OFF
+                    vault.proxyType = ProxyType.NONE
+                }
+                LockModeRow(
+                    selected = proxyMode == ProxyMode.ORBOT,
+                    title = stringResource(R.string.settings_proxy_orbot),
+                    subtitle = stringResource(R.string.settings_proxy_orbot_detail, ProxyConfig.ORBOT_HOST, ProxyConfig.ORBOT_PORT),
+                    enabled = true,
+                ) {
+                    proxyMode = ProxyMode.ORBOT
+                    proxyHostField = ProxyConfig.ORBOT_HOST
+                    proxyPortField = ProxyConfig.ORBOT_PORT.toString()
+                    vault.proxyType = ProxyType.SOCKS
+                    vault.proxyHost = ProxyConfig.ORBOT_HOST
+                    vault.proxyPort = ProxyConfig.ORBOT_PORT
+                }
+                LockModeRow(
+                    selected = proxyMode == ProxyMode.CUSTOM,
+                    title = stringResource(R.string.settings_proxy_custom),
+                    subtitle = stringResource(R.string.settings_proxy_custom_detail),
+                    enabled = true,
+                ) {
+                    proxyMode = ProxyMode.CUSTOM
+                    vault.proxyType = if (customIsSocks) ProxyType.SOCKS else ProxyType.HTTP
+                    vault.proxyHost = proxyHostField
+                    vault.proxyPort = proxyPortField.toIntOrNull() ?: 0
+                }
+
+                if (proxyMode == ProxyMode.ORBOT && !orbotInstalled) {
+                    Text(
+                        stringResource(R.string.settings_orbot_missing),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+
+                if (proxyMode == ProxyMode.CUSTOM) {
+                    RadioRow(
+                        title = stringResource(R.string.settings_proxy_socks),
+                        selected = customIsSocks,
+                        onClick = { customIsSocks = true; vault.proxyType = ProxyType.SOCKS },
+                    )
+                    RadioRow(
+                        title = stringResource(R.string.settings_proxy_http),
+                        selected = !customIsSocks,
+                        onClick = { customIsSocks = false; vault.proxyType = ProxyType.HTTP },
+                    )
+                    OutlinedTextField(
+                        value = proxyHostField,
+                        onValueChange = { proxyHostField = it; vault.proxyHost = it },
+                        label = { Text(stringResource(R.string.settings_proxy_host)) },
+                        placeholder = { Text("127.0.0.1") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    OutlinedTextField(
+                        value = proxyPortField,
+                        onValueChange = { v ->
+                            val f = v.filter { ch -> ch.isDigit() }.take(5)
+                            proxyPortField = f
+                            vault.proxyPort = f.toIntOrNull() ?: 0
+                        },
+                        label = { Text(stringResource(R.string.settings_proxy_port)) },
+                        placeholder = { Text("9050") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                if (proxyMode != ProxyMode.OFF) {
+                    OutlinedTextField(
+                        value = proxyUserField,
+                        onValueChange = { proxyUserField = it; vault.proxyUsername = it },
+                        label = { Text(stringResource(R.string.settings_proxy_username)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    OutlinedTextField(
+                        value = proxyPassField,
+                        onValueChange = { proxyPassField = it; vault.proxyPassword = it },
+                        label = { Text(stringResource(R.string.settings_proxy_password)) },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Text(
+                        stringResource(R.string.settings_proxy_credentials_detail),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        stringResource(R.string.settings_proxy_no_fallback),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
+                ListDivider()
+
+                // Recently deleted holds identities and recipients, so it sits with the keys.
+                ActionRow(label = stringResource(R.string.settings_recently_deleted), onClick = { subScreen = SettingsSub.TRASH })
+                Text(
+                    stringResource(R.string.settings_recently_deleted_detail),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            SettingsCategory.BACKUP -> {
+                // Keys on other devices (5.0.0)
+                SectionHeader(stringResource(R.string.settings_section_keys))
+                // Each opens its own screen, so they are rows with a chevron, not buttons (5.1.0, U4).
+                ActionRow(label = stringResource(R.string.settings_send_keys), onClick = { subScreen = SettingsSub.SEND_KEYS })
+                ActionRow(label = stringResource(R.string.settings_receive_keys), onClick = { subScreen = SettingsSub.RECEIVE_KEYS })
+                ActionRow(label = stringResource(R.string.settings_paper_restore), onClick = { subScreen = SettingsSub.PAPER_RESTORE })
+                // 5.3.0 (#21): one file for keys, recipients, signers, notes and settings.
+                ActionRow(label = stringResource(R.string.settings_backup_everything), onClick = { subScreen = SettingsSub.BACKUP })
+                ActionRow(label = stringResource(R.string.settings_backup_restore), onClick = { subScreen = SettingsSub.RESTORE_BACKUP })
+                Text(
+                    stringResource(R.string.settings_keys_detail),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                ListDivider()
+
+                // Reset
+                SectionHeader(stringResource(R.string.settings_reset))
+                QuietAction(text = stringResource(R.string.settings_reset_button), onClick = { pendingReset = true }, destructive = true)
+                Text(
+                    stringResource(R.string.settings_reset_detail),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 24.dp),
+                )
+            }
+
+            SettingsCategory.APPEARANCE -> {
+                // Language (5.2.0): live switch, see AppLanguage.
+                SectionHeader(stringResource(R.string.settings_language))
+                val chosenLanguage by AppLanguage.chosen
+                ActionRow(
+                    label = stringResource(R.string.settings_language_app),
+                    trailing = AppLanguageOption.resolve(chosenLanguage)?.nativeName
+                        ?: stringResource(R.string.settings_language_system),
+                    onClick = { subScreen = SettingsSub.LANGUAGE },
+                )
+            }
+
+            SettingsCategory.HELP -> {
+                // Help & feedback
+                SectionHeader(stringResource(R.string.settings_section_help))
+                ActionRow(label = stringResource(R.string.settings_help), onClick = { subScreen = SettingsSub.HELP })
+                ActionRow(label = stringResource(R.string.settings_security_info), onClick = { subScreen = SettingsSub.SECURITY })
+                ActionRow(label = stringResource(R.string.settings_replay_intro), onClick = { onReplayOnboarding() })
+                Text(
+                    stringResource(R.string.settings_replay_intro_detail),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                ActionRow(label = stringResource(R.string.settings_rate), onClick = { ReviewPrompt.openRating(context) })
+                Text(
+                    stringResource(R.string.settings_rate_detail),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                ActionRow(label = stringResource(R.string.settings_send_feedback), onClick = { sendFeedback() })
+                Text(
+                    stringResource(R.string.settings_send_feedback_detail),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                ListDivider()
+
+                // About
+                SectionHeader(stringResource(R.string.settings_section_about))
+                AboutRow(stringResource(R.string.settings_version), versionName)
+                LinkRow(stringResource(R.string.settings_website)) { openUrl("https://agepony.com") }
+                LinkRow(stringResource(R.string.settings_source_code)) { openUrl("https://github.com/norsehorse-dev/AgePonyAndroid") }
+                LinkRow(stringResource(R.string.settings_age_spec)) { openUrl("https://age-encryption.org/v1") }
+                ActionRow(label = stringResource(R.string.settings_licenses), onClick = { subScreen = SettingsSub.LICENSES })
+                AboutRow(stringResource(R.string.settings_made_by), "NorseHorse")
+
+                ListDivider()
+
+                // AgePony for Desktop — the same product on the desktop, not a sibling
+                // app, so it sits above the More-from list. Mirrors PGPony's desktop promo.
+                MoreRow(stringResource(R.string.settings_desktop), stringResource(R.string.settings_desktop_detail)) { openUrl("https://agepony.com/desktop") }
+
+                ListDivider()
+
+                // More from NorseHorse — the sibling apps, each linking to its product
+                // site. AgePony itself is omitted since this is it. Mirrors PGPony's
+                // section; kept to product sites only (no store links) so it's identical
+                // in the foss and play flavors.
+                SectionHeader(stringResource(R.string.settings_section_more))
+                MoreRow(stringResource(R.string.settings_more_all), stringResource(R.string.settings_more_all_detail)) { openUrl("https://pony.norsehor.se") }
+                MoreRow("PGPony", stringResource(R.string.settings_more_pgpony_detail)) { openUrl("https://pgpony.app") }
+                MoreRow("QuorumPony", stringResource(R.string.settings_more_quorumpony_detail)) { openUrl("https://quorumpony.com") }
+                MoreRow("CarrierPony", stringResource(R.string.settings_more_carrierpony_detail)) { openUrl("https://carrierpony.com") }
+                MoreRow("BurnPony", stringResource(R.string.settings_more_burnpony_detail)) { openUrl("https://burnpony.app") }
+                MoreRow("VaultPony", stringResource(R.string.settings_more_vaultpony_detail)) { openUrl("https://vaultpony.app") }
+                MoreRow("PassPony", stringResource(R.string.settings_more_passpony_detail)) { openUrl("https://passpony.app") }
+                MoreRow("RelayPony", stringResource(R.string.settings_more_relaypony_detail)) { openUrl("https://relaypony.app") }
+                MoreRow("ScrubPony", stringResource(R.string.settings_more_scrubpony_detail)) { openUrl("https://scrubpony.app") }
+                MoreRow("HashPony", stringResource(R.string.settings_more_hashpony_detail)) { openUrl("https://hashpony.app") }
+                MoreRow("StegPony", stringResource(R.string.settings_more_stegpony_detail)) { openUrl("https://stegpony.app") }
+                MoreRow("TapPony", stringResource(R.string.settings_more_tappony_detail)) { openUrl("https://tappony.app") }
+            }
         }
-        var customIsSocks by remember { mutableStateOf(vault.proxyType != ProxyType.HTTP) }
-        var proxyHostField by remember { mutableStateOf(vault.proxyHost) }
-        var proxyPortField by remember {
-            mutableStateOf(if (vault.proxyPort > 0) vault.proxyPort.toString() else "")
-        }
-        var proxyUserField by remember { mutableStateOf(vault.proxyUsername) }
-        var proxyPassField by remember { mutableStateOf(vault.proxyPassword) }
-
-        Text(
-            stringResource(R.string.settings_network_intro),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        LockModeRow(
-            selected = proxyMode == ProxyMode.OFF,
-            title = stringResource(R.string.settings_proxy_off),
-            subtitle = stringResource(R.string.settings_proxy_off_detail),
-            enabled = true,
-        ) {
-            proxyMode = ProxyMode.OFF
-            vault.proxyType = ProxyType.NONE
-        }
-        LockModeRow(
-            selected = proxyMode == ProxyMode.ORBOT,
-            title = stringResource(R.string.settings_proxy_orbot),
-            subtitle = stringResource(R.string.settings_proxy_orbot_detail, ProxyConfig.ORBOT_HOST, ProxyConfig.ORBOT_PORT),
-            enabled = true,
-        ) {
-            proxyMode = ProxyMode.ORBOT
-            proxyHostField = ProxyConfig.ORBOT_HOST
-            proxyPortField = ProxyConfig.ORBOT_PORT.toString()
-            vault.proxyType = ProxyType.SOCKS
-            vault.proxyHost = ProxyConfig.ORBOT_HOST
-            vault.proxyPort = ProxyConfig.ORBOT_PORT
-        }
-        LockModeRow(
-            selected = proxyMode == ProxyMode.CUSTOM,
-            title = stringResource(R.string.settings_proxy_custom),
-            subtitle = stringResource(R.string.settings_proxy_custom_detail),
-            enabled = true,
-        ) {
-            proxyMode = ProxyMode.CUSTOM
-            vault.proxyType = if (customIsSocks) ProxyType.SOCKS else ProxyType.HTTP
-            vault.proxyHost = proxyHostField
-            vault.proxyPort = proxyPortField.toIntOrNull() ?: 0
-        }
-
-        if (proxyMode == ProxyMode.ORBOT && !orbotInstalled) {
-            Text(
-                stringResource(R.string.settings_orbot_missing),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error,
-            )
-        }
-
-        if (proxyMode == ProxyMode.CUSTOM) {
-            RadioRow(
-                title = stringResource(R.string.settings_proxy_socks),
-                selected = customIsSocks,
-                onClick = { customIsSocks = true; vault.proxyType = ProxyType.SOCKS },
-            )
-            RadioRow(
-                title = stringResource(R.string.settings_proxy_http),
-                selected = !customIsSocks,
-                onClick = { customIsSocks = false; vault.proxyType = ProxyType.HTTP },
-            )
-            OutlinedTextField(
-                value = proxyHostField,
-                onValueChange = { proxyHostField = it; vault.proxyHost = it },
-                label = { Text(stringResource(R.string.settings_proxy_host)) },
-                placeholder = { Text("127.0.0.1") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            OutlinedTextField(
-                value = proxyPortField,
-                onValueChange = { v ->
-                    val f = v.filter { ch -> ch.isDigit() }.take(5)
-                    proxyPortField = f
-                    vault.proxyPort = f.toIntOrNull() ?: 0
-                },
-                label = { Text(stringResource(R.string.settings_proxy_port)) },
-                placeholder = { Text("9050") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-
-        if (proxyMode != ProxyMode.OFF) {
-            OutlinedTextField(
-                value = proxyUserField,
-                onValueChange = { proxyUserField = it; vault.proxyUsername = it },
-                label = { Text(stringResource(R.string.settings_proxy_username)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            OutlinedTextField(
-                value = proxyPassField,
-                onValueChange = { proxyPassField = it; vault.proxyPassword = it },
-                label = { Text(stringResource(R.string.settings_proxy_password)) },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Text(
-                stringResource(R.string.settings_proxy_credentials_detail),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                stringResource(R.string.settings_proxy_no_fallback),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-
-        ListDivider()
-
-        // Active identity
-        SectionHeader(stringResource(R.string.settings_section_active_identity))
-        if (vault.identities.isEmpty()) {
-            Text(
-                stringResource(R.string.settings_no_identities),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        } else {
-            val active = vault.identities.firstOrNull { it.id == activeId } ?: vault.identities.first()
-            ChoiceField(
-                label = stringResource(R.string.settings_identity_label),
-                selected = active,
-                options = vault.identities.toList(),
-                // Name, type and key, as every key picker shows them (5.1.0 item 3).
-                optionLabel = { KeyPickerText.menuLine(LocalContext.current, it) },
-                onSelect = { identity ->
-                    activeId = identity.id
-                    vault.activeIdentityId = identity.id
-                },
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-            )
-            Text(
-                stringResource(R.string.settings_active_identity_detail),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-
-        ListDivider()
-
-        // Keys on other devices (5.0.0)
-        SectionHeader(stringResource(R.string.settings_section_keys))
-        // Each opens its own screen, so they are rows with a chevron, not buttons (5.1.0, U4).
-        ActionRow(label = stringResource(R.string.settings_send_keys), onClick = { subScreen = SettingsSub.SEND_KEYS })
-        ActionRow(label = stringResource(R.string.settings_receive_keys), onClick = { subScreen = SettingsSub.RECEIVE_KEYS })
-        ActionRow(label = stringResource(R.string.settings_paper_restore), onClick = { subScreen = SettingsSub.PAPER_RESTORE })
-        // 5.3.0 (#21): one file for keys, recipients, signers, notes and settings.
-        ActionRow(label = stringResource(R.string.settings_backup_everything), onClick = { subScreen = SettingsSub.BACKUP })
-        ActionRow(label = stringResource(R.string.settings_backup_restore), onClick = { subScreen = SettingsSub.RESTORE_BACKUP })
-        Text(
-            stringResource(R.string.settings_keys_detail),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        ListDivider()
-
-        OutlinedButton(onClick = { vm.lock() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.settings_lock_now)) }
-
-        if (vm.error != null) {
-            Text(vm.error!!, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-        }
-
-        ListDivider()
-
-        // Language (5.2.0): live switch, see AppLanguage.
-        SectionHeader(stringResource(R.string.settings_language))
-        val chosenLanguage by AppLanguage.chosen
-        ActionRow(
-            label = stringResource(R.string.settings_language_app),
-            trailing = AppLanguageOption.resolve(chosenLanguage)?.nativeName
-                ?: stringResource(R.string.settings_language_system),
-            onClick = { subScreen = SettingsSub.LANGUAGE },
-        )
-
-        ListDivider()
-
-        // About
-        SectionHeader(stringResource(R.string.settings_section_about))
-        AboutRow(stringResource(R.string.settings_version), versionName)
-        LinkRow(stringResource(R.string.settings_website)) { openUrl("https://agepony.com") }
-        LinkRow(stringResource(R.string.settings_source_code)) { openUrl("https://github.com/norsehorse-dev/AgePonyAndroid") }
-        LinkRow(stringResource(R.string.settings_age_spec)) { openUrl("https://age-encryption.org/v1") }
-        ActionRow(label = stringResource(R.string.settings_licenses), onClick = { subScreen = SettingsSub.LICENSES })
-        AboutRow(stringResource(R.string.settings_made_by), "NorseHorse")
-
-        ListDivider()
-
-        // AgePony for Desktop — the same product on the desktop, not a sibling
-        // app, so it sits above the More-from list. Mirrors PGPony's desktop promo.
-        MoreRow(stringResource(R.string.settings_desktop), stringResource(R.string.settings_desktop_detail)) { openUrl("https://agepony.com/desktop") }
-
-        ListDivider()
-
-        // More from NorseHorse — the sibling apps, each linking to its product
-        // site. AgePony itself is omitted since this is it. Mirrors PGPony's
-        // section; kept to product sites only (no store links) so it's identical
-        // in the foss and play flavors.
-        SectionHeader(stringResource(R.string.settings_section_more))
-        MoreRow(stringResource(R.string.settings_more_all), stringResource(R.string.settings_more_all_detail)) { openUrl("https://pony.norsehor.se") }
-        MoreRow("PGPony", stringResource(R.string.settings_more_pgpony_detail)) { openUrl("https://pgpony.app") }
-        MoreRow("QuorumPony", stringResource(R.string.settings_more_quorumpony_detail)) { openUrl("https://quorumpony.com") }
-        MoreRow("CarrierPony", stringResource(R.string.settings_more_carrierpony_detail)) { openUrl("https://carrierpony.com") }
-        MoreRow("BurnPony", stringResource(R.string.settings_more_burnpony_detail)) { openUrl("https://burnpony.app") }
-        MoreRow("VaultPony", stringResource(R.string.settings_more_vaultpony_detail)) { openUrl("https://vaultpony.app") }
-        MoreRow("PassPony", stringResource(R.string.settings_more_passpony_detail)) { openUrl("https://passpony.app") }
-        MoreRow("RelayPony", stringResource(R.string.settings_more_relaypony_detail)) { openUrl("https://relaypony.app") }
-        MoreRow("ScrubPony", stringResource(R.string.settings_more_scrubpony_detail)) { openUrl("https://scrubpony.app") }
-
-        ListDivider()
-
-        // Help & feedback
-        SectionHeader(stringResource(R.string.settings_section_help))
-        ActionRow(label = stringResource(R.string.settings_help), onClick = { subScreen = SettingsSub.HELP })
-        ActionRow(label = stringResource(R.string.settings_security_info), onClick = { subScreen = SettingsSub.SECURITY })
-        ActionRow(label = stringResource(R.string.settings_replay_intro), onClick = { onReplayOnboarding() })
-        Text(
-            stringResource(R.string.settings_replay_intro_detail),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        ActionRow(label = stringResource(R.string.settings_rate), onClick = { ReviewPrompt.openRating(context) })
-        Text(
-            stringResource(R.string.settings_rate_detail),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        ActionRow(label = stringResource(R.string.settings_send_feedback), onClick = { sendFeedback() })
-        Text(
-            stringResource(R.string.settings_send_feedback_detail),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        ActionRow(label = stringResource(R.string.settings_recently_deleted), onClick = { subScreen = SettingsSub.TRASH })
-        Text(
-            stringResource(R.string.settings_recently_deleted_detail),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        ListDivider()
-
-        // Reset
-        SectionHeader(stringResource(R.string.settings_reset))
-        QuietAction(text = stringResource(R.string.settings_reset_button), onClick = { pendingReset = true }, destructive = true)
-        Text(
-            stringResource(R.string.settings_reset_detail),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = 24.dp),
-        )
     }
     }
 
@@ -1172,6 +1221,29 @@ private fun LinkRow(label: String, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+    }
+}
+
+/** One of the six pages: its name, one line saying what is on it, and a chevron. */
+@Composable
+private fun CategoryRow(title: String, summary: String, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 56.dp)
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Icon(
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

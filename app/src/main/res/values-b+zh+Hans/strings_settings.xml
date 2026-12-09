@@ -316,4 +316,21 @@
     <string name="restore_settings_restored">已恢复</string>
     <string name="restore_error_read">无法读取这个文件。</string>
     <string name="restore_error_too_big">这个文件太大，不可能是 AgePony 备份。</string>
+
+    <!-- 5.3.0 RC7: Settings opens on six pages. -->
+    <string name="settings_category_security">安全与隐私</string>
+    <string name="settings_category_security_summary">锁定、密码或 PIN 码、胁迫密码、自动锁定、截屏</string>
+    <string name="settings_category_encryption">加密</string>
+    <string name="settings_category_encryption_summary">新文件的默认设置、“同时加密给”、密码短语工作因子</string>
+    <string name="settings_category_keys">密钥与签名者</string>
+    <string name="settings_category_keys_summary">当前身份、从 GitHub 获取密钥的代理、最近删除</string>
+    <string name="settings_category_backup">备份与转移</string>
+    <string name="settings_category_backup_summary">发送或接收密钥、从纸质备份恢复、备份全部内容、重置</string>
+    <string name="settings_category_appearance">外观与语言</string>
+    <string name="settings_category_appearance_summary">应用语言</string>
+    <string name="settings_category_help">帮助与关于</string>
+    <string name="settings_category_help_summary">帮助、反馈、版本、开源许可、更多应用</string>
+    <string name="settings_more_hashpony_detail">像 sha256sum 一样计算和校验文件哈希</string>
+    <string name="settings_more_stegpony_detail">将加密消息隐藏在普通图片中</string>
+    <string name="settings_more_tappony_detail">触碰 NFC 标签，将其内容发送到你自己的服务器</string>
 </resources>

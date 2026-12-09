@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Error messages for ui/UserMessage.kt (5.1.0, UI plan U5). Each is a whole sentence. A code
+        in parentheses is only ever a status number for a report, never an exception's own text.
+    -->
+
+    <!-- General -->
+    <string name="error_cancelled">لغو شد.</string>
+    <!-- %1$s: a sentence already built from resources -->
+    <string name="error_passthrough">%1$s</string>
+    <string name="error_out_of_memory">حافظهٔ آزاد این تلفن برای این کار کافی نیست. برنامه‌های دیگر را ببندید و دوباره تلاش کنید.</string>
+    <string name="error_no_space">فضای ذخیره‌سازی آزاد این تلفن کافی نیست.</string>
+    <string name="error_file_missing">فایل دیگر سر جایش نیست یا AgePony نمی‌تواند آن را باز کند. دوباره انتخابش کنید.</string>
+    <string name="error_file_permission">AgePony دیگر اجازهٔ استفاده از آن فایل را ندارد. دوباره انتخابش کنید.</string>
+    <string name="error_integrity">داده‌ها در بررسی یکپارچگی رد شدند. تغییر کرده یا آسیب دیده‌اند، یا کلید نادرست است.</string>
+
+    <!-- Network -->
+    <string name="error_network_offline">اتصال اینترنت برقرار نیست یا نام سرور پیدا نشد.</string>
+    <string name="error_network_timeout">پاسخ سرور بیش از حد طول کشید.</string>
+    <string name="error_network_connect">اتصال به سرور ممکن نشد. اتصال و تنظیمات پراکسی را بررسی کنید.</string>
+    <string name="error_network_tls">اتصال امن به سرور برقرار نشد.</string>
+
+    <!-- Encrypt and decrypt -->
+    <string name="error_no_recipients">دست‌کم یک گیرنده انتخاب کنید.</string>
+    <string name="error_passphrase_with_recipients">عبارت عبور را نمی‌توان در یک فایل با گیرنده‌ها ترکیب کرد.</string>
+    <string name="error_encrypt_failed">رمزگذاری ممکن نشد.</string>
+    <string name="error_decrypt_failed">رمزگشایی ممکن نشد.</string>
+    <string name="error_no_matching_identity">هیچ‌یک از هویت‌هایتان نمی‌تواند این فایل را باز کند.</string>
+    <string name="error_wrong_passphrase">عبارت عبور نادرست است، یا این فایل با عبارت عبور رمزگذاری نشده است.</string>
+    <string name="error_mismatched_labels">برخی از این گیرنده‌ها نمی‌توانند با بقیه در یک فایل باشند؛ مثلاً کلیدهای مقاوم در برابر کوانتوم و کلیدهای کلاسیک.</string>
+    <!-- %1$d: megabytes needed; %2$d: megabytes free -->
+    <string name="error_scrypt_memory_decrypt">باز کردن این فایل برای به دست آوردن کلید عبارت عبورش به حدود %1$d مگابایت حافظه نیاز دارد، ولی فقط حدود %2$d مگابایت در این تلفن آزاد است. ضریب کار هنگام ساخته شدن فایل تعیین شده است؛ پس اگر فایل اصلی در اختیار شماست، آن را دوباره با ضریب کار کمتری رمزگذاری کنید.</string>
+    <!-- %1$d: work factor exponent; %2$d: megabytes needed; %3$d: megabytes free -->
+    <string name="error_scrypt_memory_encrypt">عبارت عبور با ضریب کار 2^%1$d به حدود %2$d مگابایت حافظه نیاز دارد، ولی فقط حدود %3$d مگابایت در این تلفن آزاد است. ضریب کار عبارت عبور را در «تنظیمات» کم کنید، یا به‌جای آن برای یک گیرنده رمزگذاری کنید.</string>
+
+    <!-- age format -->
+    <string name="error_not_age_file">این فایل با age رمزگذاری نشده است.</string>
+    <string name="error_header_damaged">سرآیند age این فایل آسیب دیده است.</string>
+    <string name="error_header_too_large">سرآیند age این فایل بزرگ‌تر از آن است که خوانده شود.</string>
+    <string name="error_header_mac">سرآیند فایل در بررسی یکپارچگی رد شد. تغییر کرده یا آسیب دیده است.</string>
+    <string name="error_header_scrypt_not_alone">در این فایل عبارت عبور با گیرنده‌های دیگر آمیخته شده است و age چنین چیزی را مجاز نمی‌داند.</string>
+    <string name="error_file_truncated">فایل ناقص است. شاید هنگام کپی شدن بریده شده باشد.</string>
+    <string name="error_payload_auth">محتوای رمزگذاری‌شده در بررسی یکپارچگی رد شد. فایل تغییر کرده یا آسیب دیده است.</string>
+    <string name="error_payload_damaged">محتوای رمزگذاری‌شده آسیب دیده یا ناقص است.</string>
+    <string name="error_armor_damaged">متنِ با زره متنی آسیب دیده یا ناقص است.</string>
+    <string name="error_bech32">این کلید age معتبر نیست. بررسی کنید خطای تایپی نداشته باشد یا بخشی از آن جا نیفتاده باشد.</string>
+    <string name="error_low_order">این فایل برای هیچ‌یک از کلیدهای شما ساخته نشده، یا دست‌کاری شده است.</string>
+    <string name="error_rsa_unwrap">کلید RSA نتوانست این فایل را باز کند.</string>
+    <string name="error_ssh_key_damaged">کلید SSH آسیب دیده است یا قالبش را AgePony نمی‌خواند.</string>
+    <string name="error_ssh_key_decrypt">رمزگشایی این کلید SSH ممکن نشد. شاید آسیب دیده باشد.</string>
+    <string name="error_ssh_kdf">تنظیمات عبارت عبور این کلید SSH قابل استفاده نیست.</string>
+    <string name="error_diceware">بارگیری فهرست واژه‌های عبارت عبور ممکن نشد.</string>
+    <string name="error_sign_failed">ساختن امضا ممکن نشد.</string>
+    <string name="error_bundle_damaged">بستهٔ امضاشده آسیب دیده است.</string>
+    <string name="error_tar_damaged">بسته آسیب دیده یا ناقص است.</string>
+
+    <!-- Stored keys and the vault -->
+    <string name="error_signing_only_key">کلیدهای امضای سخت‌افزاری و کلیدهای امنیتی می‌توانند امضا کنند، ولی نمی‌توانند رمزگشایی کنند یا گیرندهٔ رمزگذاری باشند.</string>
+    <string name="error_stored_key_damaged">این کلید ذخیره‌شده آسیب دیده است.</string>
+    <string name="error_vault_key_missing">کلید گاوصندوق در Android Keystore وجود ندارد. این معمولاً یعنی AgePony دوباره نصب شده یا از نسخهٔ پشتیبان بازیابی شده است.</string>
+    <string name="error_password_device_key_missing">کلید این تلفن برای گذرواژهٔ برنامه وجود ندارد؛ برای همین گذرواژه نمی‌تواند گاوصندوق را باز کند.</string>
+    <string name="error_password_data_damaged">داده‌های ذخیره‌شدهٔ گذرواژهٔ برنامه آسیب دیده است.</string>
+
+    <!-- Importing identities -->
+    <string name="error_import_passphrase_required">این کلید با عبارت عبور محافظت شده است. آن را وارد کنید و دوباره تلاش کنید.</string>
+    <string name="error_import_wrong_passphrase">عبارت عبور این کلید نادرست است.</string>
+    <string name="error_import_unsupported">AgePony نمی‌تواند این نوع کلید را وارد کند. کلیدهای age، کلیدهای SSH Ed25519 و RSA و هویت‌های YubiKey را می‌پذیرد.</string>
+    <string name="error_import_malformed">این کلیدی نیست که AgePony بتواند بخواند. بررسی کنید که همه‌اش را کپی کرده باشید.</string>
+    <string name="error_import_fido2_old">این هویت از قالب قدیمی‌تر age-plugin-fido2-hmac استفاده می‌کند که AgePony از آن پشتیبانی نمی‌کند. با نسخهٔ کنونی افزونه هویت تازه‌ای بسازید.</string>
+    <string name="error_import_fido2_mismatch">این کلید امنیتی کلید عمومی نوشته‌شده در فایل را به دست نمی‌دهد. بررسی کنید که هم کلید درست باشد و هم فایل.</string>
+
+    <!-- Adding recipients -->
+    <string name="error_recipient_empty">ابتدا یک گیرنده جای‌گذاری کنید.</string>
+    <string name="error_recipient_bad_quantum_safe">این گیرندهٔ مقاوم در برابر کوانتومِ age معتبر نیست.</string>
+    <string name="error_recipient_bad_tag">این گیرندهٔ کلید سخت‌افزاری age معتبر نیست.</string>
+    <string name="error_recipient_bad_yubikey">این گیرندهٔ YubiKey معتبر نیست.</string>
+    <string name="error_recipient_bad_fido2">این گیرندهٔ کلید امنیتی معتبر نیست.</string>
+    <string name="error_recipient_fido2_old">این گیرنده از قالب قدیمی‌تر age-plugin-fido2-hmac استفاده می‌کند که AgePony از آن پشتیبانی نمی‌کند.</string>
+    <string name="error_recipient_bad_age">این گیرندهٔ age معتبر نیست. بررسی کنید خطای تایپی نداشته باشد یا بخشی از آن جا نیفتاده باشد.</string>
+    <string name="error_recipient_bad_ssh">این کلید عمومی SSH برای AgePony قابل استفاده نیست.</string>
+    <string name="error_recipient_bad_ssh_ed25519">این کلید ssh-ed25519 کلید عمومی معتبری نیست.</string>
+    <string name="error_recipient_unrecognized">AgePony این را به‌عنوان گیرنده نمی‌شناسد. یک گیرندهٔ age1 یا یک سطر ssh-ed25519 یا ssh-rsa جای‌گذاری کنید.</string>
+    <string name="error_github_username">نام کاربری GitHub از 1 تا 39 حرف (A تا Z)، رقم و خط تیره تشکیل می‌شود و با خط تیره شروع نمی‌شود.</string>
+    <!-- %1$s: GitHub username. Shown when the account has no public keys at all. -->
+    <string name="error_github_no_keys">GitHub برای %1$s هیچ کلید عمومی‌ای ندارد.</string>
+    <!-- %1$s: GitHub username -->
+    <string name="error_github_no_usable_keys">%1$s در GitHub کلید دارد، ولی AgePony هیچ‌کدام را نمی‌تواند به کار ببرد. کلیدهای ssh-ed25519 و ssh-rsa را می‌پذیرد.</string>
+    <!-- %1$s: GitHub username -->
+    <string name="error_github_no_user">در GitHub حسابی با نام %1$s وجود ندارد.</string>
+    <!-- %1$d: HTTP status code -->
+    <string name="error_github_http">GitHub کلیدها را برنگرداند (HTTP %1$d).</string>
+    <string name="error_github_empty">GitHub پاسخ خالی فرستاد. دوباره تلاش کنید.</string>
+    <string name="error_github_network">دسترسی به GitHub ممکن نشد. اتصال و تنظیمات پراکسی را بررسی کنید.</string>
+    <string name="error_github_too_large">پاسخ GitHub بزرگ‌تر از آن بود که فهرست کلید باشد؛ برای همین چیزی وارد نشد.</string>
+
+    <!-- Signing -->
+    <string name="error_sign_x25519">هویت‌های age نمی‌توانند امضا کنند. یک کلید SSH، کلید امضای سخت‌افزاری یا کلید امنیتی انتخاب کنید.</string>
+    <string name="error_sign_quantum_safe">هویت‌های مقاوم در برابر کوانتوم برای رمزگذاری‌اند، نه امضا. یک کلید SSH، کلید امضای سخت‌افزاری یا کلید امنیتی انتخاب کنید.</string>
+    <string name="error_sign_decrypt_only">کلیدهای رمزگشایی سخت‌افزاری نمی‌توانند امضا کنند. یک کلید SSH یا کلید امضای سخت‌افزاری انتخاب کنید.</string>
+    <string name="error_sign_security_key_here">کلید امنیتی نمی‌تواند اینجا امضا کند. به‌جای آن، فایل را از «امضای فایل» امضا کنید.</string>
+    <string name="error_sign_key_damaged">کلید ذخیره‌شدهٔ این هویت آسیب دیده است.</string>
+
+    <!-- Biometrics, screen lock and the Keystore -->
+    <string name="error_auth_failed">احراز هویت موفق نبود.</string>
+    <!-- %1$d: BiometricPrompt error code -->
+    <string name="error_auth_failed_code">احراز هویت موفق نبود (خطای BiometricPrompt %1$d).</string>
+    <string name="error_auth_no_result">احراز هویت نتیجه‌ای برنگرداند. دوباره تلاش کنید.</string>
+    <string name="error_auth_timed_out">مهلت انتظار برای احراز هویت تمام شد.</string>
+    <string name="error_biometric_lockout">زیست‌سنجی پس از تلاش‌های ناموفق پیاپی قفل شده است. کمی صبر کنید و دوباره تلاش کنید.</string>
+    <string name="error_biometric_lockout_permanent">زیست‌سنجی پس از تلاش‌های ناموفق پیاپی قفل شده است. برای فعال کردن دوبارهٔ آن، قفل تلفن را با PIN، الگو یا گذرواژه‌اش باز کنید.</string>
+    <string name="error_biometric_none_enrolled">هیچ اثر انگشت یا چهره‌ای روی این تلفن تنظیم نشده است.</string>
+    <string name="error_biometric_hardware">زیست‌سنجی اکنون در این تلفن در دسترس نیست.</string>
+    <string name="error_no_screen_lock">برای استفاده از این قابلیت، روی این تلفن قفل صفحه تنظیم کنید.</string>
+    <string name="error_security_update">پیش از آنکه بتوان از زیست‌سنجی استفاده کرد، یک به‌روزرسانی امنیتی لازم است.</string>
+    <string name="error_hardware_app_not_open">برای استفاده از این کلید سخت‌افزاری، AgePony باید باز باشد.</string>
+    <string name="error_key_invalidated">این کلید باطل شده است، چون قفل صفحه یا زیست‌سنجی تلفن تغییر کرده است. دیگر نمی‌توان از آن استفاده کرد.</string>
+    <string name="error_not_authenticated">ابتدا تأیید کنید که خودتان هستید، سپس دوباره تلاش کنید.</string>
+    <string name="error_hardware_sign_failed">کلید سخت‌افزاری نتوانست امضا کند.</string>
+    <string name="error_hardware_key_gone">این کلید سخت‌افزاری دیگر در انبار کلید تلفن نیست؛ برای همین دیگر نمی‌توان از آن استفاده کرد.</string>
+    <string name="error_hardware_decrypt_failed">کلید سخت‌افزاری نتوانست این فایل را باز کند.</string>
+    <!-- %1$d: Android Keystore numeric error code -->
+    <string name="error_keystore_code">Android Keystore این عملیات را نپذیرفت (خطای Keystore %1$d).</string>
+
+    <!-- Security keys (FIDO2) over NFC -->
+    <string name="error_sk_pin_required">این کلید امنیتی به PIN خود نیاز دارد.</string>
+    <string name="error_sk_wrong_pin">PIN نادرست است.</string>
+    <string name="error_sk_no_pin_set">برای این کلید امنیتی PIN تنظیم نشده است. ابتدا روی کلید یک PIN برای FIDO2 تنظیم کنید، سپس دوباره تلاش کنید.</string>
+    <string name="error_sk_bad_answer">پاسخ کلید امنیتی نامفهوم بود. آن را دوباره نزدیک کنید.</string>
+    <string name="error_sk_denied">کلید امنیتی درخواست را نپذیرفت.</string>
+    <string name="error_sk_no_credential">کلیدِ این هویت روی این کلید امنیتی نیست.</string>
+    <string name="error_sk_no_hmac_secret">این کلید امنیتی نمی‌تواند کلیدهای age را نگه دارد: از hmac-secret پشتیبانی نمی‌کند.</string>
+    <string name="error_sk_touch_timeout">مهلت کلید امنیتی در انتظار لمس تمام شد. دوباره تلاش کنید.</string>
+    <string name="error_sk_pin_blocked">PIN کلید امنیتی مسدود شده است. برای استفادهٔ دوباره، کلید را بازنشانی کنید.</string>
+    <string name="error_sk_pin_auth_blocked">PIN بارها نادرست وارد شد. کلید را دور کنید، سپس دوباره آن را نزدیک کنید.</string>
+    <!-- %1$s: CTAP status byte in hex, such as 0x2B -->
+    <string name="error_sk_code">کلید امنیتی خطا برگرداند (CTAP %1$s).</string>
+    <string name="error_nfc_missing">این تلفن NFC ندارد.</string>
+    <string name="error_nfc_off">NFC خاموش است. آن را در تنظیمات تلفن روشن کنید.</string>
+    <string name="error_nfc_not_security_key">این برچسب NFC کلید امنیتی نیست.</string>
+    <string name="error_nfc_reader">راه‌اندازی خوانندهٔ NFC ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="error_nfc_lost">کلید پیش از پایان تبادل دور شد. آن را بی‌حرکت نگه دارید و دوباره تلاش کنید.</string>
+    <!-- %1$s: ISO status word in hex, such as 6A82 -->
+    <string name="error_nfc_no_fido">این کلید اپلت FIDO2 ندارد (وضعیت %1$s).</string>
+    <string name="error_nfc_bad_answer">کلید امنیتی پاسخی فرستاد که AgePony نمی‌تواند از آن استفاده کند.</string>
+    <string name="error_nfc_timeout">کلید امنیتی به‌موقع پاسخ نداد. آن را دوباره نزدیک کنید.</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_nfc_status">تبادل NFC ناموفق بود (وضعیت %1$s).</string>
+
+    <!-- YubiKey (PIV) -->
+    <string name="error_piv_pin_required">این کلید YubiKey به PIN خود نیاز دارد.</string>
+    <string name="error_piv_pin_blocked">PIN بخش PIV مسدود شده است. در YubiKey Manager با PUK انسداد آن را رفع کنید.</string>
+    <!-- %1$d: tries left before the PIN locks -->
+    <plurals name="error_piv_wrong_pin">
+        <item quantity="one">PIN نادرست است. تا قفل شدن آن %1$d تلاش دیگر مانده است.</item>
+        <item quantity="other">PIN نادرست است. تا قفل شدن آن %1$d تلاش دیگر مانده است.</item>
+    </plurals>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_not_piv">این کلید اپلت PIV ندارد (وضعیت %1$s).</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_pin_check">YubiKey نتوانست PIN را بررسی کند (وضعیت %1$s).</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_no_key_code">این YubiKey در جایگاهی که این هویت به کار می‌برد کلیدی ندارد (وضعیت %1$s).</string>
+    <string name="error_piv_no_key">این YubiKey در جایگاهی که این هویت به کار می‌برد کلیدی ندارد.</string>
+    <string name="error_piv_not_p256">کلیدِ آن جایگاه از نوع P-256 نیست.</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_refused">YubiKey درخواست را نپذیرفت (وضعیت %1$s).</string>
+    <string name="error_piv_bad_answer">پاسخ YubiKey نامفهوم بود. آن را دوباره نزدیک کنید.</string>
+    <string name="error_piv_key_mismatch">کلیدِ آن جایگاه همان کلیدی نیست که این هویت به آن اشاره می‌کند.</string>
+    <!-- %1$s: serial of the YubiKey tapped; %2$s: serial of the one this identity is on -->
+    <string name="error_piv_wrong_yubikey">این YubiKey %1$s است. این هویت روی YubiKey %2$s قرار دارد.</string>
+    <string name="error_piv_app_not_open">برای استفاده از YubiKey، AgePony باید باز باشد.</string>
+    <string name="error_piv_not_smart_card">این برچسب NFC کارت هوشمند نیست.</string>
+    <string name="error_piv_moved_away">YubiKey زودتر از موعد دور شد. آن را تا پایان کار بی‌حرکت نگه دارید.</string>
+
+    <!-- Moving keys between phones and paper backups -->
+    <string name="error_transfer_not_transfer">این یک انتقال کلیدهای AgePony نیست.</string>
+    <string name="error_transfer_too_many">شمار کلیدهای این انتقال بیشتر از آن است که AgePony یک‌جا بپذیرد.</string>
+    <string name="error_transfer_newer">این انتقال با نسخهٔ جدیدتری از AgePony ساخته شده است. AgePony را در این تلفن به‌روز کنید.</string>
+    <string name="error_transfer_wrong_session">این انتقال برای نشست دریافت دیگری مهروموم شده است. «دریافت کلیدها» را از نو شروع کنید و دوباره اسکن کنید.</string>
+    <string name="error_transfer_not_recipient">این کلید دریافتِ تلفن دیگری نیست.</string>
+    <string name="error_lan_not_invite">این کد QR از «دریافت کلیدها» در تلفن دیگر نیامده است.</string>
+    <string name="error_lan_damaged_invite">این کد QR دریافت آسیب دیده است. دوباره اسکنش کنید.</string>
+    <string name="error_lan_protocol">تلفن دیگر چیزی غیرمنتظره فرستاد. انتقال را از نو شروع کنید.</string>
+    <string name="error_lan_wrong_token">کد تلفن دیگر مطابقت نداشت. «دریافت کلیدها» را از نو شروع کنید و دوباره اسکن کنید.</string>
+    <string name="error_lan_too_large">این انتقال بزرگ‌تر از آن است که مستقیم فرستاده شود.</string>
+    <string name="error_lan_closed">تلفن دیگر پیش از پایان انتقال اتصال را بست.</string>
+    <string name="error_lan_refused">تلفن دیگر انتقال را نپذیرفت. «دریافت کلیدها» را از نو شروع کنید و دوباره اسکن کنید.</string>
+    <string name="error_lan_unreachable">دسترسی به تلفن دیگر ممکن نشد. هر دو را به یک Wi-Fi وصل کنید، یا یکی را به نقطهٔ اتصال آن یکی.</string>
+    <string name="error_paper_not_sealed">این یک نسخهٔ پشتیبان AgePony نیست که با عبارت عبور محافظت شده باشد.</string>
+    <string name="error_paper_damaged">نسخهٔ پشتیبان آسیب دیده است یا کامل اسکن نشده است.</string>
+    <string name="error_paper_wrong_passphrase">عبارت عبور نسخهٔ پشتیبان نادرست است.</string>
+    <string name="error_usb_unplugged">کلید پیش از پایان کار جدا شد. آن را دوباره وصل کنید و دوباره تلاش کنید.</string>
+    <string name="error_usb_permission">AgePony اجازه نیافت از راه USB از کلید استفاده کند. دوباره تلاش کنید و وقتی Android پرسید، اجازه بدهید.</string>
+    <string name="error_usb_busy">برنامهٔ دیگری دارد از این کلید استفاده می‌کند. آن برنامه را ببندید و دوباره تلاش کنید.</string>
+    <string name="error_usb_not_supported">AgePony نمی‌تواند از آن دستگاه USB به‌عنوان کلید استفاده کند. کلید را به پشت تلفن بچسبانید و نگه دارید.</string>
+    <string name="error_usb_timeout">کلید به‌موقع پاسخ نداد. دوباره تلاش کنید و وقتی کلید چشمک زد لمسش کنید.</string>
+    <string name="error_piv_hybrid_missing">بخش مقاوم در برابر کوانتومِ این کلید روی این YubiKey نیست؛ برای همین نمی‌تواند فایل را باز کند.</string>
+    <string name="error_piv_hybrid_damaged">بخش مقاوم در برابر کوانتومِ این کلید روی YubiKey خوانده نمی‌شود. شاید آسیب دیده باشد یا به کلید دیگری تعلق داشته باشد.</string>
+    <string name="error_import_file_too_large">این فایل بزرگ‌تر از آن است که فایل کلید باشد.</string>
+
+    <!-- 5.3.0 RC5: the full backup file (#21) -->
+    <string name="error_backup_not_backup">این فایل نسخهٔ پشتیبان AgePony نیست.</string>
+    <string name="error_backup_is_transfer">این انتقال کلیدهاست، نه نسخهٔ پشتیبان.</string>
+    <string name="error_backup_too_many">شمار مدخل‌های این نسخهٔ پشتیبان بیشتر از آن است که خوانده شود.</string>
+</resources>

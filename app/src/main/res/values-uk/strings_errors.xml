@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Error messages for ui/UserMessage.kt (5.1.0, UI plan U5). Each is a whole sentence. A code
+        in parentheses is only ever a status number for a report, never an exception's own text.
+    -->
+
+    <!-- General -->
+    <string name="error_cancelled">Скасовано.</string>
+    <!-- %1$s: a sentence already built from resources -->
+    <string name="error_passthrough">%1$s</string>
+    <string name="error_out_of_memory">На цьому телефоні недостатньо вільної памʼяті для цієї дії. Закрийте інші застосунки й спробуйте ще раз.</string>
+    <string name="error_no_space">На цьому телефоні недостатньо вільного місця.</string>
+    <string name="error_file_missing">Файлу більше немає, або AgePony не може його відкрити. Виберіть його ще раз.</string>
+    <string name="error_file_permission">AgePony більше не має доступу до цього файлу. Виберіть його ще раз.</string>
+    <string name="error_integrity">Дані не пройшли перевірку цілісності. Їх змінено чи пошкоджено, або ключ неправильний.</string>
+
+    <!-- Network -->
+    <string name="error_network_offline">Немає зʼєднання з інтернетом, або не вдалося знайти адресу сервера за його назвою.</string>
+    <string name="error_network_timeout">Сервер надто довго не відповідав.</string>
+    <string name="error_network_connect">Не вдалося зʼєднатися із сервером. Перевірте зʼєднання та налаштування проксі.</string>
+    <string name="error_network_tls">Не вдалося встановити захищене зʼєднання із сервером.</string>
+
+    <!-- Encrypt and decrypt -->
+    <string name="error_no_recipients">Виберіть принаймні одного отримувача.</string>
+    <string name="error_passphrase_with_recipients">Парольну фразу не можна поєднувати з отримувачами в одному файлі.</string>
+    <string name="error_encrypt_failed">Не вдалося зашифрувати.</string>
+    <string name="error_decrypt_failed">Не вдалося розшифрувати.</string>
+    <string name="error_no_matching_identity">Жодна з ваших ідентичностей не може відкрити цей файл.</string>
+    <string name="error_wrong_passphrase">Неправильна парольна фраза, або цей файл зашифровано не парольною фразою.</string>
+    <string name="error_mismatched_labels">Деяких із цих отримувачів не можна поєднувати в одному файлі з іншими, наприклад квантовостійкі ключі з класичними.</string>
+    <!-- %1$d: megabytes needed; %2$d: megabytes free -->
+    <string name="error_scrypt_memory_decrypt">Щоб відкрити цей файл, для обчислення ключа з парольної фрази потрібно приблизно %1$d МБ, а на цьому телефоні вільно лише близько %2$d МБ. Коефіцієнт складності задано під час створення файлу, тож якщо оригінал у вас, зашифруйте його ще раз із нижчим коефіцієнтом складності.</string>
+    <!-- %1$d: work factor exponent; %2$d: megabytes needed; %3$d: megabytes free -->
+    <string name="error_scrypt_memory_encrypt">Для парольної фрази з коефіцієнтом складності 2^%1$d потрібно приблизно %2$d МБ, а на цьому телефоні вільно лише близько %3$d МБ. Зменште коефіцієнт складності парольної фрази в розділі «Налаштування» або зашифруйте для отримувача.</string>
+
+    <!-- age format -->
+    <string name="error_not_age_file">Це не файл, зашифрований age.</string>
+    <string name="error_header_damaged">Заголовок age цього файлу пошкоджено.</string>
+    <string name="error_header_too_large">Заголовок age цього файлу завеликий, щоб його прочитати.</string>
+    <string name="error_header_mac">Заголовок файлу не пройшов перевірку цілісності. Його змінено або пошкоджено.</string>
+    <string name="error_header_scrypt_not_alone">У цьому файлі парольну фразу поєднано з іншими отримувачами, а age цього не дозволяє.</string>
+    <string name="error_file_truncated">Файл неповний. Можливо, його копіювання обірвалося.</string>
+    <string name="error_payload_auth">Зашифрований вміст не пройшов перевірку цілісності. Файл змінено або пошкоджено.</string>
+    <string name="error_payload_damaged">Зашифрований вміст пошкоджено, або він неповний.</string>
+    <string name="error_armor_damaged">Текст у форматі ASCII пошкоджено, або він неповний.</string>
+    <string name="error_bech32">Це не дійсний ключ age. Перевірте, чи немає в ньому помилок і чи нічого не пропущено.</string>
+    <string name="error_low_order">Цей файл створено не для ваших ключів, або його зловмисно змінено.</string>
+    <string name="error_rsa_unwrap">Не вдалося відкрити цей файл ключем RSA.</string>
+    <string name="error_ssh_key_damaged">Ключ SSH пошкоджено, або AgePony не читає його формат.</string>
+    <string name="error_ssh_key_decrypt">Не вдалося розшифрувати цей ключ SSH. Можливо, його пошкоджено.</string>
+    <string name="error_ssh_kdf">Параметри парольної фрази цього ключа SSH не підтримуються.</string>
+    <string name="error_diceware">Не вдалося завантажити список слів для парольних фраз.</string>
+    <string name="error_sign_failed">Не вдалося створити підпис.</string>
+    <string name="error_bundle_damaged">Підписаний пакет пошкоджено.</string>
+    <string name="error_tar_damaged">Набір файлів пошкоджено, або він неповний.</string>
+
+    <!-- Stored keys and the vault -->
+    <string name="error_signing_only_key">Апаратні ключі для підпису та ключі безпеки можуть підписувати, але не можуть розшифровувати чи бути отримувачами під час шифрування.</string>
+    <string name="error_stored_key_damaged">Цей збережений ключ пошкоджено.</string>
+    <string name="error_vault_key_missing">Ключа сховища немає в Android Keystore. Зазвичай це означає, що AgePony перевстановлено або відновлено з резервної копії.</string>
+    <string name="error_password_device_key_missing">На цьому телефоні немає ключа для пароля застосунку, тому відкрити сховище паролем неможливо.</string>
+    <string name="error_password_data_damaged">Збережені дані пароля застосунку пошкоджено.</string>
+
+    <!-- Importing identities -->
+    <string name="error_import_passphrase_required">Цей ключ захищено парольною фразою. Введіть її та спробуйте ще раз.</string>
+    <string name="error_import_wrong_passphrase">Неправильна парольна фраза для цього ключа.</string>
+    <string name="error_import_unsupported">AgePony не може імпортувати ключ такого типу. Підтримуються ключі age, ключі SSH Ed25519 і RSA та ідентичності YubiKey.</string>
+    <string name="error_import_malformed">AgePony не може прочитати цей ключ. Перевірте, чи скопійовано його повністю.</string>
+    <string name="error_import_fido2_old">Ця ідентичність використовує старіший формат age-plugin-fido2-hmac, якого AgePony не підтримує. Створіть нову ідентичність за допомогою актуальної версії плагіна.</string>
+    <string name="error_import_fido2_mismatch">Цей ключ безпеки дає не той відкритий ключ, що записаний у файлі. Перевірте, чи це потрібний ключ і потрібний файл.</string>
+
+    <!-- Adding recipients -->
+    <string name="error_recipient_empty">Спочатку вставте отримувача.</string>
+    <string name="error_recipient_bad_quantum_safe">Це не дійсний квантовостійкий отримувач age.</string>
+    <string name="error_recipient_bad_tag">Це не дійсний отримувач age з апаратним ключем.</string>
+    <string name="error_recipient_bad_yubikey">Це не дійсний отримувач YubiKey.</string>
+    <string name="error_recipient_bad_fido2">Це не дійсний отримувач із ключем безпеки.</string>
+    <string name="error_recipient_fido2_old">Цей отримувач використовує старіший формат age-plugin-fido2-hmac, якого AgePony не підтримує.</string>
+    <string name="error_recipient_bad_age">Це не дійсний отримувач age. Перевірте, чи немає в ньому помилок і чи нічого не пропущено.</string>
+    <string name="error_recipient_bad_ssh">AgePony не може використати цей відкритий ключ SSH.</string>
+    <string name="error_recipient_bad_ssh_ed25519">Цей ключ ssh-ed25519 не є дійсним відкритим ключем.</string>
+    <string name="error_recipient_unrecognized">AgePony не розпізнає такого отримувача. Вставте отримувача age1 або рядок ssh-ed25519 чи ssh-rsa.</string>
+    <string name="error_github_username">Імʼя користувача GitHub містить від 1 до 39 літер (від A до Z), цифр і дефісів та не починається з дефіса.</string>
+    <!-- %1$s: GitHub username. Shown when the account has no public keys at all. -->
+    <string name="error_github_no_keys">На GitHub немає відкритих ключів користувача %1$s.</string>
+    <!-- %1$s: GitHub username -->
+    <string name="error_github_no_usable_keys">У користувача %1$s є ключі на GitHub, але жодного з них AgePony використати не може. Підтримуються ключі ssh-ed25519 і ssh-rsa.</string>
+    <!-- %1$s: GitHub username -->
+    <string name="error_github_no_user">На GitHub немає облікового запису з іменем %1$s.</string>
+    <!-- %1$d: HTTP status code -->
+    <string name="error_github_http">GitHub не повернув ключі (HTTP %1$d).</string>
+    <string name="error_github_empty">GitHub надіслав порожню відповідь. Спробуйте ще раз.</string>
+    <string name="error_github_network">Не вдалося звʼязатися з GitHub. Перевірте зʼєднання та налаштування проксі.</string>
+    <string name="error_github_too_large">Відповідь GitHub завелика для списку ключів, тому нічого не імпортовано.</string>
+
+    <!-- Signing -->
+    <string name="error_sign_x25519">Ідентичності age не можуть підписувати. Виберіть ключ SSH, апаратний ключ для підпису або ключ безпеки.</string>
+    <string name="error_sign_quantum_safe">Квантовостійкі ідентичності призначено для шифрування, а не для підпису. Виберіть ключ SSH, апаратний ключ для підпису або ключ безпеки.</string>
+    <string name="error_sign_decrypt_only">Апаратні ключі для розшифрування не можуть підписувати. Виберіть ключ SSH або апаратний ключ для підпису.</string>
+    <string name="error_sign_security_key_here">Тут ключем безпеки підписати не можна. Підпишіть файл у розділі «Підписати файл».</string>
+    <string name="error_sign_key_damaged">Збережений ключ цієї ідентичності пошкоджено.</string>
+
+    <!-- Biometrics, screen lock and the Keystore -->
+    <string name="error_auth_failed">Автентифікація не вдалася.</string>
+    <!-- %1$d: BiometricPrompt error code -->
+    <string name="error_auth_failed_code">Автентифікація не вдалася (помилка BiometricPrompt %1$d).</string>
+    <string name="error_auth_no_result">Автентифікація не повернула результату. Спробуйте ще раз.</string>
+    <string name="error_auth_timed_out">Час очікування автентифікації минув.</string>
+    <string name="error_biometric_lockout">Біометрію заблоковано після надто багатьох спроб. Трохи зачекайте й спробуйте ще раз.</string>
+    <string name="error_biometric_lockout_permanent">Біометрію заблоковано після надто багатьох спроб. Щоб знову її ввімкнути, розблокуйте телефон PIN-кодом, графічним ключем або паролем.</string>
+    <string name="error_biometric_none_enrolled">На цьому телефоні не налаштовано ні відбитка пальця, ні розпізнавання обличчя.</string>
+    <string name="error_biometric_hardware">Біометрія зараз недоступна на цьому телефоні.</string>
+    <string name="error_no_screen_lock">Щоб користуватися цією функцією, налаштуйте блокування екрана на цьому телефоні.</string>
+    <string name="error_security_update">Щоб користуватися біометрією, потрібно встановити оновлення безпеки.</string>
+    <string name="error_hardware_app_not_open">Щоб скористатися цим апаратним ключем, AgePony має бути відкрито.</string>
+    <string name="error_key_invalidated">Цей ключ став недійсним, бо на телефоні змінилося блокування екрана або біометрія. Користуватися ним більше не можна.</string>
+    <string name="error_not_authenticated">Спочатку підтвердьте свою особу, а потім спробуйте ще раз.</string>
+    <string name="error_hardware_sign_failed">Не вдалося підписати апаратним ключем.</string>
+    <string name="error_hardware_key_gone">Цього апаратного ключа більше немає у сховищі ключів телефона, тому користуватися ним більше не можна.</string>
+    <string name="error_hardware_decrypt_failed">Не вдалося відкрити цей файл апаратним ключем.</string>
+    <!-- %1$d: Android Keystore numeric error code -->
+    <string name="error_keystore_code">Android Keystore відхилив операцію (помилка Keystore %1$d).</string>
+
+    <!-- Security keys (FIDO2) over NFC -->
+    <string name="error_sk_pin_required">Для цього ключа безпеки потрібен PIN-код.</string>
+    <string name="error_sk_wrong_pin">Неправильний PIN-код.</string>
+    <string name="error_sk_no_pin_set">На цьому ключі безпеки не встановлено PIN-код. Спочатку встановіть на ключі PIN-код FIDO2, а потім спробуйте ще раз.</string>
+    <string name="error_sk_bad_answer">Ключ безпеки надіслав незрозумілу відповідь. Прикладіть його ще раз.</string>
+    <string name="error_sk_denied">Ключ безпеки відхилив запит.</string>
+    <string name="error_sk_no_credential">На цьому ключі безпеки немає ключа для цієї ідентичності.</string>
+    <string name="error_sk_no_hmac_secret">Цей ключ безпеки не може зберігати ключі age: він не підтримує hmac-secret.</string>
+    <string name="error_sk_touch_timeout">Час очікування дотику до ключа безпеки минув. Спробуйте ще раз.</string>
+    <string name="error_sk_pin_blocked">PIN-код ключа безпеки заблоковано. Щоб знову користуватися ключем, скиньте його.</string>
+    <string name="error_sk_pin_auth_blocked">Забагато неправильних PIN-кодів. Приберіть ключ, а потім прикладіть його ще раз.</string>
+    <!-- %1$s: CTAP status byte in hex, such as 0x2B -->
+    <string name="error_sk_code">Ключ безпеки повернув помилку (CTAP %1$s).</string>
+    <string name="error_nfc_missing">У цьому телефоні немає NFC.</string>
+    <string name="error_nfc_off">NFC вимкнено. Увімкніть його в налаштуваннях телефона.</string>
+    <string name="error_nfc_not_security_key">Ця NFC-мітка не є ключем безпеки.</string>
+    <string name="error_nfc_reader">Не вдалося запустити зчитувач NFC. Спробуйте ще раз.</string>
+    <string name="error_nfc_lost">Ключ віддалився від телефона до завершення обміну. Тримайте його нерухомо й спробуйте ще раз.</string>
+    <!-- %1$s: ISO status word in hex, such as 6A82 -->
+    <string name="error_nfc_no_fido">На цьому ключі немає аплету FIDO2 (стан %1$s).</string>
+    <string name="error_nfc_bad_answer">Ключ безпеки надіслав відповідь, яку AgePony не може використати.</string>
+    <string name="error_nfc_timeout">Ключ безпеки не відповів вчасно. Прикладіть його ще раз.</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_nfc_status">Не вдалося виконати обмін через NFC (стан %1$s).</string>
+
+    <!-- YubiKey (PIV) -->
+    <string name="error_piv_pin_required">Для цього ключа на YubiKey потрібен PIN-код.</string>
+    <string name="error_piv_pin_blocked">PIN-код PIV заблоковано. Розблокуйте його за допомогою PUK-коду в YubiKey Manager.</string>
+    <!-- %1$d: tries left before the PIN locks -->
+    <plurals name="error_piv_wrong_pin">
+        <item quantity="one">Неправильний PIN-код. До блокування залишилася %1$d спроба.</item>
+        <item quantity="few">Неправильний PIN-код. До блокування залишилося %1$d спроби.</item>
+        <item quantity="many">Неправильний PIN-код. До блокування залишилося %1$d спроб.</item>
+        <item quantity="other">Неправильний PIN-код. До блокування залишилося %1$d спроби.</item>
+    </plurals>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_not_piv">На цьому ключі немає аплету PIV (стан %1$s).</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_pin_check">Ключу YubiKey не вдалося перевірити PIN-код (стан %1$s).</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_no_key_code">На цьому YubiKey немає ключа в слоті, який використовує ця ідентичність (стан %1$s).</string>
+    <string name="error_piv_no_key">На цьому YubiKey немає ключа в слоті, який використовує ця ідентичність.</string>
+    <string name="error_piv_not_p256">Ключ у цьому слоті не є ключем P-256.</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_refused">YubiKey відхилив запит (стан %1$s).</string>
+    <string name="error_piv_bad_answer">YubiKey надіслав незрозумілу відповідь. Прикладіть його ще раз.</string>
+    <string name="error_piv_key_mismatch">Ключ у цьому слоті не той, на який указує ця ідентичність.</string>
+    <!-- %1$s: serial of the YubiKey tapped; %2$s: serial of the one this identity is on -->
+    <string name="error_piv_wrong_yubikey">Це YubiKey %1$s. Ця ідентичність зберігається на YubiKey %2$s.</string>
+    <string name="error_piv_app_not_open">Щоб скористатися YubiKey, AgePony має бути відкрито.</string>
+    <string name="error_piv_not_smart_card">Ця NFC-мітка не є смарткарткою.</string>
+    <string name="error_piv_moved_away">YubiKey віддалився від телефона зарано. Тримайте його нерухомо до завершення операції.</string>
+
+    <!-- Moving keys between phones and paper backups -->
+    <string name="error_transfer_not_transfer">Це не перенесення ключів AgePony.</string>
+    <string name="error_transfer_too_many">У цьому перенесенні більше ключів, ніж AgePony приймає за один раз.</string>
+    <string name="error_transfer_newer">Це перенесення створено в новішій версії AgePony. Оновіть AgePony на цьому телефоні.</string>
+    <string name="error_transfer_wrong_session">Це перенесення зашифровано для іншого сеансу отримання. Знову запустіть «Отримання ключів» та відскануйте код ще раз.</string>
+    <string name="error_transfer_not_recipient">Це не ключ отримання з іншого телефона.</string>
+    <string name="error_lan_not_invite">Це не QR-код з екрана «Отримання ключів» на іншому телефоні.</string>
+    <string name="error_lan_damaged_invite">Цей QR-код отримання пошкоджено. Відскануйте його ще раз.</string>
+    <string name="error_lan_protocol">Інший телефон надіслав неочікувані дані. Почніть перенесення знову.</string>
+    <string name="error_lan_wrong_token">Код іншого телефона не збігся. Знову запустіть «Отримання ключів» та відскануйте код ще раз.</string>
+    <string name="error_lan_too_large">Перенесення завелике, щоб надіслати його напряму.</string>
+    <string name="error_lan_closed">Інший телефон закрив зʼєднання до завершення перенесення.</string>
+    <string name="error_lan_refused">Інший телефон відхилив перенесення. Знову запустіть «Отримання ключів» та відскануйте код ще раз.</string>
+    <string name="error_lan_unreachable">Не вдалося звʼязатися з іншим телефоном. Підключіть обидва телефони до однієї мережі Wi-Fi або один із них до точки доступу іншого.</string>
+    <string name="error_paper_not_sealed">Це не резервна копія AgePony, захищена парольною фразою.</string>
+    <string name="error_paper_damaged">Резервну копію пошкоджено або відскановано не повністю.</string>
+    <string name="error_paper_wrong_passphrase">Неправильна парольна фраза резервної копії.</string>
+    <string name="error_usb_unplugged">Ключ відключено до завершення операції. Підключіть його знову та спробуйте ще раз.</string>
+    <string name="error_usb_permission">AgePony не отримав дозволу використовувати ключ через USB. Спробуйте ще раз і надайте дозвіл, коли Android запитає.</string>
+    <string name="error_usb_busy">Цей ключ використовує інший застосунок. Закрийте його та спробуйте ще раз.</string>
+    <string name="error_usb_not_supported">AgePony не може використовувати цей USB-пристрій як ключ. Спробуйте прикласти ключ до задньої панелі телефона.</string>
+    <string name="error_usb_timeout">Ключ не відповів вчасно. Спробуйте ще раз і торкніться ключа, коли він заблимає.</string>
+    <string name="error_piv_hybrid_missing">На цьому YubiKey немає квантовостійкої частини цього ключа, тому він не може відкрити файл.</string>
+    <string name="error_piv_hybrid_damaged">Не вдалося прочитати квантовостійку частину цього ключа на YubiKey. Можливо, її пошкоджено або вона належить іншому ключу.</string>
+    <string name="error_import_file_too_large">Цей файл завеликий для файлу ключа.</string>
+
+    <!-- 5.3.0 RC5: the full backup file (#21) -->
+    <string name="error_backup_not_backup">Цей файл не є резервною копією AgePony.</string>
+    <string name="error_backup_is_transfer">Це перенесення ключів, а не резервна копія.</string>
+    <string name="error_backup_too_many">У цій резервній копії забагато записів, щоб її прочитати.</string>
+</resources>

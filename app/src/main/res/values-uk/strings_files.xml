@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 5.1.0 RC1 U1: Files flows (encrypt, decrypt, inspect, upgrade, recipient picker) and the Text tab -->
+
+    <!-- Shared across the file flows -->
+    <string name="files_action_done">Готово</string>
+    <string name="files_action_continue">Продовжити</string>
+    <string name="files_pick_file">Вибрати файл…</string>
+    <string name="files_pick_files">Вибрати файли…</string>
+    <string name="files_reading_header">Читання заголовка…</string>
+    <string name="files_progress_bytes">%1$s із %2$s</string>
+    <string name="files_passphrase">Парольна фраза</string>
+    <string name="files_enter_passphrase">Введіть парольну фразу.</string>
+    <string name="files_encrypt_failed">Не вдалося зашифрувати файл.</string>
+    <string name="files_decrypt_failed">Не вдалося розшифрувати файл.</string>
+    <!-- %1$s: the file name -->
+    <string name="files_create_in_folder_failed">Не вдалося створити %1$s у цій папці.</string>
+    <string name="files_not_age_file">Схоже, це не файл age.</string>
+    <string name="files_passphrase_only_scrypt">Лише парольна фраза (scrypt)</string>
+    <string name="files_recipients_none">Ще нікого не вибрано</string>
+    <string name="files_section_recipients">Отримувачі</string>
+    <string name="files_choose_recipients">Вибрати отримувачів</string>
+    <string name="files_decrypt_action">Розшифрувати</string>
+    <string name="files_decrypting">Розшифрування…</string>
+    <string name="files_decrypt_another">Розшифрувати інший файл</string>
+    <string name="files_encrypting">Шифрування…</string>
+
+    <!-- Encrypt a file -->
+    <string name="files_encrypt_pick_intro">Виберіть один або кілька файлів чи цілу папку. Якщо файлів кілька, ви вирішуєте, чи стануть вони одним зашифрованим архівом, чи кожен буде окремим зашифрованим файлом. Папка стає одним зашифрованим архівом зі збереженням підпапок. Файли обробляються потоково, тому їхній розмір не обмежено.</string>
+    <string name="files_encrypt_still_set">Збережено з минулого разу: %1$s, %2$s.</string>
+    <string name="files_encrypt_output_armored">текстовий формат ASCII</string>
+    <string name="files_encrypt_output_binary">двійковий формат</string>
+    <string name="files_encrypt_clear_choices">Очистити отримувачів і парольну фразу</string>
+    <plurals name="files_encrypt_file_count">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="few">%1$d файли</item>
+        <item quantity="many">%1$d файлів</item>
+        <item quantity="other">%1$d файлу</item>
+    </plurals>
+    <string name="files_encrypt_mode_question">Що має вийти в результаті?</string>
+    <string name="files_encrypt_mode_bundle">Один зашифрований архів</string>
+    <plurals name="files_encrypt_mode_bundle_detail">
+        <item quantity="one">%1$d файл потрапить до одного архіву .tar.age. Після розшифрування ви отримаєте архів, який відкриє будь-який інструмент для tar.</item>
+        <item quantity="few">Усі %1$d файли потраплять до одного архіву .tar.age. Після розшифрування ви отримаєте архів, який відкриє будь-який інструмент для tar.</item>
+        <item quantity="many">Усі %1$d файлів потраплять до одного архіву .tar.age. Після розшифрування ви отримаєте архів, який відкриє будь-який інструмент для tar.</item>
+        <item quantity="other">Усі %1$d файлу потраплять до одного архіву .tar.age. Після розшифрування ви отримаєте архів, який відкриє будь-який інструмент для tar.</item>
+    </plurals>
+    <string name="files_encrypt_mode_separate">Окремий зашифрований файл для кожного</string>
+    <plurals name="files_encrypt_mode_separate_detail">
+        <item quantity="one">%1$d окремий файл .age буде записано до вибраної вами папки. Ним можна поділитися або розшифрувати його незалежно від інших.</item>
+        <item quantity="few">%1$d окремі файли .age буде записано до вибраної вами папки. Кожним можна поділитися або розшифрувати його незалежно від інших.</item>
+        <item quantity="many">%1$d окремих файлів .age буде записано до вибраної вами папки. Кожним можна поділитися або розшифрувати його незалежно від інших.</item>
+        <item quantity="other">%1$d окремого файлу .age буде записано до вибраної вами папки. Кожним можна поділитися або розшифрувати його незалежно від інших.</item>
+    </plurals>
+    <string name="files_encrypt_section_source">Джерело</string>
+    <plurals name="files_encrypt_source_separate">
+        <item quantity="one">%1$d файл, кожен в окремому файлі .age</item>
+        <item quantity="few">%1$d файли, кожен в окремому файлі .age</item>
+        <item quantity="many">%1$d файлів, кожен в окремому файлі .age</item>
+        <item quantity="other">%1$d файлу, кожен в окремому файлі .age</item>
+    </plurals>
+    <plurals name="files_encrypt_source_bundle">
+        <item quantity="one">%1$d файл в одному архіві</item>
+        <item quantity="few">%1$d файли в одному архіві</item>
+        <item quantity="many">%1$d файлів в одному архіві</item>
+        <item quantity="other">%1$d файлу в одному архіві</item>
+    </plurals>
+    <string name="files_encrypt_change_files">Змінити файли</string>
+    <string name="files_encrypt_change_output">Змінити формат результату</string>
+    <string name="files_encrypt_passphrase_kept">Зберігається до блокування сховища, тому для наступного файлу вводити її знову не доведеться.</string>
+    <string name="files_encrypt_change_recipients">Змінити отримувачів</string>
+    <string name="files_encrypt_forget_passphrase">Забути парольну фразу</string>
+    <string name="files_encrypt_section_sign">Підпис (необовʼязково)</string>
+    <string name="files_encrypt_dont_sign">Не підписувати</string>
+    <string name="files_encrypt_sign_detail">Файл буде підписано вибраним ключем, а потім зашифровано. Отримувач зможе перевірити, що файл надійшов від вас, а підписувач залишається прихованим усередині шифротексту. Підписані файли зчитуються двічі, тому це триває трохи довше.</string>
+    <string name="files_encrypt_armor">ASCII-кодування (текст)</string>
+    <string name="files_encrypt_armor_on">Результат буде текстом між позначками BEGIN та END. Його можна безпечно вставити будь-куди, але він приблизно на третину більший.</string>
+    <string name="files_encrypt_armor_off">Результат буде у двійковому форматі. Він менший, але пошкодиться, якщо вставити його як текст.</string>
+    <string name="files_encrypt_confirm_picker_first">Щоб продовжити, підтвердьте або скасуйте список отримувачів вище.</string>
+    <string name="files_encrypt_folder_and_encrypt">Вибрати папку й зашифрувати</string>
+    <string name="files_encrypt_sign_and_encrypt">Підписати й зашифрувати</string>
+    <string name="files_encrypt_destination_and_encrypt">Вибрати місце й зашифрувати</string>
+    <string name="files_encrypt_signing">Підписування…</string>
+    <string name="files_encrypt_encrypting_n">Шифрування: %1$d із %2$d…</string>
+    <string name="files_encrypt_signing_n">Підписування: %1$d із %2$d…</string>
+    <string name="files_encrypt_done">Зашифровано</string>
+    <string name="files_encrypt_share">Поділитися зашифрованим файлом…</string>
+    <plurals name="files_encrypt_batch_result">
+        <item quantity="one">Зашифровано файлів: %1$d із %2$d.</item>
+        <item quantity="few">Зашифровано файлів: %1$d із %2$d.</item>
+        <item quantity="many">Зашифровано файлів: %1$d із %2$d.</item>
+        <item quantity="other">Зашифровано файлів: %1$d із %2$d.</item>
+    </plurals>
+    <string name="files_encrypt_more">Зашифрувати ще файли</string>
+    <string name="files_encrypt_more_detail">Зберігає вибраних отримувачів і формат результату та одразу переходить до вибору файлів.</string>
+    <string name="files_encrypt_item_signed">Підписано й зашифровано.</string>
+    <string name="files_encrypt_item_done">Зашифровано.</string>
+    <string name="files_encrypt_read_failed">Не вдалося прочитати файли.</string>
+    <string name="files_encrypt_oom_passphrase">На цьому пристрої недостатньо памʼяті, щоб вивести ключ із парольної фрази. Під час роботи scrypt потребує близько 256 МБ незалежно від розміру файлу, тому менший файл не допоможе. Натомість шифрування для ключа отримувача памʼяті майже не потребує.</string>
+    <string name="files_encrypt_oom">Недостатньо памʼяті, щоб завершити шифрування. Файли обробляються потоково, тому таке трапляється рідко. Закрийте інші застосунки та спробуйте ще раз: це має допомогти.</string>
+
+    <!-- Decrypt a file -->
+    <string name="files_decrypt_pick_intro">Виберіть файл age (.age, двійковий або в текстовому форматі ASCII). AgePony спершу пробує ваші ідентичності, а потім пропонує ввести парольну фразу, якщо файл її потребує. Файли обробляються потоково, тому їхній розмір не обмежено.</string>
+    <string name="files_decrypt_no_identity">У вашому сховищі немає відповідної ідентичності. Якщо цей файл зашифровано парольною фразою, введіть її.</string>
+    <string name="files_decrypt_security_key_hint">Якщо цей файл створено для ключа безпеки FIDO2 (age-plugin-fido2-hmac), можна спробувати ваш.</string>
+    <string name="files_decrypt_try_security_key">Спробувати ключ безпеки</string>
+    <string name="files_decrypt_security_key_no_match">Цей ключ безпеки не відкриває цей файл.</string>
+    <string name="files_decrypt_fido2_old_format">Цей файл використовує старіший формат age-plugin-fido2-hmac, який AgePony не може відкрити.</string>
+    <string name="files_decrypt_wrong_passphrase">Неправильна парольна фраза, або цей файл зашифровано не парольною фразою.</string>
+    <string name="files_decrypt_done">Розшифровано</string>
+    <string name="files_decrypt_original_name">Початкова назва всередині підписаного файлу: %1$s</string>
+    <string name="files_decrypt_name_not_covered">Назва всередині файлу (підпис на неї не поширюється): %1$s</string>
+    <string name="files_decrypt_bundle_failed">Це набір файлів, але його підпис не пройшов перевірку, тому AgePony його не розпаковуватиме. Відкривайте збережений файл, лише якщо довіряєте його джерелу.</string>
+    <string name="files_decrypt_bundle">Це набір файлів. Їх можна розпакувати до папки.</string>
+    <string name="files_decrypt_extracting">Розпакування…</string>
+    <string name="files_decrypt_extract">Розпакувати файли до папки…</string>
+    <string name="files_decrypt_bundle_empty">У наборі не знайдено файлів.</string>
+    <string name="files_decrypt_extract_failed">Не вдалося розпакувати файли з набору.</string>
+    <plurals name="files_decrypt_extracted">
+        <item quantity="one">До папки розпаковано %1$d файл.</item>
+        <item quantity="few">До папки розпаковано %1$d файли.</item>
+        <item quantity="many">До папки розпаковано %1$d файлів.</item>
+        <item quantity="other">До папки розпаковано %1$d файлу.</item>
+    </plurals>
+    <string name="files_decrypt_signed_by">Підписувач: %1$s</string>
+    <string name="files_decrypt_signed_by_known">Підписано відомим ключем</string>
+    <string name="files_decrypt_not_trusted">Підпис від «%1$s» дійсний, але не довірений. %2$s</string>
+    <string name="files_decrypt_not_trusted_default">Підпис від «%1$s» дійсний, але не довірений. Запис цього підписувача не дозволяє такий підпис.</string>
+    <string name="files_decrypt_valid_unknown">Дійсний підпис (підписувача немає у вашому сховищі)</string>
+    <string name="files_decrypt_invalid">Підпис недійсний. %1$s</string>
+    <string name="files_decrypt_invalid_default">Підпис недійсний. Він не відповідає цьому файлу.</string>
+    <string name="files_decrypt_unreadable">До файлу додано підпис, але прочитати його не вдається, тому перевірити підписувача неможливо.</string>
+    <string name="files_decrypt_saved_before_check">%1$s. Файл було збережено до того, як вдалося перевірити підпис: вважайте його вміст ненадійним.</string>
+    <string name="files_decrypt_v1_stanza_note">Старіший формат підпису (v1): він охоплює вміст, але не те, для кого зашифровано файл.</string>
+    <string name="files_decrypt_v1_bundle_note">Старіший формат підпису (v1): він охоплює вміст, але не назву файлу.</string>
+    <string name="files_decrypt_oom_passphrase">Недостатньо памʼяті, щоб вивести ключ із цієї парольної фрази. Потрібний обсяг визначає коефіцієнт складності scrypt, заданий у файлі, незалежно від розміру файлу, і цей файл вимагає більше памʼяті, ніж має цей пристрій.</string>
+    <string name="files_decrypt_oom">Недостатньо памʼяті, щоб завершити розшифрування. Файли обробляються потоково, тому таке трапляється рідко. Закрийте інші застосунки та спробуйте ще раз: це має допомогти.</string>
+
+    <!-- Inspect a file -->
+    <string name="files_inspect_intro">Показує, для кого зашифровано файл age, не розшифровуючи його. Читається лише заголовок, тому це відбувається миттєво навіть для дуже великих файлів і не розкриває нічого, що вже не є загальнодоступним у самому файлі.</string>
+    <string name="files_inspect_summary_armored">%1$s, текстовий формат ASCII, заголовок: %2$d Б</string>
+    <string name="files_inspect_summary_binary">%1$s, двійковий формат, заголовок: %2$d Б</string>
+    <string name="files_inspect_summary_armored_no_size">Текстовий формат ASCII, заголовок: %1$d Б</string>
+    <string name="files_inspect_summary_binary_no_size">Двійковий формат, заголовок: %1$d Б</string>
+    <string name="files_inspect_can_decrypt">Ви можете це розшифрувати</string>
+    <string name="files_inspect_needs_passphrase">Потрібна парольна фраза, якою зашифровано файл</string>
+    <string name="files_inspect_cannot_open">Жодна ідентичність у вашому сховищі не може це відкрити</string>
+    <plurals name="files_inspect_encrypted_to">
+        <item quantity="one">Зашифровано для %1$d отримувача</item>
+        <item quantity="few">Зашифровано для %1$d отримувачів</item>
+        <item quantity="many">Зашифровано для %1$d отримувачів</item>
+        <item quantity="other">Зашифровано для %1$d отримувача</item>
+    </plurals>
+    <string name="files_inspect_stanza_row">%1$d. %2$s</string>
+    <string name="files_inspect_footer">Строфи отримувачів не є таємними: їх може прочитати будь-хто, хто має файл. Вони показують, якими ключами його можна відкрити, а не що в ньому міститься.</string>
+    <string name="files_inspect_another">Оглянути інший файл</string>
+    <string name="files_inspect_scrypt">Парольна фраза (scrypt)</string>
+    <string name="files_inspect_scrypt_detail">Коефіцієнт складності 2^%1$d, для виведення ключа потрібно близько %2$d МБ памʼяті</string>
+    <string name="files_inspect_scrypt_unreadable">Не вдалося прочитати коефіцієнт складності</string>
+    <string name="files_inspect_x25519">Отримувач age (X25519)</string>
+    <string name="files_inspect_ephemeral_share">Ефемерна частка ключа</string>
+    <string name="files_inspect_mlkem">Постквантовий отримувач age (ML-KEM-768 з X25519)</string>
+    <string name="files_inspect_encapsulation">Інкапсуляція</string>
+    <string name="files_inspect_ssh_ed25519">Отримувач SSH Ed25519</string>
+    <string name="files_inspect_ssh_rsa">Отримувач SSH RSA</string>
+    <string name="files_inspect_key_tag">Мітка ключа</string>
+    <string name="files_inspect_p256tag">Отримувач з апаратним ключем (age1tag, P-256)</string>
+    <string name="files_inspect_mlkem_p256tag">Постквантовий отримувач з апаратним ключем (age1tagpq, ML-KEM-768 з P-256)</string>
+    <string name="files_inspect_signature">Підпис AgePony (зашифрований)</string>
+    <string name="files_inspect_signature_detail">Лише отримувач може побачити, хто підписав. Звичайний age ігнорує цю строфу.</string>
+    <string name="files_inspect_piv">Отримувач YubiKey (PIV P-256)</string>
+    <string name="files_inspect_unknown">Нерозпізнана строфа: %1$s</string>
+    <plurals name="files_inspect_unknown_detail">
+        <item quantity="one">Записано новішою або іншою реалізацією age. %1$d аргумент.</item>
+        <item quantity="few">Записано новішою або іншою реалізацією age. %1$d аргументи.</item>
+        <item quantity="many">Записано новішою або іншою реалізацією age. %1$d аргументів.</item>
+        <item quantity="other">Записано новішою або іншою реалізацією age. %1$d аргументу.</item>
+    </plurals>
+    <string name="files_inspect_arg_none">(немає)</string>
+
+    <!-- Upgrade files to quantum-safe -->
+    <string name="files_migrate_intro">Перешифруйте наявні файли age для своєї квантовостійкої ідентичності. AgePony розшифровує кожен файл вашими ідентичностями (або парольною фразою, вказаною нижче) і знову шифрує його для вибраної вами ідентичності.</string>
+    <string name="files_migrate_section_identity">Квантовостійка ідентичність</string>
+    <string name="files_migrate_no_identity">У вас ще немає квантовостійкої ідентичності. Створіть її на вкладці «Ідентичності» («Додати», потім «Згенерувати», потім «Квантовостійкий») і поверніться сюди.</string>
+    <string name="files_migrate_none_chosen">Не вибрано</string>
+    <string name="files_migrate_choose_files">Вибрати файли…</string>
+    <string name="files_migrate_section_destination">Папка призначення</string>
+    <string name="files_migrate_folder_chosen">Папку вибрано</string>
+    <string name="files_migrate_choose_folder">Вибрати папку…</string>
+    <string name="files_migrate_section_passphrase">Парольна фраза (необовʼязково)</string>
+    <string name="files_migrate_passphrase_label">Для файлів, зашифрованих парольною фразою</string>
+    <string name="files_migrate_upgrade">Оновити файли</string>
+    <string name="files_migrate_progress">Оновлення: %1$d із %2$d…</string>
+    <string name="files_migrate_done">Оновлення завершено</string>
+    <plurals name="files_migrate_result">
+        <item quantity="one">Оновлено до квантовостійкого шифрування файлів: %1$d із %2$d.</item>
+        <item quantity="few">Оновлено до квантовостійкого шифрування файлів: %1$d із %2$d.</item>
+        <item quantity="many">Оновлено до квантовостійкого шифрування файлів: %1$d із %2$d.</item>
+        <item quantity="other">Оновлено до квантовостійкого шифрування файлів: %1$d із %2$d.</item>
+    </plurals>
+    <string name="files_migrate_more">Оновити ще файли</string>
+    <string name="files_migrate_open_failed">Не вдалося відкрити файл.</string>
+    <string name="files_migrate_read_failed">Не вдалося прочитати файл.</string>
+    <string name="files_migrate_not_age">Це не файл age.</string>
+    <string name="files_migrate_no_match">Немає відповідної ідентичності, а парольну фразу не вказано.</string>
+    <string name="files_migrate_other_passphrase">Потрібна інша парольна фраза. Пропущено.</string>
+    <string name="files_migrate_reencrypt_failed">Не вдалося зашифрувати його знову.</string>
+    <string name="files_migrate_item_done">Перешифровано для вашої квантовостійкої ідентичності.</string>
+    <string name="files_migrate_save_failed">Не вдалося зберегти його в папку.</string>
+
+    <!-- Recipient picker -->
+    <string name="files_picker_confirm_passphrase">Підтвердьте парольну фразу</string>
+    <string name="files_picker_mismatch">Парольні фрази не збігаються.</string>
+    <string name="files_picker_suggest">Запропонувати парольну фразу</string>
+    <plurals name="files_picker_suggestion_detail">
+        <item quantity="one">%1$d випадкове слово, близько %2$d бітів. Запишіть її, перш ніж використовувати: якщо її буде втрачено, файл нічим не відновити.</item>
+        <item quantity="few">%1$d випадкові слова, близько %2$d бітів. Запишіть її, перш ніж використовувати: якщо її буде втрачено, файл нічим не відновити.</item>
+        <item quantity="many">%1$d випадкових слів, близько %2$d бітів. Запишіть її, перш ніж використовувати: якщо її буде втрачено, файл нічим не відновити.</item>
+        <item quantity="other">%1$d випадкового слова, близько %2$d бітів. Запишіть її, перш ніж використовувати: якщо її буде втрачено, файл нічим не відновити.</item>
+    </plurals>
+    <string name="files_picker_use_it">Використати</string>
+    <string name="files_picker_scrypt_detail">Розшифрувати може будь-хто, хто знає парольну фразу, і ніхто інший. Якщо ви її забудете, відновити доступ неможливо. Коефіцієнт складності 2^%1$d: під час виведення ключа потрібно близько %2$d МБ памʼяті незалежно від розміру файлу (змінити його можна в розділі «Налаштування»).</string>
+    <string name="files_picker_scrypt_low_memory">На цьому пристрої зараз немає стільки вільної памʼяті. Зменште коефіцієнт складності в розділі «Налаштування» або зашифруйте для ключа отримувача.</string>
+    <string name="files_picker_section_self">Шифрувати для себе</string>
+    <string name="files_picker_no_identities">У цьому сховищі немає ідентичностей.</string>
+    <string name="files_picker_section_saved">Збережені отримувачі</string>
+    <string name="files_picker_section_one_time">Одноразовий отримувач</string>
+    <string name="files_picker_save">Зберегти</string>
+    <string name="files_picker_remove">Вилучити</string>
+    <string name="files_picker_save_name">Назва цього отримувача</string>
+    <string name="files_picker_save_failed">Не вдалося зберегти цього отримувача.</string>
+    <string name="files_picker_save_to_recipients">Зберегти до отримувачів</string>
+    <string name="files_picker_paste_label">Вставте age1… / age1pq… або ssh-* AAAA… (одноразово)</string>
+    <string name="files_picker_parse_failed">Не вдалося розпізнати це як отримувача.</string>
+    <string name="files_picker_add_one_time">Додати одноразового отримувача</string>
+    <string name="files_picker_load_failed">Не вдалося завантажити вибраного отримувача.</string>
+    <string name="files_picker_use_passphrase">Використати парольну фразу</string>
+    <string name="files_picker_pick_recipient">Вибрати отримувача</string>
+    <plurals name="files_picker_use_recipients">
+        <item quantity="one">Використати %1$d отримувача</item>
+        <item quantity="few">Використати %1$d отримувачів</item>
+        <item quantity="many">Використати %1$d отримувачів</item>
+        <item quantity="other">Використати %1$d отримувача</item>
+    </plurals>
+    <string name="files_picker_nothing_to_add">Нічого додавати.</string>
+    <string name="files_picker_ssh_ed25519_one_time">SSH Ed25519 (одноразовий)</string>
+    <string name="files_picker_ssh_rsa_one_time">SSH RSA (одноразовий)</string>
+    <string name="files_picker_rsa_too_small">Довжина цього ключа ssh-rsa: %1$d бітів. Щоб шифрувати для нього, age потрібно щонайменше %2$d бітів.</string>
+    <string name="files_picker_unrecognised">Очікувався отримувач age1… / age1pq… / age1tag1… / age1yubikey1… або рядок ssh-ed25519 / ssh-rsa.</string>
+    <string name="files_picker_cant_encrypt_to">Неможливо зашифрувати для: %1$s. Зніміть позначку й спробуйте ще раз.</string>
+
+    <!-- Key type labels in the recipient picker -->
+
+    <!-- Text tab -->
+    <string name="text_title">Текст</string>
+    <string name="text_intro">Зашифруйте або розшифруйте фрагмент тексту для чату, електронної пошти чи будь-якого місця, де вкладати файл незручно.</string>
+    <string name="text_encrypt">Зашифрувати текст</string>
+    <string name="text_decrypt">Розшифрувати текст</string>
+    <string name="text_armored_output">Результат у текстовому форматі ASCII</string>
+    <string name="text_replace_selection">Замінити виділений текст</string>
+    <string name="text_share_encrypted">Поділитися зашифрованим текстом</string>
+    <string name="text_share">Поділитися…</string>
+    <string name="text_encrypt_another">Зашифрувати ще</string>
+    <string name="text_input_label">Текст для шифрування</string>
+    <string name="text_encrypt_action">Зашифрувати</string>
+    <string name="text_oom_encrypt">На цьому пристрої недостатньо памʼяті для шифрування парольною фразою.</string>
+    <string name="text_share_decrypted_title">Поділитися розшифрованим текстом?</string>
+    <string name="text_share_decrypted_body">Відкритий текст буде надіслано в інший застосунок. Щойно він залишить AgePony, його приватність залежатиме лише від вибраного вами застосунку та від того, де цей застосунок його зберігає чи синхронізує.</string>
+    <string name="text_share_decrypted">Поділитися розшифрованим текстом</string>
+    <string name="text_share_anyway">Усе одно поділитися</string>
+    <string name="text_decrypted">Розшифрований текст</string>
+    <string name="text_paste_label">Вставте текст age у форматі ASCII (-----BEGIN AGE ENCRYPTED FILE-----)</string>
+    <string name="text_no_identity">Немає відповідної ідентичності. Якщо це зашифровано парольною фразою, введіть її.</string>
+    <string name="text_oom_derive">Недостатньо памʼяті для виведення ключа. Коефіцієнт складності дуже високий.</string>
+    <string name="text_decrypt_with_passphrase">Розшифрувати парольною фразою</string>
+    <string name="text_paste_first">Спочатку вставте текст.</string>
+    <string name="text_oom_decrypt">Недостатньо памʼяті, щоб розшифрувати цей текст.</string>
+    <string name="text_not_armored">Це не схоже на блок age у текстовому форматі ASCII.</string>
+    <string name="text_encrypt_failed">Не вдалося зашифрувати текст.</string>
+    <string name="text_decrypt_failed">Не вдалося розшифрувати текст.</string>
+    <string name="files_picker_word_count">Кількість слів</string>
+    <string name="files_picker_new_suggestion">Запропонувати іншу</string>
+    <!-- 5.2.0: Also encrypt to -->
+    <string name="files_picker_also_encrypt_to_note">Ключі, вибрані в пункті «Також шифрувати для» в розділі «Налаштування», позначено заздалегідь. Зніміть позначку з ключа, щоб виключити його лише з цього шифрування.</string>
+    <!-- 5.2.0: Hide file name -->
+    <string name="files_encrypt_hide_name">Приховати назву файлу</string>
+    <string name="files_encrypt_hide_name_off">Зашифрований файл зберігає свою назву, до якої додається .age, тож її прочитає кожен, хто побачить файл.</string>
+    <string name="files_encrypt_hide_name_on">Справжню назву зашифровано всередині файлу. AgePony повертає її під час розшифрування. Інші застосунки age теж розшифрують файл, але назву результату доведеться задати самостійно.</string>
+    <string name="files_encrypt_hide_name_on_wrapper">Справжня назва зберігається всередині, у невеликій обгортці tar. AgePony знімає обгортку під час розшифрування. У командному рядку age передайте вивід age -d до tar -x, щоб отримати файл зі справжньою назвою.</string>
+    <string name="files_encrypt_outer_name">Назва зашифрованого файлу</string>
+    <string name="files_encrypt_outer_name_random">Випадкова</string>
+    <string name="files_encrypt_outer_name_hint">Залиште поле порожнім, щоб назва була випадковою. Розширення .age додається автоматично.</string>
+    <string name="files_encrypt_outer_name_hint_batch">Залиште поле порожнім, щоб назви були випадковими, або введіть назву, і файли буде пронумеровано в порядку вибору, наприклад box-1.age і box-2.age.</string>
+    <string name="files_encrypt_done_hidden_name">Справжню назву зашифровано всередині. AgePony поверне її, коли файл буде розшифровано.</string>
+    <string name="files_decrypt_name_restored">Справжню назву файлу було приховано всередині нього, і її відновлено.</string>
+    <string name="files_decrypt_name_unreadable">Цей файл приховує справжню назву всередині, але AgePony не вдалося її прочитати, тому копія має назву, під якою ви її зберегли.</string>
+    <string name="files_decrypt_hidden_name">Справжня назва, прихована у файлі: %1$s</string>
+    <string name="files_decrypt_name_wrapper_damaged">Не вдалося розшифрувати файл. Обгортку з його назвою пошкоджено, тому нічого не збережено.</string>
+    <string name="files_inspect_hidden_name">Назва файлу AgePony (зашифрована)</string>
+    <string name="files_inspect_hidden_name_detail">Прочитати її може лише отримувач. Звичайний age ігнорує цю строфу.</string>
+
+    <!-- 5.2.0: Sign text -->
+    <string name="files_encrypt_sign_sk_detail">AgePony спочатку читає файл, потім просить прикласти ключ безпеки до телефона, а тоді записує зашифрований файл.</string>
+    <string name="files_encrypt_sign_sk_detail_each">AgePony читає кожен файл, потім просить прикласти ключ безпеки до телефона, а тоді записує результат. Тобто одне прикладання на кожен файл.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="files_migrate_choose_source_folder">Вибрати папку з файлами…</string>
+    <string name="files_migrate_scanning">Перегляд вибраного…</string>
+    <string name="files_migrate_folder_none">У цій папці немає файлів .age.</string>
+    <string name="files_migrate_folder_note">Застосунок шукає файли .age у папці та всіх її підпапках і створює такі самі підпапки в місці призначення. Початкові файли ніколи не змінюються.</string>
+    <string name="files_migrate_stopped">Зупинено</string>
+    <string name="files_migrate_needs_yubikey">Потрібен YubiKey. Оновіть цей файл окремо.</string>
+    <string name="files_migrate_too_large">Завеликий для оновлення на цьому телефоні.</string>
+    <string name="files_migrate_retry_note">Повторна спроба повертає до першого кроку лише з тими файлами, які не вдалося обробити, тож можна ввести іншу парольну фразу.</string>
+    <string name="batch_failed_only">Показати лише невдалі</string>
+    <string name="batch_summary">Готово: %1$d, не вдалося: %2$d, пропущено: %3$d.</string>
+    <string name="batch_not_started">Не розпочато: %1$d.</string>
+    <string name="batch_truncated">Файлів у цій папці більше ніж %1$d. Узято лише перші %1$d.</string>
+    <string name="batch_stop">Зупинити після цього файлу</string>
+    <string name="batch_stopping">Зупинення після цього файлу…</string>
+    <string name="batch_retry_failed">Повторити невдалі</string>
+    <plurals name="batch_files_total">
+        <item quantity="one">%1$d файл, %2$s</item>
+        <item quantity="few">%1$d файли, %2$s</item>
+        <item quantity="many">%1$d файлів, %2$s</item>
+        <item quantity="other">%1$d файлу, %2$s</item>
+    </plurals>
+    <!-- Encrypt a whole folder (5.3.0) -->
+    <string name="files_pick_folder">Вибрати папку…</string>
+    <string name="files_encrypt_folder_empty">У цій папці немає файлів.</string>
+    <string name="files_encrypt_folder_too_many">Файлів у цій папці більше ніж %1$d. Зашифруйте її меншими частинами.</string>
+    <string name="files_encrypt_folder_too_deep">Глибина вкладеності підпапок у цій папці більша за %1$d, а один архів стільки не вміщує.</string>
+    <string name="files_encrypt_folder_file_too_large">Розмір файлу %1$s перевищує 8 ГБ, найбільший дозволений розмір одного файлу в архіві.</string>
+    <string name="files_encrypt_folder_unreadable">Не вдалося прочитати %1$s. Нічого не зашифровано.</string>
+    <string name="files_encrypt_folder_changed">Один із файлів у папці змінився під час читання. Нічого не збережено.</string>
+    <string name="files_encrypt_folder_no_space">На цьому телефоні недостатньо вільного місця, щоб прочитати %1$s.</string>
+    <plurals name="files_encrypt_folder_skipped">
+        <item quantity="one">%1$d елемент не має власного вмісту, тому його пропущено:</item>
+        <item quantity="few">%1$d елементи не мають власного вмісту, тому їх пропущено:</item>
+        <item quantity="many">%1$d елементів не мають власного вмісту, тому їх пропущено:</item>
+        <item quantity="other">%1$d елемента не мають власного вмісту, тому їх пропущено:</item>
+    </plurals>
+    <!-- Extract an archive into a folder as it decrypts (5.3.0) -->
+    <string name="files_decrypt_save_tar">Зберегти як один файл .tar…</string>
+    <string name="files_decrypt_unpack_refused">У цьому архіві є елемент, який було б записано поза папкою (%1$s), тому AgePony не розпаковуватиме архів. Нічого не розпаковано.</string>
+    <string name="files_decrypt_unpack_untrusted">Підпис не пройшов перевірку, тому нічого не розпаковано.</string>
+</resources>

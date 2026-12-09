@@ -4,4 +4,6 @@ AgePony 5.3.0
 - Descifra con claves poscuánticas de YubiKey de age-plugin-yubikey 0.6.0
 - Importa una identidad desde un archivo, incluso una clave cifrada con frase de contraseña
 - Descifra con una llave de seguridad FIDO2, compatible con age-plugin-fido2-hmac
-- Copia de seguridad de todo en un archivo cifrado (claves, destinatarios, firmantes, notas, ajustes), restaurable en Android o iPhone
+- Copia de seguridad de todo en un archivo cifrado, restaurable en Android o iPhone
+- Ahora en ucraniano, persa y árabe
+- Ajustes se divide en seis páginas

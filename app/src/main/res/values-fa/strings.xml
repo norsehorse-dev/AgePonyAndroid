@@ -1,0 +1,97 @@
+<resources>
+    <string name="app_name">AgePony</string>
+    <string name="share_label">AgePony</string>
+
+    <!-- 5.1.0 RC1: shared chrome and components -->
+    <string name="action_back">برگشت</string>
+    <string name="action_copy">کپی</string>
+    <string name="action_copied">کپی شد</string>
+    <string name="action_reveal">نمایش</string>
+    <string name="action_hide">پنهان کردن</string>
+    <string name="action_cancel">لغو</string>
+    <string name="action_delete">حذف</string>
+    <string name="post_quantum_label">مقاوم در برابر کوانتوم</string>
+    <string name="action_more_options">گزینه‌های بیشتر</string>
+    <string name="action_add_identity">افزودن هویت</string>
+    <string name="action_add_recipient">افزودن گیرنده</string>
+    <string name="scan_title">اسکن کد QR</string>
+    <string name="recipient_title">گیرنده</string>
+    <string name="identity_title">هویت</string>
+    <string name="note_title">یادداشت</string>
+    <string name="identity_no_backup_title">پشتیبان‌گیری ممکن نیست</string>
+    <string name="send_keys_title">ارسال کلیدها</string>
+    <string name="settings_identity_label">هویت</string>
+
+    <!-- Files tab -->
+    <string name="files_title">فایل‌ها</string>
+    <string name="files_section_encryption">رمزگذاری</string>
+    <string name="files_encrypt">رمزگذاری فایل</string>
+    <string name="files_decrypt">رمزگشایی فایل</string>
+    <string name="files_inspect">بررسی فایل</string>
+    <string name="files_migrate">ارتقای فایل‌ها به رمزگذاری مقاوم در برابر کوانتوم</string>
+    <string name="files_section_signatures">امضاها</string>
+    <string name="files_sign">امضای فایل</string>
+    <string name="files_signatures_footer">امضا نشان می‌دهد فایل را چه کسی ساخته و از آن زمان تغییری نکرده است. AgePony از همان قالب امضای ssh-keygen استفاده می‌کند.</string>
+    <string name="files_section_tools">ابزارهای دیگر</string>
+    <string name="files_tools_footer">«بررسی» بدون رمزگشایی فایل نشان می‌دهد چه کسانی می‌توانند آن را باز کنند. «ارتقا» فایل‌ها را دوباره رمزگذاری می‌کند تا هویت مقاوم در برابر کوانتوم بتواند آن‌ها را باز کند.</string>
+    <string name="files_verify">راستی‌آزمایی امضا</string>
+    <string name="files_signers">امضاکنندگان مورد اعتماد</string>
+
+    <!-- Signature verdict titles (decrypt) -->
+    <string name="decrypt_verdict_trusted">امضا راستی‌آزمایی شد</string>
+    <string name="decrypt_verdict_unknown">امضای معتبر، امضاکنندهٔ ناشناس</string>
+    <string name="decrypt_verdict_untrusted">امضا مورد اعتماد نیست</string>
+    <string name="decrypt_verdict_failed">راستی‌آزمایی امضا ناموفق بود</string>
+
+    <!-- Upgrade files to quantum-safe -->
+    <plurals name="migrate_files_chosen">
+        <item quantity="one">%1$d فایل انتخاب شد</item>
+        <item quantity="other">%1$d فایل انتخاب شد</item>
+    </plurals>
+    <plurals name="migrate_upgrade_files">
+        <item quantity="one">ارتقای %1$d فایل</item>
+        <item quantity="other">ارتقای %1$d فایل</item>
+    </plurals>
+
+    <!-- Trusted signers -->
+    <plurals name="signers_exported">
+        <item quantity="one">%1$d امضاکننده صادر شد.</item>
+        <item quantity="other">%1$d امضاکننده صادر شد.</item>
+    </plurals>
+    <plurals name="signers_unreadable_lines">
+        <item quantity="one">%1$d خط خوانده نشد و نادیده گرفته شد.</item>
+        <item quantity="other">%1$d خط خوانده نشد و نادیده گرفته شد.</item>
+    </plurals>
+
+    <!-- Recipients -->
+    <plurals name="recipients_found">
+        <item quantity="one">%1$d گیرنده پیدا شد</item>
+        <item quantity="other">%1$d گیرنده پیدا شد</item>
+    </plurals>
+    <string name="recipient_delete_title">«%1$s» حذف شود؟</string>
+    <string name="recipient_delete_body">به «اخیراً حذف‌شده» منتقل می‌شود و می‌توانید از آنجا آن را بازیابی کنید.</string>
+
+    <!-- Notes -->
+    <string name="note_delete_title">این یادداشت حذف شود؟</string>
+    <string name="note_delete_body">یادداشت و متن رمزگذاری‌شده‌اش برای همیشه حذف می‌شوند. این کار برگشت‌پذیر نیست.</string>
+
+    <!-- Key transfer -->
+    <plurals name="transfer_identities">
+        <item quantity="one">%1$d هویت</item>
+        <item quantity="other">%1$d هویت</item>
+    </plurals>
+    <plurals name="transfer_recipients">
+        <item quantity="one">%1$d گیرنده</item>
+        <item quantity="other">%1$d گیرنده</item>
+    </plurals>
+    <plurals name="transfer_signers">
+        <item quantity="one">%1$d امضاکننده</item>
+        <item quantity="other">%1$d امضاکننده</item>
+    </plurals>
+
+    <!-- Paper backup -->
+    <plurals name="paper_restored">
+        <item quantity="one">%1$d هویت بازیابی شد</item>
+        <item quantity="other">%1$d هویت بازیابی شد</item>
+    </plurals>
+</resources>

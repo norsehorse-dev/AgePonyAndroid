@@ -22,7 +22,11 @@ enum class AppLanguageOption(val tag: String, val nativeName: String) {
     IT("it", "Italiano"),
     PT_BR("pt-BR", "Português (Brasil)"),
     RU("ru", "Русский"),
-    ZH_HANS("zh-Hans", "简体中文");
+    ZH_HANS("zh-Hans", "简体中文"),
+    // 5.3.0: Ukrainian, and the first two right-to-left languages.
+    UK("uk", "Українська"),
+    FA("fa", "فارسی"),
+    AR("ar", "العربية");
 
     companion object {
         /** The option for a stored or system tag, snapping regions ("de-AT", "pt-PT") to ours. */
@@ -39,6 +43,9 @@ enum class AppLanguageOption(val tag: String, val nativeName: String) {
                 "it" -> IT
                 "pt" -> PT_BR
                 "ru" -> RU
+                "uk" -> UK
+                "fa" -> FA
+                "ar" -> AR
                 // Simplified only: Traditional script or regions keep the English fallback.
                 "zh" -> if ("hant" in parts || ("hans" !in parts && parts.any { it == "tw" || it == "hk" || it == "mo" })) null else ZH_HANS
                 else -> null

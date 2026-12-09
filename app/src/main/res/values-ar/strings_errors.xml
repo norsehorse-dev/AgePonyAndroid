@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Error messages for ui/UserMessage.kt (5.1.0, UI plan U5). Each is a whole sentence. A code
+        in parentheses is only ever a status number for a report, never an exception's own text.
+    -->
+
+    <!-- General -->
+    <string name="error_cancelled">أُلغيت العملية.</string>
+    <!-- %1$s: a sentence already built from resources -->
+    <string name="error_passthrough">%1$s</string>
+    <string name="error_out_of_memory">لا توجد ذاكرة حرة كافية على هذا الهاتف لإتمام العملية. أغلق التطبيقات الأخرى وحاول مجددًا.</string>
+    <string name="error_no_space">لا توجد مساحة تخزين حرة كافية على هذا الهاتف.</string>
+    <string name="error_file_missing">لم يعد الملف موجودًا، أو تعذَّر على AgePony فتحه. اختره من جديد.</string>
+    <string name="error_file_permission">لم يعد مسموحًا لـ AgePony باستخدام ذلك الملف. اختره من جديد.</string>
+    <string name="error_integrity">فشل فحص سلامة البيانات. إما أنها تغيرت أو تلفت، وإما أن المفتاح غير صحيح.</string>
+
+    <!-- Network -->
+    <string name="error_network_offline">لا يوجد اتصال بالإنترنت، أو تعذَّر العثور على اسم الخادم.</string>
+    <string name="error_network_timeout">تأخر الخادم كثيرًا في الرد.</string>
+    <string name="error_network_connect">تعذَّر الاتصال بالخادم. تحقق من الاتصال ومن إعدادات الخادم الوكيل.</string>
+    <string name="error_network_tls">فشل الاتصال الآمن بالخادم.</string>
+
+    <!-- Encrypt and decrypt -->
+    <string name="error_no_recipients">اختر مستلِمًا واحدًا على الأقل.</string>
+    <string name="error_passphrase_with_recipients">لا يمكن الجمع بين عبارة مرور ومستلِمين في الملف نفسه.</string>
+    <string name="error_encrypt_failed">تعذَّر التشفير.</string>
+    <string name="error_decrypt_failed">تعذَّر فك التشفير.</string>
+    <string name="error_no_matching_identity">لا تستطيع أي من هوياتك فتح هذا الملف.</string>
+    <string name="error_wrong_passphrase">عبارة المرور غير صحيحة، أو هذا الملف ليس مشفَّرًا بعبارة مرور.</string>
+    <string name="error_mismatched_labels">بعض هؤلاء المستلِمين لا يمكن أن يجتمعوا مع غيرهم في ملف واحد، كالمفاتيح المقاومة للحوسبة الكمّية والمفاتيح التقليدية.</string>
+    <!-- %1$d: megabytes needed; %2$d: megabytes free -->
+    <string name="error_scrypt_memory_decrypt">فتح هذا الملف يحتاج إلى نحو %1$d ميغابايت لاشتقاق مفتاح عبارة المرور، والمتاح على هذا الهاتف نحو %2$d ميغابايت فقط. معامل الجهد حُدِّد عند إنشاء الملف، فإن كان الأصل بحوزتك فشفِّره من جديد بمعامل جهد أقل.</string>
+    <!-- %1$d: work factor exponent; %2$d: megabytes needed; %3$d: megabytes free -->
+    <string name="error_scrypt_memory_encrypt">عبارة المرور بمعامل جهد 2^%1$d تحتاج إلى نحو %2$d ميغابايت، والمتاح على هذا الهاتف نحو %3$d ميغابايت فقط. اخفض معامل الجهد لعبارة المرور في «الإعدادات»، أو شفِّر إلى مستلِم بدلًا من ذلك.</string>
+
+    <!-- age format -->
+    <string name="error_not_age_file">ذلك ليس ملفًا مشفَّرًا بصيغة age.</string>
+    <string name="error_header_damaged">ترويسة age في الملف تالفة.</string>
+    <string name="error_header_too_large">ترويسة age في الملف أكبر من أن تُقرأ.</string>
+    <string name="error_header_mac">فشل فحص سلامة ترويسة الملف. لقد تغيرت أو تلفت.</string>
+    <string name="error_header_scrypt_not_alone">يجمع هذا الملف بين عبارة مرور ومستلِمين آخرين، وهذا ما لا يسمح به age.</string>
+    <string name="error_file_truncated">الملف غير مكتمل. ربما انقطع أثناء النسخ.</string>
+    <string name="error_payload_auth">فشل فحص سلامة المحتوى المشفَّر. لقد تغير الملف أو تلف.</string>
+    <string name="error_payload_damaged">المحتوى المشفَّر تالف أو غير مكتمل.</string>
+    <string name="error_armor_damaged">النص المدرَّع تالف أو غير مكتمل.</string>
+    <string name="error_bech32">ذلك ليس مفتاح age صالحًا. تحقق من خلوّه من الأخطاء الكتابية ومن أنه غير ناقص.</string>
+    <string name="error_low_order">لم يُنشأ هذا الملف لأي من مفاتيحك، أو أنه تعرَّض للعبث.</string>
+    <string name="error_rsa_unwrap">تعذَّر فتح هذا الملف بمفتاح RSA.</string>
+    <string name="error_ssh_key_damaged">مفتاح SSH تالف أو ليس بصيغة يقرؤها AgePony.</string>
+    <string name="error_ssh_key_decrypt">تعذَّر فك تشفير مفتاح SSH هذا. ربما كان تالفًا.</string>
+    <string name="error_ssh_kdf">تعذَّر استخدام إعدادات عبارة المرور لمفتاح SSH هذا.</string>
+    <string name="error_diceware">تعذَّر تحميل قائمة الكلمات الخاصة بعبارات المرور.</string>
+    <string name="error_sign_failed">تعذَّر إنشاء التوقيع.</string>
+    <string name="error_bundle_damaged">الحزمة الموقَّعة تالفة.</string>
+    <string name="error_tar_damaged">الحزمة تالفة أو غير مكتملة.</string>
+
+    <!-- Stored keys and the vault -->
+    <string name="error_signing_only_key">مفاتيح التوقيع العتادية ومفاتيح الأمان تستطيع التوقيع، لكنها لا تستطيع فك التشفير ولا أن تكون مستلِمة للتشفير.</string>
+    <string name="error_stored_key_damaged">هذا المفتاح المحفوظ تالف.</string>
+    <string name="error_vault_key_missing">مفتاح الخزنة في Android Keystore مفقود. يعني هذا في الغالب أن AgePony أُعيد تثبيته أو استُعيد من نسخة احتياطية.</string>
+    <string name="error_password_device_key_missing">مفتاح كلمة مرور التطبيق على هذا الهاتف مفقود، فلا تستطيع كلمة المرور فتح الخزنة.</string>
+    <string name="error_password_data_damaged">بيانات كلمة مرور التطبيق المحفوظة تالفة.</string>
+
+    <!-- Importing identities -->
+    <string name="error_import_passphrase_required">هذا المفتاح محمي بعبارة مرور. أدخلها وحاول مجددًا.</string>
+    <string name="error_import_wrong_passphrase">عبارة المرور غير صحيحة لهذا المفتاح.</string>
+    <string name="error_import_unsupported">لا يستطيع AgePony استيراد هذا النوع من المفاتيح. يقبل مفاتيح age ومفاتيح SSH من نوعَي Ed25519 و RSA وهويات YubiKey.</string>
+    <string name="error_import_malformed">ذلك ليس مفتاحًا يستطيع AgePony قراءته. تأكد من أنك نسخته كاملًا.</string>
+    <string name="error_import_fido2_old">تستخدم هذه الهوية الصيغة الأقدم من age-plugin-fido2-hmac، وهي صيغة لا يدعمها AgePony. أنشئ هوية جديدة بإصدار حديث من الإضافة.</string>
+    <string name="error_import_fido2_mismatch">مفتاح الأمان هذا لا يعطي المفتاح العام المكتوب في الملف. تأكد من أنه المفتاح الصحيح والملف الصحيح.</string>
+
+    <!-- Adding recipients -->
+    <string name="error_recipient_empty">الصق مستلِمًا أولًا.</string>
+    <string name="error_recipient_bad_quantum_safe">ذلك ليس مستلِم age مقاومًا للحوسبة الكمّية صالحًا.</string>
+    <string name="error_recipient_bad_tag">ذلك ليس مستلِم age صالحًا لمفتاح عتادي.</string>
+    <string name="error_recipient_bad_yubikey">ذلك ليس مستلِم YubiKey صالحًا.</string>
+    <string name="error_recipient_bad_fido2">ذلك ليس مستلِمًا صالحًا لمفتاح أمان.</string>
+    <string name="error_recipient_fido2_old">يستخدم هذا المستلِم الصيغة الأقدم من age-plugin-fido2-hmac، وهي صيغة لا يدعمها AgePony.</string>
+    <string name="error_recipient_bad_age">ذلك ليس مستلِم age صالحًا. تحقق من خلوّه من الأخطاء الكتابية ومن أنه غير ناقص.</string>
+    <string name="error_recipient_bad_ssh">ذلك ليس مفتاح SSH عامًّا يستطيع AgePony استخدامه.</string>
+    <string name="error_recipient_bad_ssh_ed25519">مفتاح ssh-ed25519 ذلك ليس مفتاحًا عامًّا صالحًا.</string>
+    <string name="error_recipient_unrecognized">ذلك ليس مستلِمًا يتعرف عليه AgePony. الصق مستلِمًا يبدأ بـ age1 أو سطرًا يبدأ بـ ssh-ed25519 أو ssh-rsa.</string>
+    <string name="error_github_username">تتكون أسماء المستخدمين على GitHub من 1 إلى 39 من الحروف (A إلى Z) والأرقام والشرطات، ولا تبدأ بشرطة.</string>
+    <!-- %1$s: GitHub username. Shown when the account has no public keys at all. -->
+    <string name="error_github_no_keys">لا توجد على GitHub مفاتيح عامة للمستخدم %1$s.</string>
+    <!-- %1$s: GitHub username -->
+    <string name="error_github_no_usable_keys">للمستخدم %1$s مفاتيح على GitHub، لكن ليس بينها ما يستطيع AgePony استخدامه. يقبل مفاتيح ssh-ed25519 و ssh-rsa.</string>
+    <!-- %1$s: GitHub username -->
+    <string name="error_github_no_user">لا يوجد على GitHub حساب باسم %1$s.</string>
+    <!-- %1$d: HTTP status code -->
+    <string name="error_github_http">لم يُرجع GitHub المفاتيح (HTTP %1$d).</string>
+    <string name="error_github_empty">أرسل GitHub ردًّا فارغًا. حاول مجددًا.</string>
+    <string name="error_github_network">تعذَّر الوصول إلى GitHub. تحقق من الاتصال ومن إعدادات الخادم الوكيل.</string>
+    <string name="error_github_too_large">رد GitHub أكبر من أن يكون قائمة مفاتيح، فلم يُستورَد شيء.</string>
+
+    <!-- Signing -->
+    <string name="error_sign_x25519">هويات age لا تستطيع التوقيع. اختر مفتاح SSH أو مفتاح توقيع عتاديًا أو مفتاح أمان.</string>
+    <string name="error_sign_quantum_safe">الهويات المقاومة للحوسبة الكمّية مخصصة للتشفير لا للتوقيع. اختر مفتاح SSH أو مفتاح توقيع عتاديًا أو مفتاح أمان.</string>
+    <string name="error_sign_decrypt_only">مفاتيح فك التشفير العتادية لا تستطيع التوقيع. اختر مفتاح SSH أو مفتاح توقيع عتاديًا.</string>
+    <string name="error_sign_security_key_here">لا يستطيع مفتاح الأمان التوقيع هنا. وقِّع الملف من «توقيع ملف» بدلًا من ذلك.</string>
+    <string name="error_sign_key_damaged">المفتاح المحفوظ لهذه الهوية تالف.</string>
+
+    <!-- Biometrics, screen lock and the Keystore -->
+    <string name="error_auth_failed">لم ينجح التحقق من أنك أنت.</string>
+    <!-- %1$d: BiometricPrompt error code -->
+    <string name="error_auth_failed_code">لم ينجح التحقق من أنك أنت (خطأ BiometricPrompt رقم %1$d).</string>
+    <string name="error_auth_no_result">لم يُرجع التحقق من أنك أنت نتيجة. حاول مجددًا.</string>
+    <string name="error_auth_timed_out">انتهت مهلة انتظار التحقق من أنك أنت.</string>
+    <string name="error_biometric_lockout">قُفلت المقاييس الحيوية بعد محاولات كثيرة. انتظر قليلًا وحاول مجددًا.</string>
+    <string name="error_biometric_lockout_permanent">قُفلت المقاييس الحيوية بعد محاولات كثيرة. افتح قفل الهاتف برمز PIN أو النقش أو كلمة المرور لإعادة تفعيلها.</string>
+    <string name="error_biometric_none_enrolled">لم تُضبط على هذا الهاتف بصمة إصبع ولا وجه.</string>
+    <string name="error_biometric_hardware">المقاييس الحيوية غير متاحة على هذا الهاتف الآن.</string>
+    <string name="error_no_screen_lock">اضبط قفل الشاشة على هذا الهاتف لاستخدام هذه الميزة.</string>
+    <string name="error_security_update">يلزم تحديث أمني قبل أن يمكن استخدام المقاييس الحيوية.</string>
+    <string name="error_hardware_app_not_open">يجب أن يكون AgePony مفتوحًا لاستخدام هذا المفتاح العتادي.</string>
+    <string name="error_key_invalidated">أُبطل هذا المفتاح لأن قفل شاشة الهاتف أو مقاييسه الحيوية تغيرت. لم يعد استخدامه ممكنًا.</string>
+    <string name="error_not_authenticated">أكِّد أنك أنت أولًا، ثم حاول مجددًا.</string>
+    <string name="error_hardware_sign_failed">تعذَّر التوقيع بالمفتاح العتادي.</string>
+    <string name="error_hardware_key_gone">اختفى هذا المفتاح العتادي من مخزن مفاتيح الهاتف، فلم يعد استخدامه ممكنًا.</string>
+    <string name="error_hardware_decrypt_failed">تعذَّر فتح هذا الملف بالمفتاح العتادي.</string>
+    <!-- %1$d: Android Keystore numeric error code -->
+    <string name="error_keystore_code">رفض Android Keystore العملية (خطأ Keystore رقم %1$d).</string>
+
+    <!-- Security keys (FIDO2) over NFC -->
+    <string name="error_sk_pin_required">يتطلب مفتاح الأمان هذا رمز PIN الخاص به.</string>
+    <string name="error_sk_wrong_pin">رمز PIN غير صحيح.</string>
+    <string name="error_sk_no_pin_set">لم يُضبط لمفتاح الأمان هذا رمز PIN. اضبط رمز PIN لـ FIDO2 على المفتاح أولًا، ثم حاول مجددًا.</string>
+    <string name="error_sk_bad_answer">رد مفتاح الأمان غير مفهوم. قرِّبه مجددًا.</string>
+    <string name="error_sk_denied">رفض مفتاح الأمان الطلب.</string>
+    <string name="error_sk_no_credential">لا يحمل مفتاح الأمان هذا مفتاح هذه الهوية.</string>
+    <string name="error_sk_no_hmac_secret">لا يستطيع مفتاح الأمان هذا حمل مفاتيح age: فهو لا يدعم hmac-secret.</string>
+    <string name="error_sk_touch_timeout">انتهت مهلة مفتاح الأمان وهو ينتظر اللمس. حاول مجددًا.</string>
+    <string name="error_sk_pin_blocked">رمز PIN لمفتاح الأمان محظور. أعِد ضبط المفتاح لاستخدامه من جديد.</string>
+    <string name="error_sk_pin_auth_blocked">أُدخل رمز PIN خطأً مرات كثيرة. أبعِد المفتاح، ثم قرِّبه مجددًا.</string>
+    <!-- %1$s: CTAP status byte in hex, such as 0x2B -->
+    <string name="error_sk_code">أرجع مفتاح الأمان خطأً (CTAP %1$s).</string>
+    <string name="error_nfc_missing">لا يدعم هذا الهاتف NFC.</string>
+    <string name="error_nfc_off">NFC متوقف. فعِّله من إعدادات الهاتف.</string>
+    <string name="error_nfc_not_security_key">وسم NFC ذلك ليس مفتاح أمان.</string>
+    <string name="error_nfc_reader">تعذَّر تشغيل قارئ NFC. حاول مجددًا.</string>
+    <string name="error_nfc_lost">ابتعد المفتاح قبل اكتمال التبادل. أبقِه ثابتًا وحاول مجددًا.</string>
+    <!-- %1$s: ISO status word in hex, such as 6A82 -->
+    <string name="error_nfc_no_fido">لا يحتوي ذلك المفتاح على تطبيق FIDO2 (الحالة %1$s).</string>
+    <string name="error_nfc_bad_answer">أرسل مفتاح الأمان ردًّا لا يستطيع AgePony استخدامه.</string>
+    <string name="error_nfc_timeout">لم يرد مفتاح الأمان في الوقت المحدد. قرِّبه مجددًا.</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_nfc_status">فشل التبادل عبر NFC (الحالة %1$s).</string>
+
+    <!-- YubiKey (PIV) -->
+    <string name="error_piv_pin_required">يتطلب هذا المفتاح المخزَّن على YubiKey رمز PIN الخاص به.</string>
+    <string name="error_piv_pin_blocked">رمز PIN الخاص بتطبيق PIV محظور. ارفع الحظر عنه برمز PUK في YubiKey Manager.</string>
+    <!-- %1$d: tries left before the PIN locks -->
+    <plurals name="error_piv_wrong_pin">
+        <item quantity="zero">رمز PIN غير صحيح. المحاولات المتبقية قبل أن يُقفل: %1$d.</item>
+        <item quantity="one">رمز PIN غير صحيح. المحاولات المتبقية قبل أن يُقفل: %1$d.</item>
+        <item quantity="two">رمز PIN غير صحيح. المحاولات المتبقية قبل أن يُقفل: %1$d.</item>
+        <item quantity="few">رمز PIN غير صحيح. بقيت %1$d محاولات قبل أن يُقفل.</item>
+        <item quantity="many">رمز PIN غير صحيح. بقيت %1$d محاولة قبل أن يُقفل.</item>
+        <item quantity="other">رمز PIN غير صحيح. بقيت %1$d محاولة قبل أن يُقفل.</item>
+    </plurals>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_not_piv">لا يحتوي ذلك المفتاح على تطبيق PIV (الحالة %1$s).</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_pin_check">تعذَّر على مفتاح YubiKey التحقق من رمز PIN (الحالة %1$s).</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_no_key_code">لا يوجد في مفتاح YubiKey ذلك مفتاح في الخانة التي تستخدمها هذه الهوية (الحالة %1$s).</string>
+    <string name="error_piv_no_key">لا يوجد في مفتاح YubiKey ذلك مفتاح في الخانة التي تستخدمها هذه الهوية.</string>
+    <string name="error_piv_not_p256">المفتاح الموجود في تلك الخانة ليس مفتاح P-256.</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_refused">رفض مفتاح YubiKey الطلب (الحالة %1$s).</string>
+    <string name="error_piv_bad_answer">رد مفتاح YubiKey غير مفهوم. قرِّبه مجددًا.</string>
+    <string name="error_piv_key_mismatch">المفتاح الموجود في تلك الخانة ليس المفتاح الذي تشير إليه هذه الهوية.</string>
+    <!-- %1$s: serial of the YubiKey tapped; %2$s: serial of the one this identity is on -->
+    <string name="error_piv_wrong_yubikey">ذلك هو YubiKey %1$s. هذه الهوية موجودة على YubiKey %2$s.</string>
+    <string name="error_piv_app_not_open">يجب أن يكون AgePony مفتوحًا لاستخدام مفتاح YubiKey.</string>
+    <string name="error_piv_not_smart_card">وسم NFC ذلك ليس بطاقة ذكية.</string>
+    <string name="error_piv_moved_away">ابتعد مفتاح YubiKey قبل الأوان. أبقِه ثابتًا حتى تنتهي العملية.</string>
+
+    <!-- Moving keys between phones and paper backups -->
+    <string name="error_transfer_not_transfer">ذلك ليس نقل مفاتيح من AgePony.</string>
+    <string name="error_transfer_too_many">في ذلك النقل مفاتيح أكثر مما يقبله AgePony دفعة واحدة.</string>
+    <string name="error_transfer_newer">أُنشئ ذلك النقل بإصدار أحدث من AgePony. حدِّث AgePony على هذا الهاتف.</string>
+    <string name="error_transfer_wrong_session">خُتم ذلك النقل لجلسة استقبال أخرى. ابدأ «استقبال المفاتيح» من جديد وأعِد المسح الضوئي.</string>
+    <string name="error_transfer_not_recipient">ذلك ليس مفتاح استقبال من هاتف آخر.</string>
+    <string name="error_lan_not_invite">رمز QR ذلك ليس صادرًا عن «استقبال المفاتيح» في هاتف آخر.</string>
+    <string name="error_lan_damaged_invite">رمز QR للاستقبال ذلك تالف. امسحه ضوئيًا مجددًا.</string>
+    <string name="error_lan_protocol">أرسل الهاتف الآخر شيئًا غير متوقع. ابدأ النقل من جديد.</string>
+    <string name="error_lan_wrong_token">رمز الهاتف الآخر غير مطابق. ابدأ «استقبال المفاتيح» من جديد وأعِد المسح الضوئي.</string>
+    <string name="error_lan_too_large">النقل أكبر من أن يُرسل مباشرة.</string>
+    <string name="error_lan_closed">أغلق الهاتف الآخر الاتصال قبل اكتمال النقل.</string>
+    <string name="error_lan_refused">رفض الهاتف الآخر النقل. ابدأ «استقبال المفاتيح» من جديد وأعِد المسح الضوئي.</string>
+    <string name="error_lan_unreachable">تعذَّر الوصول إلى الهاتف الآخر. صِل الهاتفين بشبكة Wi-Fi نفسها، أو صِل أحدهما بنقطة اتصال الآخر.</string>
+    <string name="error_paper_not_sealed">تلك ليست نسخة احتياطية من AgePony محمية بعبارة مرور.</string>
+    <string name="error_paper_damaged">النسخة الاحتياطية تالفة أو لم يكتمل مسحها ضوئيًا.</string>
+    <string name="error_paper_wrong_passphrase">عبارة مرور النسخة الاحتياطية غير صحيحة.</string>
+    <string name="error_usb_unplugged">فُصل المفتاح قبل أن ينتهي. وصِّله من جديد وحاول مجددًا.</string>
+    <string name="error_usb_permission">لم يُسمح لـ AgePony باستخدام المفتاح عبر USB. حاول مجددًا واسمح بذلك حين يسألك Android.</string>
+    <string name="error_usb_busy">يستخدم تطبيق آخر هذا المفتاح. أغلق ذلك التطبيق وحاول مجددًا.</string>
+    <string name="error_usb_not_supported">لا يستطيع AgePony استخدام جهاز USB ذلك مفتاحًا. جرِّب إبقاء المفتاح ملامسًا لظهر الهاتف.</string>
+    <string name="error_usb_timeout">لم يرد المفتاح في الوقت المحدد. حاول مجددًا، والمس المفتاح حين يومض.</string>
+    <string name="error_piv_hybrid_missing">لا يحتوي مفتاح YubiKey هذا على الجزء المقاوم للحوسبة الكمّية من هذا المفتاح، فلا يستطيع فتح الملف.</string>
+    <string name="error_piv_hybrid_damaged">تعذَّرت قراءة الجزء المقاوم للحوسبة الكمّية من هذا المفتاح على YubiKey. ربما كان تالفًا، أو تابعًا لمفتاح آخر.</string>
+    <string name="error_import_file_too_large">ذلك الملف أكبر من أن يكون ملف مفاتيح.</string>
+
+    <!-- 5.3.0 RC5: the full backup file (#21) -->
+    <string name="error_backup_not_backup">ذلك الملف ليس نسخة احتياطية من AgePony.</string>
+    <string name="error_backup_is_transfer">ذلك نقل مفاتيح لا نسخة احتياطية.</string>
+    <string name="error_backup_too_many">في تلك النسخة الاحتياطية مدخلات أكثر من أن تُقرأ.</string>
+</resources>

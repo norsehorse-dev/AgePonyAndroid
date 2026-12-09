@@ -4,4 +4,6 @@ AgePony 5.3.0
 - Déchiffrez avec les clés YubiKey post-quantiques d'age-plugin-yubikey 0.6.0
 - Importez une identité depuis un fichier, même un fichier de clé chiffré par phrase secrète
 - Déchiffrez avec une clé de sécurité FIDO2, compatible age-plugin-fido2-hmac
-- Sauvegardez tout dans un fichier chiffré (clés, destinataires, signataires, notes, paramètres), à restaurer sur Android ou iPhone
+- Sauvegardez tout dans un fichier chiffré, à restaurer sur Android ou iPhone
+- Aussi en ukrainien, persan et arabe
+- Paramètres répartis sur six pages

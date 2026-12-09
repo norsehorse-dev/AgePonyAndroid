@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings tab -->
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_ok">Гаразд</string>
+    <string name="settings_action_change">Змінити</string>
+    <string name="settings_action_remove">Вилучити</string>
+
+    <!-- Security: lock mode -->
+    <string name="settings_section_security">Безпека</string>
+    <string name="settings_lock_intro">Як блокується сховище AgePony. Пароль або PIN-код, встановлений нижче, слугує другим способом входу поряд із режимом «Біометрія» чи «PIN-код, графічний ключ або пароль пристрою», а не додатковим кроком. У режимі «Без блокування» пароль є єдиним способом входу.</string>
+    <string name="settings_pin_only_note_pin">Щоб користуватися розблокуванням відбитком пальця або засобами пристрою, вимкніть PIN-код під примусом.</string>
+    <string name="settings_pin_only_note_password">Щоб користуватися розблокуванням відбитком пальця або засобами пристрою, вимкніть пароль під примусом.</string>
+    <string name="settings_lock_biometric">Біометрія</string>
+    <string name="settings_lock_biometric_detail">Сховище розблоковується вашим відбитком пальця або обличчям, а запасним способом слугує PIN-код, графічний ключ чи пароль пристрою.</string>
+    <string name="settings_lock_biometric_unavailable">Потрібно зареєструвати на цьому пристрої відбиток пальця або обличчя.</string>
+    <string name="settings_lock_device">PIN-код, графічний ключ або пароль пристрою</string>
+    <string name="settings_lock_device_no_screen_lock">Щоб користуватися цим режимом, налаштуйте блокування екрана в налаштуваннях Android.</string>
+    <string name="settings_lock_device_legacy">Потрібно під час кожного розблокування. У цій версії Android це обмежує доступ, але не додає шифрування із захистом на рівні апаратного забезпечення; його додає пароль сховища нижче.</string>
+    <string name="settings_lock_device_detail">PIN-код, графічний ключ або пароль пристрою потрібен під час кожного розблокування й перевіряється за ключем, що зберігається в апаратному забезпеченні.</string>
+    <string name="settings_lock_off">Без блокування</string>
+    <string name="settings_lock_off_detail_pin">Без перевірки відбитка пальця чи засобів пристрою. Тоді PIN-код нижче буде єдиним способом входу.</string>
+    <string name="settings_lock_off_detail_password">Без перевірки відбитка пальця чи засобів пристрою. Тоді пароль нижче буде єдиним способом входу.</string>
+    <string name="settings_lock_off_detail_open">Сховище відкривається без жодного підтвердження: доступ має кожен, хто відкриє застосунок. Встановіть пароль нижче, щоб він став єдиним способом входу.</string>
+    <string name="settings_confirm_lock_off">Вимкнути розблокування відбитком пальця та засобами пристрою</string>
+
+    <!-- Security: app password or PIN, duress -->
+    <string name="settings_set_secret_button">Встановити пароль або PIN-код…</string>
+    <string name="settings_set_secret_hint">Пароль, яким можна розблокувати сховище навіть без зареєстрованої біометрії і який є основою для пароля під примусом.</string>
+    <string name="settings_secret_set_pin">PIN-код для розблокування встановлено.</string>
+    <string name="settings_secret_set_password">Пароль для розблокування встановлено.</string>
+    <string name="settings_pin_too_short">Ваш PIN-код коротший, ніж тепер вимагає AgePony (щонайменше цифр: %1$d). Він і далі працює, але довший набагато важче вгадати. Змініть його нижче.</string>
+    <string name="settings_password_too_short">Ваш пароль коротший, ніж тепер вимагає AgePony (щонайменше символів: %1$d). Він і далі працює, але довший набагато важче вгадати. Змініть його нижче.</string>
+    <string name="settings_confirm_change_pin">Змінити PIN-код</string>
+    <string name="settings_confirm_change_password">Змінити пароль</string>
+    <string name="settings_set_duress_button_pin">Встановити PIN-код під примусом…</string>
+    <string name="settings_set_duress_button_password">Встановити пароль під примусом…</string>
+    <string name="settings_duress_hint_pin">Другий, інший PIN-код, який непомітно стирає сховище замість того, щоб відкрити його. Якщо ввести його під примусом, залишиться порожній застосунок, у якому нема чого розкривати. Підтвердження немає, і скасувати це неможливо. Поки його встановлено, розблокування відбитком пальця та засобами пристрою вимкнено, тож екран блокування завжди запитує ваш PIN-код.</string>
+    <string name="settings_duress_hint_password">Другий, інший пароль, який непомітно стирає сховище замість того, щоб відкрити його. Якщо ввести його під примусом, залишиться порожній застосунок, у якому нема чого розкривати. Підтвердження немає, і скасувати це неможливо. Поки його встановлено, розблокування відбитком пальця та засобами пристрою вимкнено, тож екран блокування завжди запитує ваш пароль.</string>
+    <string name="settings_duress_set_pin">PIN-код під примусом встановлено. Якщо його ввести, сховище буде стерто. Поки його встановлено, розблокування відбитком пальця та засобами пристрою залишається вимкненим.</string>
+    <string name="settings_duress_set_password">Пароль під примусом встановлено. Якщо його ввести, сховище буде стерто. Поки його встановлено, розблокування відбитком пальця та засобами пристрою залишається вимкненим.</string>
+    <string name="settings_confirm_remove_duress_pin">Вилучити PIN-код під примусом</string>
+    <string name="settings_confirm_remove_duress_password">Вилучити пароль під примусом</string>
+    <plurals name="settings_erase_title">
+        <item quantity="one">Стерти сховище після %1$d неправильної спроби</item>
+        <item quantity="few">Стерти сховище після %1$d неправильних спроб</item>
+        <item quantity="many">Стерти сховище після %1$d неправильних спроб</item>
+        <item quantity="other">Стерти сховище після %1$d неправильної спроби</item>
+    </plurals>
+    <plurals name="settings_erase_detail_pin">
+        <item quantity="one">Після %1$d неправильного PIN-коду поспіль AgePony стирає сховище на екрані блокування так само, як це робить PIN-код під примусом. Коли кількість неправильних спроб сягає %2$d, перед кожною наступною спробою також доведеться чекати довше.</item>
+        <item quantity="few">Після %1$d неправильних PIN-кодів поспіль AgePony стирає сховище на екрані блокування так само, як це робить PIN-код під примусом. Коли кількість неправильних спроб сягає %2$d, перед кожною наступною спробою також доведеться чекати довше.</item>
+        <item quantity="many">Після %1$d неправильних PIN-кодів поспіль AgePony стирає сховище на екрані блокування так само, як це робить PIN-код під примусом. Коли кількість неправильних спроб сягає %2$d, перед кожною наступною спробою також доведеться чекати довше.</item>
+        <item quantity="other">Після %1$d неправильного PIN-коду поспіль AgePony стирає сховище на екрані блокування так само, як це робить PIN-код під примусом. Коли кількість неправильних спроб сягає %2$d, перед кожною наступною спробою також доведеться чекати довше.</item>
+    </plurals>
+    <plurals name="settings_erase_detail_password">
+        <item quantity="one">Після %1$d неправильного пароля поспіль AgePony стирає сховище на екрані блокування так само, як це робить пароль під примусом. Коли кількість неправильних спроб сягає %2$d, перед кожною наступною спробою також доведеться чекати довше.</item>
+        <item quantity="few">Після %1$d неправильних паролів поспіль AgePony стирає сховище на екрані блокування так само, як це робить пароль під примусом. Коли кількість неправильних спроб сягає %2$d, перед кожною наступною спробою також доведеться чекати довше.</item>
+        <item quantity="many">Після %1$d неправильних паролів поспіль AgePony стирає сховище на екрані блокування так само, як це робить пароль під примусом. Коли кількість неправильних спроб сягає %2$d, перед кожною наступною спробою також доведеться чекати довше.</item>
+        <item quantity="other">Після %1$d неправильного пароля поспіль AgePony стирає сховище на екрані блокування так само, як це робить пароль під примусом. Коли кількість неправильних спроб сягає %2$d, перед кожною наступною спробою також доведеться чекати довше.</item>
+    </plurals>
+    <string name="settings_confirm_stop_erasing">Більше не стирати після неправильних спроб</string>
+    <string name="settings_screenshots">Дозволити знімки екрана</string>
+    <string name="settings_screenshots_detail">Вимкнено: екрани AgePony не потрапляють на знімки екрана, записи екрана та в попередній перегляд нещодавніх застосунків. Вмикайте лише на час, коли потрібно зробити знімок екрана.</string>
+
+    <!-- Set / change / remove secret dialogs -->
+    <string name="settings_set_secret_title">Встановити пароль або PIN-код</string>
+    <string name="settings_set_duress_title_pin">Встановити PIN-код під примусом</string>
+    <string name="settings_set_duress_title_password">Встановити пароль під примусом</string>
+    <string name="settings_set_duress_confirm">Встановити</string>
+    <string name="settings_set_duress_body_pin">Введіть другий PIN-код, відмінний від справжнього. Якщо ввести його під час розблокування, сховище буде непомітно стерто. Виберіть такий, який ви згадаєте під тиском, але не введете за звичкою. Поки його встановлено, розблокування відбитком пальця та засобами пристрою вимкнено, тому спершу підтвердьте свій поточний PIN-код.</string>
+    <string name="settings_set_duress_body_password">Введіть другий пароль, відмінний від справжнього. Якщо ввести його під час розблокування, сховище буде непомітно стерто. Виберіть такий, який ви згадаєте під тиском, але не введете за звичкою. Поки його встановлено, розблокування відбитком пальця та засобами пристрою вимкнено, тому спершу підтвердьте свій поточний пароль.</string>
+    <string name="settings_current_pin">Поточний PIN-код</string>
+    <string name="settings_current_password">Поточний пароль</string>
+    <string name="settings_remove_title_pin">Вилучити PIN-код?</string>
+    <string name="settings_remove_title_password">Вилучити пароль?</string>
+    <string name="settings_remove_body_duress_pin">Сховище більше не запитуватиме його, а ваш PIN-код під примусом теж буде вилучено.</string>
+    <string name="settings_remove_body_duress_password">Сховище більше не запитуватиме його, а ваш пароль під примусом теж буде вилучено.</string>
+    <string name="settings_remove_body">Сховище більше не запитуватиме його. Тоді воно відкриватиметься лише в режимі блокування, вибраному вище.</string>
+    <string name="settings_confirm_remove_pin">Вилучити PIN-код</string>
+    <string name="settings_confirm_remove_password">Вилучити пароль</string>
+    <string name="settings_cant_remove_title">Поки що не можна вилучити</string>
+    <string name="settings_save">Зберегти</string>
+    <string name="settings_kind_password">Пароль</string>
+    <string name="settings_kind_pin">PIN-код</string>
+    <string name="settings_pin_min">Щонайменше цифр: %1$d.</string>
+    <string name="settings_password_min">Щонайменше символів: %1$d.</string>
+    <string name="settings_confirm_field">Підтвердження</string>
+    <string name="settings_mismatch">Значення не збігаються.</string>
+
+    <!-- Encryption -->
+    <string name="settings_encrypt_to_self">Типово шифрувати для себе</string>
+    <string name="settings_encrypt_to_self_detail">Заздалегідь позначати вашу активну ідентичність під час вибору отримувачів, щоб ви завжди могли розшифрувати власні файли.</string>
+    <string name="settings_armor_default">Типово в текстовому форматі ASCII</string>
+    <string name="settings_armor_default_detail">Відкривати екран шифрування з увімкненим ASCII-кодуванням. Результат у текстовому форматі ASCII можна вставити в повідомлення; необроблені двійкові дані приблизно на третину менші. Якщо змінити перемикач під час шифрування, це налаштування теж оновиться.</string>
+    <string name="settings_passphrase_default">Типово лише парольна фраза</string>
+    <string name="settings_passphrase_default_detail">Відкривати вибір отримувачів у режимі парольної фрази (scrypt), а не вибору ключів: зручно, якщо ви здебільшого шифруєте парольною фразою.</string>
+    <string name="settings_forget_passphrase">Забути запамʼятану парольну фразу</string>
+    <string name="settings_forget">Забути</string>
+    <string name="settings_forget_passphrase_detail">Парольна фраза зберігається в памʼяті, щоб для серії файлів її запитували лише раз. Її ніколи не записують на диск і стирають із памʼяті щоразу, коли сховище блокується.</string>
+    <string name="settings_work_factor">Коефіцієнт складності парольної фрази</string>
+    <string name="settings_work_factor_detail_default">2^%1$d: scrypt займає близько %2$d МБ памʼяті, поки обчислює ключ, хоч би яким був розмір файлу. Це типове значення age. Значення зберігається у файлі, тож файл і далі зможе відкрити будь-який інструмент age.</string>
+    <string name="settings_work_factor_detail_custom">2^%1$d: scrypt займає близько %2$d МБ памʼяті, поки обчислює ключ, хоч би яким був розмір файлу. Типове значення age: 2^%3$d. Значення зберігається у файлі, тож файл і далі зможе відкрити будь-який інструмент age.</string>
+
+    <!-- Auto-lock -->
+    <string name="settings_section_autolock">Автоблокування</string>
+    <string name="settings_autolock_label">Блокувати після виходу із застосунку</string>
+    <string name="settings_confirm_lock_less">Блокувати рідше</string>
+    <string name="settings_autolock_detail">Скільки AgePony чекає після того, як ви перейдете до іншого застосунку, перш ніж заблокувати сховище. Що менше, то безпечніше; довший час дає змогу не втратити місце, де ви зупинилися, коли ненадовго перемикаєтеся між застосунками. Вимкнення екрана теж вважається переходом до іншого застосунку.</string>
+    <string name="settings_autolock_immediately">Одразу</string>
+    <plurals name="settings_autolock_seconds">
+        <item quantity="one">%1$d секунда</item>
+        <item quantity="few">%1$d секунди</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунди</item>
+    </plurals>
+    <plurals name="settings_autolock_minutes">
+        <item quantity="one">%1$d хвилина</item>
+        <item quantity="few">%1$d хвилини</item>
+        <item quantity="many">%1$d хвилин</item>
+        <item quantity="other">%1$d хвилини</item>
+    </plurals>
+
+    <!-- Network -->
+    <string name="settings_section_network">Мережа</string>
+    <string name="settings_network_intro">Спрямуйте єдиний мережевий запит, отримання ключів із GitHub, через проксі. Усе інше в AgePony і так працює без мережі.</string>
+    <string name="settings_proxy_off">Вимкнено</string>
+    <string name="settings_proxy_off_detail">Пряме зʼєднання (типово).</string>
+    <string name="settings_proxy_orbot">Orbot (Tor)</string>
+    <string name="settings_proxy_orbot_detail">SOCKS5 до %1$s:%2$d.</string>
+    <string name="settings_proxy_custom">Власний</string>
+    <string name="settings_proxy_custom_detail">Ваш власний проксі SOCKS5 або HTTP.</string>
+    <string name="settings_orbot_missing">Схоже, Orbot не встановлено. Установіть його з Google Play або F-Droid чи виберіть «Власний», щоб указати інший SOCKS-порт Tor.</string>
+    <string name="settings_proxy_socks">SOCKS5 (Tor)</string>
+    
+    <string name="settings_proxy_host">Хост проксі</string>
+    <string name="settings_proxy_port">Порт</string>
+    <string name="settings_proxy_username">Імʼя користувача проксі (необовʼязково)</string>
+    <string name="settings_proxy_password">Пароль проксі (необовʼязково)</string>
+    <string name="settings_proxy_credentials_detail">Для Tor/Orbot імʼя користувача й пароль спрямовують трафік AgePony окремим ланцюжком (ізоляція потоків). Для справжнього проксі це звичайні облікові дані. Залиште поля порожніми, якщо вони не потрібні.</string>
+    <string name="settings_proxy_no_fallback">Якщо проксі недоступний, ключі не буде отримано: застосунок не переходить на пряме зʼєднання.</string>
+
+    <!-- Active identity -->
+    <string name="settings_section_active_identity">Активна ідентичність</string>
+    <string name="settings_no_identities">Ідентичностей ще немає. Додайте першу на вкладці «Ідентичності».</string>
+    <string name="settings_active_identity_detail">Активна ідентичність типово використовується як отримувач для «шифрувати для себе», і її першою пробують під час розшифрування.</string>
+
+    <!-- Move and back up keys -->
+    <string name="settings_section_keys">Перенесення й резервне копіювання ключів</string>
+    <string name="settings_send_keys">Надіслати ключі на інший пристрій</string>
+    <string name="settings_receive_keys">Отримати ключі з іншого пристрою</string>
+    <string name="settings_paper_restore">Відновити з паперової резервної копії</string>
+    <string name="settings_keys_detail">Щоб створити паперову резервну копію, відкрийте ідентичність на вкладці «Ідентичності». Апаратні ключі залишаються на цьому пристрої: їх не можна перенести чи зберегти в резервній копії.</string>
+    <string name="settings_lock_now">Заблокувати сховище зараз</string>
+
+    <!-- About -->
+    <string name="settings_section_about">Про застосунок</string>
+    <string name="settings_version">Версія</string>
+    <string name="settings_website">Вебсайт</string>
+    <string name="settings_source_code">Вихідний код</string>
+    <string name="settings_age_spec">Специфікація age</string>
+    <string name="settings_licenses">Ліцензії відкритого коду</string>
+    <string name="settings_made_by">Розробник</string>
+    <string name="settings_desktop">AgePony для компʼютера</string>
+    <string name="settings_desktop_detail">Шифрування age для macOS, Linux і Windows</string>
+
+    <!-- More from NorseHorse (app names stay literal in code) -->
+    <string name="settings_section_more">Інші застосунки NorseHorse</string>
+    <string name="settings_more_all">Усі застосунки Pony</string>
+    <string name="settings_more_all_detail">Уся родина на pony.norsehor.se</string>
+    <string name="settings_more_pgpony_detail">Шифрування OpenPGP для повідомлень і файлів</string>
+    <string name="settings_more_quorumpony_detail">Розділіть секрет на картки, які разом його відновлюють</string>
+    <string name="settings_more_carrierpony_detail">Приватні повідомлення й передавання файлів із наскрізним шифруванням</string>
+    <string name="settings_more_burnpony_detail">Зашифровані нотатки, що самознищуються; шифрування на вашому телефоні</string>
+    <string name="settings_more_vaultpony_detail">Зашифровані сховища, сумісні з VeraCrypt, повністю на вашому пристрої</string>
+    <string name="settings_more_passpony_detail">Клієнт для сховищ паролів pass і passage</string>
+    <string name="settings_more_relaypony_detail">Зашифроване передавання файлів із телефона на телефон</string>
+    <string name="settings_more_scrubpony_detail">Вилучайте із зображень метадані, що вас ідентифікують, не змінюючи жодного пікселя</string>
+
+    <!-- Help and feedback -->
+    <string name="settings_section_help">Довідка й відгуки</string>
+    <string name="settings_help">Довідка й поширені запитання</string>
+    <string name="settings_security_info">Як AgePony захищає ваші файли</string>
+    <string name="settings_replay_intro">Переглянути вступ ще раз</string>
+    <string name="settings_replay_intro_detail">Перегляньте ще раз, що робить AgePony і як ваші ключі залишаються приватними на цьому пристрої.</string>
+    <string name="settings_rate">Оцінити AgePony</string>
+    <string name="settings_rate_detail">Якщо AgePony став вам у пригоді, ваша оцінка допоможе іншим людям його знайти.</string>
+    <string name="settings_send_feedback">Надіслати відгук</string>
+    <string name="settings_send_feedback_detail">Знайшли ваду чи маєте ідею? Відкриється електронний лист до NorseHorse, у який уже додано відомості про застосунок і пристрій.</string>
+    <string name="settings_recently_deleted">Нещодавно видалені</string>
+    <string name="settings_recently_deleted_detail">Відновіть видалену ідентичність або отримувача протягом 30 днів.</string>
+
+    <!-- Reset -->
+    <string name="settings_reset">Скидання</string>
+    <string name="settings_reset_button">Скинути AgePony</string>
+    <string name="settings_reset_detail">Стирає всі збережені ідентичності, отримувачів і нотатки. Файли, які ви вже зберегли поза AgePony, залишаться без змін. Цю дію неможливо скасувати.</string>
+    <string name="settings_reset_title">Скинути AgePony?</string>
+    <string name="settings_reset_body">Буде видалено всі ідентичності, усіх отримувачів і всі зашифровані нотатки у сховищі. Файли, уже збережені поза AgePony, залишаться без змін. Цю дію неможливо скасувати.</string>
+
+    <!-- Recently deleted -->
+    <string name="settings_trash_intro">Видалені ідентичності й отримувачі зберігаються тут %1$d дн., після чого їх буде видалено остаточно. Разом з ідентичністю відновлюється і її приватний ключ, цілий і неушкоджений.</string>
+    <string name="settings_trash_empty_state_title">Нещодавно видалених немає</string>
+    <string name="settings_trash_empty">Тут зʼявляються видалені ідентичності й отримувачі, і звідси їх можна відновити.</string>
+    <string name="settings_trash_identities">Ідентичності</string>
+    <string name="settings_trash_recipients">Отримувачі</string>
+    <string name="settings_trash_empty_bin">Очистити кошик</string>
+    <string name="settings_trash_empty_title">Очистити кошик?</string>
+    <string name="settings_trash_empty_body">Усе, що тут є, буде видалено остаточно. Приватні ключі всіх видалених ідентичностей зникнуть назавжди. Цю дію неможливо скасувати.</string>
+    <string name="settings_trash_empty_confirm">Очистити</string>
+    <string name="settings_trash_purge_title">Видалити «%1$s» остаточно?</string>
+    <string name="settings_trash_purge_identity_body">Ідентичність і її приватний ключ буде видалено остаточно. Файли, зашифровані для неї, уже ніколи не вдасться відкрити. Цю дію неможливо скасувати.</string>
+    <string name="settings_trash_purge_recipient_body">Отримувача буде видалено остаточно. Цю дію неможливо скасувати.</string>
+    <string name="settings_trash_restore">Відновити</string>
+    <string name="settings_trash_deleted_just_now">Видалено щойно</string>
+    <plurals name="settings_trash_deleted_minutes">
+        <item quantity="one">Видалено %1$d хвилину тому</item>
+        <item quantity="few">Видалено %1$d хвилини тому</item>
+        <item quantity="many">Видалено %1$d хвилин тому</item>
+        <item quantity="other">Видалено %1$d хвилини тому</item>
+    </plurals>
+    <plurals name="settings_trash_deleted_hours">
+        <item quantity="one">Видалено %1$d годину тому</item>
+        <item quantity="few">Видалено %1$d години тому</item>
+        <item quantity="many">Видалено %1$d годин тому</item>
+        <item quantity="other">Видалено %1$d години тому</item>
+    </plurals>
+    <plurals name="settings_trash_deleted_days">
+        <item quantity="one">Видалено %1$d день тому</item>
+        <item quantity="few">Видалено %1$d дні тому</item>
+        <item quantity="many">Видалено %1$d днів тому</item>
+        <item quantity="other">Видалено %1$d дня тому</item>
+    </plurals>
+
+    <!-- How AgePony protects your files -->
+    <string name="settings_security_intro">Простими словами про те, що застосунок робить для вас і чого він свідомо не робить.</string>
+    <string name="settings_security_device_title">Усе відбувається на цьому пристрої</string>
+    <string name="settings_security_device_body">AgePony не має облікових записів і не звʼязується з жодним нашим сервером. Шифрування, розшифрування і ваші ключі залишаються на цьому телефоні. Єдиний виняток: отримання відкритого ключа отримувача з GitHub. Воно виконується лише на ваш запит, і його можна спрямувати через проксі.</string>
+    <string name="settings_security_format_title">Формат age і його алгоритми</string>
+    <string name="settings_security_format_body">Файли мають формат age: X25519 для отримувачів із відкритим ключем, ChaCha20-Poly1305 для вмісту і scrypt, коли ви шифруєте парольною фразою. Постквантові ідентичності додають до обміну ключами ML-KEM. Це сучасні, ретельно перевірені фахівцями рішення, а формат той самий, що його використовує інструмент командного рядка age.</string>
+    <string name="settings_security_vault_title">Сховище у стані спокою</string>
+    <string name="settings_security_vault_body">Ідентичності, отримувачі й нотатки зберігаються в зашифрованому файлі сховища. Його ключ зберігає Android Keystore, а для розблокування можна вимагати PIN-код, графічний ключ чи пароль пристрою або відбиток пальця. Заблоковане сховище на диску є лише шифротекстом.</string>
+    <string name="settings_security_passphrase_title">Парольні фрази лише в памʼяті</string>
+    <string name="settings_security_passphrase_body">Парольна фраза, яку ви вводите, щоб зашифрувати файл, зберігається в памʼяті, щоб не вводити її знову для кількох файлів поспіль. Вона ніколи не записується на диск, не зберігається у сховищі й стирається з памʼяті, щойно застосунок переходить у фоновий режим або сховище блокується.</string>
+    <string name="settings_security_duress_title">Пароль під примусом, якщо ви його встановите</string>
+    <string name="settings_security_duress_body">Ви можете встановити другий пароль, який, якщо ввести його під час розблокування, непомітно стирає сховище. Він призначений для випадку, коли вас змушують відкрити застосунок і ви хочете, щоб він виявився порожнім.</string>
+    <string name="settings_security_not_doing_title">Чого AgePony не робить</string>
+    <string name="settings_security_no_cloud">Не створює резервних копій ваших ключів у жодній хмарі. Якщо ви втратите цей пристрій, не експортувавши ключі, вони зникнуть назавжди.</string>
+    <string name="settings_security_no_recovery">Не може відновити приватний ключ, який ви видалили остаточно. Ми теж не можемо.</string>
+    <string name="settings_security_no_telemetry">Не надсилає ні аналітики, ні телеметрії. Жодні відомості про ваші файли чи про те, як ви користуєтеся застосунком, не залишають пристрій.</string>
+    <string name="settings_security_no_outside">Не може захистити файли після того, як вони залишили AgePony, і не захищає від телефона, який уже зламано на рівні системи.</string>
+    <string name="settings_security_footer">AgePony має відкритий вихідний код. Якщо хочете щось із цього перевірити, посилання на код є в розділі «Налаштування», у підрозділі «Про застосунок».</string>
+
+    <!-- Help and FAQ -->
+    <string name="settings_help_intro">Короткі відповіді на найчастіші запитання.</string>
+    <string name="settings_help_what_q">Що таке age і що таке AgePony?</string>
+    <string name="settings_help_what_a">Формат age створено для шифрування файлів: він сучасний, відкритий, компактний, перевірений аудитом і позбавлений застарілого спадку давніших інструментів. AgePony є зручним клієнтом age для вашого телефона. Він створює звичайні файли age, які відкриє будь-який інструмент age.</string>
+    <string name="settings_help_recipient_q">Хто такий отримувач?</string>
+    <string name="settings_help_recipient_a">Отримувачем називають того, для кого ви шифруєте файли. Його визначає відкритий ключ (рядок age1... або відкритий ключ SSH). Додайте отримувача один раз, і ви зможете шифрувати файли, які відкриє лише він. Його приватний ключ вам ніколи не потрібен, лише відкритий, яким він ділиться.</string>
+    <string name="settings_help_choice_q">Парольна фраза чи ключ: що вибрати?</string>
+    <string name="settings_help_choice_a">Ключ (ідентичність) найкраще підходить, коли ви шифруєте для себе або для людей, з якими обмінюєтеся ключами: нічого не треба памʼятати й вводити. Парольна фраза найкраще підходить для окремого файлу, який ви хочете передати людині, що не користується AgePony. Їй потрібна лише парольна фраза, а не ключ.</string>
+    <string name="settings_help_armor_q">Що означає «ASCII-кодування (текст)»?</string>
+    <string name="settings_help_armor_a">ASCII-кодування записує зашифрований файл звичайними літерами й цифрами замість необроблених байтів, тож його можна вставити в чат або електронний лист. Такий файл трохи більший. Не вмикайте цей параметр для файлів, які надсилаєте як вкладення.</string>
+    <string name="settings_help_archive_q">Кілька файлів зашифровано одночасно. Де вони тепер?</string>
+    <string name="settings_help_archive_a">Коли ви шифруєте більше ніж один файл, вони пакуються в один архів, щоб передаватися одним файлом. Коли ви його розшифруєте, AgePony запропонує дію «Розпакувати файли до папки», яка запише кожен початковий файл окремо. Один файл шифрується й розшифровується сам, без архіву.</string>
+    <string name="settings_help_compat_q">Чи можна відкрити мій файл без AgePony?</string>
+    <string name="settings_help_compat_a">Так. AgePony створює стандартні файли age, тож інструмент командного рядка age та інші клієнти age відкривають їх відповідним ключем або парольною фразою. Ви не привʼязані до одного застосунку.</string>
+    <string name="settings_help_lose_q">Що буде, якщо видалити або втратити ідентичність?</string>
+    <string name="settings_help_lose_a">Ідентичність містить приватний ключ. Без нього файли, зашифровані для цієї ідентичності, не зможе відкрити ніхто, зокрема й ви. Тепер видалена ідентичність на деякий час потрапляє до розділу «Нещодавно видалені», щоб її можна було відновити, але після остаточного видалення повернути її неможливо. Якщо вона для вас важлива, експортуйте копію і зберігайте її в надійному місці.</string>
+    <string name="settings_help_pq_q">Що таке постквантова ідентичність?</string>
+    <string name="settings_help_pq_a">Це гібридна ідентичність, яка поєднує класичний X25519 з ML-KEM, схемою, розробленою для стійкості до майбутніх квантових компʼютерів. Файли, зашифровані для неї, залишаються захищеними навіть від зловмисника, який записує їх зараз, щоб зламати пізніше. Вона повністю сумісна з інструментами age, які підтримують гібридного отримувача.</string>
+    <string name="settings_help_sign_q">Чи можна підписати файл, не шифруючи його?</string>
+    <string name="settings_help_sign_a">Так. Дія «Підписати файл» на вкладці «Файли» створює відокремлений підпис, щоб інші могли пересвідчитися, що файл походить від вас, а «Перевірити підпис» перевіряє підписи людей зі списку «Довірені підписувачі». Підписування і шифрування не залежать одне від одного: можна робити щось одне або і те, і те.</string>
+    <string name="settings_help_footer">Не знайшли відповіді? У розділі «Налаштування» є кнопка «Надіслати відгук», яка відкриває електронний лист до NorseHorse.</string>
+
+    <!-- Open-source licenses (license names stay literal in code) -->
+    <string name="settings_licenses_intro">AgePony має відкритий вихідний код і спирається на ці проєкти. Кожен із них поширюється за власною ліцензією, а повні тексти ліцензій доступні в кожному проєкті.</string>
+    <string name="settings_licenses_footer">AgePony реалізує відкритий формат файлів age. Власний код шифрування (agepony-core) є частиною AgePony і поширюється за тією самою ліцензією, що й застосунок. Посилання на вихідний код є в розділі «Налаштування», у підрозділі «Про застосунок».</string>
+    <string name="settings_dep_jetpack">Android Jetpack (Core, Lifecycle, Activity, Fragment, Biometric)</string>
+    <string name="settings_dep_compose">Jetpack Compose (UI, Foundation, Material 3, Material Icons)</string>
+    
+    <string name="settings_dep_kotlin">Стандартна бібліотека Kotlin</string>
+    
+    <string name="settings_dep_zxing">ZXing core (кодування та декодування QR-кодів)</string>
+    <string name="settings_dep_desugar">Десугаринг основної бібліотеки Android (desugar_jdk_libs)</string>
+    <string name="settings_dep_play_review">Google Play In-App Review (лише у збірці для Google Play, у збірці для F-Droid немає)</string>
+    <!-- 5.1.0: Biometrics only lock (iOS E6) and the first-password owner check (iOS H-1) -->
+    <string name="settings_lock_biometric_only">Лише біометрія</string>
+    <string name="settings_lock_fingerprint_only">Лише відбиток пальця</string>
+    <string name="settings_lock_biometric_only_detail_pin">Сховище відкриває лише біометрія або ваш PIN-код. Блокування екрана телефона його не відкриває. Якщо додати або вилучити відбиток пальця чи обличчя, введіть PIN-код один раз і знову ввімкніть біометрію.</string>
+    <string name="settings_lock_biometric_only_detail_password">Сховище відкриває лише біометрія або ваш пароль. Блокування екрана телефона його не відкриває. Якщо додати або вилучити відбиток пальця чи обличчя, введіть пароль один раз і знову ввімкніть біометрію.</string>
+    <string name="settings_lock_biometric_only_detail_none">Сховище відкриває лише біометрія або пароль застосунку, а блокування екрана телефона не відкриває ніколи. Потрібен пароль або PIN-код як запасний спосіб входу.</string>
+    <string name="settings_biometric_only_dialog_body">Сховище відкриватиме лише біометрія або ваш пароль застосунку чи PIN-код. Блокування екрана телефона його не відкриватиме. Якщо додати або вилучити відбиток пальця чи обличчя, біометрія перестане відкривати сховище, доки ви один раз не введете пароль або PIN-код.</string>
+    <string name="settings_biometric_only_dialog_needs_secret">Спершу встановіть пароль або PIN-код. Це запасний спосіб входу.</string>
+    <string name="settings_biometric_only_turn_on">Увімкнути</string>
+    <string name="settings_biometric_only_set_secret">Встановити пароль або PIN-код</string>
+    <string name="settings_confirm_set_secret">Підтвердьте свою особу, щоб встановити пароль або PIN-код</string>
+    <string name="settings_confirm_change_lock">Підтвердьте свою особу, щоб змінити спосіб блокування AgePony</string>
+    <string name="settings_biometric_only_off_note">Розблокування біометрією вимкнено, доки ви знову не підтвердите його біометрією. Тим часом сховище відкриває пароль застосунку або PIN-код.</string>
+    <string name="settings_biometric_only_turn_on_again">Увімкнути знову</string>
+    <string name="settings_secret_type">Тип</string>
+    <string name="settings_work_factor_option">2^%1$d, близько %2$d МБ</string>
+    <string name="settings_work_factor_option_default">2^%1$d, близько %2$d МБ (типове значення age)</string>
+    <!-- 5.2.0: in-app language picker -->
+    <string name="settings_language">Мова</string>
+    <string name="settings_language_app">Мова застосунку</string>
+    <string name="settings_language_system">Як у системі</string>
+    <string name="settings_language_footer">AgePony використовує мову телефона, якщо не вибрати іншу тут. На Android 13 і новіших версіях її також можна змінити в налаштуваннях мови застосунків Android.</string>
+    <!-- 5.2.0: Also encrypt to -->
+    <string name="settings_also_encrypt_to">Також шифрувати для</string>
+    <string name="settings_also_encrypt_to_none">Жодного</string>
+    <plurals name="settings_also_encrypt_to_count">
+        <item quantity="one">%1$d ключ</item>
+        <item quantity="few">%1$d ключі</item>
+        <item quantity="many">%1$d ключів</item>
+        <item quantity="other">%1$d ключа</item>
+    </plurals>
+    <string name="settings_also_encrypt_to_detail">Збережені отримувачі, яких буде позначено під час кожного шифрування, на додачу до вибраних вами.</string>
+    <string name="settings_also_encrypt_to_intro">Кожен файл і текст, який ви шифруєте, шифрується також для позначених тут ключів, а не лише для тих, які ви вибираєте. Вибирайте ключі, для яких у вас є резервна копія, щоб файл, зашифрований для апаратного ключа цього телефона, можна було відкрити, навіть якщо телефон втрачено.</string>
+    <string name="settings_also_encrypt_to_empty">Збережених отримувачів ще немає. Додайте отримувача на вкладці «Ідентичності» в розділі «Отримувачі», а потім виберіть його тут.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="settings_security_hardware_title">Апаратні ключі та що їх видаляє</string>
+    <string name="settings_security_hardware_body">Апаратний ключ зберігається в захищеному апаратному забезпеченні цього телефона, і скопіювати його звідти неможливо. Що запитує кожен такий ключ, показано на його сторінці на вкладці «Ідентичності». Ключ без запиту відкривається разом зі сховищем. Ключ, який запитує відбиток пальця, обличчя або блокування екрана, працює й далі, коли ви додаєте або вилучаєте відбиток пальця чи обличчя, але Android видаляє його, якщо вилучити блокування екрана. На Android 10 і старіших версіях ключ підпису, який потребує запиту, привʼязаний до відбитків пальців, налаштованих на момент його створення, і додавання нового відбитка знищує цей ключ. Шифруйте важливі файли також для другого ключа, для якого у вас є резервна копія.</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">Створити резервну копію всього</string>
+    <string name="settings_backup_restore">Відновити з резервної копії</string>
+    <string name="backup_title">Резервна копія всього</string>
+    <string name="backup_intro">Буде збережено один файл із вашими ключами, отримувачами, довіреними підписувачами, нотатками й налаштуваннями, зашифрований парольною фразою, яку ви виберете. Це стандартний файл age: команда age -d відкриває його за парольною фразою без AgePony.</string>
+    <string name="backup_holds_title">У резервній копії</string>
+    <string name="backup_count_identities">Ідентичності</string>
+    <string name="backup_count_recipients">Отримувачі</string>
+    <string name="backup_count_signers">Довірені підписувачі</string>
+    <string name="backup_count_notes">Нотатки</string>
+    <string name="backup_count_settings">Налаштування</string>
+    <string name="backup_settings_included">Включено</string>
+    <string name="backup_never_included">Пароль застосунку, пароль під примусом і налаштування блокування ніколи не потрапляють до резервної копії. Нещодавно видалені ключі до неї теж не входять.</string>
+    <string name="backup_not_included_title">Не включено</string>
+    <string name="backup_not_included_body">Ці ключі зберігаються в захищеному апаратному забезпеченні цього телефона й не можуть його залишити:</string>
+    <string name="backup_passphrase_title">Парольна фраза для резервної копії</string>
+    <string name="backup_passphrase_hint">Без цієї парольної фрази резервну копію неможливо відкрити. Запишіть її та зберігайте окремо від файлу.</string>
+    <string name="backup_low_memory">На цьому пристрої зараз недостатньо вільної памʼяті для коефіцієнта складності парольної фрази. Закрийте інші застосунки або зменште коефіцієнт складності в розділі «Налаштування» і спробуйте ще раз.</string>
+    <string name="backup_save">Зберегти резервну копію</string>
+    <string name="backup_working">Шифрування резервної копії…</string>
+    <string name="backup_saved">Резервну копію збережено</string>
+    <string name="backup_saved_detail">Збережено як %1$s. Тримайте файл у надійному місці, а парольну фразу зберігайте окремо від нього.</string>
+    <string name="backup_error_save">Не вдалося зберегти резервну копію.</string>
+    <string name="backup_error_build">Не вдалося створити резервну копію.</string>
+    <string name="restore_title">Відновлення з резервної копії</string>
+    <string name="restore_intro">Виберіть файл резервної копії, створений AgePony на Android або iPhone. Те, що вже є в застосунку, не буде замінено.</string>
+    <string name="restore_pick">Вибрати файл резервної копії</string>
+    <string name="restore_file_label">Файл резервної копії</string>
+    <string name="restore_open">Відкрити резервну копію</string>
+    <string name="restore_opening">Відкриття резервної копії…</string>
+    <string name="restore_holds_title">У цій резервній копії</string>
+    <string name="restore_count_new">%1$d, нових: %2$d</string>
+    <string name="restore_merge_note">Ключі, отримувачів, підписувачів і нотатки, які у вас уже є, буде пропущено. Відновлений ключ ніколи сам не стає вашим ключем для шифрування для себе.</string>
+    <string name="restore_settings_switch">Також відновити налаштування</string>
+    <string name="restore_settings_detail">Замінює мову, час автоблокування, типові параметри шифрування, вибір проксі та список «Також шифрувати для» тими, що збережені в резервній копії. Пароль застосунку й налаштування блокування не змінюються.</string>
+    <string name="restore_newer">Цю резервну копію створено новішою версією AgePony. Усе, чого ця версія не розуміє, буде пропущено.</string>
+    <string name="restore_confirm">Відновити</string>
+    <string name="restore_done">Відновлення завершено</string>
+    <string name="restore_added_title">Додано</string>
+    <string name="restore_skipped">Пропущено, уже є</string>
+    <string name="restore_settings_restored">Відновлено</string>
+    <string name="restore_error_read">Не вдалося прочитати цей файл.</string>
+    <string name="restore_error_too_big">Цей файл завеликий для резервної копії AgePony.</string>
+
+    <!-- 5.3.0 RC7: Settings opens on six pages. -->
+    <string name="settings_category_security">Безпека й приватність</string>
+    <string name="settings_category_security_summary">Блокування, пароль або PIN-код, пароль під примусом, автоблокування, знімки екрана</string>
+    <string name="settings_category_encryption">Шифрування</string>
+    <string name="settings_category_encryption_summary">Типові параметри для нових файлів, «Також шифрувати для», коефіцієнт складності парольної фрази</string>
+    <string name="settings_category_keys">Ключі й підписувачі</string>
+    <string name="settings_category_keys_summary">Активна ідентичність, проксі для отримання ключів із GitHub, нещодавно видалені</string>
+    <string name="settings_category_backup">Резервне копіювання й перенесення</string>
+    <string name="settings_category_backup_summary">Надіслати або отримати ключі, відновити з паперової резервної копії, створити резервну копію всього, скинути AgePony</string>
+    <string name="settings_category_appearance">Вигляд і мова</string>
+    <string name="settings_category_appearance_summary">Мова застосунку</string>
+    <string name="settings_category_help">Довідка й відомості про застосунок</string>
+    <string name="settings_category_help_summary">Довідка, відгуки, версія, ліцензії, інші застосунки</string>
+    <string name="settings_more_hashpony_detail">Обчислюйте й перевіряйте хеші файлів так, як це робить sha256sum</string>
+    <string name="settings_more_stegpony_detail">Ховайте зашифровані повідомлення у звичайних зображеннях</string>
+    <string name="settings_more_tappony_detail">Торкніться NFC-мітки й надішліть її на власний сервер</string>
+</resources>

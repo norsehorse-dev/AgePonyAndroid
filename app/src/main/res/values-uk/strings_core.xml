@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vault setup and unlock (VaultViewModel) -->
+    <string name="core_vault_no_screen_lock">Налаштуйте блокування екрана або біометрію, щоб захистити сховище AgePony.</string>
+    <string name="core_prompt_create_title">Створення сховища AgePony</string>
+    <string name="core_prompt_create_subtitle">Підтвердьте свою особу, щоб захистити ключі</string>
+    <string name="core_prompt_add_lock_subtitle">Додайте це блокування до сховища AgePony</string>
+    <string name="core_auth_failed">Не вдалося пройти автентифікацію.</string>
+    <string name="core_vault_create_failed">Не вдалося створити сховище.</string>
+    <string name="core_vault_unlock_failed">Не вдалося розблокувати сховище.</string>
+    <string name="core_vault_orphaned">AgePony було перевстановлено або відновлено з резервної копії, а ключ пристрою, яким було запечатано старе сховище, втрачено, тому відкрити це сховище знову неможливо. Щоб продовжити, налаштуйте нове сховище.</string>
+    <string name="core_unlock_vault_first">Спершу розблокуйте сховище.</string>
+    <string name="core_set_device_lock_first">Спершу встановіть PIN-код, графічний ключ або пароль пристрою в налаштуваннях Android.</string>
+    <string name="core_lock_change_failed">Не вдалося змінити налаштування блокування.</string>
+
+    <!-- %1$d: the number of wrong attempts that erases the vault -->
+    <plurals name="core_vault_erased_pin">
+        <item quantity="one">PIN-код введено неправильно %1$d раз, тому сховище стерто, як задано в розділі «Налаштування».</item>
+        <item quantity="few">PIN-код введено неправильно %1$d рази, тому сховище стерто, як задано в розділі «Налаштування».</item>
+        <item quantity="many">PIN-код введено неправильно %1$d разів, тому сховище стерто, як задано в розділі «Налаштування».</item>
+        <item quantity="other">PIN-код введено неправильно %1$d раза, тому сховище стерто, як задано в розділі «Налаштування».</item>
+    </plurals>
+    <plurals name="core_vault_erased_password">
+        <item quantity="one">Пароль введено неправильно %1$d раз, тому сховище стерто, як задано в розділі «Налаштування».</item>
+        <item quantity="few">Пароль введено неправильно %1$d рази, тому сховище стерто, як задано в розділі «Налаштування».</item>
+        <item quantity="many">Пароль введено неправильно %1$d разів, тому сховище стерто, як задано в розділі «Налаштування».</item>
+        <item quantity="other">Пароль введено неправильно %1$d раза, тому сховище стерто, як задано в розділі «Налаштування».</item>
+    </plurals>
+    <!-- %1$d: wrong tries left before the vault is erased (1 to 3) -->
+    <plurals name="core_wrong_pin_erase_warning">
+        <item quantity="one">Неправильний PIN-код. Ще %1$d неправильна спроба, і сховище буде стерто.</item>
+        <item quantity="few">Неправильний PIN-код. Ще %1$d неправильні спроби, і сховище буде стерто.</item>
+        <item quantity="many">Неправильний PIN-код. Ще %1$d неправильних спроб, і сховище буде стерто.</item>
+        <item quantity="other">Неправильний PIN-код. Ще %1$d неправильної спроби, і сховище буде стерто.</item>
+    </plurals>
+    <plurals name="core_wrong_password_erase_warning">
+        <item quantity="one">Неправильний пароль. Ще %1$d неправильна спроба, і сховище буде стерто.</item>
+        <item quantity="few">Неправильний пароль. Ще %1$d неправильні спроби, і сховище буде стерто.</item>
+        <item quantity="many">Неправильний пароль. Ще %1$d неправильних спроб, і сховище буде стерто.</item>
+        <item quantity="other">Неправильний пароль. Ще %1$d неправильної спроби, і сховище буде стерто.</item>
+    </plurals>
+
+    <!-- App password or PIN, and the duress secret (VaultViewModel) -->
+    <string name="core_remove_duress_first_pin">Щоб перейти з пароля на PIN-код або навпаки, спершу вилучіть PIN-код під примусом.</string>
+    <string name="core_remove_duress_first_password">Щоб перейти з пароля на PIN-код або навпаки, спершу вилучіть пароль під примусом.</string>
+    <string name="core_differs_from_duress_pin">Новий PIN-код має відрізнятися від PIN-коду під примусом.</string>
+    <string name="core_differs_from_duress_password">Новий пароль має відрізнятися від пароля під примусом.</string>
+    <string name="core_secret_set_device_failed_pin">Не вдалося встановити PIN-код на цьому пристрої.</string>
+    <string name="core_secret_set_device_failed_password">Не вдалося встановити пароль на цьому пристрої.</string>
+    <string name="core_secret_save_failed_pin">Не вдалося зберегти PIN-код.</string>
+    <string name="core_secret_save_failed_password">Не вдалося зберегти пароль.</string>
+    <string name="core_secret_set_failed_pin">Не вдалося встановити PIN-код.</string>
+    <string name="core_secret_set_failed_password">Не вдалося встановити пароль.</string>
+    <string name="core_secret_remove_failed_pin">Не вдалося вилучити PIN-код.</string>
+    <string name="core_secret_remove_failed_password">Не вдалося вилучити пароль.</string>
+    <string name="core_duress_needs_secret_pin">Спершу встановіть PIN-код, а вже потім PIN-код під примусом.</string>
+    <string name="core_duress_needs_secret_password">Спершу встановіть пароль, а вже потім пароль під примусом.</string>
+    <string name="core_enter_current_pin">Спершу введіть поточний PIN-код.</string>
+    <string name="core_enter_current_password">Спершу введіть поточний пароль.</string>
+    <string name="core_duress_differs_pin">PIN-код під примусом має відрізнятися від справжнього.</string>
+    <string name="core_duress_differs_password">Пароль під примусом має відрізнятися від справжнього.</string>
+    <string name="core_duress_set_failed_pin">Не вдалося встановити PIN-код під примусом.</string>
+    <string name="core_duress_set_failed_password">Не вдалося встановити пароль під примусом.</string>
+    <string name="core_duress_remove_failed_pin">Не вдалося вилучити PIN-код під примусом.</string>
+    <string name="core_duress_remove_failed_password">Не вдалося вилучити пароль під примусом.</string>
+    <string name="core_password_only_pin">Ваш PIN-код зараз єдиний спосіб відкрити сховище. Перш ніж вилучати його, виберіть вище «Біометрія» або «PIN-код, графічний ключ або пароль пристрою».</string>
+    <string name="core_password_only_password">Ваш пароль зараз єдиний спосіб відкрити сховище. Перш ніж вилучати його, виберіть вище «Біометрія» або «PIN-код, графічний ключ або пароль пристрою».</string>
+    <string name="core_password_only_duress_pin">Ваш PIN-код зараз єдиний спосіб відкрити сховище. Вилучіть PIN-код під примусом, а потім, перш ніж вилучати основний, виберіть вище «Біометрія» або «PIN-код, графічний ключ або пароль пристрою».</string>
+    <string name="core_password_only_duress_password">Ваш пароль зараз єдиний спосіб відкрити сховище. Вилучіть пароль під примусом, а потім, перш ніж вилучати основний, виберіть вище «Біометрія» або «PIN-код, графічний ключ або пароль пристрою».</string>
+
+    <!-- New password or PIN rules (PasswordVault) -->
+    <string name="core_pin_digits_only">PIN-код може містити лише цифри.</string>
+    <plurals name="core_pin_min_digits">
+        <item quantity="one">Введіть щонайменше %1$d цифру.</item>
+        <item quantity="few">Введіть щонайменше %1$d цифри.</item>
+        <item quantity="many">Введіть щонайменше %1$d цифр.</item>
+        <item quantity="other">Введіть щонайменше %1$d цифри.</item>
+    </plurals>
+    <plurals name="core_password_min_chars">
+        <item quantity="one">Введіть щонайменше %1$d символ.</item>
+        <item quantity="few">Введіть щонайменше %1$d символи.</item>
+        <item quantity="many">Введіть щонайменше %1$d символів.</item>
+        <item quantity="other">Введіть щонайменше %1$d символу.</item>
+    </plurals>
+
+    <!-- A lockout wait, inserted into app_lockout_wait ("Try again in %1$s.") -->
+    <plurals name="core_wait_seconds">
+        <item quantity="one">%1$d секунду</item>
+        <item quantity="few">%1$d секунди</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунди</item>
+    </plurals>
+    <plurals name="core_wait_minutes">
+        <item quantity="one">%1$d хвилину</item>
+        <item quantity="few">%1$d хвилини</item>
+        <item quantity="many">%1$d хвилин</item>
+        <item quantity="other">%1$d хвилини</item>
+    </plurals>
+    <plurals name="core_wait_hours">
+        <item quantity="one">%1$d годину</item>
+        <item quantity="few">%1$d години</item>
+        <item quantity="many">%1$d годин</item>
+        <item quantity="other">%1$d години</item>
+    </plurals>
+
+    <!-- System prompts for hardware keys and YubiKeys -->
+    <string name="core_prompt_sign_title">Підпис апаратним ключем</string>
+    <string name="core_prompt_hw_decrypt_title">Розшифрування апаратним ключем</string>
+    <string name="core_prompt_hw_decrypt_subtitle">Підтвердьте свою особу, щоб скористатися цим ключем</string>
+    <string name="core_yubikey_tap_read">Щоб зчитати ключ age з YubiKey, прикладіть його до задньої панелі телефона й тримайте.</string>
+    <string name="core_yubikey_tap_decrypt">Прикладіть YubiKey до задньої панелі телефона й тримайте його, щоб розшифрувати.</string>
+
+    <!-- Private key field for keys that have no exportable private key (IdentityDetail) -->
+    <string name="core_private_ssh_ed25519">SSH Ed25519: приватний ключ зберігається у сховищі, і його не можна експортувати як текст.</string>
+    <string name="core_private_hardware">Апаратний ключ: приватний ключ залишається у сховищі ключів пристрою, і його не можна експортувати.</string>
+    <string name="core_private_security_key">Ключ безпеки: підписання відбувається на пристрої FIDO через NFC. Приватного ключа, який можна було б експортувати, немає.</string>
+    <string name="core_private_hardware_tag">Апаратний ключ: розшифрування відбувається всередині захищеного апаратного забезпечення цього пристрою. Ключ не можна експортувати.</string>
+
+    <!-- Key transfer preview (KeyPortability) -->
+    <string name="core_transfer_lives_on_security_key">Зберігається на ключі безпеки: без цього ключа перевірити його відкритий ключ неможливо.</string>
+    <string name="core_transfer_lives_on_yubikey">Зберігається на YubiKey: щоб розшифрувати ним, потрібен цей YubiKey.</string>
+
+    <!-- Trusted signer options from an allowed_signers file, one per line -->
+    <string name="core_signer_opt_cert_authority">Центр сертифікації (підписує сертифікати, а не файли)</string>
+    <!-- %1$s: namespaces, such as "git, file" -->
+    <string name="core_signer_opt_only_for">Лише для %1$s</string>
+    <string name="core_signer_opt_not_for">Не для %1$s</string>
+    <!-- %1$s: a date, or a date and time -->
+    <string name="core_signer_opt_valid_from">Дійсний з %1$s</string>
+    <string name="core_signer_opt_valid_until">Дійсний до %1$s</string>
+    <string name="core_signer_opt_no_touch">Дотик до ключа безпеки не потрібен</string>
+    <string name="core_signer_opt_verify_required">Потрібен PIN-код ключа безпеки або відбиток пальця</string>
+    <string name="core_signer_opt_unknown">Невідомий параметр: %1$s</string>
+    <string name="core_signer_opt_unreadable">Параметри, які не вдалося прочитати: %1$s</string>
+
+    <!-- Why a trusted signer entry can't be imported -->
+    <string name="core_signer_blocked_cert_authority">Ключ центру сертифікації. AgePony не підтримує сертифікати SSH, тому не може забезпечити дотримання цього запису.</string>
+    <!-- %1$s: what the parser says is wrong -->
+    <string name="core_signer_blocked_unreadable">Його параметри не вдалося прочитати (%1$s), тому AgePony не може забезпечити їх дотримання.</string>
+    <!-- %1$s: the option names -->
+    <string name="core_signer_blocked_unknown">Він має параметри, яких AgePony не розуміє (%1$s), тому AgePony не може забезпечити їх дотримання.</string>
+    <string name="core_signer_blocked_bad_key">Його ключ не вдалося прочитати.</string>
+
+    <!-- Why a trusted signer entry is not ticked by default -->
+    <string name="core_signer_warn_expired">Термін дії закінчився %1$s.</string>
+    <string name="core_signer_warn_not_yet_valid">Дійсний лише з %1$s.</string>
+    <!-- %1$s: the namespaces the entry allows -->
+    <string name="core_signer_warn_not_agepony">Не має дозволу підписувати файли AgePony (лише для %1$s).</string>
+    <string name="core_share_chooser_text">Поділитися</string>
+    <string name="core_share_chooser_file">Поділитися зашифрованим файлом</string>
+
+    <!-- YubiKey PIN before the tap (5.1.0 item 1) and NFC resend rule (5.1.0, L-8) -->
+    <string name="core_yubikey_pin_body">Введіть PIN-код PIV цього YubiKey, а потім прикладіть ключ до задньої панелі телефона й тримайте його. AgePony зберігає PIN-код лише до завершення цього розшифрування.</string>
+    <string name="core_yubikey_no_pin">Цей ключ не має PIN-коду</string>
+    <string name="core_yubikey_pin_note_needs">Для цього ключа на YubiKey потрібен PIN-код.</string>
+    <string name="core_yubikey_pin_note_length">PIN-код YubiKey має від 6 до 8 символів.</string>
+    <plurals name="core_yubikey_pin_note_wrong">
+        <item quantity="one">Неправильний PIN-код. До блокування залишилася %1$d спроба.</item>
+        <item quantity="few">Неправильний PIN-код. До блокування залишилося %1$d спроби.</item>
+        <item quantity="many">Неправильний PIN-код. До блокування залишилося %1$d спроб.</item>
+        <item quantity="other">Неправильний PIN-код. До блокування залишилося %1$d спроби.</item>
+    </plurals>
+    <string name="core_yubikey_hold_again">YubiKey втратив звʼязок під час перевірки PIN-коду. Прикладіть його до задньої панелі телефона й тримайте, а потім спробуйте ще раз.</string>
+    <string name="core_nfc_hold_key_again">Ключ втратив звʼязок під час перевірки PIN-коду. Прикладіть його до задньої панелі телефона й тримайте, а потім спробуйте ще раз.</string>
+    <!-- 5.1.0: Biometrics only lock (iOS E6) and the first-password owner check (iOS H-1) -->
+    <string name="core_owner_check_needed">Підтвердьте свою особу відбитком пальця, обличчям або блокуванням екрана, а потім встановіть пароль або PIN-код ще раз.</string>
+    <string name="core_biometric_changed_pin">На цьому телефоні додано або вилучено відбиток пальця чи обличчя, тому біометрія не відкриватиме сховище, доки ви один раз не введете PIN-код. Після цього можна буде знову ввімкнути біометричне розблокування. Якщо ви цього не змінювали, то, перш ніж вводити PIN-код, перевірте в налаштуваннях безпеки телефона, чи немає там відбитка пальця або обличчя, яких ви не додавали.</string>
+    <string name="core_biometric_changed_password">На цьому телефоні додано або вилучено відбиток пальця чи обличчя, тому біометрія не відкриватиме сховище, доки ви один раз не введете пароль. Після цього можна буде знову ввімкнути біометричне розблокування. Якщо ви цього не змінювали, то, перш ніж вводити пароль, перевірте в налаштуваннях безпеки телефона, чи немає там відбитка пальця або обличчя, яких ви не додавали.</string>
+    <string name="core_biometric_unavailable_pin">Біометрія зараз недоступна. Введіть PIN-код, щоб відкрити сховище. Блокування екрана телефона його не відкриває.</string>
+    <string name="core_biometric_unavailable_password">Біометрія зараз недоступна. Введіть пароль, щоб відкрити сховище. Блокування екрана телефона його не відкриває.</string>
+    <string name="core_biometric_lockout_pin">Біометрію заблоковано після надто багатьох спроб. Введіть PIN-код, щоб відкрити сховище. Якщо розблокувати телефон блокуванням екрана, біометрія знову запрацює, але блокування екрана не відкриває AgePony.</string>
+    <string name="core_biometric_lockout_password">Біометрію заблоковано після надто багатьох спроб. Введіть пароль, щоб відкрити сховище. Якщо розблокувати телефон блокуванням екрана, біометрія знову запрацює, але блокування екрана не відкриває AgePony.</string>
+    <string name="core_biometric_only_needs_secret">Спершу встановіть пароль або PIN-код. Це спосіб повернутися до сховища, якщо ваша біометрія зміниться.</string>
+    <string name="core_biometric_only_no_biometric">Для цього блокування на цьому телефоні має бути налаштовано відбиток пальця або обличчя в налаштуваннях безпеки Android.</string>
+    <string name="core_biometric_only_refused">Android відмовився зберігати ключ сховища під захистом самої лише біометрії. Блокування не змінено.</string>
+    <!-- %1$d: Android Keystore numeric error code -->
+    <string name="core_biometric_only_refused_code">Android відмовився зберігати ключ сховища під захистом самої лише біометрії (помилка Keystore %1$d). Блокування не змінено.</string>
+    <string name="core_prompt_biometric_only_subtitle">Розблоковуйте AgePony самою лише біометрією</string>
+    <string name="core_password_only_biometric_pin">Для блокування «Лише біометрія» потрібен PIN-код: це спосіб повернутися до сховища, якщо ваша біометрія зміниться. Перш ніж вилучати його, виберіть вище інше блокування.</string>
+    <string name="core_password_only_biometric_password">Для блокування «Лише біометрія» потрібен пароль: це спосіб повернутися до сховища, якщо ваша біометрія зміниться. Перш ніж вилучати його, виберіть вище інше блокування.</string>
+    <string name="core_yubikey_tap_read_usb">Щоб зчитати ключ age з YubiKey, прикладіть його до задньої панелі телефона й тримайте або підключіть до телефона.</string>
+    <string name="core_yubikey_tap_decrypt_usb">Щоб розшифрувати, прикладіть YubiKey до задньої панелі телефона й тримайте його або підключіть і торкніться його, якщо він блимає.</string>
+</resources>

@@ -1,0 +1,133 @@
+<resources>
+    <string name="app_name">AgePony</string>
+    <string name="share_label">AgePony</string>
+
+    <!-- 5.1.0 RC1: shared chrome and components -->
+    <string name="action_back">رجوع</string>
+    <string name="action_copy">نسخ</string>
+    <string name="action_copied">تم النسخ</string>
+    <string name="action_reveal">إظهار</string>
+    <string name="action_hide">إخفاء</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="post_quantum_label">مقاوم للحوسبة الكمّية</string>
+    <string name="action_more_options">خيارات إضافية</string>
+    <string name="action_add_identity">إضافة هوية</string>
+    <string name="action_add_recipient">إضافة مستلِم</string>
+    <string name="scan_title">مسح رمز QR ضوئيًا</string>
+    <string name="recipient_title">المستلِم</string>
+    <string name="identity_title">الهوية</string>
+    <string name="note_title">الملاحظة</string>
+    <string name="identity_no_backup_title">النسخ الاحتياطي غير ممكن</string>
+    <string name="send_keys_title">إرسال المفاتيح</string>
+    <string name="settings_identity_label">الهوية</string>
+
+    <!-- Files tab -->
+    <string name="files_title">الملفات</string>
+    <string name="files_section_encryption">التشفير</string>
+    <string name="files_encrypt">تشفير ملف</string>
+    <string name="files_decrypt">فك تشفير ملف</string>
+    <string name="files_inspect">فحص ملف</string>
+    <string name="files_migrate">ترقية الملفات لمقاومة الحوسبة الكمّية</string>
+    <string name="files_section_signatures">التوقيعات</string>
+    <string name="files_sign">توقيع ملف</string>
+    <string name="files_signatures_footer">يبيّن التوقيع مَن أنشأ الملف وأنه لم يتغير منذ توقيعه. يستخدم AgePony صيغة التوقيع نفسها التي يستخدمها ssh-keygen.</string>
+    <string name="files_section_tools">أدوات أخرى</string>
+    <string name="files_tools_footer">يبيّن الفحص مَن يستطيع فتح الملف دون فك تشفيره. أما الترقية فتعيد تشفير الملفات لتتمكن هوية مقاومة للحوسبة الكمّية من فتحها.</string>
+    <string name="files_verify">التحقق من توقيع</string>
+    <string name="files_signers">الموقِّعون الموثوقون</string>
+
+    <!-- Signature verdict titles (decrypt) -->
+    <string name="decrypt_verdict_trusted">تم التحقق من التوقيع</string>
+    <string name="decrypt_verdict_unknown">توقيع صالح، والموقِّع غير معروف</string>
+    <string name="decrypt_verdict_untrusted">التوقيع غير موثوق</string>
+    <string name="decrypt_verdict_failed">فشل التحقق من التوقيع</string>
+
+    <!-- Upgrade files to quantum-safe -->
+    <plurals name="migrate_files_chosen">
+        <item quantity="zero">%1$d ملفات مختارة</item>
+        <item quantity="one">%1$d ملف مختار</item>
+        <item quantity="two">%1$d ملفان مختاران</item>
+        <item quantity="few">%1$d ملفات مختارة</item>
+        <item quantity="many">%1$d ملفًا مختارًا</item>
+        <item quantity="other">%1$d ملف مختار</item>
+    </plurals>
+    <plurals name="migrate_upgrade_files">
+        <item quantity="zero">ترقية %1$d ملفات</item>
+        <item quantity="one">ترقية %1$d ملف</item>
+        <item quantity="two">ترقية %1$d ملفين</item>
+        <item quantity="few">ترقية %1$d ملفات</item>
+        <item quantity="many">ترقية %1$d ملفًا</item>
+        <item quantity="other">ترقية %1$d ملف</item>
+    </plurals>
+
+    <!-- Trusted signers -->
+    <plurals name="signers_exported">
+        <item quantity="zero">تم تصدير %1$d موقِّعين.</item>
+        <item quantity="one">تم تصدير %1$d موقِّع.</item>
+        <item quantity="two">تم تصدير %1$d موقِّعَين.</item>
+        <item quantity="few">تم تصدير %1$d موقِّعين.</item>
+        <item quantity="many">تم تصدير %1$d موقِّعًا.</item>
+        <item quantity="other">تم تصدير %1$d موقِّع.</item>
+    </plurals>
+    <plurals name="signers_unreadable_lines">
+        <item quantity="zero">تعذَّرت قراءة %1$d أسطر فتم تخطيها.</item>
+        <item quantity="one">تعذَّرت قراءة %1$d سطر فتم تخطيه.</item>
+        <item quantity="two">تعذَّرت قراءة %1$d سطرين فتم تخطيهما.</item>
+        <item quantity="few">تعذَّرت قراءة %1$d أسطر فتم تخطيها.</item>
+        <item quantity="many">تعذَّرت قراءة %1$d سطرًا فتم تخطيها.</item>
+        <item quantity="other">تعذَّرت قراءة %1$d سطر فتم تخطيها.</item>
+    </plurals>
+
+    <!-- Recipients -->
+    <plurals name="recipients_found">
+        <item quantity="zero">عُثر على %1$d مستلِمين</item>
+        <item quantity="one">عُثر على %1$d مستلِم</item>
+        <item quantity="two">عُثر على %1$d مستلِمَين</item>
+        <item quantity="few">عُثر على %1$d مستلِمين</item>
+        <item quantity="many">عُثر على %1$d مستلِمًا</item>
+        <item quantity="other">عُثر على %1$d مستلِم</item>
+    </plurals>
+    <string name="recipient_delete_title">حذف «%1$s»؟</string>
+    <string name="recipient_delete_body">سيُنقل إلى «المحذوفة مؤخرًا»، ويمكنك استعادته من هناك.</string>
+
+    <!-- Notes -->
+    <string name="note_delete_title">حذف هذه الملاحظة؟</string>
+    <string name="note_delete_body">ستُحذف الملاحظة ونصها المشفَّر نهائيًا. لا يمكن التراجع عن ذلك.</string>
+
+    <!-- Key transfer -->
+    <plurals name="transfer_identities">
+        <item quantity="zero">%1$d هويات</item>
+        <item quantity="one">%1$d هوية</item>
+        <item quantity="two">%1$d هويتان</item>
+        <item quantity="few">%1$d هويات</item>
+        <item quantity="many">%1$d هوية</item>
+        <item quantity="other">%1$d هوية</item>
+    </plurals>
+    <plurals name="transfer_recipients">
+        <item quantity="zero">%1$d مستلِمين</item>
+        <item quantity="one">%1$d مستلِم</item>
+        <item quantity="two">%1$d مستلِمان</item>
+        <item quantity="few">%1$d مستلِمين</item>
+        <item quantity="many">%1$d مستلِمًا</item>
+        <item quantity="other">%1$d مستلِم</item>
+    </plurals>
+    <plurals name="transfer_signers">
+        <item quantity="zero">%1$d موقِّعين</item>
+        <item quantity="one">%1$d موقِّع</item>
+        <item quantity="two">%1$d موقِّعان</item>
+        <item quantity="few">%1$d موقِّعين</item>
+        <item quantity="many">%1$d موقِّعًا</item>
+        <item quantity="other">%1$d موقِّع</item>
+    </plurals>
+
+    <!-- Paper backup -->
+    <plurals name="paper_restored">
+        <item quantity="zero">تمت استعادة %1$d هويات</item>
+        <item quantity="one">تمت استعادة %1$d هوية</item>
+        <item quantity="two">تمت استعادة %1$d هويتين</item>
+        <item quantity="few">تمت استعادة %1$d هويات</item>
+        <item quantity="many">تمت استعادة %1$d هوية</item>
+        <item quantity="other">تمت استعادة %1$d هوية</item>
+    </plurals>
+</resources>

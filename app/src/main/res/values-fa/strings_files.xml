@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 5.1.0 RC1 U1: Files flows (encrypt, decrypt, inspect, upgrade, recipient picker) and the Text tab -->
+
+    <!-- Shared across the file flows -->
+    <string name="files_action_done">تمام</string>
+    <string name="files_action_continue">ادامه</string>
+    <string name="files_pick_file">انتخاب فایل…</string>
+    <string name="files_pick_files">انتخاب فایل‌ها…</string>
+    <string name="files_reading_header">در حال خواندن سرآیند…</string>
+    <string name="files_progress_bytes">%1$s از %2$s</string>
+    <string name="files_passphrase">عبارت عبور</string>
+    <string name="files_enter_passphrase">عبارت عبور را وارد کنید.</string>
+    <string name="files_encrypt_failed">رمزگذاری فایل ممکن نشد.</string>
+    <string name="files_decrypt_failed">رمزگشایی فایل ممکن نشد.</string>
+    <!-- %1$s: the file name -->
+    <string name="files_create_in_folder_failed">ساختن %1$s در آن پوشه ممکن نشد.</string>
+    <string name="files_not_age_file">به نظر نمی‌رسد این یک فایل age باشد.</string>
+    <string name="files_passphrase_only_scrypt">فقط عبارت عبور (scrypt)</string>
+    <string name="files_recipients_none">هنوز انتخاب نشده</string>
+    <string name="files_section_recipients">گیرنده‌ها</string>
+    <string name="files_choose_recipients">انتخاب گیرنده‌ها</string>
+    <string name="files_decrypt_action">رمزگشایی</string>
+    <string name="files_decrypting">در حال رمزگشایی…</string>
+    <string name="files_decrypt_another">رمزگشایی فایلی دیگر</string>
+    <string name="files_encrypting">در حال رمزگذاری…</string>
+
+    <!-- Encrypt a file -->
+    <string name="files_encrypt_pick_intro">یک یا چند فایل، یا یک پوشهٔ کامل را انتخاب کنید. اگر چند فایل باشد، خودتان انتخاب می‌کنید که همه یک بایگانی رمزگذاری‌شده شوند یا هر کدام یک فایل رمزگذاری‌شدهٔ جدا. پوشه به یک بایگانی رمزگذاری‌شده تبدیل می‌شود و زیرپوشه‌هایش حفظ می‌شوند. فایل‌ها به‌صورت جریانی پردازش می‌شوند، پس حجم محدودیتی ندارد.</string>
+    <string name="files_encrypt_still_set">از دفعهٔ قبل مانده است: %1$s، %2$s.</string>
+    <string name="files_encrypt_output_armored">با زره متنی</string>
+    <string name="files_encrypt_output_binary">دودویی</string>
+    <string name="files_encrypt_clear_choices">پاک کردن گیرنده‌ها و عبارت عبور</string>
+    <plurals name="files_encrypt_file_count">
+        <item quantity="one">%1$d فایل</item>
+        <item quantity="other">%1$d فایل</item>
+    </plurals>
+    <string name="files_encrypt_mode_question">خروجی چگونه باشد؟</string>
+    <string name="files_encrypt_mode_bundle">یک بایگانی رمزگذاری‌شده</string>
+    <plurals name="files_encrypt_mode_bundle_detail">
+        <item quantity="one">%1$d فایل در یک فایل .tar.age قرار می‌گیرد. با رمزگشایی، بایگانی به دست می‌آید و هر ابزار tar آن را باز می‌کند.</item>
+        <item quantity="other">هر %1$d فایل در یک فایل .tar.age قرار می‌گیرند. با رمزگشایی، بایگانی به دست می‌آید و هر ابزار tar آن را باز می‌کند.</item>
+    </plurals>
+    <string name="files_encrypt_mode_separate">هر فایل، یک فایل رمزگذاری‌شده</string>
+    <plurals name="files_encrypt_mode_separate_detail">
+        <item quantity="one">%1$d فایل .age جدا در پوشه‌ای که انتخاب می‌کنید نوشته می‌شود. آن را جداگانه هم‌رسانی یا رمزگشایی کنید.</item>
+        <item quantity="other">%1$d فایل .age جدا در پوشه‌ای که انتخاب می‌کنید نوشته می‌شود. هر کدام را جداگانه هم‌رسانی یا رمزگشایی کنید.</item>
+    </plurals>
+    <string name="files_encrypt_section_source">منبع</string>
+    <plurals name="files_encrypt_source_separate">
+        <item quantity="one">%1$d فایل، هر کدام یک فایل .age</item>
+        <item quantity="other">%1$d فایل، هر کدام یک فایل .age</item>
+    </plurals>
+    <plurals name="files_encrypt_source_bundle">
+        <item quantity="one">%1$d فایل در یک بایگانی</item>
+        <item quantity="other">%1$d فایل در یک بایگانی</item>
+    </plurals>
+    <string name="files_encrypt_change_files">تغییر فایل‌ها</string>
+    <string name="files_encrypt_change_output">تغییر خروجی</string>
+    <string name="files_encrypt_passphrase_kept">تا قفل شدن گاوصندوق نگه داشته می‌شود تا برای فایل بعدی دوباره پرسیده نشود.</string>
+    <string name="files_encrypt_change_recipients">تغییر گیرنده‌ها</string>
+    <string name="files_encrypt_forget_passphrase">فراموش کردن عبارت عبور</string>
+    <string name="files_encrypt_section_sign">امضا (اختیاری)</string>
+    <string name="files_encrypt_dont_sign">بدون امضا</string>
+    <string name="files_encrypt_sign_detail">فایل را با کلید انتخاب‌شده امضا و سپس رمزگذاری می‌کند. گیرنده می‌تواند راستی‌آزمایی کند که فایل از طرف شماست؛ امضاکننده درون متن رمزشده پنهان می‌ماند. فایل‌های امضاشده دو بار خوانده می‌شوند، پس این کار کمی بیشتر طول می‌کشد.</string>
+    <string name="files_encrypt_armor">خروجی با زره متنی</string>
+    <string name="files_encrypt_armor_on">خروجی متنی است میان نشانگرهای BEGIN و END. می‌توان آن را با خیال راحت هر جایی جای‌گذاری کرد و حدود یک‌سوم بزرگ‌تر است.</string>
+    <string name="files_encrypt_armor_off">خروجی دودویی خام است. کوچک‌تر است، ولی اگر به‌صورت متن جای‌گذاری شود خراب می‌شود.</string>
+    <string name="files_encrypt_confirm_picker_first">برای ادامه، فهرست گیرنده‌ها را در بالا تأیید یا لغو کنید.</string>
+    <string name="files_encrypt_folder_and_encrypt">انتخاب پوشه و رمزگذاری</string>
+    <string name="files_encrypt_sign_and_encrypt">امضا و رمزگذاری</string>
+    <string name="files_encrypt_destination_and_encrypt">انتخاب مقصد و رمزگذاری</string>
+    <string name="files_encrypt_signing">در حال امضا…</string>
+    <string name="files_encrypt_encrypting_n">در حال رمزگذاری %1$d از %2$d…</string>
+    <string name="files_encrypt_signing_n">در حال امضای %1$d از %2$d…</string>
+    <string name="files_encrypt_done">رمزگذاری شد</string>
+    <string name="files_encrypt_share">هم‌رسانی فایل رمزگذاری‌شده…</string>
+    <plurals name="files_encrypt_batch_result">
+        <item quantity="one">%1$d از %2$d فایل رمزگذاری شد.</item>
+        <item quantity="other">%1$d از %2$d فایل رمزگذاری شد.</item>
+    </plurals>
+    <string name="files_encrypt_more">رمزگذاری فایل‌های بیشتر</string>
+    <string name="files_encrypt_more_detail">انتخاب‌های گیرنده و خروجی را نگه می‌دارد و مستقیم به انتخاب فایل می‌رود.</string>
+    <string name="files_encrypt_item_signed">امضا و رمزگذاری شد.</string>
+    <string name="files_encrypt_item_done">رمزگذاری شد.</string>
+    <string name="files_encrypt_read_failed">خواندن فایل‌ها ممکن نشد.</string>
+    <string name="files_encrypt_oom_passphrase">حافظهٔ این دستگاه برای اشتقاق کلید از عبارت عبور کافی نیست. scrypt هنگام اجرا، صرف‌نظر از حجم فایل، حدود 256 مگابایت حافظه لازم دارد، پس فایل کوچک‌تر کمکی نمی‌کند. در عوض، رمزگذاری برای کلید یک گیرنده تقریباً هیچ حافظه‌ای لازم ندارد.</string>
+    <string name="files_encrypt_oom">حافظه برای تمام کردن این رمزگذاری کافی نیست. فایل‌ها به‌صورت جریانی پردازش می‌شوند، پس چنین چیزی غیرعادی است. بستن برنامه‌های دیگر و تلاش دوباره باید مشکل را برطرف کند.</string>
+
+    <!-- Decrypt a file -->
+    <string name="files_decrypt_pick_intro">یک فایل age انتخاب کنید (.age، دودویی یا با زره متنی). AgePony نخست هویت‌های شما را امتحان می‌کند و اگر فایل به عبارت عبور نیاز داشته باشد، آن را از شما می‌خواهد. فایل‌ها به‌صورت جریانی پردازش می‌شوند، پس حجم محدودیتی ندارد.</string>
+    <string name="files_decrypt_no_identity">هویت سازگاری در گاوصندوق شما نیست. اگر این فایل با عبارت عبور رمزگذاری شده است، آن را وارد کنید.</string>
+    <string name="files_decrypt_security_key_hint">اگر این فایل برای یک کلید امنیتی FIDO2 (age-plugin-fido2-hmac) ساخته شده است، می‌توانید کلید خودتان را امتحان کنید.</string>
+    <string name="files_decrypt_try_security_key">امتحان کلید امنیتی</string>
+    <string name="files_decrypt_security_key_no_match">آن کلید امنیتی این فایل را باز نمی‌کند.</string>
+    <string name="files_decrypt_fido2_old_format">این فایل از قالب قدیمی‌تر age-plugin-fido2-hmac استفاده می‌کند که AgePony نمی‌تواند آن را باز کند.</string>
+    <string name="files_decrypt_wrong_passphrase">عبارت عبور نادرست است، یا این فایل با عبارت عبور رمزگذاری نشده است.</string>
+    <string name="files_decrypt_done">رمزگشایی شد</string>
+    <string name="files_decrypt_original_name">نام اصلی درون فایل امضاشده: %1$s</string>
+    <string name="files_decrypt_name_not_covered">نام درون فایل (امضا آن را پوشش نمی‌دهد): %1$s</string>
+    <string name="files_decrypt_bundle_failed">این یک بسته از چند فایل است، ولی بررسی امضای آن ناموفق بود و برای همین AgePony آن را استخراج نمی‌کند. فایل ذخیره‌شده را فقط در صورتی باز کنید که به منبع آن اعتماد دارید.</string>
+    <string name="files_decrypt_bundle">این یک بسته از چند فایل است. می‌توانید آن‌ها را در یک پوشه استخراج کنید.</string>
+    <string name="files_decrypt_extracting">در حال استخراج…</string>
+    <string name="files_decrypt_extract">استخراج فایل‌ها در یک پوشه…</string>
+    <string name="files_decrypt_bundle_empty">فایلی در بسته پیدا نشد.</string>
+    <string name="files_decrypt_extract_failed">استخراج فایل‌ها از بسته ممکن نشد.</string>
+    <plurals name="files_decrypt_extracted">
+        <item quantity="one">%1$d فایل در پوشه استخراج شد.</item>
+        <item quantity="other">%1$d فایل در پوشه استخراج شد.</item>
+    </plurals>
+    <string name="files_decrypt_signed_by">امضاشده به‌دست %1$s</string>
+    <string name="files_decrypt_signed_by_known">امضاشده با یک کلید شناخته‌شده</string>
+    <string name="files_decrypt_not_trusted">امضای معتبر از «%1$s»، ولی مورد اعتماد نیست. %2$s</string>
+    <string name="files_decrypt_not_trusted_default">امضای معتبر از «%1$s»، ولی مورد اعتماد نیست. مدخل آن این امضا را مجاز نمی‌داند.</string>
+    <string name="files_decrypt_valid_unknown">امضای معتبر (امضاکننده در گاوصندوق شما نیست)</string>
+    <string name="files_decrypt_invalid">امضا نامعتبر است. %1$s</string>
+    <string name="files_decrypt_invalid_default">امضا نامعتبر است. با این فایل مطابقت ندارد.</string>
+    <string name="files_decrypt_unreadable">امضایی پیوست شده است ولی خوانده نمی‌شود، پس نمی‌توان امضاکننده را بررسی کرد.</string>
+    <string name="files_decrypt_saved_before_check">%1$s. فایل پیش از آنکه بررسی امضا ممکن شود ذخیره شد: محتوای آن را غیرقابل‌اعتماد بدانید.</string>
+    <string name="files_decrypt_v1_stanza_note">قالب قدیمی‌تر امضا (v1): محتوا را پوشش می‌دهد، ولی نه اینکه فایل برای چه کسانی رمزگذاری شده است.</string>
+    <string name="files_decrypt_v1_bundle_note">قالب قدیمی‌تر امضا (v1): محتوا را پوشش می‌دهد، ولی نام فایل را نه.</string>
+    <string name="files_decrypt_oom_passphrase">حافظه برای اشتقاق کلید از این عبارت عبور کافی نیست. مقدار حافظهٔ لازم را ضریب کار scrypt فایل تعیین می‌کند، صرف‌نظر از حجم فایل، و این فایل بیش از حافظهٔ این دستگاه می‌خواهد.</string>
+    <string name="files_decrypt_oom">حافظه برای تمام کردن این رمزگشایی کافی نیست. فایل‌ها به‌صورت جریانی پردازش می‌شوند، پس چنین چیزی غیرعادی است. بستن برنامه‌های دیگر و تلاش دوباره باید مشکل را برطرف کند.</string>
+
+    <!-- Inspect a file -->
+    <string name="files_inspect_intro">نشان می‌دهد یک فایل age برای چه کسانی رمزگذاری شده است، بدون رمزگشایی آن. فقط سرآیند خوانده می‌شود، پس حتی برای فایل‌های بسیار بزرگ هم آنی است و چیزی را فاش نمی‌کند که از پیش در خود فایل عمومی نباشد.</string>
+    <string name="files_inspect_summary_armored">%1$s، با زره متنی، سرآیند %2$d بایتی</string>
+    <string name="files_inspect_summary_binary">%1$s، دودویی، سرآیند %2$d بایتی</string>
+    <string name="files_inspect_summary_armored_no_size">با زره متنی، سرآیند %1$d بایتی</string>
+    <string name="files_inspect_summary_binary_no_size">دودویی، سرآیند %1$d بایتی</string>
+    <string name="files_inspect_can_decrypt">می‌توانید این را رمزگشایی کنید</string>
+    <string name="files_inspect_needs_passphrase">به عبارت عبوری نیاز دارد که با آن رمزگذاری شده است</string>
+    <string name="files_inspect_cannot_open">هیچ هویتی در گاوصندوق شما این را باز نمی‌کند</string>
+    <plurals name="files_inspect_encrypted_to">
+        <item quantity="one">رمزگذاری‌شده برای %1$d گیرنده</item>
+        <item quantity="other">رمزگذاری‌شده برای %1$d گیرنده</item>
+    </plurals>
+    <string name="files_inspect_stanza_row">%1$d. %2$s</string>
+    <string name="files_inspect_footer">بندهای گیرنده محرمانه نیستند: هر کسی که فایل را داشته باشد می‌تواند آن‌ها را بخواند. این بندها می‌گویند کدام کلیدها می‌توانند فایل را باز کنند، نه اینکه درون آن چیست.</string>
+    <string name="files_inspect_another">بررسی فایلی دیگر</string>
+    <string name="files_inspect_scrypt">عبارت عبور (scrypt)</string>
+    <string name="files_inspect_scrypt_detail">ضریب کار 2^%1$d، حدود %2$d مگابایت حافظه برای اشتقاق کلید</string>
+    <string name="files_inspect_scrypt_unreadable">ضریب کار خوانا نیست</string>
+    <string name="files_inspect_x25519">گیرندهٔ age (X25519)</string>
+    <string name="files_inspect_ephemeral_share">سهم موقت</string>
+    <string name="files_inspect_mlkem">گیرندهٔ پساکوانتومی age (ML-KEM-768 همراه با X25519)</string>
+    <string name="files_inspect_encapsulation">کپسوله‌سازی</string>
+    <string name="files_inspect_ssh_ed25519">گیرندهٔ SSH Ed25519</string>
+    <string name="files_inspect_ssh_rsa">گیرندهٔ SSH RSA</string>
+    <string name="files_inspect_key_tag">برچسب کلید</string>
+    <string name="files_inspect_p256tag">گیرندهٔ کلید سخت‌افزاری (age1tag، P-256)</string>
+    <string name="files_inspect_mlkem_p256tag">گیرندهٔ پساکوانتومی کلید سخت‌افزاری (age1tagpq، ML-KEM-768 همراه با P-256)</string>
+    <string name="files_inspect_signature">امضای AgePony (رمزگذاری‌شده)</string>
+    <string name="files_inspect_signature_detail">فقط گیرنده می‌تواند بخواند چه کسی امضا کرده است. age معمولی این بند را نادیده می‌گیرد.</string>
+    <string name="files_inspect_piv">گیرندهٔ YubiKey (PIV P-256)</string>
+    <string name="files_inspect_unknown">بند ناشناخته: %1$s</string>
+    <plurals name="files_inspect_unknown_detail">
+        <item quantity="one">یک پیاده‌سازی جدیدتر یا متفاوت age آن را نوشته است. %1$d آرگومان.</item>
+        <item quantity="other">یک پیاده‌سازی جدیدتر یا متفاوت age آن را نوشته است. %1$d آرگومان.</item>
+    </plurals>
+    <string name="files_inspect_arg_none">(هیچ)</string>
+
+    <!-- Upgrade files to quantum-safe -->
+    <string name="files_migrate_intro">فایل‌های age موجود را دوباره برای هویت مقاوم در برابر کوانتوم خود رمزگذاری کنید. AgePony هر فایل را با هویت‌های شما (یا عبارت عبور زیر) رمزگشایی می‌کند و دوباره برای هویتی که انتخاب می‌کنید رمزگذاری می‌کند.</string>
+    <string name="files_migrate_section_identity">هویت مقاوم در برابر کوانتوم</string>
+    <string name="files_migrate_no_identity">هنوز هویت مقاوم در برابر کوانتوم ندارید. در زبانهٔ «هویت‌ها» یکی بسازید («افزودن»، سپس «ساخت»، سپس «مقاوم در برابر کوانتوم») و برگردید.</string>
+    <string name="files_migrate_none_chosen">انتخاب نشده</string>
+    <string name="files_migrate_choose_files">انتخاب فایل‌ها…</string>
+    <string name="files_migrate_section_destination">پوشهٔ مقصد</string>
+    <string name="files_migrate_folder_chosen">پوشه انتخاب شد</string>
+    <string name="files_migrate_choose_folder">انتخاب پوشه…</string>
+    <string name="files_migrate_section_passphrase">عبارت عبور (اختیاری)</string>
+    <string name="files_migrate_passphrase_label">برای فایل‌های رمزگذاری‌شده با عبارت عبور</string>
+    <string name="files_migrate_upgrade">ارتقای فایل‌ها</string>
+    <string name="files_migrate_progress">در حال ارتقای %1$d از %2$d…</string>
+    <string name="files_migrate_done">ارتقا کامل شد</string>
+    <plurals name="files_migrate_result">
+        <item quantity="one">%1$d از %2$d فایل به رمزگذاری مقاوم در برابر کوانتوم ارتقا یافت.</item>
+        <item quantity="other">%1$d از %2$d فایل به رمزگذاری مقاوم در برابر کوانتوم ارتقا یافت.</item>
+    </plurals>
+    <string name="files_migrate_more">ارتقای فایل‌های بیشتر</string>
+    <string name="files_migrate_open_failed">باز کردن فایل ممکن نشد.</string>
+    <string name="files_migrate_read_failed">خواندن فایل ممکن نشد.</string>
+    <string name="files_migrate_not_age">فایل age نیست.</string>
+    <string name="files_migrate_no_match">هویت سازگاری نیست و عبارت عبوری هم داده نشده است.</string>
+    <string name="files_migrate_other_passphrase">به عبارت عبور دیگری نیاز دارد. نادیده گرفته شد.</string>
+    <string name="files_migrate_reencrypt_failed">رمزگذاری دوبارهٔ آن ممکن نشد.</string>
+    <string name="files_migrate_item_done">دوباره برای هویت مقاوم در برابر کوانتوم شما رمزگذاری شد.</string>
+    <string name="files_migrate_save_failed">ذخیرهٔ آن در پوشه ممکن نشد.</string>
+
+    <!-- Recipient picker -->
+    <string name="files_picker_confirm_passphrase">تأیید عبارت عبور</string>
+    <string name="files_picker_mismatch">عبارت‌های عبور یکسان نیستند.</string>
+    <string name="files_picker_suggest">پیشنهاد عبارت عبور</string>
+    <plurals name="files_picker_suggestion_detail">
+        <item quantity="one">%1$d واژهٔ تصادفی، حدود %2$d بیت. پیش از استفاده آن را یادداشت کنید: اگر گم شود، هیچ‌چیز نمی‌تواند فایل را بازیابی کند.</item>
+        <item quantity="other">%1$d واژهٔ تصادفی، حدود %2$d بیت. پیش از استفاده آن را یادداشت کنید: اگر گم شود، هیچ‌چیز نمی‌تواند فایل را بازیابی کند.</item>
+    </plurals>
+    <string name="files_picker_use_it">استفاده از همین</string>
+    <string name="files_picker_scrypt_detail">هر کسی که عبارت عبور را داشته باشد می‌تواند رمزگشایی کند و هیچ‌کس دیگری نمی‌تواند. اگر آن را فراموش کنید، هیچ راهی برای بازیابی نیست. ضریب کار 2^%1$d است که هنگام اشتقاق کلید، صرف‌نظر از حجم فایل، حدود %2$d مگابایت حافظه لازم دارد (در «تنظیمات» می‌توانید آن را تغییر دهید).</string>
+    <string name="files_picker_scrypt_low_memory">این دستگاه اکنون این‌قدر حافظهٔ آزاد ندارد. ضریب کار را در «تنظیمات» کم کنید، یا به‌جای آن برای کلید یک گیرنده رمزگذاری کنید.</string>
+    <string name="files_picker_section_self">رمزگذاری برای خودم</string>
+    <string name="files_picker_no_identities">در این گاوصندوق هیچ هویتی ندارید.</string>
+    <string name="files_picker_section_saved">گیرنده‌های ذخیره‌شده</string>
+    <string name="files_picker_section_one_time">گیرندهٔ یک‌باره</string>
+    <string name="files_picker_save">ذخیره</string>
+    <string name="files_picker_remove">برداشتن</string>
+    <string name="files_picker_save_name">نام این گیرنده</string>
+    <string name="files_picker_save_failed">ذخیرهٔ این گیرنده ممکن نشد.</string>
+    <string name="files_picker_save_to_recipients">ذخیره در گیرنده‌ها</string>
+    <string name="files_picker_paste_label">age1… / age1pq… یا ssh-* AAAA… را جای‌گذاری کنید (یک‌باره)</string>
+    <string name="files_picker_parse_failed">خواندن آن به‌عنوان گیرنده ممکن نشد.</string>
+    <string name="files_picker_add_one_time">افزودن گیرندهٔ یک‌باره</string>
+    <string name="files_picker_load_failed">بارگیری یکی از گیرنده‌های انتخاب‌شده ممکن نشد.</string>
+    <string name="files_picker_use_passphrase">استفاده از عبارت عبور</string>
+    <string name="files_picker_pick_recipient">یک گیرنده انتخاب کنید</string>
+    <plurals name="files_picker_use_recipients">
+        <item quantity="one">استفاده از %1$d گیرنده</item>
+        <item quantity="other">استفاده از %1$d گیرنده</item>
+    </plurals>
+    <string name="files_picker_nothing_to_add">چیزی برای افزودن نیست.</string>
+    <string name="files_picker_ssh_ed25519_one_time">SSH Ed25519 (یک‌باره)</string>
+    <string name="files_picker_ssh_rsa_one_time">SSH RSA (یک‌باره)</string>
+    <string name="files_picker_rsa_too_small">آن کلید ssh-rsa %1$d بیتی است. رمزگذاری برای آن در age دست‌کم %2$d بیت لازم دارد.</string>
+    <string name="files_picker_unrecognised">یک گیرندهٔ age1… / age1pq… / age1tag1… / age1yubikey1… یا یک سطر ssh-ed25519 / ssh-rsa انتظار می‌رفت.</string>
+    <string name="files_picker_cant_encrypt_to">رمزگذاری برای %1$s ممکن نیست. تیک آن را بردارید و دوباره تلاش کنید.</string>
+
+    <!-- Key type labels in the recipient picker -->
+
+    <!-- Text tab -->
+    <string name="text_title">متن</string>
+    <string name="text_intro">یک قطعه متن را برای گفت‌وگو، ایمیل یا هر جایی که پیوست کردن فایل دست‌وپاگیر است رمزگذاری یا رمزگشایی کنید.</string>
+    <string name="text_encrypt">رمزگذاری متن</string>
+    <string name="text_decrypt">رمزگشایی متن</string>
+    <string name="text_armored_output">خروجی با زره متنی</string>
+    <string name="text_replace_selection">جایگزینی متن انتخاب‌شده</string>
+    <string name="text_share_encrypted">هم‌رسانی متن رمزگذاری‌شده</string>
+    <string name="text_share">هم‌رسانی…</string>
+    <string name="text_encrypt_another">رمزگذاری متنی دیگر</string>
+    <string name="text_input_label">متن برای رمزگذاری</string>
+    <string name="text_encrypt_action">رمزگذاری</string>
+    <string name="text_oom_encrypt">حافظهٔ این دستگاه برای رمزگذاری با عبارت عبور کافی نیست.</string>
+    <string name="text_share_decrypted_title">متن رمزگشایی‌شده هم‌رسانی شود؟</string>
+    <string name="text_share_decrypted_body">این کار متن آشکار را به برنامهٔ دیگری می‌فرستد. وقتی متن از AgePony بیرون برود، محرمانگی آن فقط به اندازهٔ برنامه‌ای است که انتخاب می‌کنید و هر جایی که آن برنامه متن را ذخیره یا همگام‌سازی می‌کند.</string>
+    <string name="text_share_decrypted">هم‌رسانی متن رمزگشایی‌شده</string>
+    <string name="text_share_anyway">هم‌رسانی در هر صورت</string>
+    <string name="text_decrypted">متن رمزگشایی‌شده</string>
+    <string name="text_paste_label">متن age با زره متنی را جای‌گذاری کنید (-----BEGIN AGE ENCRYPTED FILE-----)</string>
+    <string name="text_no_identity">هویت سازگاری نیست. اگر این متن با عبارت عبور رمزگذاری شده است، آن را وارد کنید.</string>
+    <string name="text_oom_derive">حافظه برای اشتقاق کلید کافی نیست. ضریب کار بسیار بالاست.</string>
+    <string name="text_decrypt_with_passphrase">رمزگشایی با عبارت عبور</string>
+    <string name="text_paste_first">نخست متنی جای‌گذاری کنید.</string>
+    <string name="text_oom_decrypt">حافظه برای رمزگشایی این متن کافی نیست.</string>
+    <string name="text_not_armored">به نظر نمی‌رسد این یک بلوک age با زره متنی باشد.</string>
+    <string name="text_encrypt_failed">رمزگذاری متن ممکن نشد.</string>
+    <string name="text_decrypt_failed">رمزگشایی متن ممکن نشد.</string>
+    <string name="files_picker_word_count">تعداد واژه‌ها</string>
+    <string name="files_picker_new_suggestion">پیشنهاد دیگر</string>
+    <!-- 5.2.0: Also encrypt to -->
+    <string name="files_picker_also_encrypt_to_note">کلیدهایی که در «تنظیمات» زیر «همچنین رمزگذاری برای» انتخاب شده‌اند از ابتدا تیک خورده‌اند. تیک هر کدام را بردارید تا فقط در همین رمزگذاری کنار گذاشته شود.</string>
+    <!-- 5.2.0: Hide file name -->
+    <string name="files_encrypt_hide_name">پنهان کردن نام فایل</string>
+    <string name="files_encrypt_hide_name_off">فایل رمزگذاری‌شده نام خود را نگه می‌دارد و فقط .age به آن افزوده می‌شود، پس هر کسی که فایل را ببیند می‌تواند نام را بخواند.</string>
+    <string name="files_encrypt_hide_name_on">نام واقعی درون فایل رمزگذاری می‌شود. AgePony هنگام رمزگشایی آن را برمی‌گرداند. برنامه‌های دیگر age هم فایل را رمزگشایی می‌کنند، ولی نام خروجی را خودتان باید بگذارید.</string>
+    <string name="files_encrypt_hide_name_on_wrapper">نام واقعی درون فایل، در یک پوشش کوچک tar قرار می‌گیرد. AgePony هنگام رمزگشایی این پوشش را باز می‌کند. در خط فرمان age، خروجی age -d را به tar -x بدهید تا فایل با نام خودش برگردد.</string>
+    <string name="files_encrypt_outer_name">نام فایل رمزگذاری‌شده</string>
+    <string name="files_encrypt_outer_name_random">تصادفی</string>
+    <string name="files_encrypt_outer_name_hint">برای نام تصادفی، نام را خالی بگذارید. .age خودکار افزوده می‌شود.</string>
+    <string name="files_encrypt_outer_name_hint_batch">برای نام‌های تصادفی، نام را خالی بگذارید؛ یا نامی بنویسید تا فایل‌ها به ترتیبی که انتخابشان کرده‌اید شماره‌گذاری شوند، مانند box-1.age و box-2.age.</string>
+    <string name="files_encrypt_done_hidden_name">نام واقعی درون فایل رمزگذاری شده است. AgePony هنگام رمزگشایی فایل آن را برمی‌گرداند.</string>
+    <string name="files_decrypt_name_restored">نام واقعی فایل درون آن پنهان بود و برگردانده شد.</string>
+    <string name="files_decrypt_name_unreadable">این فایل نام واقعی‌اش را درون خود پنهان کرده است، ولی AgePony نتوانست آن را بخواند؛ بنابراین این نسخه همان نامی را نگه می‌دارد که با آن ذخیره‌اش کردید.</string>
+    <string name="files_decrypt_hidden_name">نام واقعیِ پنهان در فایل: %1$s</string>
+    <string name="files_decrypt_name_wrapper_damaged">رمزگشایی فایل ممکن نشد. پوششی که نام فایل را نگه می‌دارد آسیب دیده است، پس چیزی ذخیره نشد.</string>
+    <string name="files_inspect_hidden_name">نام فایل AgePony (رمزگذاری‌شده)</string>
+    <string name="files_inspect_hidden_name_detail">فقط گیرنده می‌تواند آن را بخواند. age معمولی این بند را نادیده می‌گیرد.</string>
+
+    <!-- 5.2.0: Sign text -->
+    <string name="files_encrypt_sign_sk_detail">AgePony نخست فایل را می‌خواند، سپس از شما می‌خواهد کلید امنیتی را به پشت تلفن بچسبانید و نگه دارید، و بعد فایل رمزگذاری‌شده را می‌نویسد.</string>
+    <string name="files_encrypt_sign_sk_detail_each">AgePony هر فایل را می‌خواند، سپس از شما می‌خواهد کلید امنیتی را به پشت تلفن بچسبانید و نگه دارید، و بعد آن را می‌نویسد. یعنی برای هر فایل یک بار نزدیک کردن کلید.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="files_migrate_choose_source_folder">انتخاب پوشه‌ای از فایل‌ها…</string>
+    <string name="files_migrate_scanning">در حال بررسی آنچه انتخاب کردید…</string>
+    <string name="files_migrate_folder_none">در آن پوشه هیچ فایل .age نیست.</string>
+    <string name="files_migrate_folder_note">پوشه و زیرپوشه‌هایش برای فایل‌های .age جست‌وجو می‌شود و همان زیرپوشه‌ها در مقصد ساخته می‌شوند. فایل‌های اصلی شما هرگز تغییر نمی‌کنند.</string>
+    <string name="files_migrate_stopped">متوقف شد</string>
+    <string name="files_migrate_needs_yubikey">به YubiKey نیاز دارد. این فایل را جداگانه ارتقا دهید.</string>
+    <string name="files_migrate_too_large">برای ارتقا در این تلفن بیش از حد بزرگ است.</string>
+    <string name="files_migrate_retry_note">«تلاش دوباره برای ناموفق‌ها» شما را فقط با فایل‌های ناموفق به گام نخست برمی‌گرداند تا بتوانید عبارت عبور دیگری وارد کنید.</string>
+    <string name="batch_failed_only">فقط نمایش ناموفق‌ها</string>
+    <string name="batch_summary">%1$d انجام شد، %2$d ناموفق بود، %3$d نادیده گرفته شد.</string>
+    <string name="batch_not_started">%1$d شروع نشد.</string>
+    <string name="batch_truncated">آن پوشه بیش از %1$d فایل دارد. فقط %1$d فایل نخست برداشته شد.</string>
+    <string name="batch_stop">توقف پس از این فایل</string>
+    <string name="batch_stopping">پس از این فایل متوقف می‌شود…</string>
+    <string name="batch_retry_failed">تلاش دوباره برای ناموفق‌ها</string>
+    <plurals name="batch_files_total">
+        <item quantity="one">%1$d فایل، %2$s</item>
+        <item quantity="other">%1$d فایل، %2$s</item>
+    </plurals>
+    <!-- Encrypt a whole folder (5.3.0) -->
+    <string name="files_pick_folder">انتخاب پوشه…</string>
+    <string name="files_encrypt_folder_empty">در آن پوشه هیچ فایلی نیست.</string>
+    <string name="files_encrypt_folder_too_many">آن پوشه بیش از %1$d فایل دارد. آن را در بخش‌های کوچک‌تر رمزگذاری کنید.</string>
+    <string name="files_encrypt_folder_too_deep">آن پوشه بیش از %1$d لایه زیرپوشهٔ تودرتو دارد که بیش از ظرفیت یک بایگانی است.</string>
+    <string name="files_encrypt_folder_file_too_large">%1$s بزرگ‌تر از 8 گیگابایت است، یعنی بیشترین حجمی که یک فایل در بایگانی می‌تواند داشته باشد.</string>
+    <string name="files_encrypt_folder_unreadable">خواندن %1$s ممکن نشد. چیزی رمزگذاری نشد.</string>
+    <string name="files_encrypt_folder_changed">یکی از فایل‌های پوشه هنگام خوانده شدن تغییر کرد. چیزی ذخیره نشد.</string>
+    <string name="files_encrypt_folder_no_space">فضای آزاد این تلفن برای خواندن %1$s کافی نیست.</string>
+    <plurals name="files_encrypt_folder_skipped">
+        <item quantity="one">%1$d مورد محتوای فایلی از خودش ندارد و کنار گذاشته می‌شود:</item>
+        <item quantity="other">%1$d مورد محتوای فایلی از خودشان ندارند و کنار گذاشته می‌شوند:</item>
+    </plurals>
+    <!-- Extract an archive into a folder as it decrypts (5.3.0) -->
+    <string name="files_decrypt_save_tar">ذخیره به‌صورت یک فایل .tar…</string>
+    <string name="files_decrypt_unpack_refused">این بایگانی مدخلی دارد که بیرون از پوشه نوشته می‌شد (%1$s)، پس AgePony آن را استخراج نمی‌کند. چیزی استخراج نشد.</string>
+    <string name="files_decrypt_unpack_untrusted">بررسی امضا ناموفق بود، پس چیزی استخراج نشد.</string>
+</resources>

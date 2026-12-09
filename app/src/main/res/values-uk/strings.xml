@@ -1,0 +1,115 @@
+<resources>
+    <string name="app_name">AgePony</string>
+    <string name="share_label">AgePony</string>
+
+    <!-- 5.1.0 RC1: shared chrome and components -->
+    <string name="action_back">Назад</string>
+    <string name="action_copy">Копіювати</string>
+    <string name="action_copied">Скопійовано</string>
+    <string name="action_reveal">Показати</string>
+    <string name="action_hide">Приховати</string>
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_delete">Видалити</string>
+    <string name="post_quantum_label">Квантовостійкий</string>
+    <string name="action_more_options">Інші дії</string>
+    <string name="action_add_identity">Додати ідентичність</string>
+    <string name="action_add_recipient">Додати отримувача</string>
+    <string name="scan_title">Сканування QR-коду</string>
+    <string name="recipient_title">Отримувач</string>
+    <string name="identity_title">Ідентичність</string>
+    <string name="note_title">Нотатка</string>
+    <string name="identity_no_backup_title">Резервна копія неможлива</string>
+    <string name="send_keys_title">Надсилання ключів</string>
+    <string name="settings_identity_label">Ідентичність</string>
+
+    <!-- Files tab -->
+    <string name="files_title">Файли</string>
+    <string name="files_section_encryption">Шифрування</string>
+    <string name="files_encrypt">Зашифрувати файл</string>
+    <string name="files_decrypt">Розшифрувати файл</string>
+    <string name="files_inspect">Оглянути файл</string>
+    <string name="files_migrate">Оновити файли до квантовостійких</string>
+    <string name="files_section_signatures">Підписи</string>
+    <string name="files_sign">Підписати файл</string>
+    <string name="files_signatures_footer">Підпис показує, хто створив файл, і підтверджує, що відтоді файл не змінювався. AgePony використовує той самий формат підписів, що й ssh-keygen.</string>
+    <string name="files_section_tools">Інші інструменти</string>
+    <string name="files_tools_footer">Огляд показує, хто може відкрити файл, без його розшифрування. Оновлення перешифровує файли, щоб їх могла відкрити квантовостійка ідентичність.</string>
+    <string name="files_verify">Перевірити підпис</string>
+    <string name="files_signers">Довірені підписувачі</string>
+
+    <!-- Signature verdict titles (decrypt) -->
+    <string name="decrypt_verdict_trusted">Підпис перевірено</string>
+    <string name="decrypt_verdict_unknown">Підпис дійсний, підписувач невідомий</string>
+    <string name="decrypt_verdict_untrusted">Підпис не є довіреним</string>
+    <string name="decrypt_verdict_failed">Підпис не пройшов перевірку</string>
+
+    <!-- Upgrade files to quantum-safe -->
+    <plurals name="migrate_files_chosen">
+        <item quantity="one">Вибрано %1$d файл</item>
+        <item quantity="few">Вибрано %1$d файли</item>
+        <item quantity="many">Вибрано %1$d файлів</item>
+        <item quantity="other">Вибрано %1$d файлу</item>
+    </plurals>
+    <plurals name="migrate_upgrade_files">
+        <item quantity="one">Оновити %1$d файл</item>
+        <item quantity="few">Оновити %1$d файли</item>
+        <item quantity="many">Оновити %1$d файлів</item>
+        <item quantity="other">Оновити %1$d файлу</item>
+    </plurals>
+
+    <!-- Trusted signers -->
+    <plurals name="signers_exported">
+        <item quantity="one">Експортовано підписувачів: %1$d.</item>
+        <item quantity="few">Експортовано підписувачів: %1$d.</item>
+        <item quantity="many">Експортовано підписувачів: %1$d.</item>
+        <item quantity="other">Експортовано підписувачів: %1$d.</item>
+    </plurals>
+    <plurals name="signers_unreadable_lines">
+        <item quantity="one">Не вдалося прочитати %1$d рядок, його пропущено.</item>
+        <item quantity="few">Не вдалося прочитати %1$d рядки, їх пропущено.</item>
+        <item quantity="many">Не вдалося прочитати %1$d рядків, їх пропущено.</item>
+        <item quantity="other">Не вдалося прочитати %1$d рядка, їх пропущено.</item>
+    </plurals>
+
+    <!-- Recipients -->
+    <plurals name="recipients_found">
+        <item quantity="one">Знайдено отримувачів: %1$d</item>
+        <item quantity="few">Знайдено отримувачів: %1$d</item>
+        <item quantity="many">Знайдено отримувачів: %1$d</item>
+        <item quantity="other">Знайдено отримувачів: %1$d</item>
+    </plurals>
+    <string name="recipient_delete_title">Видалити «%1$s»?</string>
+    <string name="recipient_delete_body">Отримувач перейде до розділу «Нещодавно видалені», звідки його можна відновити.</string>
+
+    <!-- Notes -->
+    <string name="note_delete_title">Видалити цю нотатку?</string>
+    <string name="note_delete_body">Нотатку та її зашифрований текст буде видалено назавжди. Цю дію не можна скасувати.</string>
+
+    <!-- Key transfer -->
+    <plurals name="transfer_identities">
+        <item quantity="one">%1$d ідентичність</item>
+        <item quantity="few">%1$d ідентичності</item>
+        <item quantity="many">%1$d ідентичностей</item>
+        <item quantity="other">%1$d ідентичності</item>
+    </plurals>
+    <plurals name="transfer_recipients">
+        <item quantity="one">%1$d отримувач</item>
+        <item quantity="few">%1$d отримувачі</item>
+        <item quantity="many">%1$d отримувачів</item>
+        <item quantity="other">%1$d отримувача</item>
+    </plurals>
+    <plurals name="transfer_signers">
+        <item quantity="one">%1$d підписувач</item>
+        <item quantity="few">%1$d підписувачі</item>
+        <item quantity="many">%1$d підписувачів</item>
+        <item quantity="other">%1$d підписувача</item>
+    </plurals>
+
+    <!-- Paper backup -->
+    <plurals name="paper_restored">
+        <item quantity="one">Відновлено %1$d ідентичність</item>
+        <item quantity="few">Відновлено %1$d ідентичності</item>
+        <item quantity="many">Відновлено %1$d ідентичностей</item>
+        <item quantity="other">Відновлено %1$d ідентичності</item>
+    </plurals>
+</resources>

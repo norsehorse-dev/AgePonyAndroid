@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vault setup and unlock (VaultViewModel) -->
+    <string name="core_vault_no_screen_lock">اضبط قفل الشاشة أو المقاييس الحيوية لحماية خزنة AgePony.</string>
+    <string name="core_prompt_create_title">إنشاء خزنة AgePony</string>
+    <string name="core_prompt_create_subtitle">أكِّد أنك أنت لحماية مفاتيحك</string>
+    <string name="core_prompt_add_lock_subtitle">أضف هذا القفل إلى خزنة AgePony</string>
+    <string name="core_auth_failed">تعذَّر التحقق من أنك أنت.</string>
+    <string name="core_vault_create_failed">تعذَّر إنشاء الخزنة.</string>
+    <string name="core_vault_unlock_failed">تعذَّر فتح قفل الخزنة.</string>
+    <string name="core_vault_orphaned">أُعيد تثبيت AgePony أو استُعيد من نسخة احتياطية، وفُقد مفتاح الجهاز الذي خُتمت به خزنتك القديمة، فلم يعد فتحها ممكنًا. أنشئ خزنة جديدة للمتابعة.</string>
+    <string name="core_unlock_vault_first">افتح قفل الخزنة أولًا.</string>
+    <string name="core_set_device_lock_first">اضبط للجهاز رمز PIN أو نقشًا أو كلمة مرور في إعدادات Android أولًا.</string>
+    <string name="core_lock_change_failed">تعذَّر تغيير إعداد القفل.</string>
+
+    <!-- %1$d: the number of wrong attempts that erases the vault -->
+    <plurals name="core_vault_erased_pin">
+        <item quantity="zero">بلغ عدد مرات إدخال رمز PIN خطأً %1$d، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+        <item quantity="one">بلغ عدد مرات إدخال رمز PIN خطأً %1$d، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+        <item quantity="two">بلغ عدد مرات إدخال رمز PIN خطأً %1$d، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+        <item quantity="few">أُدخل رمز PIN خطأً %1$d مرات، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+        <item quantity="many">أُدخل رمز PIN خطأً %1$d مرة، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+        <item quantity="other">أُدخل رمز PIN خطأً %1$d مرة، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+    </plurals>
+    <plurals name="core_vault_erased_password">
+        <item quantity="zero">بلغ عدد مرات إدخال كلمة المرور خطأً %1$d، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+        <item quantity="one">بلغ عدد مرات إدخال كلمة المرور خطأً %1$d، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+        <item quantity="two">بلغ عدد مرات إدخال كلمة المرور خطأً %1$d، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+        <item quantity="few">أُدخلت كلمة المرور خطأً %1$d مرات، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+        <item quantity="many">أُدخلت كلمة المرور خطأً %1$d مرة، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+        <item quantity="other">أُدخلت كلمة المرور خطأً %1$d مرة، فمُحيت الخزنة وفق ما ضُبط في الإعدادات.</item>
+    </plurals>
+    <!-- %1$d: wrong tries left before the vault is erased (1 to 3) -->
+    <plurals name="core_wrong_pin_erase_warning">
+        <item quantity="zero">رمز PIN غير صحيح. المحاولات الخاطئة المتبقية قبل محو الخزنة: %1$d.</item>
+        <item quantity="one">رمز PIN غير صحيح. المحاولات الخاطئة المتبقية قبل محو الخزنة: %1$d.</item>
+        <item quantity="two">رمز PIN غير صحيح. المحاولات الخاطئة المتبقية قبل محو الخزنة: %1$d.</item>
+        <item quantity="few">رمز PIN غير صحيح. بعد %1$d محاولات خاطئة أخرى ستُمحى الخزنة.</item>
+        <item quantity="many">رمز PIN غير صحيح. بعد %1$d محاولة خاطئة أخرى ستُمحى الخزنة.</item>
+        <item quantity="other">رمز PIN غير صحيح. بعد %1$d محاولة خاطئة أخرى ستُمحى الخزنة.</item>
+    </plurals>
+    <plurals name="core_wrong_password_erase_warning">
+        <item quantity="zero">كلمة المرور غير صحيحة. المحاولات الخاطئة المتبقية قبل محو الخزنة: %1$d.</item>
+        <item quantity="one">كلمة المرور غير صحيحة. المحاولات الخاطئة المتبقية قبل محو الخزنة: %1$d.</item>
+        <item quantity="two">كلمة المرور غير صحيحة. المحاولات الخاطئة المتبقية قبل محو الخزنة: %1$d.</item>
+        <item quantity="few">كلمة المرور غير صحيحة. بعد %1$d محاولات خاطئة أخرى ستُمحى الخزنة.</item>
+        <item quantity="many">كلمة المرور غير صحيحة. بعد %1$d محاولة خاطئة أخرى ستُمحى الخزنة.</item>
+        <item quantity="other">كلمة المرور غير صحيحة. بعد %1$d محاولة خاطئة أخرى ستُمحى الخزنة.</item>
+    </plurals>
+
+    <!-- App password or PIN, and the duress secret (VaultViewModel) -->
+    <string name="core_remove_duress_first_pin">أزِل رمز PIN للإكراه أولًا للتبديل بين كلمة مرور ورمز PIN.</string>
+    <string name="core_remove_duress_first_password">أزِل كلمة مرور الإكراه أولًا للتبديل بين كلمة مرور ورمز PIN.</string>
+    <string name="core_differs_from_duress_pin">يجب أن يختلف رمز PIN الجديد عن رمز PIN للإكراه.</string>
+    <string name="core_differs_from_duress_password">يجب أن تختلف كلمة المرور الجديدة عن كلمة مرور الإكراه.</string>
+    <string name="core_secret_set_device_failed_pin">تعذَّر ضبط رمز PIN على هذا الجهاز.</string>
+    <string name="core_secret_set_device_failed_password">تعذَّر ضبط كلمة المرور على هذا الجهاز.</string>
+    <string name="core_secret_save_failed_pin">تعذَّر حفظ رمز PIN.</string>
+    <string name="core_secret_save_failed_password">تعذَّر حفظ كلمة المرور.</string>
+    <string name="core_secret_set_failed_pin">تعذَّر ضبط رمز PIN.</string>
+    <string name="core_secret_set_failed_password">تعذَّر ضبط كلمة المرور.</string>
+    <string name="core_secret_remove_failed_pin">تعذَّرت إزالة رمز PIN.</string>
+    <string name="core_secret_remove_failed_password">تعذَّرت إزالة كلمة المرور.</string>
+    <string name="core_duress_needs_secret_pin">اضبط رمز PIN قبل ضبط رمز PIN للإكراه.</string>
+    <string name="core_duress_needs_secret_password">اضبط كلمة مرور قبل ضبط كلمة مرور الإكراه.</string>
+    <string name="core_enter_current_pin">أدخل رمز PIN الحالي أولًا.</string>
+    <string name="core_enter_current_password">أدخل كلمة المرور الحالية أولًا.</string>
+    <string name="core_duress_differs_pin">يجب أن يختلف رمز PIN للإكراه عن رمزك الحقيقي.</string>
+    <string name="core_duress_differs_password">يجب أن تختلف كلمة مرور الإكراه عن كلمة مرورك الحقيقية.</string>
+    <string name="core_duress_set_failed_pin">تعذَّر ضبط رمز PIN للإكراه.</string>
+    <string name="core_duress_set_failed_password">تعذَّر ضبط كلمة مرور الإكراه.</string>
+    <string name="core_duress_remove_failed_pin">تعذَّرت إزالة رمز PIN للإكراه.</string>
+    <string name="core_duress_remove_failed_password">تعذَّرت إزالة كلمة مرور الإكراه.</string>
+    <string name="core_password_only_pin">رمز PIN هو السبيل الوحيد إلى فتح الخزنة. اختر «المقاييس الحيوية» أو «رمز PIN أو نقش أو كلمة مرور الجهاز» أعلاه قبل إزالته.</string>
+    <string name="core_password_only_password">كلمة المرور هي السبيل الوحيد إلى فتح الخزنة. اختر «المقاييس الحيوية» أو «رمز PIN أو نقش أو كلمة مرور الجهاز» أعلاه قبل إزالتها.</string>
+    <string name="core_password_only_duress_pin">رمز PIN هو السبيل الوحيد إلى فتح الخزنة. أزِل رمز PIN للإكراه، ثم اختر «المقاييس الحيوية» أو «رمز PIN أو نقش أو كلمة مرور الجهاز» أعلاه قبل إزالته.</string>
+    <string name="core_password_only_duress_password">كلمة المرور هي السبيل الوحيد إلى فتح الخزنة. أزِل كلمة مرور الإكراه، ثم اختر «المقاييس الحيوية» أو «رمز PIN أو نقش أو كلمة مرور الجهاز» أعلاه قبل إزالتها.</string>
+
+    <!-- New password or PIN rules (PasswordVault) -->
+    <string name="core_pin_digits_only">لا يحتوي رمز PIN إلا على أرقام.</string>
+    <plurals name="core_pin_min_digits">
+        <item quantity="zero">الحد الأدنى لعدد الأرقام: %1$d.</item>
+        <item quantity="one">الحد الأدنى لعدد الأرقام: %1$d.</item>
+        <item quantity="two">الحد الأدنى لعدد الأرقام: %1$d.</item>
+        <item quantity="few">استخدم %1$d أرقام على الأقل.</item>
+        <item quantity="many">استخدم %1$d رقمًا على الأقل.</item>
+        <item quantity="other">استخدم %1$d رقم على الأقل.</item>
+    </plurals>
+    <plurals name="core_password_min_chars">
+        <item quantity="zero">الحد الأدنى لعدد الأحرف: %1$d.</item>
+        <item quantity="one">الحد الأدنى لعدد الأحرف: %1$d.</item>
+        <item quantity="two">الحد الأدنى لعدد الأحرف: %1$d.</item>
+        <item quantity="few">استخدم %1$d أحرف على الأقل.</item>
+        <item quantity="many">استخدم %1$d حرفًا على الأقل.</item>
+        <item quantity="other">استخدم %1$d حرف على الأقل.</item>
+    </plurals>
+
+    <!-- A lockout wait, inserted into app_lockout_wait ("Try again in %1$s.") -->
+    <plurals name="core_wait_seconds">
+        <item quantity="zero">%1$d ثانية</item>
+        <item quantity="one">%1$d ثانية</item>
+        <item quantity="two">%1$d ثانيتين</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانية</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+    <plurals name="core_wait_minutes">
+        <item quantity="zero">%1$d دقيقة</item>
+        <item quantity="one">%1$d دقيقة</item>
+        <item quantity="two">%1$d دقيقتين</item>
+        <item quantity="few">%1$d دقائق</item>
+        <item quantity="many">%1$d دقيقة</item>
+        <item quantity="other">%1$d دقيقة</item>
+    </plurals>
+    <plurals name="core_wait_hours">
+        <item quantity="zero">%1$d ساعة</item>
+        <item quantity="one">%1$d ساعة</item>
+        <item quantity="two">%1$d ساعتين</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعة</item>
+        <item quantity="other">%1$d ساعة</item>
+    </plurals>
+
+    <!-- System prompts for hardware keys and YubiKeys -->
+    <string name="core_prompt_sign_title">التوقيع بمفتاح عتادي</string>
+    <string name="core_prompt_hw_decrypt_title">فك التشفير بمفتاحك العتادي</string>
+    <string name="core_prompt_hw_decrypt_subtitle">أكِّد أنك أنت لاستخدام هذا المفتاح</string>
+    <string name="core_yubikey_tap_read">أبقِ مفتاح YubiKey ملامسًا لظهر الهاتف لقراءة مفتاح age المخزَّن عليه.</string>
+    <string name="core_yubikey_tap_decrypt">أبقِ مفتاح YubiKey ملامسًا لظهر الهاتف لفك التشفير.</string>
+
+    <!-- Private key field for keys that have no exportable private key (IdentityDetail) -->
+    <string name="core_private_ssh_ed25519">SSH Ed25519: المفتاح الخاص محفوظ في الخزنة ولا يمكن تصديره نصًّا.</string>
+    <string name="core_private_hardware">مفتاح عتادي: يبقى المفتاح الخاص في مخزن مفاتيح الجهاز ولا يمكن تصديره.</string>
+    <string name="core_private_security_key">مفتاح أمان: يجري التوقيع على جهاز FIDO عبر NFC. لا يوجد مفتاح خاص يمكن تصديره.</string>
+    <string name="core_private_hardware_tag">مفتاح عتادي: يجري فك التشفير داخل العتاد الآمن لهذا الجهاز. لا يمكن تصدير المفتاح.</string>
+
+    <!-- Key transfer preview (KeyPortability) -->
+    <string name="core_transfer_lives_on_security_key">موجود على مفتاح أمان: لا يمكن التحقق من مفتاحه العام بدون ذلك المفتاح.</string>
+    <string name="core_transfer_lives_on_yubikey">موجود على مفتاح YubiKey: فك التشفير به يتطلب مفتاح YubiKey نفسه.</string>
+
+    <!-- Trusted signer options from an allowed_signers file, one per line -->
+    <string name="core_signer_opt_cert_authority">مرجع مصدِّق (يوقِّع الشهادات لا الملفات)</string>
+    <!-- %1$s: namespaces, such as "git, file" -->
+    <string name="core_signer_opt_only_for">لأجل %1$s فقط</string>
+    <string name="core_signer_opt_not_for">ليس لأجل %1$s</string>
+    <!-- %1$s: a date, or a date and time -->
+    <string name="core_signer_opt_valid_from">صالح من %1$s</string>
+    <string name="core_signer_opt_valid_until">صالح حتى %1$s</string>
+    <string name="core_signer_opt_no_touch">لا يشترط لمس مفتاح الأمان</string>
+    <string name="core_signer_opt_verify_required">يشترط رمز PIN لمفتاح الأمان أو بصمة الإصبع</string>
+    <string name="core_signer_opt_unknown">خيار غير معروف: %1$s</string>
+    <string name="core_signer_opt_unreadable">خيارات تعذَّرت قراءتها: %1$s</string>
+
+    <!-- Why a trusted signer entry can't be imported -->
+    <string name="core_signer_blocked_cert_authority">مفتاح مرجع مصدِّق. لا يدعم AgePony شهادات SSH، فلا يستطيع تطبيق هذا القيد.</string>
+    <!-- %1$s: what the parser says is wrong -->
+    <string name="core_signer_blocked_unreadable">تعذَّرت قراءة خياراته (%1$s)، فلا يستطيع AgePony تطبيقها.</string>
+    <!-- %1$s: the option names -->
+    <string name="core_signer_blocked_unknown">فيه خيارات لا يفهمها AgePony (%1$s)، فلا يستطيع تطبيقها.</string>
+    <string name="core_signer_blocked_bad_key">تعذَّرت قراءة مفتاحه.</string>
+
+    <!-- Why a trusted signer entry is not ticked by default -->
+    <string name="core_signer_warn_expired">انتهت صلاحيته في %1$s.</string>
+    <string name="core_signer_warn_not_yet_valid">غير صالح قبل %1$s.</string>
+    <!-- %1$s: the namespaces the entry allows -->
+    <string name="core_signer_warn_not_agepony">غير مسموح له بتوقيع ملفات AgePony (لأجل %1$s فقط).</string>
+    <string name="core_share_chooser_text">مشاركة</string>
+    <string name="core_share_chooser_file">مشاركة الملف المشفَّر</string>
+
+    <!-- YubiKey PIN before the tap (5.1.0 item 1) and NFC resend rule (5.1.0, L-8) -->
+    <string name="core_yubikey_pin_body">أدخل رمز PIN الخاص بتطبيق PIV على مفتاح YubiKey هذا، ثم أبقِ المفتاح ملامسًا لظهر الهاتف. يحتفظ AgePony برمز PIN إلى أن ينتهي فك التشفير هذا فقط.</string>
+    <string name="core_yubikey_no_pin">ليس لهذا المفتاح رمز PIN</string>
+    <string name="core_yubikey_pin_note_needs">يتطلب هذا المفتاح المخزَّن على YubiKey رمز PIN الخاص به.</string>
+    <string name="core_yubikey_pin_note_length">يتكون رمز PIN في YubiKey من 6 إلى 8 أحرف.</string>
+    <plurals name="core_yubikey_pin_note_wrong">
+        <item quantity="zero">رمز PIN غير صحيح. المحاولات المتبقية قبل أن يُقفل: %1$d.</item>
+        <item quantity="one">رمز PIN غير صحيح. المحاولات المتبقية قبل أن يُقفل: %1$d.</item>
+        <item quantity="two">رمز PIN غير صحيح. المحاولات المتبقية قبل أن يُقفل: %1$d.</item>
+        <item quantity="few">رمز PIN غير صحيح. بقيت %1$d محاولات قبل أن يُقفل.</item>
+        <item quantity="many">رمز PIN غير صحيح. بقيت %1$d محاولة قبل أن يُقفل.</item>
+        <item quantity="other">رمز PIN غير صحيح. بقيت %1$d محاولة قبل أن يُقفل.</item>
+    </plurals>
+    <string name="core_yubikey_hold_again">انقطع الاتصال بمفتاح YubiKey أثناء التحقق من رمز PIN. أبقِه ملامسًا لظهر الهاتف وحاول مجددًا.</string>
+    <string name="core_nfc_hold_key_again">انقطع الاتصال بالمفتاح أثناء التحقق من رمز PIN. أبقِه ملامسًا لظهر الهاتف وحاول مجددًا.</string>
+    <!-- 5.1.0: Biometrics only lock (iOS E6) and the first-password owner check (iOS H-1) -->
+    <string name="core_owner_check_needed">أكِّد أنك أنت ببصمة إصبعك أو وجهك أو قفل الشاشة، ثم اضبط كلمة المرور أو رمز PIN من جديد.</string>
+    <string name="core_biometric_changed_pin">أُضيفت بصمة إصبع أو وجه على هذا الهاتف أو أُزيلت منه، لذا لن تفتح المقاييس الحيوية الخزنة حتى تُدخل رمز PIN مرة واحدة. بعد ذلك يمكنك إعادة تفعيل فتح القفل بالمقاييس الحيوية. إن لم تُجرِ هذا التغيير بنفسك، فقبل أن تُدخل رمز PIN ابحث في إعدادات الأمان في هاتفك عن بصمة إصبع أو وجه لم تضفه أنت.</string>
+    <string name="core_biometric_changed_password">أُضيفت بصمة إصبع أو وجه على هذا الهاتف أو أُزيلت منه، لذا لن تفتح المقاييس الحيوية الخزنة حتى تُدخل كلمة المرور مرة واحدة. بعد ذلك يمكنك إعادة تفعيل فتح القفل بالمقاييس الحيوية. إن لم تُجرِ هذا التغيير بنفسك، فقبل أن تُدخل كلمة المرور ابحث في إعدادات الأمان في هاتفك عن بصمة إصبع أو وجه لم تضفه أنت.</string>
+    <string name="core_biometric_unavailable_pin">المقاييس الحيوية غير متاحة الآن. أدخل رمز PIN لفتح الخزنة. قفل شاشة الهاتف لا يفتحها.</string>
+    <string name="core_biometric_unavailable_password">المقاييس الحيوية غير متاحة الآن. أدخل كلمة المرور لفتح الخزنة. قفل شاشة الهاتف لا يفتحها.</string>
+    <string name="core_biometric_lockout_pin">قُفلت المقاييس الحيوية بعد محاولات كثيرة. أدخل رمز PIN لفتح الخزنة. فتح قفل الهاتف بقفل الشاشة يعيد تفعيل المقاييس الحيوية، لكن قفل الشاشة لا يفتح AgePony.</string>
+    <string name="core_biometric_lockout_password">قُفلت المقاييس الحيوية بعد محاولات كثيرة. أدخل كلمة المرور لفتح الخزنة. فتح قفل الهاتف بقفل الشاشة يعيد تفعيل المقاييس الحيوية، لكن قفل الشاشة لا يفتح AgePony.</string>
+    <string name="core_biometric_only_needs_secret">اضبط كلمة مرور أو رمز PIN أولًا. فهو سبيلك للعودة إلى الخزنة إن تغيرت مقاييسك الحيوية.</string>
+    <string name="core_biometric_only_no_biometric">يتطلب هذا القفل بصمة إصبع أو وجهًا مضبوطًا على هذا الهاتف، من إعدادات الأمان في Android.</string>
+    <string name="core_biometric_only_refused">رفض Android حفظ مفتاح الخزنة خلف المقاييس الحيوية وحدها. لم يتغير القفل.</string>
+    <!-- %1$d: Android Keystore numeric error code -->
+    <string name="core_biometric_only_refused_code">رفض Android حفظ مفتاح الخزنة خلف المقاييس الحيوية وحدها (خطأ Keystore رقم %1$d). لم يتغير القفل.</string>
+    <string name="core_prompt_biometric_only_subtitle">استخدم المقاييس الحيوية وحدها لفتح قفل AgePony</string>
+    <string name="core_password_only_biometric_pin">خيار «المقاييس الحيوية فقط» يحتاج إلى رمز PIN سبيلًا للعودة إن تغيرت مقاييسك الحيوية. اختر قفلًا آخر أعلاه قبل إزالته.</string>
+    <string name="core_password_only_biometric_password">خيار «المقاييس الحيوية فقط» يحتاج إلى كلمة المرور سبيلًا للعودة إن تغيرت مقاييسك الحيوية. اختر قفلًا آخر أعلاه قبل إزالتها.</string>
+    <string name="core_yubikey_tap_read_usb">أبقِ مفتاح YubiKey ملامسًا لظهر الهاتف، أو وصِّله، لقراءة مفتاح age المخزَّن عليه.</string>
+    <string name="core_yubikey_tap_decrypt_usb">أبقِ مفتاح YubiKey ملامسًا لظهر الهاتف لفك التشفير، أو وصِّله والمسه إن ومض.</string>
+</resources>

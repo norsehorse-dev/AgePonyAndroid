@@ -4,4 +4,6 @@ AgePony 5.3.0
 - Decrypt with quantum-safe YubiKey keys from age-plugin-yubikey 0.6.0
 - Import an identity from a file, including a passphrase-encrypted key file
 - Decrypt with a FIDO2 security key, compatible with age-plugin-fido2-hmac
-- Back up everything to one encrypted file (keys, recipients, signers, notes, settings) and restore it on Android or iPhone
+- Back up everything to one encrypted file and restore it on Android or iPhone
+- Now in Ukrainian, Persian and Arabic
+- Settings is split into six pages

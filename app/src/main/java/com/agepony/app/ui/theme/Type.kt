@@ -3,6 +3,7 @@ package com.agepony.app.ui.theme
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.font.FontWeight
 
 // UI text uses the platform sans through Material's type scale. Rows are
@@ -19,8 +20,10 @@ val AgeTypography = Base.copy(
  * fingerprints, transfer codes. Never for labels, buttons or headings.
  */
 val Typography.mono: TextStyle
-    get() = bodyMedium.copy(fontFamily = FontFamily.Monospace)
+    // Left to right whatever the app's language (5.3.0, right-to-left layout): a key, a
+    // fingerprint, a file name or a command must never reorder inside Persian or Arabic text.
+    get() = bodyMedium.copy(fontFamily = FontFamily.Monospace, textDirection = TextDirection.Ltr)
 
 /** A short code the user compares between two screens (transfer and confirmation codes). */
 val Typography.code: TextStyle
-    get() = headlineSmall.copy(fontFamily = FontFamily.Monospace)
+    get() = headlineSmall.copy(fontFamily = FontFamily.Monospace, textDirection = TextDirection.Ltr)

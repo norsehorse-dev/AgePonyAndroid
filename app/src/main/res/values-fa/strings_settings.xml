@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings tab -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_ok">تأیید</string>
+    <string name="settings_action_change">تغییر</string>
+    <string name="settings_action_remove">برداشتن</string>
+
+    <!-- Security: lock mode -->
+    <string name="settings_section_security">امنیت</string>
+    <string name="settings_lock_intro">شیوهٔ قفل شدن گاوصندوق AgePony. گذرواژه یا PIN که در پایین تنظیم می‌کنید، در کنار «زیست‌سنجی» یا «PIN دستگاه» راه دومی برای ورود است، نه یک مرحلهٔ اضافه. با «بدون قفل»، گذرواژه تنها راه ورود است.</string>
+    <string name="settings_pin_only_note_pin">برای استفاده از قفل‌گشایی با اثر انگشت یا دستگاه، PIN اجبار را خاموش کنید.</string>
+    <string name="settings_pin_only_note_password">برای استفاده از قفل‌گشایی با اثر انگشت یا دستگاه، گذرواژهٔ اجبار را خاموش کنید.</string>
+    <string name="settings_lock_biometric">زیست‌سنجی</string>
+    <string name="settings_lock_biometric_detail">اثر انگشت یا چهرهٔ شما قفل گاوصندوق را باز می‌کند و قفل صفحهٔ دستگاه راه جایگزین است.</string>
+    <string name="settings_lock_biometric_unavailable">به اثر انگشت یا چهرهٔ ثبت‌شده در این دستگاه نیاز دارد.</string>
+    <string name="settings_lock_device">PIN، الگو یا گذرواژهٔ دستگاه</string>
+    <string name="settings_lock_device_no_screen_lock">برای استفاده از این گزینه، در تنظیمات Android قفل صفحه تنظیم کنید.</string>
+    <string name="settings_lock_device_legacy">در هر بار باز کردن قفل لازم است. در این نسخهٔ Android فقط جلوی دسترسی را می‌گیرد و رمزگذاری متکی به سخت‌افزار اضافه نمی‌کند؛ گذرواژهٔ گاوصندوق در پایین این کار را می‌کند.</string>
+    <string name="settings_lock_device_detail">PIN، الگو یا گذرواژهٔ دستگاه در هر بار باز کردن قفل لازم است و با کلیدِ درون سخت‌افزار سنجیده می‌شود.</string>
+    <string name="settings_lock_off">بدون قفل</string>
+    <string name="settings_lock_off_detail_pin">بدون بررسی اثر انگشت یا دستگاه. در این حالت PIN شما در پایین تنها راه ورود است.</string>
+    <string name="settings_lock_off_detail_password">بدون بررسی اثر انگشت یا دستگاه. در این حالت گذرواژهٔ شما در پایین تنها راه ورود است.</string>
+    <string name="settings_lock_off_detail_open">گاوصندوق بدون هیچ تأییدی باز می‌شود: هر کسی برنامه را باز کند وارد می‌شود. در پایین گذرواژه تنظیم کنید تا تنها راه ورود باشد.</string>
+    <string name="settings_confirm_lock_off">خاموش کردن قفل‌گشایی با اثر انگشت و دستگاه</string>
+
+    <!-- Security: app password or PIN, duress -->
+    <string name="settings_set_secret_button">تنظیم گذرواژه یا PIN…</string>
+    <string name="settings_set_secret_hint">گذرواژه‌ای که حتی بدون ثبت زیست‌سنجی هم می‌توانید با آن قفل را باز کنید و پایهٔ گذرواژهٔ اجبار است.</string>
+    <string name="settings_secret_set_pin">PIN قفل‌گشایی تنظیم شده است.</string>
+    <string name="settings_secret_set_password">گذرواژهٔ قفل‌گشایی تنظیم شده است.</string>
+    <string name="settings_pin_too_short">PIN شما کوتاه‌تر از %1$d رقمی است که AgePony اکنون می‌خواهد. هنوز کار می‌کند، ولی حدس زدن PIN بلندتر بسیار سخت‌تر است. آن را در پایین تغییر دهید.</string>
+    <string name="settings_password_too_short">گذرواژهٔ شما کوتاه‌تر از %1$d نویسه‌ای است که AgePony اکنون می‌خواهد. هنوز کار می‌کند، ولی حدس زدن گذرواژهٔ بلندتر بسیار سخت‌تر است. آن را در پایین تغییر دهید.</string>
+    <string name="settings_confirm_change_pin">تغییر PIN</string>
+    <string name="settings_confirm_change_password">تغییر گذرواژه</string>
+    <string name="settings_set_duress_button_pin">تنظیم PIN اجبار…</string>
+    <string name="settings_set_duress_button_password">تنظیم گذرواژهٔ اجبار…</string>
+    <string name="settings_duress_hint_pin">PIN دوم و متفاوتی که به‌جای باز کردن گاوصندوق، آن را بی‌سروصدا پاک‌سازی می‌کند. اگر زیر فشار و اجبار واردش کنید، برنامه‌ای خالی می‌ماند که چیزی برای فاش کردن ندارد. نه تأییدی در کار است و نه راه برگشتی. تا وقتی تنظیم شده باشد، قفل‌گشایی با اثر انگشت و دستگاه خاموش است و صفحهٔ قفل همیشه PIN شما را می‌خواهد.</string>
+    <string name="settings_duress_hint_password">گذرواژهٔ دوم و متفاوتی که به‌جای باز کردن گاوصندوق، آن را بی‌سروصدا پاک‌سازی می‌کند. اگر زیر فشار و اجبار واردش کنید، برنامه‌ای خالی می‌ماند که چیزی برای فاش کردن ندارد. نه تأییدی در کار است و نه راه برگشتی. تا وقتی تنظیم شده باشد، قفل‌گشایی با اثر انگشت و دستگاه خاموش است و صفحهٔ قفل همیشه گذرواژهٔ شما را می‌خواهد.</string>
+    <string name="settings_duress_set_pin">PIN اجبار تنظیم شده است. وارد کردن آن گاوصندوق را پاک‌سازی می‌کند. تا وقتی تنظیم شده باشد، قفل‌گشایی با اثر انگشت و دستگاه خاموش می‌ماند.</string>
+    <string name="settings_duress_set_password">گذرواژهٔ اجبار تنظیم شده است. وارد کردن آن گاوصندوق را پاک‌سازی می‌کند. تا وقتی تنظیم شده باشد، قفل‌گشایی با اثر انگشت و دستگاه خاموش می‌ماند.</string>
+    <string name="settings_confirm_remove_duress_pin">برداشتن PIN اجبار</string>
+    <string name="settings_confirm_remove_duress_password">برداشتن گذرواژهٔ اجبار</string>
+    <plurals name="settings_erase_title">
+        <item quantity="one">پاک‌سازی گاوصندوق پس از %1$d تلاش نادرست</item>
+        <item quantity="other">پاک‌سازی گاوصندوق پس از %1$d تلاش نادرست</item>
+    </plurals>
+    <plurals name="settings_erase_detail_pin">
+        <item quantity="one">پس از %1$d بار PIN نادرست، AgePony گاوصندوق را در صفحهٔ قفل پاک‌سازی می‌کند، درست همان‌طور که PIN اجبار این کار را می‌کند. از %2$d تلاش نادرست به بعد، هر تلاش تازه هم باید بیشتر منتظر بماند.</item>
+        <item quantity="other">پس از %1$d بار PIN نادرست پشت سر هم، AgePony گاوصندوق را در صفحهٔ قفل پاک‌سازی می‌کند، درست همان‌طور که PIN اجبار این کار را می‌کند. از %2$d تلاش نادرست به بعد، هر تلاش تازه هم باید بیشتر منتظر بماند.</item>
+    </plurals>
+    <plurals name="settings_erase_detail_password">
+        <item quantity="one">پس از %1$d بار گذرواژهٔ نادرست، AgePony گاوصندوق را در صفحهٔ قفل پاک‌سازی می‌کند، درست همان‌طور که گذرواژهٔ اجبار این کار را می‌کند. از %2$d تلاش نادرست به بعد، هر تلاش تازه هم باید بیشتر منتظر بماند.</item>
+        <item quantity="other">پس از %1$d بار گذرواژهٔ نادرست پشت سر هم، AgePony گاوصندوق را در صفحهٔ قفل پاک‌سازی می‌کند، درست همان‌طور که گذرواژهٔ اجبار این کار را می‌کند. از %2$d تلاش نادرست به بعد، هر تلاش تازه هم باید بیشتر منتظر بماند.</item>
+    </plurals>
+    <string name="settings_confirm_stop_erasing">توقف پاک‌سازی پس از تلاش‌های نادرست</string>
+    <string name="settings_screenshots">اجازهٔ نماگرفت</string>
+    <string name="settings_screenshots_detail">خاموش: صفحه‌های AgePony در نماگرفت‌ها، ضبط صفحه و پیش‌نمایش برنامه‌های اخیر دیده نمی‌شوند. فقط وقتی روشن کنید که لازم است از صفحه‌ای نماگرفت بگیرید.</string>
+
+    <!-- Set / change / remove secret dialogs -->
+    <string name="settings_set_secret_title">تنظیم گذرواژه یا PIN</string>
+    <string name="settings_set_duress_title_pin">تنظیم PIN اجبار</string>
+    <string name="settings_set_duress_title_password">تنظیم گذرواژهٔ اجبار</string>
+    <string name="settings_set_duress_confirm">تنظیم اجبار</string>
+    <string name="settings_set_duress_body_pin">PIN دومی وارد کنید که با PIN واقعی‌تان فرق داشته باشد. وارد کردن آن هنگام باز کردن قفل، گاوصندوق را بی‌سروصدا پاک‌سازی می‌کند. چیزی انتخاب کنید که زیر فشار به یادتان بیاید ولی از روی عادت واردش نکنید. تا وقتی تنظیم شده باشد قفل‌گشایی با اثر انگشت و دستگاه خاموش است، پس اول PIN فعلی‌تان را تأیید کنید.</string>
+    <string name="settings_set_duress_body_password">گذرواژهٔ دومی وارد کنید که با گذرواژهٔ واقعی‌تان فرق داشته باشد. وارد کردن آن هنگام باز کردن قفل، گاوصندوق را بی‌سروصدا پاک‌سازی می‌کند. چیزی انتخاب کنید که زیر فشار به یادتان بیاید ولی از روی عادت واردش نکنید. تا وقتی تنظیم شده باشد قفل‌گشایی با اثر انگشت و دستگاه خاموش است، پس اول گذرواژهٔ فعلی‌تان را تأیید کنید.</string>
+    <string name="settings_current_pin">PIN فعلی</string>
+    <string name="settings_current_password">گذرواژهٔ فعلی</string>
+    <string name="settings_remove_title_pin">PIN برداشته شود؟</string>
+    <string name="settings_remove_title_password">گذرواژه برداشته شود؟</string>
+    <string name="settings_remove_body_duress_pin">گاوصندوق دیگر آن را نمی‌خواهد و PIN اجبار شما هم برداشته می‌شود.</string>
+    <string name="settings_remove_body_duress_password">گاوصندوق دیگر آن را نمی‌خواهد و گذرواژهٔ اجبار شما هم برداشته می‌شود.</string>
+    <string name="settings_remove_body">گاوصندوق دیگر آن را نمی‌خواهد. از آن پس فقط با حالت قفلِ بالا باز می‌شود.</string>
+    <string name="settings_confirm_remove_pin">برداشتن PIN</string>
+    <string name="settings_confirm_remove_password">برداشتن گذرواژه</string>
+    <string name="settings_cant_remove_title">هنوز نمی‌توان آن را برداشت</string>
+    <string name="settings_save">ذخیره</string>
+    <string name="settings_kind_password">گذرواژه</string>
+    <string name="settings_kind_pin">PIN</string>
+    <string name="settings_pin_min">دست‌کم %1$d رقم.</string>
+    <string name="settings_password_min">دست‌کم %1$d نویسه.</string>
+    <string name="settings_confirm_field">تأیید</string>
+    <string name="settings_mismatch">یکسان نیستند.</string>
+
+    <!-- Encryption -->
+    <string name="settings_encrypt_to_self">رمزگذاری برای خودم به‌صورت پیش‌فرض</string>
+    <string name="settings_encrypt_to_self_detail">هنگام انتخاب گیرنده‌ها، هویت فعال شما از پیش انتخاب می‌شود تا همیشه بتوانید فایل‌های خودتان را رمزگشایی کنید.</string>
+    <string name="settings_armor_default">خروجی با زره متنی به‌صورت پیش‌فرض</string>
+    <string name="settings_armor_default_detail">صفحهٔ رمزگذاری با زره متنی ASCII روشن باز می‌شود. خروجی با زره متنی را می‌توان در پیام جای‌گذاری کرد؛ خروجی دودویی خام حدود یک‌سوم کوچک‌تر است. اگر هنگام رمزگذاری آن را روشن یا خاموش کنید، این تنظیم هم به‌روز می‌شود.</string>
+    <string name="settings_passphrase_default">فقط عبارت عبور به‌صورت پیش‌فرض</string>
+    <string name="settings_passphrase_default_detail">انتخابگر گیرنده به‌جای انتخاب کلید در حالت عبارت عبور (scrypt) باز می‌شود؛ برای وقتی که بیشتر با عبارت عبور رمزگذاری می‌کنید.</string>
+    <string name="settings_forget_passphrase">فراموش کردن عبارت عبورِ به‌خاطرسپرده</string>
+    <string name="settings_forget">فراموش کردن</string>
+    <string name="settings_forget_passphrase_detail">عبارت عبوری در حافظه نگه داشته شده است تا برای چند فایل پشت سر هم فقط یک بار پرسیده شود. هرگز روی دیسک نوشته نمی‌شود و هر بار که گاوصندوق قفل شود دور ریخته می‌شود.</string>
+    <string name="settings_work_factor">ضریب کار عبارت عبور</string>
+    <string name="settings_work_factor_detail_default">2^%1$d: scrypt هنگام استخراج کلید، صرف‌نظر از اندازهٔ فایل، حدود %2$d مگابایت حافظه می‌گیرد. این پیش‌فرض age است. این مقدار در فایل ذخیره می‌شود، پس هر ابزار age همچنان می‌تواند آن را باز کند.</string>
+    <string name="settings_work_factor_detail_custom">2^%1$d: scrypt هنگام استخراج کلید، صرف‌نظر از اندازهٔ فایل، حدود %2$d مگابایت حافظه می‌گیرد. پیش‌فرض age برابر 2^%3$d است. این مقدار در فایل ذخیره می‌شود، پس هر ابزار age همچنان می‌تواند آن را باز کند.</string>
+
+    <!-- Auto-lock -->
+    <string name="settings_section_autolock">قفل خودکار</string>
+    <string name="settings_autolock_label">قفل شدن پس از ترک برنامه</string>
+    <string name="settings_confirm_lock_less">قفل شدن با فاصلهٔ بیشتر</string>
+    <string name="settings_autolock_detail">مدتی که AgePony پس از رفتن شما به برنامه‌ای دیگر صبر می‌کند و سپس گاوصندوق را قفل می‌کند. زمان کوتاه‌تر امن‌تر است؛ زمان بلندتر هنگام جابه‌جایی کوتاه بین برنامه‌ها جای شما را نگه می‌دارد. خاموش کردن صفحه هم ترک برنامه به شمار می‌آید.</string>
+    <string name="settings_autolock_immediately">بی‌درنگ</string>
+    <plurals name="settings_autolock_seconds">
+        <item quantity="one">%1$d ثانیه</item>
+        <item quantity="other">%1$d ثانیه</item>
+    </plurals>
+    <plurals name="settings_autolock_minutes">
+        <item quantity="one">%1$d دقیقه</item>
+        <item quantity="other">%1$d دقیقه</item>
+    </plurals>
+
+    <!-- Network -->
+    <string name="settings_section_network">شبکه</string>
+    <string name="settings_network_intro">تنها تماس شبکه‌ای برنامه، یعنی دریافت کلید از GitHub، را از پراکسی بگذرانید. هر چیز دیگری در AgePony از پیش آفلاین است.</string>
+    <string name="settings_proxy_off">خاموش</string>
+    <string name="settings_proxy_off_detail">اتصال مستقیم (پیش‌فرض).</string>
+    <string name="settings_proxy_orbot">Orbot (Tor)</string>
+    <string name="settings_proxy_orbot_detail">SOCKS5 به %1$s:%2$d.</string>
+    <string name="settings_proxy_custom">سفارشی</string>
+    <string name="settings_proxy_custom_detail">پراکسی SOCKS5 یا HTTP خودتان.</string>
+    <string name="settings_orbot_missing">به نظر می‌رسد Orbot نصب نیست. آن را از Google Play یا F-Droid نصب کنید، یا «سفارشی» را انتخاب کنید و درگاه SOCKS دیگری از Tor را بدهید.</string>
+    <string name="settings_proxy_socks">SOCKS5 (Tor)</string>
+    
+    <string name="settings_proxy_host">میزبان پراکسی</string>
+    <string name="settings_proxy_port">درگاه</string>
+    <string name="settings_proxy_username">نام کاربری پراکسی (اختیاری)</string>
+    <string name="settings_proxy_password">گذرواژهٔ پراکسی (اختیاری)</string>
+    <string name="settings_proxy_credentials_detail">برای Tor/Orbot، نام کاربری و گذرواژه ترافیک AgePony را روی مدار جداگانهٔ خودش می‌گذارد (جداسازی جریان). برای پراکسی واقعی، این‌ها اطلاعات ورود معمولی‌اند. اگر لازم نیست خالی بگذارید.</string>
+    <string name="settings_proxy_no_fallback">اگر پراکسی در دسترس نباشد، دریافت کلید ناموفق می‌شود و به اتصال مستقیم برنمی‌گردد.</string>
+
+    <!-- Active identity -->
+    <string name="settings_section_active_identity">هویت فعال</string>
+    <string name="settings_no_identities">هنوز هویتی ندارید. از زبانهٔ «هویت‌ها» یکی اضافه کنید.</string>
+    <string name="settings_active_identity_detail">هویت فعال، گیرندهٔ پیش‌فرضِ «رمزگذاری برای خودم» است و هنگام رمزگشایی اول از همه امتحان می‌شود.</string>
+
+    <!-- Move and back up keys -->
+    <string name="settings_section_keys">انتقال و پشتیبان‌گیری کلیدها</string>
+    <string name="settings_send_keys">ارسال کلیدها به دستگاهی دیگر</string>
+    <string name="settings_receive_keys">دریافت کلیدها از دستگاهی دیگر</string>
+    <string name="settings_paper_restore">بازیابی از پشتیبان کاغذی</string>
+    <string name="settings_keys_detail">برای ساختن پشتیبان کاغذی، یک هویت را در زبانهٔ «هویت‌ها» باز کنید. کلیدهای سخت‌افزاری در همین دستگاه می‌مانند و نمی‌توان آن‌ها را انتقال داد یا از آن‌ها پشتیبان گرفت.</string>
+    <string name="settings_lock_now">قفل کردن گاوصندوق همین حالا</string>
+
+    <!-- About -->
+    <string name="settings_section_about">درباره</string>
+    <string name="settings_version">نسخه</string>
+    <string name="settings_website">وب‌سایت</string>
+    <string name="settings_source_code">کد منبع</string>
+    <string name="settings_age_spec">مشخصات age</string>
+    <string name="settings_licenses">مجوزهای متن‌باز</string>
+    <string name="settings_made_by">سازنده</string>
+    <string name="settings_desktop">AgePony برای دسکتاپ</string>
+    <string name="settings_desktop_detail">رمزگذاری age برای macOS، Linux و Windows</string>
+
+    <!-- More from NorseHorse (app names stay literal in code) -->
+    <string name="settings_section_more">برنامه‌های دیگر NorseHorse</string>
+    <string name="settings_more_all">همهٔ برنامه‌های Pony</string>
+    <string name="settings_more_all_detail">همهٔ خانواده در pony.norsehor.se</string>
+    <string name="settings_more_pgpony_detail">رمزگذاری OpenPGP برای پیام‌ها و فایل‌ها</string>
+    <string name="settings_more_quorumpony_detail">تقسیم یک راز به کارت‌هایی که با هم آن را دوباره می‌سازند</string>
+    <string name="settings_more_carrierpony_detail">پیام‌رسانی خصوصی و انتقال فایل، با رمزگذاری سرتاسری</string>
+    <string name="settings_more_burnpony_detail">یادداشت‌های رمزگذاری‌شدهٔ خودنابودشونده که روی تلفن خودتان رمزگذاری می‌شوند</string>
+    <string name="settings_more_vaultpony_detail">گاوصندوق‌های رمزگذاری‌شدهٔ سازگار با VeraCrypt، کاملاً روی دستگاه شما</string>
+    <string name="settings_more_passpony_detail">برنامه‌ای برای مخزن‌های گذرواژهٔ pass و passage</string>
+    <string name="settings_more_relaypony_detail">انتقال رمزگذاری‌شدهٔ فایل، از تلفن به تلفن</string>
+    <string name="settings_more_scrubpony_detail">حذف فراداده‌های شناسایی‌کننده از تصویرها بدون تغییر حتی یک پیکسل</string>
+
+    <!-- Help and feedback -->
+    <string name="settings_section_help">راهنما و بازخورد</string>
+    <string name="settings_help">راهنما و پرسش‌های متداول</string>
+    <string name="settings_security_info">AgePony چگونه از فایل‌های شما محافظت می‌کند</string>
+    <string name="settings_replay_intro">نمایش دوبارهٔ معرفی</string>
+    <string name="settings_replay_intro_detail">دوباره مرور کنید که AgePony چه می‌کند و کلیدهای شما چگونه در این دستگاه خصوصی می‌مانند.</string>
+    <string name="settings_rate">امتیاز دادن به AgePony</string>
+    <string name="settings_rate_detail">اگر AgePony برایتان مفید بوده است، امتیاز شما به دیگران کمک می‌کند آن را پیدا کنند.</string>
+    <string name="settings_send_feedback">ارسال بازخورد</string>
+    <string name="settings_send_feedback_detail">اشکالی پیدا کرده‌اید یا ایده‌ای دارید؟ با این گزینه ایمیلی به NorseHorse باز می‌شود که مشخصات برنامه و دستگاه شما در آن پر شده است.</string>
+    <string name="settings_recently_deleted">اخیراً حذف‌شده</string>
+    <string name="settings_recently_deleted_detail">هویت یا گیرنده‌ای را که حذف کرده‌اید تا 30 روز می‌توانید بازیابی کنید.</string>
+
+    <!-- Reset -->
+    <string name="settings_reset">بازنشانی</string>
+    <string name="settings_reset_button">بازنشانی AgePony</string>
+    <string name="settings_reset_detail">همهٔ هویت‌ها، گیرنده‌ها و یادداشت‌های ذخیره‌شده را پاک‌سازی می‌کند. فایل‌هایی که پیش‌تر بیرون از AgePony ذخیره کرده‌اید دست‌نخورده می‌مانند. این کار برگشت‌پذیر نیست.</string>
+    <string name="settings_reset_title">AgePony بازنشانی شود؟</string>
+    <string name="settings_reset_body">این کار همهٔ هویت‌ها، گیرنده‌ها و یادداشت‌های رمزگذاری‌شدهٔ گاوصندوق را حذف می‌کند. فایل‌هایی که پیش‌تر بیرون از AgePony ذخیره شده‌اند تغییری نمی‌کنند. این کار برگشت‌پذیر نیست.</string>
+
+    <!-- Recently deleted -->
+    <string name="settings_trash_intro">هویت‌ها و گیرنده‌های حذف‌شده %1$d روز اینجا می‌مانند و سپس برای همیشه برداشته می‌شوند. بازیابی هویت، کلید خصوصی آن را سالم برمی‌گرداند.</string>
+    <string name="settings_trash_empty_state_title">چیزی اخیراً حذف نشده است</string>
+    <string name="settings_trash_empty">هویت‌ها و گیرنده‌هایی که حذف می‌کنید اینجا نشان داده می‌شوند و می‌توانید آن‌ها را بازیابی کنید.</string>
+    <string name="settings_trash_identities">هویت‌ها</string>
+    <string name="settings_trash_recipients">گیرنده‌ها</string>
+    <string name="settings_trash_empty_bin">خالی کردن سطل بازیافت</string>
+    <string name="settings_trash_empty_title">سطل بازیافت خالی شود؟</string>
+    <string name="settings_trash_empty_body">این کار هر چه اینجاست را برای همیشه برمی‌دارد. کلید خصوصی هر هویت حذف‌شده برای همیشه از بین می‌رود. این کار برگشت‌پذیر نیست.</string>
+    <string name="settings_trash_empty_confirm">خالی کردن</string>
+    <string name="settings_trash_purge_title">«%1$s» برای همیشه حذف شود؟</string>
+    <string name="settings_trash_purge_identity_body">این کار هویت و کلید خصوصی آن را برای همیشه برمی‌دارد. فایل‌هایی که برای آن رمزگذاری شده‌اند دیگر هرگز باز نمی‌شوند. این کار برگشت‌پذیر نیست.</string>
+    <string name="settings_trash_purge_recipient_body">این کار گیرنده را برای همیشه برمی‌دارد. این کار برگشت‌پذیر نیست.</string>
+    <string name="settings_trash_restore">بازیابی</string>
+    <string name="settings_trash_deleted_just_now">همین حالا حذف شد</string>
+    <plurals name="settings_trash_deleted_minutes">
+        <item quantity="one">%1$d دقیقه پیش حذف شد</item>
+        <item quantity="other">%1$d دقیقه پیش حذف شد</item>
+    </plurals>
+    <plurals name="settings_trash_deleted_hours">
+        <item quantity="one">%1$d ساعت پیش حذف شد</item>
+        <item quantity="other">%1$d ساعت پیش حذف شد</item>
+    </plurals>
+    <plurals name="settings_trash_deleted_days">
+        <item quantity="one">%1$d روز پیش حذف شد</item>
+        <item quantity="other">%1$d روز پیش حذف شد</item>
+    </plurals>
+
+    <!-- How AgePony protects your files -->
+    <string name="settings_security_intro">آنچه برنامه برای شما انجام می‌دهد، به زبان ساده، و آنچه عمداً انجام نمی‌دهد.</string>
+    <string name="settings_security_device_title">همه‌چیز در همین دستگاه انجام می‌شود</string>
+    <string name="settings_security_device_body">AgePony حساب کاربری ندارد و با هیچ سروری از ما ارتباط برقرار نمی‌کند. رمزگذاری، رمزگشایی و کلیدهای شما همه در همین تلفن می‌مانند. تنها استثنا دریافت کلید عمومی گیرنده از GitHub است که فقط به درخواست شما انجام می‌شود و می‌توانید آن را از پراکسی بگذرانید.</string>
+    <string name="settings_security_format_title">قالب age و الگوریتم‌های آن</string>
+    <string name="settings_security_format_body">فایل‌ها از قالب age استفاده می‌کنند: X25519 برای گیرنده‌های دارای کلید عمومی، ChaCha20-Poly1305 برای محتوا، و scrypt وقتی با عبارت عبور رمزگذاری می‌کنید. هویت‌های پساکوانتومی ML-KEM را به تبادل کلید اضافه می‌کنند. این‌ها انتخاب‌هایی امروزی و به‌خوبی بررسی‌شده‌اند و قالب همان است که ابزار خط فرمان age به کار می‌برد.</string>
+    <string name="settings_security_vault_title">نگهداری گاوصندوق روی دستگاه</string>
+    <string name="settings_security_vault_body">هویت‌ها، گیرنده‌ها و یادداشت‌ها در یک فایل گاوصندوق رمزگذاری‌شده نگهداری می‌شوند. کلید آن را Android Keystore نگه می‌دارد و می‌توانید باز کردن قفل را به قفل صفحهٔ دستگاه یا اثر انگشت وابسته کنید. گاوصندوقِ قفل‌شده روی دیسک چیزی جز متن رمزشده نیست.</string>
+    <string name="settings_security_passphrase_title">عبارت‌های عبور فقط در حافظه</string>
+    <string name="settings_security_passphrase_body">عبارت عبوری که برای رمزگذاری فایل تایپ می‌کنید در حافظه می‌ماند تا برای چند فایل پشت سر هم ناچار به تایپ دوباره نباشید. هرگز روی دیسک نوشته نمی‌شود، هرگز در گاوصندوق ذخیره نمی‌شود، و وقتی برنامه به پس‌زمینه برود یا گاوصندوق قفل شود دور ریخته می‌شود.</string>
+    <string name="settings_security_duress_title">گذرواژهٔ اجبار، اگر تنظیمش کنید</string>
+    <string name="settings_security_duress_body">می‌توانید گذرواژهٔ دومی تنظیم کنید که اگر هنگام باز کردن قفل وارد شود، گاوصندوق را بی‌سروصدا پاک‌سازی می‌کند. برای لحظه‌ای است که وادارتان می‌کنند برنامه را باز کنید و ترجیح می‌دهید خالی باز شود.</string>
+    <string name="settings_security_not_doing_title">آنچه AgePony انجام نمی‌دهد</string>
+    <string name="settings_security_no_cloud">از کلیدهای شما در هیچ فضای ابری پشتیبان نمی‌گیرد. اگر این دستگاه را بدون صادر کردن کلیدها از دست بدهید، کلیدها از بین رفته‌اند.</string>
+    <string name="settings_security_no_recovery">نمی‌تواند کلید خصوصی‌ای را که برای همیشه حذف کرده‌اید بازگرداند، و ما هم نمی‌توانیم.</string>
+    <string name="settings_security_no_telemetry">هیچ دادهٔ تحلیلی یا تله‌متری نمی‌فرستد. هیچ چیزی دربارهٔ فایل‌ها یا شیوهٔ استفادهٔ شما از دستگاه بیرون نمی‌رود.</string>
+    <string name="settings_security_no_outside">نمی‌تواند از فایل‌ها پس از بیرون رفتن از AgePony محافظت کند، یا در برابر تلفنی که از پیش در سطح سیستم به آن نفوذ شده است از شما دفاع کند.</string>
+    <string name="settings_security_footer">AgePony متن‌باز است. اگر می‌خواهید هر یک از این موارد را بررسی کنید، پیوند کد منبع در «تنظیمات» زیر «درباره» است.</string>
+
+    <!-- Help and FAQ -->
+    <string name="settings_help_intro">پاسخ‌های کوتاه به پرسش‌هایی که بیشتر پرسیده می‌شوند.</string>
+    <string name="settings_help_what_q">age چیست و AgePony چیست؟</string>
+    <string name="settings_help_what_a">age یک قالب رمزگذاری فایلِ امروزی و باز است: کوچک، ممیزی‌شده و بدون بار اضافیِ به‌جامانده از ابزارهای قدیمی‌تر. AgePony یک برنامهٔ ساده و خوش‌دست age برای تلفن شماست. فایل‌هایی که می‌نویسد فایل‌های معمولی age هستند و هر ابزار age می‌تواند آن‌ها را باز کند.</string>
+    <string name="settings_help_recipient_q">گیرنده چیست؟</string>
+    <string name="settings_help_recipient_a">گیرنده کسی است که برایش رمزگذاری می‌کنید و با کلید عمومی‌اش شناخته می‌شود (رشته‌ای به شکل age1... یا یک کلید عمومی SSH). گیرنده را یک بار اضافه کنید تا بتوانید فایل‌هایی رمزگذاری کنید که فقط او می‌تواند باز کند. هیچ‌وقت به کلید خصوصی او نیاز ندارید، فقط به کلید عمومی‌ای که هم‌رسانی می‌کند.</string>
+    <string name="settings_help_choice_q">عبارت عبور یا کلید: کدام را به کار ببرم؟</string>
+    <string name="settings_help_choice_a">کلید (هویت) وقتی بهترین است که برای خودتان یا کسانی که با آن‌ها کلید ردوبدل می‌کنید رمزگذاری می‌کنید: نه چیزی برای به خاطر سپردن، نه چیزی برای تایپ کردن. عبارت عبور برای فایلی تک‌موردی بهترین است که می‌خواهید به کسی بدهید که از AgePony استفاده نمی‌کند. او فقط به عبارت عبور نیاز دارد، نه کلید.</string>
+    <string name="settings_help_armor_q">«خروجی با زره متنی» یعنی چه؟</string>
+    <string name="settings_help_armor_a">زره متنی فایل رمزگذاری‌شده را به‌جای بایت‌های خام با حروف و اعداد ساده می‌نویسد تا بتوانید آن را در گفت‌وگو یا ایمیل جای‌گذاری کنید. فایل کمی بزرگ‌تر می‌شود. برای فایل‌هایی که به‌صورت پیوست می‌فرستید خاموشش بگذارید.</string>
+    <string name="settings_help_archive_q">چند فایل را با هم رمزگذاری کردم. کجا رفتند؟</string>
+    <string name="settings_help_archive_a">رمزگذاری بیش از یک فایل، آن‌ها را در یک بایگانی واحد بسته‌بندی می‌کند تا به‌صورت یک فایل جابه‌جا شود. وقتی آن را رمزگشایی می‌کنید، AgePony گزینهٔ «استخراج فایل‌ها در یک پوشه» را پیش رویتان می‌گذارد که هر فایل اصلی را دوباره می‌نویسد. فایل تکی به‌تنهایی و بدون بایگانی رمزگذاری و رمزگشایی می‌شود.</string>
+    <string name="settings_help_compat_q">آیا کسی می‌تواند فایل مرا بدون AgePony باز کند؟</string>
+    <string name="settings_help_compat_a">بله. AgePony فایل‌های استاندارد age می‌نویسد، پس ابزار خط فرمان age و دیگر برنامه‌های age آن‌ها را با کلید یا عبارت عبور درست باز می‌کنند. به AgePony وابسته نمی‌مانید.</string>
+    <string name="settings_help_lose_q">اگر هویتی را حذف کنم یا از دست بدهم چه می‌شود؟</string>
+    <string name="settings_help_lose_a">هویت یک کلید خصوصی دارد. بدون آن، فایل‌هایی را که برای آن هویت رمزگذاری شده‌اند هیچ‌کس نمی‌تواند باز کند، حتی خود شما. اکنون حذف هویت آن را برای مدتی به «اخیراً حذف‌شده» می‌برد تا بتوانید بازیابی‌اش کنید، ولی وقتی برای همیشه از بین رفت دیگر بازگرداندنی نیست. اگر برایتان مهم است، نسخه‌ای صادر کنید و جای امنی نگه دارید.</string>
+    <string name="settings_help_pq_q">هویت پساکوانتومی چیست؟</string>
+    <string name="settings_help_pq_a">هویتی ترکیبی است که X25519 کلاسیک را با ML-KEM همراه می‌کند؛ طرحی که برای ایستادگی در برابر رایانه‌های کوانتومی آینده ساخته شده است. فایل‌هایی که برای آن رمزگذاری می‌شوند حتی در برابر مهاجمی که امروز آن‌ها را ضبط می‌کند تا بعدها بشکند هم محافظت‌شده می‌مانند. با ابزارهای age که از گیرندهٔ ترکیبی پشتیبانی می‌کنند کاملاً سازگار است.</string>
+    <string name="settings_help_sign_q">می‌توانم فایلی را بدون رمزگذاری امضا کنم؟</string>
+    <string name="settings_help_sign_a">بله. «امضای فایل» در زبانهٔ «فایل‌ها» یک امضای جداگانه می‌سازد تا دیگران بتوانند ثابت کنند فایل از طرف شماست، و «راستی‌آزمایی امضا» امضاهای کسانی را که در فهرست «امضاکنندگان مورد اعتماد» شما هستند بررسی می‌کند. امضا و رمزگذاری از هم جدا هستند: می‌توانید هر کدام یا هر دو را انجام دهید.</string>
+    <string name="settings_help_footer">هنوز مشکل دارید؟ در «تنظیمات» دکمهٔ «ارسال بازخورد» هست که ایمیلی به NorseHorse باز می‌کند.</string>
+
+    <!-- Open-source licenses (license names stay literal in code) -->
+    <string name="settings_licenses_intro">AgePony متن‌باز است و بر پایهٔ این پروژه‌ها ساخته شده است. هر کدام زیر مجوز خودش می‌ماند و متن کامل مجوزها از هر پروژه در دسترس است.</string>
+    <string name="settings_licenses_footer">AgePony قالب باز فایل age را پیاده‌سازی می‌کند. کد رمزگذاری خودش (agepony-core) بخشی از AgePony است و با همان مجوزِ برنامه منتشر می‌شود. پیوند کد منبع در «تنظیمات» زیر «درباره» است.</string>
+    <string name="settings_dep_jetpack">Android Jetpack (Core، Lifecycle، Activity، Fragment، Biometric)</string>
+    <string name="settings_dep_compose">Jetpack Compose (UI، Foundation، Material 3، Material Icons)</string>
+    
+    <string name="settings_dep_kotlin">کتابخانهٔ استاندارد Kotlin</string>
+    
+    <string name="settings_dep_zxing">هستهٔ ZXing (کدگذاری و کدگشایی QR)</string>
+    <string name="settings_dep_desugar">Android core library desugaring (desugar_jdk_libs)</string>
+    <string name="settings_dep_play_review">Google Play In-App Review (فقط در نسخهٔ Play، نه در نسخهٔ F-Droid)</string>
+    <!-- 5.1.0: Biometrics only lock (iOS E6) and the first-password owner check (iOS H-1) -->
+    <string name="settings_lock_biometric_only">فقط زیست‌سنجی</string>
+    <string name="settings_lock_fingerprint_only">فقط اثر انگشت</string>
+    <string name="settings_lock_biometric_only_detail_pin">فقط زیست‌سنجی یا PIN شما گاوصندوق را باز می‌کند. قفل صفحهٔ تلفن آن را باز نمی‌کند. اگر اثر انگشت یا چهره‌ای اضافه یا حذف شود، یک بار PIN خود را وارد کنید و زیست‌سنجی را دوباره روشن کنید.</string>
+    <string name="settings_lock_biometric_only_detail_password">فقط زیست‌سنجی یا گذرواژهٔ شما گاوصندوق را باز می‌کند. قفل صفحهٔ تلفن آن را باز نمی‌کند. اگر اثر انگشت یا چهره‌ای اضافه یا حذف شود، یک بار گذرواژهٔ خود را وارد کنید و زیست‌سنجی را دوباره روشن کنید.</string>
+    <string name="settings_lock_biometric_only_detail_none">فقط زیست‌سنجی یا گذرواژهٔ برنامه گاوصندوق را باز می‌کند و قفل صفحهٔ تلفن هرگز آن را باز نمی‌کند. به گذرواژه یا PIN به‌عنوان راه بازگشت نیاز دارد.</string>
+    <string name="settings_biometric_only_dialog_body">فقط زیست‌سنجی یا گذرواژه یا PIN برنامه گاوصندوق را باز خواهد کرد. قفل صفحهٔ تلفن آن را باز نخواهد کرد. اگر اثر انگشت یا چهره‌ای اضافه یا حذف شود، زیست‌سنجی دیگر گاوصندوق را باز نمی‌کند تا وقتی که یک بار گذرواژه یا PIN خود را وارد کنید.</string>
+    <string name="settings_biometric_only_dialog_needs_secret">اول گذرواژه یا PIN تنظیم کنید. راه بازگشت شما همین است.</string>
+    <string name="settings_biometric_only_turn_on">روشن کردن</string>
+    <string name="settings_biometric_only_set_secret">تنظیم گذرواژه یا PIN</string>
+    <string name="settings_confirm_set_secret">برای تنظیم گذرواژه یا PIN تأیید کنید که خودتان هستید</string>
+    <string name="settings_confirm_change_lock">برای تغییر شیوهٔ قفل شدن AgePony تأیید کنید که خودتان هستید</string>
+    <string name="settings_biometric_only_off_note">باز کردن قفل با زیست‌سنجی خاموش است تا وقتی که دوباره با زیست‌سنجی تأیید کنید. در این میان گذرواژه یا PIN برنامه گاوصندوق را باز می‌کند.</string>
+    <string name="settings_biometric_only_turn_on_again">روشن کردن دوباره</string>
+    <string name="settings_secret_type">نوع</string>
+    <string name="settings_work_factor_option">2^%1$d، حدود %2$d مگابایت</string>
+    <string name="settings_work_factor_option_default">2^%1$d، حدود %2$d مگابایت (پیش‌فرض age)</string>
+    <!-- 5.2.0: in-app language picker -->
+    <string name="settings_language">زبان</string>
+    <string name="settings_language_app">زبان برنامه</string>
+    <string name="settings_language_system">پیش‌فرض سیستم</string>
+    <string name="settings_language_footer">AgePony از زبان تلفن شما پیروی می‌کند، مگر اینکه اینجا زبانی انتخاب کنید. در Android 13 و بالاتر می‌توانید آن را در تنظیمات زبان برنامه‌ها در Android هم تغییر دهید.</string>
+    <!-- 5.2.0: Also encrypt to -->
+    <string name="settings_also_encrypt_to">همچنین رمزگذاری برای</string>
+    <string name="settings_also_encrypt_to_none">هیچ‌کدام</string>
+    <plurals name="settings_also_encrypt_to_count">
+        <item quantity="one">%1$d کلید</item>
+        <item quantity="other">%1$d کلید</item>
+    </plurals>
+    <string name="settings_also_encrypt_to_detail">گیرنده‌های ذخیره‌شده‌ای که در هر رمزگذاری، افزون بر گیرنده‌های انتخابی شما، تیک می‌خورند.</string>
+    <string name="settings_also_encrypt_to_intro">هر فایل و متنی که رمزگذاری می‌کنید، افزون بر کلیدهایی که انتخاب می‌کنید، برای کلیدهای تیک‌خورده در اینجا هم رمزگذاری می‌شود. کلیدهایی را انتخاب کنید که از آن‌ها پشتیبان گرفته‌اید، تا فایلی که برای کلید سخت‌افزاری این تلفن رمزگذاری شده است در صورت گم شدن تلفن همچنان باز شود.</string>
+    <string name="settings_also_encrypt_to_empty">هنوز گیرندهٔ ذخیره‌شده‌ای ندارید. در زبانهٔ «هویت‌ها» زیر «گیرنده‌ها» یکی اضافه کنید و سپس اینجا انتخابش کنید.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="settings_security_hardware_title">کلیدهای سخت‌افزاری و آنچه آن‌ها را از بین می‌برد</string>
+    <string name="settings_security_hardware_body">کلید سخت‌افزاری در سخت‌افزار امن این تلفن جای دارد و نمی‌توان آن را از آنجا بیرون کپی کرد. هر کلید در صفحهٔ خودش زیر «هویت‌ها» نشان می‌دهد چه تأییدی می‌خواهد. کلیدی که تأییدی نمی‌خواهد همراه با گاوصندوق باز می‌شود. کلیدی که اثر انگشت، چهره یا قفل صفحهٔ شما را می‌خواهد با اضافه یا حذف کردن اثر انگشت یا چهره همچنان کار می‌کند، ولی اگر قفل صفحه را بردارید Android آن را حذف می‌کند. در Android 10 و پیش از آن، کلید امضایی که تأیید می‌خواهد به اثر انگشت‌هایی وابسته است که هنگام ساخت آن ثبت بوده‌اند و اضافه کردن اثر انگشت تازه آن را نابود می‌کند. فایل‌های مهم را برای کلید دومی هم رمزگذاری کنید که از آن پشتیبان گرفته‌اید.</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">پشتیبان‌گیری از همه‌چیز</string>
+    <string name="settings_backup_restore">بازیابی از نسخهٔ پشتیبان</string>
+    <string name="backup_title">پشتیبان‌گیری از همه‌چیز</string>
+    <string name="backup_intro">این کار یک فایل شامل کلیدها، گیرنده‌ها، امضاکنندگان مورد اعتماد، یادداشت‌ها و تنظیمات شما ذخیره می‌کند که با عبارت عبورِ انتخابی شما رمزگذاری شده است. این یک فایل استاندارد age است: age -d آن را با عبارت عبور و بدون AgePony باز می‌کند.</string>
+    <string name="backup_holds_title">در نسخهٔ پشتیبان</string>
+    <string name="backup_count_identities">هویت‌ها</string>
+    <string name="backup_count_recipients">گیرنده‌ها</string>
+    <string name="backup_count_signers">امضاکنندگان مورد اعتماد</string>
+    <string name="backup_count_notes">یادداشت‌ها</string>
+    <string name="backup_count_settings">تنظیمات</string>
+    <string name="backup_settings_included">گنجانده شده</string>
+    <string name="backup_never_included">گذرواژهٔ برنامه، گذرواژهٔ اجبار و تنظیمات قفل هرگز در نسخهٔ پشتیبان نیستند. کلیدهای اخیراً حذف‌شده هم کنار گذاشته می‌شوند.</string>
+    <string name="backup_not_included_title">گنجانده نشده</string>
+    <string name="backup_not_included_body">این کلیدها در سخت‌افزار امن این تلفن نگهداری می‌شوند و نمی‌توانند از آن خارج شوند:</string>
+    <string name="backup_passphrase_title">عبارت عبور نسخهٔ پشتیبان</string>
+    <string name="backup_passphrase_hint">نسخهٔ پشتیبان بدون این عبارت عبور باز نمی‌شود. آن را یادداشت کنید و جدا از فایل نگه دارید.</string>
+    <string name="backup_low_memory">این دستگاه اکنون حافظهٔ آزاد کافی برای ضریب کار عبارت عبور ندارد. برنامه‌های دیگر را ببندید یا ضریب کار را در «تنظیمات» کم کنید و دوباره تلاش کنید.</string>
+    <string name="backup_save">ذخیرهٔ نسخهٔ پشتیبان</string>
+    <string name="backup_working">در حال رمزگذاری نسخهٔ پشتیبان…</string>
+    <string name="backup_saved">نسخهٔ پشتیبان ذخیره شد</string>
+    <string name="backup_saved_detail">با نام %1$s ذخیره شد. آن را جای امنی نگه دارید و عبارت عبور را جدا از آن نگه دارید.</string>
+    <string name="backup_error_save">ذخیرهٔ نسخهٔ پشتیبان ممکن نشد.</string>
+    <string name="backup_error_build">ساخت نسخهٔ پشتیبان ممکن نشد.</string>
+    <string name="restore_title">بازیابی از نسخهٔ پشتیبان</string>
+    <string name="restore_intro">یک فایل پشتیبان انتخاب کنید که AgePony در Android یا iPhone ساخته است. هیچ‌یک از چیزهایی که از پیش در برنامه هست جایگزین نمی‌شود.</string>
+    <string name="restore_pick">انتخاب فایل پشتیبان</string>
+    <string name="restore_file_label">فایل پشتیبان</string>
+    <string name="restore_open">باز کردن نسخهٔ پشتیبان</string>
+    <string name="restore_opening">در حال باز کردن نسخهٔ پشتیبان…</string>
+    <string name="restore_holds_title">در این نسخهٔ پشتیبان</string>
+    <string name="restore_count_new">%1$d، %2$d مورد تازه</string>
+    <string name="restore_merge_note">کلیدها، گیرنده‌ها، امضاکنندگان و یادداشت‌هایی که از پیش دارید نادیده گرفته می‌شوند. کلیدِ بازیابی‌شده هرگز خودبه‌خود کلید «رمزگذاری برای خودم» شما نمی‌شود.</string>
+    <string name="restore_settings_switch">تنظیمات هم بازیابی شود</string>
+    <string name="restore_settings_detail">زبان، زمان قفل خودکار، پیش‌فرض‌های رمزگذاری، انتخاب پراکسی و فهرست «همچنین رمزگذاری برای» را با موارد موجود در نسخهٔ پشتیبان جایگزین می‌کند. گذرواژهٔ برنامه و تنظیمات قفل تغییر نمی‌کنند.</string>
+    <string name="restore_newer">این نسخهٔ پشتیبان را نسخهٔ تازه‌تری از AgePony ساخته است. هر چیزی که این نسخه نمی‌شناسد کنار گذاشته می‌شود.</string>
+    <string name="restore_confirm">بازیابی</string>
+    <string name="restore_done">بازیابی تمام شد</string>
+    <string name="restore_added_title">اضافه شد</string>
+    <string name="restore_skipped">نادیده گرفته شد، از پیش موجود است</string>
+    <string name="restore_settings_restored">بازیابی شد</string>
+    <string name="restore_error_read">خواندن آن فایل ممکن نشد.</string>
+    <string name="restore_error_too_big">آن فایل بزرگ‌تر از آن است که نسخهٔ پشتیبان AgePony باشد.</string>
+
+    <!-- 5.3.0 RC7: Settings opens on six pages. -->
+    <string name="settings_category_security">امنیت و حریم خصوصی</string>
+    <string name="settings_category_security_summary">قفل، گذرواژه یا PIN، گذرواژهٔ اجبار، قفل خودکار، نماگرفت</string>
+    <string name="settings_category_encryption">رمزگذاری</string>
+    <string name="settings_category_encryption_summary">پیش‌فرض‌های فایل‌های جدید، «همچنین رمزگذاری برای»، ضریب کار عبارت عبور</string>
+    <string name="settings_category_keys">کلیدها و امضاکنندگان</string>
+    <string name="settings_category_keys_summary">هویت فعال، پراکسی برای دریافت کلید از GitHub، اخیراً حذف‌شده</string>
+    <string name="settings_category_backup">پشتیبان‌گیری و انتقال</string>
+    <string name="settings_category_backup_summary">ارسال یا دریافت کلیدها، بازیابی از پشتیبان کاغذی، پشتیبان‌گیری از همه‌چیز، بازنشانی</string>
+    <string name="settings_category_appearance">ظاهر و زبان</string>
+    <string name="settings_category_appearance_summary">زبان برنامه</string>
+    <string name="settings_category_help">راهنما و دربارهٔ برنامه</string>
+    <string name="settings_category_help_summary">راهنما، بازخورد، نسخه، مجوزها، برنامه‌های دیگر</string>
+    <string name="settings_more_hashpony_detail">محاسبه و بررسی هش فایل‌ها به همان شیوهٔ sha256sum</string>
+    <string name="settings_more_stegpony_detail">پنهان کردن پیام‌های رمزگذاری‌شده در تصویرهای معمولی</string>
+    <string name="settings_more_tappony_detail">لمس یک برچسب NFC و ارسال آن به سرور خودتان</string>
+</resources>

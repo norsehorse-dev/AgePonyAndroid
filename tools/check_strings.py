@@ -4,8 +4,8 @@ format specifiers matching, plural forms present. Usage: check_strings.py <app/s
 import re, sys, glob, os
 import xml.etree.ElementTree as ET
 res = sys.argv[1]; prefixes = sys.argv[2:]
-LANGS = ['de','es','fr','it','pt-rBR','ru','b+zh+Hans']
-NEED = {'de':{'one','other'},'es':{'one','many','other'},'fr':{'one','many','other'},'it':{'one','many','other'},'pt-rBR':{'one','many','other'},'ru':{'one','few','many','other'},'b+zh+Hans':{'other'}}
+LANGS = ['de','es','fr','it','pt-rBR','ru','b+zh+Hans','uk','fa','ar']
+NEED = {'de':{'one','other'},'es':{'one','many','other'},'fr':{'one','many','other'},'it':{'one','many','other'},'pt-rBR':{'one','many','other'},'ru':{'one','few','many','other'},'b+zh+Hans':{'other'},'uk':{'one','few','many','other'},'fa':{'one','other'},'ar':{'zero','one','two','few','many','other'}}
 def load(d):
     out = {}
     for f in sorted(glob.glob(os.path.join(res, d, 'strings*.xml'))):

@@ -325,4 +325,21 @@
     <string name="restore_settings_restored">Wiederhergestellt</string>
     <string name="restore_error_read">Diese Datei konnte nicht gelesen werden.</string>
     <string name="restore_error_too_big">Diese Datei ist zu groß für ein AgePony-Backup.</string>
+
+    <!-- 5.3.0 RC7: Settings opens on six pages. -->
+    <string name="settings_category_security">Sicherheit &amp; Datenschutz</string>
+    <string name="settings_category_security_summary">Sperre, Passwort oder PIN, Notfall-Passwort, automatische Sperre, Screenshots</string>
+    <string name="settings_category_encryption">Verschlüsselung</string>
+    <string name="settings_category_encryption_summary">Standardeinstellungen für neue Dateien, „Zusätzlich verschlüsseln für“, Arbeitsfaktor der Passphrase</string>
+    <string name="settings_category_keys">Schlüssel &amp; Signierer</string>
+    <string name="settings_category_keys_summary">Aktive Identität, Proxy für das Abrufen von Schlüsseln bei GitHub, zuletzt gelöscht</string>
+    <string name="settings_category_backup">Backup &amp; Übertragung</string>
+    <string name="settings_category_backup_summary">Schlüssel senden oder empfangen, aus Papier-Backup wiederherstellen, alles sichern, zurücksetzen</string>
+    <string name="settings_category_appearance">Darstellung &amp; Sprache</string>
+    <string name="settings_category_appearance_summary">App-Sprache</string>
+    <string name="settings_category_help">Hilfe &amp; Info</string>
+    <string name="settings_category_help_summary">Hilfe, Feedback, Version, Lizenzen, weitere Apps</string>
+    <string name="settings_more_hashpony_detail">Datei-Hashes berechnen und prüfen wie mit sha256sum</string>
+    <string name="settings_more_stegpony_detail">Verschlüsselte Nachrichten in gewöhnlichen Bildern verstecken</string>
+    <string name="settings_more_tappony_detail">NFC-Tag scannen und an deinen eigenen Server senden</string>
 </resources>

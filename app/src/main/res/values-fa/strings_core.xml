@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vault setup and unlock (VaultViewModel) -->
+    <string name="core_vault_no_screen_lock">برای محافظت از گاوصندوق AgePony، قفل صفحه یا زیست‌سنجی را راه‌اندازی کنید.</string>
+    <string name="core_prompt_create_title">ساخت گاوصندوق AgePony</string>
+    <string name="core_prompt_create_subtitle">برای محافظت از کلیدهایتان تأیید کنید که خودتان هستید</string>
+    <string name="core_prompt_add_lock_subtitle">این قفل را به گاوصندوق AgePony خود اضافه کنید</string>
+    <string name="core_auth_failed">احراز هویت ناموفق بود.</string>
+    <string name="core_vault_create_failed">ساختن گاوصندوق ممکن نشد.</string>
+    <string name="core_vault_unlock_failed">باز کردن قفل گاوصندوق ممکن نشد.</string>
+    <string name="core_vault_orphaned">AgePony دوباره نصب شده یا از نسخهٔ پشتیبان بازیابی شده است و کلید دستگاهی که گاوصندوق قبلی‌تان را مهروموم کرده بود دیگر وجود ندارد؛ برای همین آن گاوصندوق دیگر باز نمی‌شود. برای ادامه، گاوصندوق تازه‌ای راه‌اندازی کنید.</string>
+    <string name="core_unlock_vault_first">ابتدا قفل گاوصندوق را باز کنید.</string>
+    <string name="core_set_device_lock_first">ابتدا در تنظیمات Android برای دستگاه PIN، الگو یا گذرواژه تنظیم کنید.</string>
+    <string name="core_lock_change_failed">تغییر تنظیم قفل ممکن نشد.</string>
+
+    <!-- %1$d: the number of wrong attempts that erases the vault -->
+    <plurals name="core_vault_erased_pin">
+        <item quantity="one">PIN %1$d بار نادرست وارد شد؛ برای همین گاوصندوق، همان‌طور که در تنظیمات تعیین شده بود، پاک‌سازی شد.</item>
+        <item quantity="other">PIN %1$d بار نادرست وارد شد؛ برای همین گاوصندوق، همان‌طور که در تنظیمات تعیین شده بود، پاک‌سازی شد.</item>
+    </plurals>
+    <plurals name="core_vault_erased_password">
+        <item quantity="one">گذرواژه %1$d بار نادرست وارد شد؛ برای همین گاوصندوق، همان‌طور که در تنظیمات تعیین شده بود، پاک‌سازی شد.</item>
+        <item quantity="other">گذرواژه %1$d بار نادرست وارد شد؛ برای همین گاوصندوق، همان‌طور که در تنظیمات تعیین شده بود، پاک‌سازی شد.</item>
+    </plurals>
+    <!-- %1$d: wrong tries left before the vault is erased (1 to 3) -->
+    <plurals name="core_wrong_pin_erase_warning">
+        <item quantity="one">PIN نادرست است. با %1$d تلاش نادرست دیگر، گاوصندوق پاک‌سازی می‌شود.</item>
+        <item quantity="other">PIN نادرست است. با %1$d تلاش نادرست دیگر، گاوصندوق پاک‌سازی می‌شود.</item>
+    </plurals>
+    <plurals name="core_wrong_password_erase_warning">
+        <item quantity="one">گذرواژه نادرست است. با %1$d تلاش نادرست دیگر، گاوصندوق پاک‌سازی می‌شود.</item>
+        <item quantity="other">گذرواژه نادرست است. با %1$d تلاش نادرست دیگر، گاوصندوق پاک‌سازی می‌شود.</item>
+    </plurals>
+
+    <!-- App password or PIN, and the duress secret (VaultViewModel) -->
+    <string name="core_remove_duress_first_pin">برای جابه‌جایی میان گذرواژه و PIN، ابتدا PIN اجبار را بردارید.</string>
+    <string name="core_remove_duress_first_password">برای جابه‌جایی میان گذرواژه و PIN، ابتدا گذرواژهٔ اجبار را بردارید.</string>
+    <string name="core_differs_from_duress_pin">PIN جدید باید با PIN اجبارتان فرق داشته باشد.</string>
+    <string name="core_differs_from_duress_password">گذرواژهٔ جدید باید با گذرواژهٔ اجبارتان فرق داشته باشد.</string>
+    <string name="core_secret_set_device_failed_pin">تنظیم PIN در این دستگاه ممکن نشد.</string>
+    <string name="core_secret_set_device_failed_password">تنظیم گذرواژه در این دستگاه ممکن نشد.</string>
+    <string name="core_secret_save_failed_pin">ذخیرهٔ PIN ممکن نشد.</string>
+    <string name="core_secret_save_failed_password">ذخیرهٔ گذرواژه ممکن نشد.</string>
+    <string name="core_secret_set_failed_pin">تنظیم PIN ممکن نشد.</string>
+    <string name="core_secret_set_failed_password">تنظیم گذرواژه ممکن نشد.</string>
+    <string name="core_secret_remove_failed_pin">برداشتن PIN ممکن نشد.</string>
+    <string name="core_secret_remove_failed_password">برداشتن گذرواژه ممکن نشد.</string>
+    <string name="core_duress_needs_secret_pin">پیش از PIN اجبار، ابتدا یک PIN تنظیم کنید.</string>
+    <string name="core_duress_needs_secret_password">پیش از گذرواژهٔ اجبار، ابتدا یک گذرواژه تنظیم کنید.</string>
+    <string name="core_enter_current_pin">ابتدا PIN فعلی‌تان را وارد کنید.</string>
+    <string name="core_enter_current_password">ابتدا گذرواژهٔ فعلی‌تان را وارد کنید.</string>
+    <string name="core_duress_differs_pin">PIN اجبار باید با PIN واقعی‌تان فرق داشته باشد.</string>
+    <string name="core_duress_differs_password">گذرواژهٔ اجبار باید با گذرواژهٔ واقعی‌تان فرق داشته باشد.</string>
+    <string name="core_duress_set_failed_pin">تنظیم PIN اجبار ممکن نشد.</string>
+    <string name="core_duress_set_failed_password">تنظیم گذرواژهٔ اجبار ممکن نشد.</string>
+    <string name="core_duress_remove_failed_pin">برداشتن PIN اجبار ممکن نشد.</string>
+    <string name="core_duress_remove_failed_password">برداشتن گذرواژهٔ اجبار ممکن نشد.</string>
+    <string name="core_password_only_pin">PIN شما تنها راه ورود به گاوصندوق است. پیش از برداشتن آن، در بالا «زیست‌سنجی» یا «PIN، الگو یا گذرواژهٔ دستگاه» را انتخاب کنید.</string>
+    <string name="core_password_only_password">گذرواژهٔ شما تنها راه ورود به گاوصندوق است. پیش از برداشتن آن، در بالا «زیست‌سنجی» یا «PIN، الگو یا گذرواژهٔ دستگاه» را انتخاب کنید.</string>
+    <string name="core_password_only_duress_pin">PIN شما تنها راه ورود به گاوصندوق است. ابتدا PIN اجبار را بردارید، سپس پیش از برداشتن PIN، در بالا «زیست‌سنجی» یا «PIN، الگو یا گذرواژهٔ دستگاه» را انتخاب کنید.</string>
+    <string name="core_password_only_duress_password">گذرواژهٔ شما تنها راه ورود به گاوصندوق است. ابتدا گذرواژهٔ اجبار را بردارید، سپس پیش از برداشتن گذرواژه، در بالا «زیست‌سنجی» یا «PIN، الگو یا گذرواژهٔ دستگاه» را انتخاب کنید.</string>
+
+    <!-- New password or PIN rules (PasswordVault) -->
+    <string name="core_pin_digits_only">PIN فقط می‌تواند از رقم تشکیل شود.</string>
+    <plurals name="core_pin_min_digits">
+        <item quantity="one">دست‌کم %1$d رقم وارد کنید.</item>
+        <item quantity="other">دست‌کم %1$d رقم وارد کنید.</item>
+    </plurals>
+    <plurals name="core_password_min_chars">
+        <item quantity="one">دست‌کم %1$d نویسه وارد کنید.</item>
+        <item quantity="other">دست‌کم %1$d نویسه وارد کنید.</item>
+    </plurals>
+
+    <!-- A lockout wait, inserted into app_lockout_wait ("Try again in %1$s.") -->
+    <plurals name="core_wait_seconds">
+        <item quantity="one">%1$d ثانیه</item>
+        <item quantity="other">%1$d ثانیه</item>
+    </plurals>
+    <plurals name="core_wait_minutes">
+        <item quantity="one">%1$d دقیقه</item>
+        <item quantity="other">%1$d دقیقه</item>
+    </plurals>
+    <plurals name="core_wait_hours">
+        <item quantity="one">%1$d ساعت</item>
+        <item quantity="other">%1$d ساعت</item>
+    </plurals>
+
+    <!-- System prompts for hardware keys and YubiKeys -->
+    <string name="core_prompt_sign_title">امضا با کلید سخت‌افزاری</string>
+    <string name="core_prompt_hw_decrypt_title">رمزگشایی با کلید سخت‌افزاری‌تان</string>
+    <string name="core_prompt_hw_decrypt_subtitle">برای استفاده از این کلید تأیید کنید که خودتان هستید</string>
+    <string name="core_yubikey_tap_read">YubiKey خود را به پشت تلفن بچسبانید و نگه دارید تا کلید age آن خوانده شود.</string>
+    <string name="core_yubikey_tap_decrypt">برای رمزگشایی، YubiKey خود را به پشت تلفن بچسبانید و نگه دارید.</string>
+
+    <!-- Private key field for keys that have no exportable private key (IdentityDetail) -->
+    <string name="core_private_ssh_ed25519">SSH Ed25519: کلید خصوصی در گاوصندوق نگهداری می‌شود و نمی‌توان آن را به‌صورت متن صادر کرد.</string>
+    <string name="core_private_hardware">کلید سخت‌افزاری: کلید خصوصی در انبار کلید دستگاه می‌ماند و نمی‌توان آن را صادر کرد.</string>
+    <string name="core_private_security_key">کلید امنیتی: امضا روی دستگاه FIDO و از راه NFC انجام می‌شود. کلید خصوصی‌ای برای صادر کردن وجود ندارد.</string>
+    <string name="core_private_hardware_tag">کلید سخت‌افزاری: رمزگشایی درون سخت‌افزار امن این دستگاه انجام می‌شود. این کلید را نمی‌توان صادر کرد.</string>
+
+    <!-- Key transfer preview (KeyPortability) -->
+    <string name="core_transfer_lives_on_security_key">روی کلید امنیتی قرار دارد: بدون آن کلید نمی‌توان کلید عمومی‌اش را بررسی کرد.</string>
+    <string name="core_transfer_lives_on_yubikey">روی YubiKey قرار دارد: رمزگشایی با آن به همان YubiKey نیاز دارد.</string>
+
+    <!-- Trusted signer options from an allowed_signers file, one per line -->
+    <string name="core_signer_opt_cert_authority">مرجع صدور گواهی (گواهی‌ها را امضا می‌کند، نه فایل‌ها را)</string>
+    <!-- %1$s: namespaces, such as "git, file" -->
+    <string name="core_signer_opt_only_for">فقط برای %1$s</string>
+    <string name="core_signer_opt_not_for">نه برای %1$s</string>
+    <!-- %1$s: a date, or a date and time -->
+    <string name="core_signer_opt_valid_from">معتبر از %1$s</string>
+    <string name="core_signer_opt_valid_until">معتبر تا %1$s</string>
+    <string name="core_signer_opt_no_touch">لمس کلید امنیتی لازم نیست</string>
+    <string name="core_signer_opt_verify_required">PIN کلید امنیتی یا اثر انگشت لازم است</string>
+    <string name="core_signer_opt_unknown">گزینهٔ ناشناخته: %1$s</string>
+    <string name="core_signer_opt_unreadable">گزینه‌های ناخوانا: %1$s</string>
+
+    <!-- Why a trusted signer entry can't be imported -->
+    <string name="core_signer_blocked_cert_authority">کلیدِ مرجع صدور گواهی است. AgePony از گواهی‌های SSH پشتیبانی نمی‌کند و برای همین نمی‌تواند این مدخل را اعمال کند.</string>
+    <!-- %1$s: what the parser says is wrong -->
+    <string name="core_signer_blocked_unreadable">گزینه‌هایش خوانده نمی‌شود (%1$s)، برای همین AgePony نمی‌تواند آن‌ها را اعمال کند.</string>
+    <!-- %1$s: the option names -->
+    <string name="core_signer_blocked_unknown">گزینه‌هایی دارد که AgePony نمی‌شناسد (%1$s)، برای همین AgePony نمی‌تواند آن‌ها را اعمال کند.</string>
+    <string name="core_signer_blocked_bad_key">کلیدش خوانده نمی‌شود.</string>
+
+    <!-- Why a trusted signer entry is not ticked by default -->
+    <string name="core_signer_warn_expired">در %1$s منقضی شده است.</string>
+    <string name="core_signer_warn_not_yet_valid">تا %1$s معتبر نیست.</string>
+    <!-- %1$s: the namespaces the entry allows -->
+    <string name="core_signer_warn_not_agepony">اجازهٔ امضای فایل‌های AgePony را ندارد (فقط برای %1$s).</string>
+    <string name="core_share_chooser_text">هم‌رسانی</string>
+    <string name="core_share_chooser_file">هم‌رسانی فایل رمزگذاری‌شده</string>
+
+    <!-- YubiKey PIN before the tap (5.1.0 item 1) and NFC resend rule (5.1.0, L-8) -->
+    <string name="core_yubikey_pin_body">PIN بخش PIV این YubiKey را وارد کنید، سپس کلید را به پشت تلفن بچسبانید و نگه دارید. AgePony این PIN را فقط تا پایان همین رمزگشایی نگه می‌دارد.</string>
+    <string name="core_yubikey_no_pin">این کلید PIN ندارد</string>
+    <string name="core_yubikey_pin_note_needs">این کلید YubiKey به PIN خود نیاز دارد.</string>
+    <string name="core_yubikey_pin_note_length">PIN کلید YubiKey باید 6 تا 8 نویسه باشد.</string>
+    <plurals name="core_yubikey_pin_note_wrong">
+        <item quantity="one">PIN نادرست است. تا قفل شدن آن %1$d تلاش دیگر مانده است.</item>
+        <item quantity="other">PIN نادرست است. تا قفل شدن آن %1$d تلاش دیگر مانده است.</item>
+    </plurals>
+    <string name="core_yubikey_hold_again">هنگام بررسی PIN، تماس با YubiKey قطع شد. آن را به پشت تلفن بچسبانید و نگه دارید و دوباره تلاش کنید.</string>
+    <string name="core_nfc_hold_key_again">هنگام بررسی PIN، تماس با کلید قطع شد. آن را به پشت تلفن بچسبانید و نگه دارید و دوباره تلاش کنید.</string>
+    <!-- 5.1.0: Biometrics only lock (iOS E6) and the first-password owner check (iOS H-1) -->
+    <string name="core_owner_check_needed">با اثر انگشت، چهره یا قفل صفحه تأیید کنید که خودتان هستید، سپس گذرواژه یا PIN را دوباره تنظیم کنید.</string>
+    <string name="core_biometric_changed_pin">در این تلفن اثر انگشت یا چهره‌ای اضافه یا حذف شده است؛ برای همین تا وقتی یک بار PIN خود را وارد نکنید، زیست‌سنجی نمی‌تواند گاوصندوق را باز کند. پس از آن می‌توانید باز کردن قفل با زیست‌سنجی را دوباره روشن کنید. اگر این تغییر را خودتان نداده‌اید، پیش از وارد کردن PIN، تنظیمات امنیتی تلفن را بررسی کنید تا اثر انگشت یا چهره‌ای که خودتان اضافه نکرده‌اید در آن نباشد.</string>
+    <string name="core_biometric_changed_password">در این تلفن اثر انگشت یا چهره‌ای اضافه یا حذف شده است؛ برای همین تا وقتی یک بار گذرواژهٔ خود را وارد نکنید، زیست‌سنجی نمی‌تواند گاوصندوق را باز کند. پس از آن می‌توانید باز کردن قفل با زیست‌سنجی را دوباره روشن کنید. اگر این تغییر را خودتان نداده‌اید، پیش از وارد کردن گذرواژه، تنظیمات امنیتی تلفن را بررسی کنید تا اثر انگشت یا چهره‌ای که خودتان اضافه نکرده‌اید در آن نباشد.</string>
+    <string name="core_biometric_unavailable_pin">زیست‌سنجی اکنون در دسترس نیست. برای باز کردن گاوصندوق، PIN خود را وارد کنید. قفل صفحهٔ تلفن آن را باز نمی‌کند.</string>
+    <string name="core_biometric_unavailable_password">زیست‌سنجی اکنون در دسترس نیست. برای باز کردن گاوصندوق، گذرواژهٔ خود را وارد کنید. قفل صفحهٔ تلفن آن را باز نمی‌کند.</string>
+    <string name="core_biometric_lockout_pin">زیست‌سنجی پس از تلاش‌های ناموفق پیاپی قفل شده است. برای باز کردن گاوصندوق، PIN خود را وارد کنید. باز کردن قفل تلفن با قفل صفحه زیست‌سنجی را دوباره فعال می‌کند، ولی قفل صفحه AgePony را باز نمی‌کند.</string>
+    <string name="core_biometric_lockout_password">زیست‌سنجی پس از تلاش‌های ناموفق پیاپی قفل شده است. برای باز کردن گاوصندوق، گذرواژهٔ خود را وارد کنید. باز کردن قفل تلفن با قفل صفحه زیست‌سنجی را دوباره فعال می‌کند، ولی قفل صفحه AgePony را باز نمی‌کند.</string>
+    <string name="core_biometric_only_needs_secret">ابتدا گذرواژه یا PIN تنظیم کنید. اگر زیست‌سنجی‌تان تغییر کند، راه برگشت به گاوصندوق همین است.</string>
+    <string name="core_biometric_only_no_biometric">برای این قفل باید در تنظیمات امنیتی Android، اثر انگشت یا چهره‌ای روی این تلفن تنظیم شده باشد.</string>
+    <string name="core_biometric_only_refused">Android نپذیرفت کلید گاوصندوق را فقط پشت زیست‌سنجی ذخیره کند. قفل تغییری نکرد.</string>
+    <!-- %1$d: Android Keystore numeric error code -->
+    <string name="core_biometric_only_refused_code">Android نپذیرفت کلید گاوصندوق را فقط پشت زیست‌سنجی ذخیره کند (خطای Keystore %1$d). قفل تغییری نکرد.</string>
+    <string name="core_prompt_biometric_only_subtitle">باز کردن قفل AgePony فقط با زیست‌سنجی</string>
+    <string name="core_password_only_biometric_pin">«فقط زیست‌سنجی» به PIN شما نیاز دارد تا اگر زیست‌سنجی‌تان تغییر کرد، راه برگشت به گاوصندوق باشد. پیش از برداشتن PIN، در بالا قفل دیگری انتخاب کنید.</string>
+    <string name="core_password_only_biometric_password">«فقط زیست‌سنجی» به گذرواژهٔ شما نیاز دارد تا اگر زیست‌سنجی‌تان تغییر کرد، راه برگشت به گاوصندوق باشد. پیش از برداشتن گذرواژه، در بالا قفل دیگری انتخاب کنید.</string>
+    <string name="core_yubikey_tap_read_usb">YubiKey خود را به پشت تلفن بچسبانید و نگه دارید، یا آن را وصل کنید، تا کلید age آن خوانده شود.</string>
+    <string name="core_yubikey_tap_decrypt_usb">برای رمزگشایی، YubiKey خود را به پشت تلفن بچسبانید و نگه دارید، یا آن را وصل کنید و اگر چشمک زد لمسش کنید.</string>
+</resources>

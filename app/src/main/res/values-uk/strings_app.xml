@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tabs (Files reuses files_title) -->
+    <string name="app_tab_notes">Нотатки</string>
+    <string name="app_tab_text">Текст</string>
+    <string name="app_tab_identities">Ідентичності</string>
+    <string name="app_tab_settings">Налаштування</string>
+
+    <!-- Vault gate: welcome and create -->
+    <string name="app_welcome_title">Вітаємо в AgePony</string>
+    <string name="app_welcome_body_biometric">AgePony зберігає ваші ключі, отримувачів і нотатки у сховищі, запечатаному на цьому пристрої. Розблоковуйте його біометрією, паролем або обома способами.</string>
+    <string name="app_welcome_body_no_lock">AgePony зберігає ваші ключі, отримувачів і нотатки у сховищі, запечатаному на цьому пристрої. Блокування екрана не налаштовано, тому захистіть сховище паролем або PIN-кодом. Щоб натомість розблоковувати відбитком пальця, спершу налаштуйте блокування екрана в налаштуваннях Android, а потім створіть сховище.</string>
+    <string name="app_create_with_biometrics">Створити з біометрією</string>
+    <string name="app_create_use_password_instead">Натомість використати пароль</string>
+    <string name="app_create_use_device_credential">Використати PIN-код або пароль пристрою</string>
+    <string name="app_create_use_app_password_instead">Натомість використати пароль застосунку</string>
+    <string name="app_create_with_password">Створити з паролем</string>
+    <string name="app_create_secret_title">Захист сховища</string>
+    <string name="app_create_secret_body">Виберіть пароль або PIN-код для розблокування AgePony. Якщо ви його забудете, відновити доступ буде неможливо: сховище запечатано саме ним.</string>
+    <string name="app_password">Пароль</string>
+    <string name="app_pin">PIN-код</string>
+    <plurals name="app_min_pin_digits">
+        <item quantity="one">Щонайменше %1$d цифра.</item>
+        <item quantity="few">Щонайменше %1$d цифри.</item>
+        <item quantity="many">Щонайменше %1$d цифр.</item>
+        <item quantity="other">Щонайменше %1$d цифри.</item>
+    </plurals>
+    <plurals name="app_min_password_chars">
+        <item quantity="one">Щонайменше %1$d символ.</item>
+        <item quantity="few">Щонайменше %1$d символи.</item>
+        <item quantity="many">Щонайменше %1$d символів.</item>
+        <item quantity="other">Щонайменше %1$d символу.</item>
+    </plurals>
+    <string name="app_confirm_secret">Підтвердження</string>
+    <string name="app_secret_mismatch">Значення не збігаються.</string>
+    <string name="app_create_vault">Створити сховище</string>
+
+    <!-- Vault gate: locked -->
+    <string name="app_locked_title">AgePony заблоковано</string>
+    <string name="app_locked_enter_pin">Введіть PIN-код, щоб розблокувати.</string>
+    <string name="app_locked_enter_password">Введіть пароль, щоб розблокувати.</string>
+    <string name="app_locked_biometric">Розблокуйте сховище, щоб отримати доступ до ключів і нотаток.</string>
+    <string name="app_locked_device_credential">Підтвердьте PIN-код, графічний ключ або пароль пристрою, щоб розблокувати.</string>
+    <string name="app_unlock">Розблокувати</string>
+    <string name="app_no_device_credential">На пристрої не встановлено PIN-код, графічний ключ чи пароль.</string>
+    <string name="app_unlock_with_pin">Розблокувати PIN-кодом</string>
+    <string name="app_unlock_with_password">Розблокувати паролем</string>
+    <!-- %1$s: a wait such as "30 seconds" -->
+    <string name="app_lockout_wait">Забагато невдалих спроб. Спробуйте ще раз через %1$s.</string>
+    <string name="app_legacy_open_pin">Забули? Відкрити без PIN-коду</string>
+    <string name="app_legacy_open_password">Забули? Відкрити без пароля</string>
+    <string name="app_legacy_open_title_pin">Відкрити без PIN-коду?</string>
+    <string name="app_legacy_open_title_password">Відкрити без пароля?</string>
+    <string name="app_legacy_open_body_pin">До цього оновлення режим «Без блокування» відкривав сховище, не запитуючи PIN-код. Ця дія ще раз відкриє сховище так само й вилучить PIN-код, тож воно залишиться в режимі «Без блокування» і нічого підтверджувати не доведеться. Новий PIN-код можна встановити в розділі «Налаштування».</string>
+    <string name="app_legacy_open_body_password">До цього оновлення режим «Без блокування» відкривав сховище, не запитуючи пароль. Ця дія ще раз відкриє сховище так само й вилучить пароль, тож воно залишиться в режимі «Без блокування» і нічого підтверджувати не доведеться. Новий пароль можна встановити в розділі «Налаштування».</string>
+    <string name="app_legacy_open_confirm">Відкрити й вилучити</string>
+    <string name="app_use_pin_instead">Натомість використати PIN-код</string>
+    <string name="app_use_password_instead">Натомість використати пароль</string>
+    <string name="app_passphrase_only_entry">Потрібна лише парольна фраза? Продовжити без розблокування</string>
+
+    <!-- System unlock prompts -->
+    <string name="security_prompt_unlock_title">Розблокування AgePony</string>
+    <string name="security_device_credential_subtitle">Підтвердьте PIN-код, графічний ключ або пароль</string>
+
+    <!-- Components -->
+    <string name="app_qr_recipient_description">QR-код цього отримувача</string>
+
+    <!-- Common -->
+    <string name="app_done">Готово</string>
+
+    <!-- Sign a file -->
+    <string name="sign_sk_pin_needed">Цей ключ безпеки потребує PIN-коду. Введіть його нижче й підпишіть ще раз.</string>
+    <string name="sign_sk_pin_wrong">Неправильний PIN-код. Спробуйте ще раз.</string>
+    <string name="sign_failed">Не вдалося підписати файл.</string>
+    <string name="sign_intro">Створює відокремлений підпис, який зберігається окремим невеликим файлом поруч з оригіналом. Надішліть обидва файли; сам файл не змінюється і не шифрується.</string>
+    <string name="sign_no_keys">У сховищі ще немає ключів для підписування. Спершу додайте ключ SSH, апаратний ключ або ключ безпеки на вкладці «Ідентичності».</string>
+    <string name="sign_with">Підписати ключем</string>
+    <string name="sign_sk_pin_label">PIN-код ключа безпеки</string>
+    <string name="sign_pick_file">Вибрати файл для підписування…</string>
+    <string name="sign_working_security_key">Прикладіть ключ безпеки до задньої панелі телефона й тримайте його…</string>
+    <string name="sign_working_hardware">Підписування в захищеному апаратному забезпеченні пристрою…</string>
+    <string name="sign_working">Підписування…</string>
+    <string name="sign_done_title">Підписано</string>
+    <string name="sign_done_body">Надішліть файл підпису разом з оригіналом. Підписи привʼязано до простору імен AgePony; щоб перевірити підпис у командному рядку:</string>
+    <string name="sign_another">Підписати інший файл</string>
+
+    <!-- Trusted signers -->
+    <string name="sign_signers_none_in_file">У цьому файлі не знайдено підписувачів.</string>
+    <!-- %1$s: the error detail -->
+    <string name="sign_signers_import_failed">Не вдалося імпортувати цей файл підписувачів.</string>
+    <string name="sign_signers_export_failed">Не вдалося експортувати довірених підписувачів.</string>
+    <plurals name="sign_signers_imported_sentence">
+        <item quantity="one">Імпортовано підписувачів: %1$d.</item>
+        <item quantity="few">Імпортовано підписувачів: %1$d.</item>
+        <item quantity="many">Імпортовано підписувачів: %1$d.</item>
+        <item quantity="other">Імпортовано підписувачів: %1$d.</item>
+    </plurals>
+    <plurals name="sign_signers_already_present">
+        <item quantity="one">Уже були в списку: %1$d.</item>
+        <item quantity="few">Уже були в списку: %1$d.</item>
+        <item quantity="many">Уже були в списку: %1$d.</item>
+        <item quantity="other">Уже були в списку: %1$d.</item>
+    </plurals>
+    <plurals name="sign_signers_not_imported">
+        <item quantity="one">Не імпортовано: %1$d.</item>
+        <item quantity="few">Не імпортовано: %1$d.</item>
+        <item quantity="many">Не імпортовано: %1$d.</item>
+        <item quantity="other">Не імпортовано: %1$d.</item>
+    </plurals>
+    <string name="sign_signers_nothing_imported">Нічого не імпортовано.</string>
+    <string name="sign_signers_intro">Підписи, створені цими ключами, під час перевірки показуються з назвою, яку ви їм дали. Список можна імпортувати з файлу підписувачів OpenSSH (allowed_signers) та експортувати в такий файл; саме його читає ssh-keygen -Y verify.</string>
+    <string name="sign_signers_empty_title">Довірених підписувачів ще немає</string>
+    <string name="sign_signers_empty">Довіреним підписувачем стає чужий відкритий ключ, який ви перевірили, тож підписи його власника показуються з його назвою. Додайте підписувача нижче, імпортуйте файл підписувачів або додайте підписувача з результату перевірки підпису.</string>
+    <string name="sign_signers_paste">Вставити відкритий ключ…</string>
+    <string name="sign_signers_import">Імпортувати файл підписувачів…</string>
+    <string name="sign_signers_promote">Зробити збереженого отримувача довіреним…</string>
+    <string name="sign_signers_export">Експортувати як файл підписувачів…</string>
+    <string name="sign_signers_not_ssh_line">Це не схоже на рядок відкритого ключа SSH.</string>
+    <!-- %1$s: the signer name -->
+    <string name="sign_signers_added">Додано «%1$s».</string>
+    <string name="sign_signers_already_listed">Цей ключ уже є в списку.</string>
+    <string name="sign_signers_recipient_unreadable">Не вдалося прочитати ключ цього отримувача.</string>
+    <string name="sign_signer_delete_body">Підписи, створені цим ключем, під час перевірки показуватимуться як дійсні, але невідомі, уже без цієї назви.</string>
+    <string name="sign_signers_import_title">Імпорт підписувачів</string>
+    <string name="sign_signers_review_intro">Позначте підписувачів, яким довіряєте. Файли, які підписав довірений підписувач, показуються як підписані під його назвою.</string>
+    <string name="sign_signers_unreadable_key">(ключ не вдалося прочитати)</string>
+    <string name="sign_signers_review_present">Уже є у вашому списку.</string>
+    <!-- %1$s: why the entry is blocked, a full sentence -->
+    <string name="sign_signers_review_blocked">%1$s Не імпортовано.</string>
+    <plurals name="sign_signers_import_count">
+        <item quantity="one">Імпортувати %1$d</item>
+        <item quantity="few">Імпортувати %1$d</item>
+        <item quantity="many">Імпортувати %1$d</item>
+        <item quantity="other">Імпортувати %1$d</item>
+    </plurals>
+    <string name="sign_signers_import_action">Імпортувати</string>
+    <string name="sign_signers_paste_title">Вставити відкритий ключ</string>
+    <string name="sign_signers_paste_body">Рядок відкритого ключа SSH, як-от вміст файлу id_ed25519.pub.</string>
+    <string name="sign_signers_name_label">Назва</string>
+    <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… або ssh-rsa AAAA…</string>
+    <string name="sign_signers_add">Додати</string>
+    <string name="sign_signers_promote_title">Зробити збереженого отримувача довіреним</string>
+    <string name="sign_signers_promote_body">Отримувач, збережений для шифрування, ще не є довіреним для підписів. Виберіть отримувача, щоб додати його ключ до довірених підписувачів.</string>
+
+    <!-- Verify a signature -->
+    <string name="sign_verify_not_ssh_signature">Це не схоже на підпис SSH.</string>
+    <string name="sign_verify_intro">Спершу виберіть файл, а потім його підпис (файл .sig, який надійшов разом із ним). Файл лише читається і ніколи не змінюється.</string>
+    <string name="sign_verify_pick_file">Вибрати файл…</string>
+    <string name="sign_verify_working">Перевірка підпису…</string>
+    <!-- %1$s: the trusted signer name -->
+    <string name="sign_verify_signed_by">Підписувач: %1$s</string>
+    <string name="sign_verify_signed_by_known_key">Підписано відомим ключем</string>
+    <string name="sign_verify_untrusted_title">Підпис дійсний, але не довірений</string>
+    <!-- %1$s: signer name; %2$s: why the entry rejects it, one of the sign_entry_ sentences -->
+    <string name="sign_verify_untrusted_detail">Ключ належить підписувачу «%1$s» зі списку довірених підписувачів. %2$s</string>
+    <string name="sign_verify_untrusted_default_reason">Запис підписувача не дозволяє цей підпис.</string>
+    <string name="sign_verify_unknown_title">Підпис дійсний, але підписувача немає у вашому сховищі</string>
+    <string name="sign_verify_unknown_detail">Математично підпис правильний, але цей ключ не належить вам і його немає у вашому списку довірених підписувачів. Якщо ви знаєте, чий він, додайте його, щоб наступні підписи показувалися з назвою підписувача.</string>
+    <string name="sign_verify_invalid_title">Підпис недійсний</string>
+    <string name="sign_verify_failed">Підпис не відповідає цьому файлу.</string>
+    <!-- Why a signature failed (5.1.0, U5). Whole sentences, shown under the verdict. -->
+    <string name="sign_reason_malformed">Підпис пошкоджено, або це не підпис SSH.</string>
+    <string name="sign_reason_unchecked">Не вдалося перевірити підпис.</string>
+    <!-- %1$s: the namespace the signature was made under -->
+    <string name="sign_reason_namespace">Цей підпис створено для іншого призначення (простір імен %1$s).</string>
+    <string name="sign_reason_rsa_key">AgePony не приймає ключ RSA підписувача: він замалий, завеликий або має незвичну експоненту.</string>
+    <string name="sign_reason_no_touch">Підпис створено без дотику до ключа безпеки, тому він не зараховується.</string>
+    <string name="sign_reason_mismatch">Підпис не відповідає цьому файлу.</string>
+    <!-- Why a trusted signer entry refuses a valid signature (5.1.0, U5). Whole sentences. -->
+    <string name="sign_entry_options_unreadable">У записі підписувача є параметри, які AgePony не може прочитати.</string>
+    <!-- %1$s: the option names, as written in the entry -->
+    <string name="sign_entry_options_unsupported">У записі підписувача є параметри, яких AgePony не підтримує: %1$s.</string>
+    <string name="sign_entry_cert_authority">Запис підписувача є центром сертифікації, а їх AgePony не підтримує.</string>
+    <!-- %1$s: a date and time -->
+    <string name="sign_entry_not_yet_valid">Запис підписувача недійсний до %1$s.</string>
+    <!-- %1$s: a date and time -->
+    <string name="sign_entry_expired">Термін дії запису підписувача сплив %1$s.</string>
+    <!-- %1$s: the namespace the signature was made under -->
+    <string name="sign_entry_namespace">Запис підписувача не дозволяє простір імен «%1$s».</string>
+    <string name="sign_entry_needs_touch">Запис підписувача вимагає дотику до ключа безпеки.</string>
+    <string name="sign_entry_needs_verify">Запис підписувача вимагає PIN-коду або біометричної перевірки на ключі безпеки.</string>
+    <string name="sign_entry_refuses">Запис підписувача не дозволяє цей підпис.</string>
+    <!-- %1$s: the name just given -->
+    <string name="sign_verify_added_signer">Додано до довірених підписувачів як «%1$s».</string>
+    <string name="sign_verify_add_signer">Додати цього підписувача…</string>
+    <string name="sign_verify_another">Перевірити інший файл</string>
+    <string name="sign_verify_add_signer_title">Новий довірений підписувач</string>
+    <string name="sign_verify_add_signer_body">Вкажіть, якій людині чи системі належить цей ключ.</string>
+
+    <!-- Notes -->
+    <string name="notes_new">Нова нотатка</string>
+    <string name="notes_empty_title">Нотаток ще немає</string>
+    <string name="notes_empty_body">Нотатка зберігає текст, зашифрований власною парольною фразою, окремо від ваших ключів. Прочитати її може лише той, хто знає парольну фразу.</string>
+    <string name="notes_untitled">Без назви</string>
+    <!-- %1$s: relative time, such as "5 minutes ago" -->
+    <string name="notes_edited">Змінено %1$s</string>
+    <string name="notes_create_title_label">Назва (зберігається у сховищі, доступна для пошуку)</string>
+    <string name="notes_create_body_label">Текст (зашифрований парольною фразою цієї нотатки)</string>
+    <string name="notes_passphrase_warning">Коефіцієнт складності scrypt 2^18 робить перебір дорогим, але парольну фразу, яку легко вгадати, однаково можна вгадати. Якщо ви її забудете, відновити нотатку буде неможливо.</string>
+    <string name="notes_oom_encrypt">Недостатньо памʼяті, щоб зашифрувати цю нотатку на цьому пристрої.</string>
+    <string name="notes_create_failed">Не вдалося створити нотатку.</string>
+    <string name="notes_encrypting">Шифрування…</string>
+    <string name="notes_create">Створити нотатку</string>
+    <string name="notes_not_found">Нотатку не знайдено.</string>
+    <string name="notes_passphrase">Парольна фраза</string>
+    <string name="notes_show_passphrase">Показати парольну фразу</string>
+    <string name="notes_wrong_passphrase">Неправильна парольна фраза.</string>
+    <string name="notes_oom_decrypt">Недостатньо памʼяті, щоб розшифрувати цю нотатку.</string>
+    <string name="notes_unlock_failed">Не вдалося розблокувати нотатку.</string>
+    <string name="notes_decrypting">Розшифрування…</string>
+    <string name="notes_delete">Видалити нотатку</string>
+    <string name="notes_title_label">Назва</string>
+    <string name="notes_body_label">Текст</string>
+    <string name="notes_oom_save">Недостатньо памʼяті, щоб зберегти цю нотатку.</string>
+    <string name="notes_save_failed">Не вдалося зберегти нотатку.</string>
+    <string name="notes_save">Зберегти</string>
+    <string name="notes_lock">Заблокувати</string>
+    <string name="notes_unsaved">Є незбережені зміни. Натисніть «Зберегти», щоб зашифрувати нотатку знову.</string>
+    <string name="notes_confirm_passphrase">Підтвердьте парольну фразу</string>
+    <string name="notes_passphrase_mismatch">Парольні фрази не збігаються.</string>
+
+    <!-- Passphrase only (from the lock screen) -->
+    <string name="app_passphrase_only_title">Лише парольна фраза</string>
+    <string name="app_passphrase_only_intro">Ваше сховище залишається заблокованим. Звідси немає доступу до ваших ключів, отримувачів і нотаток.</string>
+    <string name="app_passphrase_decrypted_text">Розшифрований текст</string>
+    <string name="app_passphrase_armored_output">Результат у текстовому форматі ASCII</string>
+    <string name="app_passphrase_share_chooser">Поділитися зашифрованим текстом</string>
+    <string name="app_share_ellipsis">Поділитися…</string>
+    <string name="app_start_over">Почати спочатку</string>
+    <string name="app_passphrase_input_label">Текст для шифрування або блок age у текстовому форматі ASCII для розшифрування</string>
+    <string name="app_passphrase_oom">На цьому пристрої недостатньо памʼяті для коефіцієнта складності цієї парольної фрази.</string>
+    <string name="app_decrypt_failed">Не вдалося розшифрувати.</string>
+    <string name="app_encrypt_failed">Не вдалося зашифрувати.</string>
+    <string name="app_passphrase_decrypt_action">Розшифрувати парольною фразою</string>
+    <string name="app_passphrase_encrypt_action">Зашифрувати парольною фразою</string>
+
+    <!-- Onboarding (the first page reuses app_welcome_title) -->
+    <string name="app_onboarding_welcome_body">AgePony шифрує файли, текст і нотатки за сучасним стандартом шифрування age. Усе відбувається просто на вашому пристрої.</string>
+    <string name="app_onboarding_identity_title">Ваша ідентичність</string>
+    <string name="app_onboarding_identity_body">Ідентичністю називається ваша особиста пара ключів. Приватний ключ запечатано у вашому сховищі, і він ніколи не залишає цей пристрій. Створіть ідентичність зараз, додайте вже наявну або пропустіть цей крок і зробіть це пізніше на вкладці «Ідентичності».</string>
+    <string name="app_onboarding_recipients_title">Отримувачі</string>
+    <string name="app_onboarding_recipients_body">Додавайте отримувачів за відкритим ключем або іменем користувача GitHub. Шифруйте для однієї людини чи для кількох одразу, а також для себе, щоб завжди мати змогу відкрити власні файли.</string>
+    <string name="app_onboarding_files_title">Файли, текст і нотатки</string>
+    <string name="app_onboarding_files_body">Шифруйте й розшифровуйте файли на вкладці «Файли», шифруйте короткі повідомлення на вкладці «Текст» і зберігайте приватні нотатки під захистом сховища.</string>
+    <string name="app_onboarding_private_title">Без облікових записів і серверів</string>
+    <string name="app_onboarding_private_body">AgePony не має ні облікових записів, ні серверів, ні відстеження. Ваше сховище запечатано на цьому пристрої, і відкрити його можна лише біометрією, PIN-кодом пристрою або паролем. Ваші ключі й дані залишаються у вас.</string>
+    <string name="app_onboarding_skip">Пропустити</string>
+    <string name="app_onboarding_next">Далі</string>
+
+    <!-- Security prompts -->
+    <string name="security_yubikey_title">YubiKey</string>
+    <string name="security_yubikey_pin_title">PIN-код YubiKey</string>
+    <string name="security_continue">Продовжити</string>
+    <string name="security_ok">Гаразд</string>
+    <string name="security_confirm_pin">Підтвердьте PIN-код</string>
+    <string name="security_confirm_password">Підтвердьте пароль</string>
+    <string name="security_check_pin_failed">Не вдалося перевірити PIN-код.</string>
+    <string name="security_check_password_failed">Не вдалося перевірити пароль.</string>
+    <string name="security_wrong_pin">Неправильний PIN-код.</string>
+    <string name="security_wrong_password">Неправильний пароль.</string>
+    <string name="security_confirm_failed_title">Не вдалося підтвердити вашу особу</string>
+    <string name="security_confirm_subtitle">Підтвердьте свою особу</string>
+    <string name="security_sk_pin_body">Введіть PIN-код ключа безпеки, щоб дозволити підписування.</string>
+    <string name="security_sk_decrypt_pin_body">Введіть PIN-код ключа безпеки, щоб розшифрувати.</string>
+
+    <!-- QR scanner -->
+    <string name="app_scan_hint">Наведіть камеру на QR-код з отримувачем age або відкритим ключем SSH.</string>
+    <string name="app_scan_permission_needed">Для сканування QR-кодів потрібен доступ до камери.</string>
+    <string name="app_scan_allow_camera">Дозволити доступ до камери</string>
+
+    <!-- Share sheet -->
+    <string name="app_share_replace_unavailable">Застосунок, у якому ви виділили цей текст, дозволяє AgePony лише читати його, але не змінювати. Скопіюйте результат і вставте його замість виділеного.</string>
+    <!-- 5.1.0: Biometrics only lock screen and in-app checks (iOS E6, M-3, H-1) -->
+    <string name="app_locked_biometric_only_pin">Розблокуйте сховище біометрією або PIN-кодом.</string>
+    <string name="app_locked_biometric_only_password">Розблокуйте сховище біометрією або паролем.</string>
+    <string name="app_locked_screen_lock_note">Блокування екрана телефона не відкриває AgePony.</string>
+    <string name="app_use_biometrics">Використати біометрію</string>
+    <string name="app_use_fingerprint">Використати відбиток пальця</string>
+    <string name="app_biometric_refresh_title">Знову ввімкнути біометричне розблокування?</string>
+    <string name="app_biometric_refresh_body">Відбиток пальця або обличчя було додано чи видалено, тому біометрія перестала відкривати AgePony. Підтвердьте зараз за допомогою біометрії, щоб знову розблоковувати нею. До того часу сховище відкриває лише пароль застосунку або PIN-код.</string>
+    <string name="app_biometric_refresh_confirm">Увімкнути</string>
+    <string name="app_biometric_refresh_later">Не зараз</string>
+    <string name="security_biometric_unavailable">Біометрія зараз недоступна.</string>
+    <string name="security_biometric_changed">На цьому телефоні було додано або видалено відбиток пальця чи обличчя.</string>
+    <string name="security_biometric_changed_note_pin">Відколи сховище привʼязано до біометрії, на цьому телефоні було додано або видалено відбиток пальця чи обличчя, тому AgePony просить тут натомість PIN-код. Якщо це зробили не ви, то, перш ніж вводити PIN-код, перевірте в налаштуваннях безпеки телефона, чи немає там відбитка пальця або обличчя, яких ви не додавали.</string>
+    <string name="security_biometric_changed_note_password">Відколи сховище привʼязано до біометрії, на цьому телефоні було додано або видалено відбиток пальця чи обличчя, тому AgePony просить тут натомість пароль. Якщо це зробили не ви, то, перш ніж вводити пароль, перевірте в налаштуваннях безпеки телефона, чи немає там відбитка пальця або обличчя, яких ви не додавали.</string>
+    <string name="security_biometric_unavailable_note_pin">Біометрія зараз недоступна, тому AgePony просить натомість PIN-код. Блокування екрана телефона для цього ніколи не використовується.</string>
+    <string name="security_biometric_unavailable_note_password">Біометрія зараз недоступна, тому AgePony просить натомість пароль. Блокування екрана телефона для цього ніколи не використовується.</string>
+    <string name="security_owner_check_unavailable">AgePony зараз не може підтвердити, що це ви, бо не можна скористатися ні біометрією, ні блокуванням екрана. Спробуйте ще раз трохи згодом.</string>
+    <!-- 5.1.0: Text decrypt paste and signature checks (iOS L-1, L-3) -->
+    <string name="text_paste">Вставити</string>
+    <string name="text_signature">Підпис</string>
+    <string name="text_bundle_damaged">Текст розшифровано, але підписаний пакет у ньому пошкоджено.</string>
+    <string name="files_decrypt_done_signature_failed">Розшифровано, підпис не пройшов перевірку</string>
+    <string name="app_secret_type">Тип</string>
+    <string name="sign_verify_key_type_label">Тип ключа</string>
+    <string name="sign_verify_fingerprint_label">Відбиток ключа</string>
+    <string name="text_decrypt_another">Розшифрувати ще</string>
+    <!-- 5.2.0: onboarding identity page, shown on a replay when the vault already has identities -->
+    <plurals name="onboarding_identity_count">
+        <item quantity="one">У вашому сховищі %1$d ідентичність.</item>
+        <item quantity="few">У вашому сховищі %1$d ідентичності.</item>
+        <item quantity="many">У вашому сховищі %1$d ідентичностей.</item>
+        <item quantity="other">У вашому сховищі %1$d ідентичності.</item>
+    </plurals>
+
+    <!-- 5.2.0: Sign text -->
+    <string name="text_sign">Підписати текст</string>
+    <string name="text_verify">Перевірити текст</string>
+    <string name="text_sign_home_footer">Підпис тексту показує, хто написав текст і що його не змінено. Сам текст залишається читабельним.</string>
+    <string name="text_sign_input_label">Текст для підпису</string>
+    <string name="text_sign_input_footer">Підпис охоплює текст точно в такому вигляді, як тут, разом із пробілами й розривами рядків. Якщо змінити хоч один символ, підпис уже не пройде перевірку.</string>
+    <!-- %1$s: the signature namespace, agepony -->
+    <string name="text_sign_cli_footer">Щоб перевірити підпис на компʼютері, збережіть текст у файл точно в такому вигляді, як є, і виконайте ssh-keygen -Y verify -n %1$s.</string>
+    <string name="text_sign_action">Підписати</string>
+    <string name="text_sign_failed">Не вдалося підписати текст.</string>
+    <string name="text_share_signature">Поділитися підписом</string>
+    <string name="text_sign_result_footer">Надішліть це разом із текстом. Інша людина перевірить підпис за допомогою функції «Перевірити текст» або на компʼютері за допомогою ssh-keygen і файлу підписувачів:</string>
+    <string name="text_sign_another">Підписати інший текст</string>
+    <string name="text_verify_input_label">Підписаний текст</string>
+    <string name="text_verify_input_footer">Вставте текст точно в такому вигляді, у якому його підписано. Через змінений пробіл чи розрив рядка підпис не пройде перевірку.</string>
+    <string name="text_verify_signature_label">Підпис (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_paste_signature">Вставити підпис</string>
+    <string name="text_verify_action">Перевірити</string>
+    <string name="text_verify_mismatch">Підпис не відповідає цьому тексту.</string>
+    <string name="text_verify_another">Перевірити інший текст</string>
+    <string name="text_encrypt_sign_offer">За бажання підпишіть текст, щоб отримувач бачив, що він від вас.</string>
+    <string name="text_encrypt_sign_detail">Підпис запечатано всередині зашифрованого тексту, тому лише той, хто може його розшифрувати, побачить, хто підписав. AgePony перевіряє підпис під час розшифрування тексту.</string>
+    <string name="sign_sk_pin_in_flow">Для цього ключа безпеки потрібен PIN-код. Введіть його, а потім знову прикладіть ключ до телефона.</string>
+    <string name="sign_sk_pin_continue">Продовжити</string>
+    <string name="sign_working_security_key_usb">Прикладіть ключ безпеки до задньої панелі телефона й тримайте його або підключіть ключ…</string>
+    <string name="sign_working_security_key_touch">Торкніться ключа безпеки…</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="sign_verify_batch_intro">Щоб перевірити багато файлів одразу, виберіть файли разом із їхніми файлами .sig або виберіть папку. Файл із назвою X перевіряється за підписом X.sig у тій самій папці.</string>
+    <string name="sign_verify_pick_many">Вибрати кілька файлів…</string>
+    <string name="sign_verify_pick_folder">Вибрати папку…</string>
+    <string name="sign_verify_batch_progress">Перевірка %1$d із %2$d…</string>
+    <string name="batch_verify_nothing">Тут немає чого перевіряти.</string>
+    <string name="batch_verify_summary">Перевірено: %1$d; дійсних, але не довірених: %2$d; не пройшли перевірку: %3$d; без пари: %4$d.</string>
+    <string name="batch_verify_orphan">Підпис без файлу.</string>
+    <string name="batch_verify_no_detached">Немає відокремленого підпису. Підпис усередині зашифрованого файлу перевіряється під час його розшифрування.</string>
+    <string name="batch_verify_no_signature">Підпис не знайдено.</string>
+    <string name="batch_verify_unreadable">Не вдалося прочитати файл або його підпис.</string>
+    <string name="batch_verify_title_invalid">Деякі підписи не пройшли перевірку</string>
+    <string name="batch_verify_title_ok">Усі підписи перевірено</string>
+    <string name="batch_verify_title_checked">Перевірено</string>
+
+    <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
+    <string name="sign_verify_namespace_label">Простір імен</string>
+</resources>

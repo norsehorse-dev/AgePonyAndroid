@@ -318,4 +318,21 @@
     <string name="restore_settings_restored">Restauradas</string>
     <string name="restore_error_read">Não foi possível ler esse arquivo.</string>
     <string name="restore_error_too_big">Esse arquivo é grande demais para ser um backup do AgePony.</string>
+
+    <!-- 5.3.0 RC7: Settings opens on six pages. -->
+    <string name="settings_category_security">Segurança e privacidade</string>
+    <string name="settings_category_security_summary">Bloqueio, senha ou PIN, coação, bloqueio automático, capturas de tela</string>
+    <string name="settings_category_encryption">Criptografia</string>
+    <string name="settings_category_encryption_summary">Padrões para novos arquivos, Criptografar também para, fator de trabalho da frase secreta</string>
+    <string name="settings_category_keys">Chaves e signatários</string>
+    <string name="settings_category_keys_summary">Identidade ativa, proxy para a busca de chaves no GitHub, excluídos recentemente</string>
+    <string name="settings_category_backup">Backup e transferência</string>
+    <string name="settings_category_backup_summary">Enviar ou receber chaves, restaurar de um backup em papel, fazer backup de tudo, redefinir</string>
+    <string name="settings_category_appearance">Aparência e idioma</string>
+    <string name="settings_category_appearance_summary">Idioma do app</string>
+    <string name="settings_category_help">Ajuda e sobre o app</string>
+    <string name="settings_category_help_summary">Ajuda, feedback, versão, licenças, mais apps</string>
+    <string name="settings_more_hashpony_detail">Calcule e verifique o hash de arquivos, como faz o sha256sum</string>
+    <string name="settings_more_stegpony_detail">Oculte mensagens criptografadas em imagens comuns</string>
+    <string name="settings_more_tappony_detail">Aproxime uma tag NFC e envie-a para o seu próprio servidor</string>
 </resources>

@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings tab -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_ok">موافق</string>
+    <string name="settings_action_change">تغيير</string>
+    <string name="settings_action_remove">إزالة</string>
+
+    <!-- Security: lock mode -->
+    <string name="settings_section_security">الأمان</string>
+    <string name="settings_lock_intro">طريقة قفل خزنة AgePony. كلمة المرور أو رمز PIN الذي تضبطه أدناه طريقة ثانية للدخول إلى جانب «المقاييس الحيوية» أو «رمز PIN أو نقش أو كلمة مرور الجهاز»، وليس خطوة إضافية. ومع «بلا قفل» تكون كلمة المرور الطريقة الوحيدة للدخول.</string>
+    <string name="settings_pin_only_note_pin">أوقف رمز PIN للإكراه لتستخدم فتح القفل ببصمة الإصبع أو بقفل شاشة الجهاز.</string>
+    <string name="settings_pin_only_note_password">أوقف كلمة مرور الإكراه لتستخدم فتح القفل ببصمة الإصبع أو بقفل شاشة الجهاز.</string>
+    <string name="settings_lock_biometric">المقاييس الحيوية</string>
+    <string name="settings_lock_biometric_detail">تفتح بصمة إصبعك أو وجهك قفل الخزنة، ويبقى رمز PIN أو النقش أو كلمة المرور الخاصة بجهازك بديلًا احتياطيًا.</string>
+    <string name="settings_lock_biometric_unavailable">يتطلب تسجيل بصمة إصبع أو وجه على هذا الجهاز.</string>
+    <string name="settings_lock_device">رمز PIN أو نقش أو كلمة مرور الجهاز</string>
+    <string name="settings_lock_device_no_screen_lock">اضبط قفل الشاشة في إعدادات Android لاستخدام هذا الخيار.</string>
+    <string name="settings_lock_device_legacy">مطلوب عند كل فتح للقفل. في إصدار Android هذا يقيِّد الوصول لكنه لا يضيف تشفيرًا مدعومًا بالعتاد؛ أما كلمة مرور الخزنة أدناه فتضيفه.</string>
+    <string name="settings_lock_device_detail">يُطلب رمز PIN أو النقش أو كلمة المرور الخاصة بجهازك عند كل فتح للقفل، ويُتحقق منه مقابل المفتاح المحفوظ في العتاد.</string>
+    <string name="settings_lock_off">بلا قفل</string>
+    <string name="settings_lock_off_detail_pin">بلا تحقق ببصمة الإصبع ولا بقفل شاشة الجهاز. عندها يكون رمز PIN أدناه الطريقة الوحيدة للدخول.</string>
+    <string name="settings_lock_off_detail_password">بلا تحقق ببصمة الإصبع ولا بقفل شاشة الجهاز. عندها تكون كلمة المرور أدناه الطريقة الوحيدة للدخول.</string>
+    <string name="settings_lock_off_detail_open">تُفتح الخزنة دون أي تأكيد: كل من يفتح التطبيق يدخل إليها. اضبط كلمة مرور أدناه لتكون الطريقة الوحيدة للدخول.</string>
+    <string name="settings_confirm_lock_off">إيقاف فتح القفل ببصمة الإصبع وبقفل شاشة الجهاز</string>
+
+    <!-- Security: app password or PIN, duress -->
+    <string name="settings_set_secret_button">ضبط كلمة مرور أو رمز PIN…</string>
+    <string name="settings_set_secret_hint">كلمة مرور تفتح بها القفل حتى إن لم تُسجَّل أي مقاييس حيوية، وهي الأساس الذي تُبنى عليه كلمة مرور الإكراه.</string>
+    <string name="settings_secret_set_pin">تم ضبط رمز PIN لفتح القفل.</string>
+    <string name="settings_secret_set_password">تم ضبط كلمة مرور لفتح القفل.</string>
+    <string name="settings_pin_too_short">رمز PIN الحالي أقصر من الحد الذي يطلبه AgePony الآن، وهو %1$d من الأرقام. ما زال يعمل، لكن الرمز الأطول أصعب تخمينًا بكثير. غيِّره أدناه.</string>
+    <string name="settings_password_too_short">كلمة المرور الحالية أقصر من الحد الذي يطلبه AgePony الآن، وهو %1$d من الأحرف. ما زالت تعمل، لكن الكلمة الأطول أصعب تخمينًا بكثير. غيِّرها أدناه.</string>
+    <string name="settings_confirm_change_pin">تغيير رمز PIN</string>
+    <string name="settings_confirm_change_password">تغيير كلمة المرور</string>
+    <string name="settings_set_duress_button_pin">ضبط رمز PIN للإكراه…</string>
+    <string name="settings_set_duress_button_password">ضبط كلمة مرور الإكراه…</string>
+    <string name="settings_duress_hint_pin">رمز PIN ثانٍ مختلف يمحو الخزنة بصمت بدلًا من فتحها. إذا أُدخل تحت الإكراه ترك تطبيقًا فارغًا ليس فيه ما يُكشف. لا تأكيد ولا تراجع. ما دام مضبوطًا يتوقف فتح القفل ببصمة الإصبع وبقفل شاشة الجهاز، فتطلب شاشة القفل رمز PIN دائمًا.</string>
+    <string name="settings_duress_hint_password">كلمة مرور ثانية مختلفة تمحو الخزنة بصمت بدلًا من فتحها. إذا أُدخلت تحت الإكراه تركت تطبيقًا فارغًا ليس فيه ما يُكشف. لا تأكيد ولا تراجع. ما دامت مضبوطة يتوقف فتح القفل ببصمة الإصبع وبقفل شاشة الجهاز، فتطلب شاشة القفل كلمة المرور دائمًا.</string>
+    <string name="settings_duress_set_pin">تم ضبط رمز PIN للإكراه. إدخاله يمحو الخزنة. يبقى فتح القفل ببصمة الإصبع وبقفل شاشة الجهاز متوقفًا ما دام مضبوطًا.</string>
+    <string name="settings_duress_set_password">تم ضبط كلمة مرور الإكراه. إدخالها يمحو الخزنة. يبقى فتح القفل ببصمة الإصبع وبقفل شاشة الجهاز متوقفًا ما دامت مضبوطة.</string>
+    <string name="settings_confirm_remove_duress_pin">إزالة رمز PIN للإكراه</string>
+    <string name="settings_confirm_remove_duress_password">إزالة كلمة مرور الإكراه</string>
+    <plurals name="settings_erase_title">
+        <item quantity="zero">محو الخزنة بعد %1$d محاولات خاطئة</item>
+        <item quantity="one">محو الخزنة بعد %1$d محاولة خاطئة</item>
+        <item quantity="two">محو الخزنة بعد %1$d محاولتين خاطئتين</item>
+        <item quantity="few">محو الخزنة بعد %1$d محاولات خاطئة</item>
+        <item quantity="many">محو الخزنة بعد %1$d محاولة خاطئة</item>
+        <item quantity="other">محو الخزنة بعد %1$d محاولة خاطئة</item>
+    </plurals>
+    <plurals name="settings_erase_detail_pin">
+        <item quantity="zero">بعد إدخال رمز PIN خاطئ %1$d مرات متتالية، يمحو AgePony الخزنة عند شاشة القفل كما يفعل رمز PIN للإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+        <item quantity="one">بعد إدخال رمز PIN خاطئ %1$d مرة، يمحو AgePony الخزنة عند شاشة القفل كما يفعل رمز PIN للإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+        <item quantity="two">بعد إدخال رمز PIN خاطئ %1$d مرتين متتاليتين، يمحو AgePony الخزنة عند شاشة القفل كما يفعل رمز PIN للإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+        <item quantity="few">بعد إدخال رمز PIN خاطئ %1$d مرات متتالية، يمحو AgePony الخزنة عند شاشة القفل كما يفعل رمز PIN للإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+        <item quantity="many">بعد إدخال رمز PIN خاطئ %1$d مرة متتالية، يمحو AgePony الخزنة عند شاشة القفل كما يفعل رمز PIN للإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+        <item quantity="other">بعد إدخال رمز PIN خاطئ %1$d مرة متتالية، يمحو AgePony الخزنة عند شاشة القفل كما يفعل رمز PIN للإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+    </plurals>
+    <plurals name="settings_erase_detail_password">
+        <item quantity="zero">بعد إدخال كلمة مرور خاطئة %1$d مرات متتالية، يمحو AgePony الخزنة عند شاشة القفل كما تفعل كلمة مرور الإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+        <item quantity="one">بعد إدخال كلمة مرور خاطئة %1$d مرة، يمحو AgePony الخزنة عند شاشة القفل كما تفعل كلمة مرور الإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+        <item quantity="two">بعد إدخال كلمة مرور خاطئة %1$d مرتين متتاليتين، يمحو AgePony الخزنة عند شاشة القفل كما تفعل كلمة مرور الإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+        <item quantity="few">بعد إدخال كلمة مرور خاطئة %1$d مرات متتالية، يمحو AgePony الخزنة عند شاشة القفل كما تفعل كلمة مرور الإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+        <item quantity="many">بعد إدخال كلمة مرور خاطئة %1$d مرة متتالية، يمحو AgePony الخزنة عند شاشة القفل كما تفعل كلمة مرور الإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+        <item quantity="other">بعد إدخال كلمة مرور خاطئة %1$d مرة متتالية، يمحو AgePony الخزنة عند شاشة القفل كما تفعل كلمة مرور الإكراه. وابتداءً من المحاولة الخاطئة رقم %2$d، يطول الانتظار قبل كل محاولة جديدة.</item>
+    </plurals>
+    <string name="settings_confirm_stop_erasing">إيقاف المحو بعد المحاولات الخاطئة</string>
+    <string name="settings_screenshots">السماح بلقطات الشاشة</string>
+    <string name="settings_screenshots_detail">عند الإيقاف: لا تظهر شاشات AgePony في لقطات الشاشة ولا في تسجيلات الشاشة ولا في معاينة التطبيقات الأخيرة. فعِّله فقط ما دمت تحتاج إلى التقاط شاشة.</string>
+
+    <!-- Set / change / remove secret dialogs -->
+    <string name="settings_set_secret_title">ضبط كلمة مرور أو رمز PIN</string>
+    <string name="settings_set_duress_title_pin">ضبط رمز PIN للإكراه</string>
+    <string name="settings_set_duress_title_password">ضبط كلمة مرور الإكراه</string>
+    <string name="settings_set_duress_confirm">ضبط الإكراه</string>
+    <string name="settings_set_duress_body_pin">أدخل رمز PIN ثانيًا يختلف عن رمزك الحقيقي. إدخاله عند فتح القفل يمحو الخزنة بصمت. اختر رمزًا تتذكره تحت الضغط ولا تكتبه بحكم العادة. يتوقف فتح القفل ببصمة الإصبع وبقفل شاشة الجهاز ما دام مضبوطًا، لذا أكِّد رمز PIN الحالي أولًا.</string>
+    <string name="settings_set_duress_body_password">أدخل كلمة مرور ثانية تختلف عن كلمتك الحقيقية. إدخالها عند فتح القفل يمحو الخزنة بصمت. اختر كلمة تتذكرها تحت الضغط ولا تكتبها بحكم العادة. يتوقف فتح القفل ببصمة الإصبع وبقفل شاشة الجهاز ما دامت مضبوطة، لذا أكِّد كلمة المرور الحالية أولًا.</string>
+    <string name="settings_current_pin">رمز PIN الحالي</string>
+    <string name="settings_current_password">كلمة المرور الحالية</string>
+    <string name="settings_remove_title_pin">إزالة رمز PIN؟</string>
+    <string name="settings_remove_title_password">إزالة كلمة المرور؟</string>
+    <string name="settings_remove_body_duress_pin">لن تطلبه الخزنة بعد الآن، وسيُزال رمز PIN للإكراه أيضًا.</string>
+    <string name="settings_remove_body_duress_password">لن تطلبها الخزنة بعد الآن، وستُزال كلمة مرور الإكراه أيضًا.</string>
+    <string name="settings_remove_body">لن تطلبه الخزنة بعد الآن. وستُفتح عندها بوضع القفل المحدد أعلاه فقط.</string>
+    <string name="settings_confirm_remove_pin">إزالة رمز PIN</string>
+    <string name="settings_confirm_remove_password">إزالة كلمة المرور</string>
+    <string name="settings_cant_remove_title">لا يمكن إزالته بعد</string>
+    <string name="settings_save">حفظ</string>
+    <string name="settings_kind_password">كلمة مرور</string>
+    <string name="settings_kind_pin">رمز PIN</string>
+    <string name="settings_pin_min">عدد الأرقام: %1$d على الأقل.</string>
+    <string name="settings_password_min">عدد الأحرف: %1$d على الأقل.</string>
+    <string name="settings_confirm_field">تأكيد</string>
+    <string name="settings_mismatch">الإدخالان غير متطابقين.</string>
+
+    <!-- Encryption -->
+    <string name="settings_encrypt_to_self">التشفير لنفسك افتراضيًا</string>
+    <string name="settings_encrypt_to_self_detail">يحدِّد هويتك النشطة مسبقًا عند اختيار المستلِمين، لتستطيع دائمًا فك تشفير ملفاتك.</string>
+    <string name="settings_armor_default">التدريع كنص افتراضيًا</string>
+    <string name="settings_armor_default_detail">تبدأ شاشة التشفير وتدريع ASCII مفعَّل. الناتج المدرَّع يُلصق في رسالة، أما الصيغة الثنائية الخام فأصغر بنحو الثلث. تغيير مفتاح التبديل أثناء التشفير يحدِّث هذا الإعداد أيضًا.</string>
+    <string name="settings_passphrase_default">عبارة المرور فقط افتراضيًا</string>
+    <string name="settings_passphrase_default_detail">يفتح منتقي المستلِمين في وضع عبارة المرور (scrypt) بدلًا من اختيار المفاتيح، وهو مناسب إن كنت تشفِّر بعبارة مرور في الغالب.</string>
+    <string name="settings_forget_passphrase">نسيان عبارة المرور المحفوظة في الذاكرة</string>
+    <string name="settings_forget">نسيان</string>
+    <string name="settings_forget_passphrase_detail">توجد عبارة مرور محفوظة في الذاكرة حتى لا تُطلب منك إلا مرة واحدة لمجموعة من الملفات. لا تُكتب على القرص أبدًا، وتُمحى من الذاكرة كلما أُقفلت الخزنة.</string>
+    <string name="settings_work_factor">معامل الجهد لعبارة المرور</string>
+    <string name="settings_work_factor_detail_default">2^%1$d: يحجز scrypt نحو %2$d ميغابايت من الذاكرة أثناء اشتقاق المفتاح، أيًّا كان حجم الملف. هذه هي القيمة الافتراضية في age. تُخزَّن القيمة في الملف، فتستطيع أي أداة age فتحه.</string>
+    <string name="settings_work_factor_detail_custom">2^%1$d: يحجز scrypt نحو %2$d ميغابايت من الذاكرة أثناء اشتقاق المفتاح، أيًّا كان حجم الملف. القيمة الافتراضية في age هي 2^%3$d. تُخزَّن القيمة في الملف، فتستطيع أي أداة age فتحه.</string>
+
+    <!-- Auto-lock -->
+    <string name="settings_section_autolock">القفل التلقائي</string>
+    <string name="settings_autolock_label">القفل بعد مغادرة التطبيق</string>
+    <string name="settings_confirm_lock_less">القفل بوتيرة أقل</string>
+    <string name="settings_autolock_detail">المدة التي ينتظرها AgePony بعد انتقالك إلى تطبيق آخر قبل قفل الخزنة. المدة الأقصر أكثر أمانًا، والأطول تحفظ موضعك عند تبديل سريع بين التطبيقات. إطفاء الشاشة يُعد مغادرة للتطبيق.</string>
+    <string name="settings_autolock_immediately">فورًا</string>
+    <plurals name="settings_autolock_seconds">
+        <item quantity="zero">%1$d ثوانٍ</item>
+        <item quantity="one">%1$d ثانية</item>
+        <item quantity="two">%1$d ثانيتان</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانية</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+    <plurals name="settings_autolock_minutes">
+        <item quantity="zero">%1$d دقائق</item>
+        <item quantity="one">%1$d دقيقة</item>
+        <item quantity="two">%1$d دقيقتان</item>
+        <item quantity="few">%1$d دقائق</item>
+        <item quantity="many">%1$d دقيقة</item>
+        <item quantity="other">%1$d دقيقة</item>
+    </plurals>
+
+    <!-- Network -->
+    <string name="settings_section_network">الشبكة</string>
+    <string name="settings_network_intro">وجِّه اتصال الشبكة الوحيد، وهو جلب المفاتيح من GitHub، عبر خادم وكيل. كل ما عداه في AgePony يعمل دون اتصال أصلًا.</string>
+    <string name="settings_proxy_off">متوقف</string>
+    <string name="settings_proxy_off_detail">اتصال مباشر (الافتراضي).</string>
+    <string name="settings_proxy_orbot">Orbot (Tor)</string>
+    <string name="settings_proxy_orbot_detail">SOCKS5 إلى %1$s:%2$d.</string>
+    <string name="settings_proxy_custom">مخصص</string>
+    <string name="settings_proxy_custom_detail">خادم وكيل SOCKS5 أو HTTP خاص بك.</string>
+    <string name="settings_orbot_missing">يبدو أن Orbot غير مثبَّت. ثبِّته من Google Play أو F-Droid، أو اختر «مخصص» للتوجيه إلى منفذ SOCKS آخر لشبكة Tor.</string>
+    <string name="settings_proxy_socks">SOCKS5 (Tor)</string>
+    
+    <string name="settings_proxy_host">مضيف الخادم الوكيل</string>
+    <string name="settings_proxy_port">المنفذ</string>
+    <string name="settings_proxy_username">اسم مستخدم الخادم الوكيل (اختياري)</string>
+    <string name="settings_proxy_password">كلمة مرور الخادم الوكيل (اختياري)</string>
+    <string name="settings_proxy_credentials_detail">مع Tor/Orbot، يضع اسم المستخدم وكلمة المرور حركة بيانات AgePony على دائرة خاصة بها (عزل التدفقات). ومع خادم وكيل حقيقي هما بيانات اعتماد عادية. اتركهما فارغين إن لم تحتج إليهما.</string>
+    <string name="settings_proxy_no_fallback">إذا تعذَّر الوصول إلى الخادم الوكيل، يفشل جلب المفاتيح ولا يُستعاض عنه باتصال مباشر.</string>
+
+    <!-- Active identity -->
+    <string name="settings_section_active_identity">الهوية النشطة</string>
+    <string name="settings_no_identities">لا توجد هويات بعد. أضف هوية من تبويب «الهويات».</string>
+    <string name="settings_active_identity_detail">الهوية النشطة هي المستلِم الافتراضي لخيار «التشفير لنفسك»، وأول هوية تُجرَّب عند فك التشفير.</string>
+
+    <!-- Move and back up keys -->
+    <string name="settings_section_keys">نقل المفاتيح ونسخها احتياطيًا</string>
+    <string name="settings_send_keys">إرسال المفاتيح إلى جهاز آخر</string>
+    <string name="settings_receive_keys">استقبال المفاتيح من جهاز آخر</string>
+    <string name="settings_paper_restore">الاستعادة من نسخة احتياطية ورقية</string>
+    <string name="settings_keys_detail">لإنشاء نسخة احتياطية ورقية، افتح هوية من تبويب «الهويات». المفاتيح العتادية تبقى على هذا الجهاز ولا يمكن نقلها ولا نسخها احتياطيًا.</string>
+    <string name="settings_lock_now">قفل الخزنة الآن</string>
+
+    <!-- About -->
+    <string name="settings_section_about">حول التطبيق</string>
+    <string name="settings_version">الإصدار</string>
+    <string name="settings_website">الموقع الإلكتروني</string>
+    <string name="settings_source_code">الشيفرة المصدرية</string>
+    <string name="settings_age_spec">مواصفة age</string>
+    <string name="settings_licenses">تراخيص المصادر المفتوحة</string>
+    <string name="settings_made_by">من تطوير</string>
+    <string name="settings_desktop">AgePony لسطح المكتب</string>
+    <string name="settings_desktop_detail">تشفير age لأنظمة macOS و Linux و Windows</string>
+
+    <!-- More from NorseHorse (app names stay literal in code) -->
+    <string name="settings_section_more">المزيد من NorseHorse</string>
+    <string name="settings_more_all">كل تطبيقات Pony</string>
+    <string name="settings_more_all_detail">العائلة كلها على pony.norsehor.se</string>
+    <string name="settings_more_pgpony_detail">تشفير OpenPGP للرسائل والملفات</string>
+    <string name="settings_more_quorumpony_detail">تقسيم سرّ إلى بطاقات تعيد بناءه مجتمعةً</string>
+    <string name="settings_more_carrierpony_detail">مراسلة خاصة ونقل ملفات، بتشفير تام بين الطرفين</string>
+    <string name="settings_more_burnpony_detail">ملاحظات مشفَّرة ذاتية الإتلاف، تُشفَّر على هاتفك</string>
+    <string name="settings_more_vaultpony_detail">خزائن مشفَّرة متوافقة مع VeraCrypt، كلها على جهازك</string>
+    <string name="settings_more_passpony_detail">عميل لمخازن كلمات المرور pass و passage</string>
+    <string name="settings_more_relaypony_detail">نقل ملفات مشفَّر من هاتف إلى هاتف</string>
+    <string name="settings_more_scrubpony_detail">إزالة البيانات الوصفية المعرِّفة من الصور دون تغيير بكسل واحد</string>
+
+    <!-- Help and feedback -->
+    <string name="settings_section_help">المساعدة والتعليقات</string>
+    <string name="settings_help">المساعدة والأسئلة الشائعة</string>
+    <string name="settings_security_info">كيف يحمي AgePony ملفاتك</string>
+    <string name="settings_replay_intro">إعادة عرض المقدمة</string>
+    <string name="settings_replay_intro_detail">جولة تعرِّفك بما يفعله AgePony وكيف تبقى مفاتيحك خاصة على هذا الجهاز.</string>
+    <string name="settings_rate">تقييم AgePony</string>
+    <string name="settings_rate_detail">إن أفادك AgePony، فتقييمك يساعد الآخرين على العثور عليه.</string>
+    <string name="settings_send_feedback">إرسال تعليقات</string>
+    <string name="settings_send_feedback_detail">وجدت خللًا أو لديك فكرة؟ يفتح هذا الخيار رسالة بريد إلكتروني إلى NorseHorse مع تفاصيل التطبيق والجهاز معبَّأة مسبقًا.</string>
+    <string name="settings_recently_deleted">المحذوفة مؤخرًا</string>
+    <string name="settings_recently_deleted_detail">استعِد هوية أو مستلِمًا حذفته، خلال مدة أقصاها 30 يومًا.</string>
+
+    <!-- Reset -->
+    <string name="settings_reset">إعادة الضبط</string>
+    <string name="settings_reset_button">إعادة ضبط AgePony</string>
+    <string name="settings_reset_detail">تمحو كل الهويات والمستلِمين والملاحظات المخزَّنة. الملفات التي حفظتها خارج AgePony لا تُمَس. لا يمكن التراجع عن ذلك.</string>
+    <string name="settings_reset_title">إعادة ضبط AgePony؟</string>
+    <string name="settings_reset_body">سيُحذف كل ما في الخزنة من هويات ومستلِمين وملاحظات مشفَّرة. الملفات المحفوظة خارج AgePony لا تتأثر. لا يمكن التراجع عن ذلك.</string>
+
+    <!-- Recently deleted -->
+    <string name="settings_trash_intro">تنتظر الهويات والمستلِمون المحذوفون هنا %1$d يومًا قبل حذفهم نهائيًا. استعادة الهوية تعيد مفتاحها الخاص سليمًا.</string>
+    <string name="settings_trash_empty_state_title">لا محذوفات حديثة</string>
+    <string name="settings_trash_empty">الهويات والمستلِمون الذين تحذفهم يظهرون هنا، ويمكنك استعادتهم.</string>
+    <string name="settings_trash_identities">الهويات</string>
+    <string name="settings_trash_recipients">المستلِمون</string>
+    <string name="settings_trash_empty_bin">إفراغ سلة المحذوفات</string>
+    <string name="settings_trash_empty_title">إفراغ سلة المحذوفات؟</string>
+    <string name="settings_trash_empty_body">سيُحذف كل ما هنا نهائيًا. المفتاح الخاص لأي هوية محذوفة سيضيع إلى الأبد. لا يمكن التراجع عن ذلك.</string>
+    <string name="settings_trash_empty_confirm">إفراغ</string>
+    <string name="settings_trash_purge_title">حذف «%1$s» نهائيًا؟</string>
+    <string name="settings_trash_purge_identity_body">ستُحذف الهوية ومفتاحها الخاص نهائيًا. الملفات المشفَّرة إليها لن يمكن فتحها بعد ذلك أبدًا. لا يمكن التراجع عن ذلك.</string>
+    <string name="settings_trash_purge_recipient_body">سيُحذف المستلِم نهائيًا. لا يمكن التراجع عن ذلك.</string>
+    <string name="settings_trash_restore">استعادة</string>
+    <string name="settings_trash_deleted_just_now">تم الحذف للتو</string>
+    <plurals name="settings_trash_deleted_minutes">
+        <item quantity="zero">تم الحذف منذ %1$d دقائق</item>
+        <item quantity="one">تم الحذف منذ %1$d دقيقة</item>
+        <item quantity="two">تم الحذف منذ %1$d دقيقتين</item>
+        <item quantity="few">تم الحذف منذ %1$d دقائق</item>
+        <item quantity="many">تم الحذف منذ %1$d دقيقة</item>
+        <item quantity="other">تم الحذف منذ %1$d دقيقة</item>
+    </plurals>
+    <plurals name="settings_trash_deleted_hours">
+        <item quantity="zero">تم الحذف منذ %1$d ساعات</item>
+        <item quantity="one">تم الحذف منذ %1$d ساعة</item>
+        <item quantity="two">تم الحذف منذ %1$d ساعتين</item>
+        <item quantity="few">تم الحذف منذ %1$d ساعات</item>
+        <item quantity="many">تم الحذف منذ %1$d ساعة</item>
+        <item quantity="other">تم الحذف منذ %1$d ساعة</item>
+    </plurals>
+    <plurals name="settings_trash_deleted_days">
+        <item quantity="zero">تم الحذف منذ %1$d أيام</item>
+        <item quantity="one">تم الحذف منذ %1$d يوم</item>
+        <item quantity="two">تم الحذف منذ %1$d يومين</item>
+        <item quantity="few">تم الحذف منذ %1$d أيام</item>
+        <item quantity="many">تم الحذف منذ %1$d يومًا</item>
+        <item quantity="other">تم الحذف منذ %1$d يوم</item>
+    </plurals>
+
+    <!-- How AgePony protects your files -->
+    <string name="settings_security_intro">ما يفعله التطبيق لك بعبارات بسيطة، وما يتعمد ألا يفعله.</string>
+    <string name="settings_security_device_title">كل شيء يجري على هذا الجهاز</string>
+    <string name="settings_security_device_body">لا حساب في AgePony، ولا يتصل بأي خادم تابع لنا. التشفير وفك التشفير ومفاتيحك كلها تبقى على هذا الهاتف. الاستثناء الوحيد هو جلب المفتاح العام لمستلِم من GitHub، وهو لا يجري إلا حين تطلبه، ويمكنك توجيهه عبر خادم وكيل.</string>
+    <string name="settings_security_format_title">صيغة age وخوارزمياتها</string>
+    <string name="settings_security_format_body">تستخدم الملفات صيغة age: خوارزمية X25519 للمستلِمين بمفاتيح عامة، و ChaCha20-Poly1305 للمحتوى، و scrypt حين تشفِّر بعبارة مرور. وتضيف الهويات المقاومة للحوسبة الكمّية ML-KEM إلى تبادل المفاتيح. هذه خيارات حديثة نالت مراجعة وافية، والصيغة هي نفسها التي تستخدمها أداة سطر الأوامر age.</string>
+    <string name="settings_security_vault_title">خزنتك على القرص</string>
+    <string name="settings_security_vault_body">تُحفظ الهويات والمستلِمون والملاحظات في ملف خزنة مشفَّر. مفتاحه محفوظ لدى Android Keystore، ويمكنك اشتراط رمز PIN أو النقش أو كلمة المرور الخاصة بجهازك، أو بصمة الإصبع، لفتح القفل. والخزنة وهي مقفلة ليست سوى نص مشفَّر على القرص.</string>
+    <string name="settings_security_passphrase_title">عبارات المرور في الذاكرة فقط</string>
+    <string name="settings_security_passphrase_body">عبارة المرور التي تكتبها لتشفير ملف تبقى في الذاكرة لتعفيك من إعادة كتابتها لمجموعة من الملفات. لا تُكتب على القرص أبدًا، ولا تُخزَّن في الخزنة، وتُمحى من الذاكرة حين ينتقل التطبيق إلى الخلفية أو تُقفل الخزنة.</string>
+    <string name="settings_security_duress_title">كلمة مرور الإكراه، إن ضبطتها</string>
+    <string name="settings_security_duress_body">يمكنك ضبط كلمة مرور ثانية تمحو الخزنة بصمت إذا أُدخلت عند فتح القفل. وُجدت للحظة التي تُجبَر فيها على فتح التطبيق وتفضِّل أن يظهر فارغًا.</string>
+    <string name="settings_security_not_doing_title">ما لا يفعله AgePony</string>
+    <string name="settings_security_no_cloud">لا ينسخ مفاتيحك احتياطيًا إلى أي خدمة سحابية. إن فقدت هذا الجهاز دون تصدير، ضاعت المفاتيح.</string>
+    <string name="settings_security_no_recovery">لا يستطيع استرجاع مفتاح خاص حذفته نهائيًا، ولا نستطيع نحن ذلك.</string>
+    <string name="settings_security_no_telemetry">لا يرسل أي تحليلات ولا بيانات قياس عن بُعد. لا يغادر الجهاز شيء عن ملفاتك أو استخدامك.</string>
+    <string name="settings_security_no_outside">لا يستطيع حماية الملفات بعد خروجها من AgePony، ولا الدفاع عن هاتف مخترَق أصلًا على مستوى النظام.</string>
+    <string name="settings_security_footer">AgePony مفتوح المصدر. إن أردت التحقق من أي مما سبق، فرابط الشيفرة المصدرية في «الإعدادات» ضمن «حول التطبيق».</string>
+
+    <!-- Help and FAQ -->
+    <string name="settings_help_intro">إجابات قصيرة عن أكثر ما يسأل عنه الناس.</string>
+    <string name="settings_help_what_q">ما age، وما AgePony؟</string>
+    <string name="settings_help_what_a">age صيغة حديثة ومفتوحة لتشفير الملفات: صغيرة ومدقَّقة وخالية من تعقيدات الأدوات القديمة الموروثة. أما AgePony فعميل age سهل الاستخدام لهاتفك. الملفات التي يكتبها ملفات age عادية تفتحها أي أداة age.</string>
+    <string name="settings_help_recipient_q">ما المستلِم؟</string>
+    <string name="settings_help_recipient_a">المستلِم هو من تشفِّر إليه، ويُعرَف بمفتاحه العام (سلسلة age1... أو مفتاح SSH عام). أضف المستلِم مرة واحدة فتستطيع تشفير ملفات لا يفتحها سواه. لا تحتاج إلى مفتاحه الخاص أبدًا، بل إلى المفتاح العام الذي يشاركه فقط.</string>
+    <string name="settings_help_choice_q">عبارة مرور أم مفتاح: أيهما أستخدم؟</string>
+    <string name="settings_help_choice_a">المفتاح (أي الهوية) هو الأنسب حين تشفِّر لنفسك أو لأشخاص تتبادل معهم المفاتيح: لا شيء تحفظه ولا شيء تكتبه. وعبارة المرور هي الأنسب لملف عابر تريد إعطاءه لمن لا يستخدم AgePony، فهو لا يحتاج إلا إلى عبارة المرور، لا إلى مفتاح.</string>
+    <string name="settings_help_armor_q">ما معنى «التدريع كنص»؟</string>
+    <string name="settings_help_armor_a">يكتب التدريع الملف المشفَّر بحروف وأرقام عادية بدلًا من بايتات خام، فتستطيع لصقه في محادثة أو رسالة بريد إلكتروني. يكون حجمه أكبر قليلًا. اتركه متوقفًا للملفات التي ترسلها كمرفقات.</string>
+    <string name="settings_help_archive_q">شفَّرت عدة ملفات دفعة واحدة. أين ذهبت؟</string>
+    <string name="settings_help_archive_a">تشفير أكثر من ملف يحزمها في أرشيف واحد لتنتقل كملف واحد. وعند فك تشفيره يعرض AgePony خيار «استخراج الملفات إلى مجلد» الذي يعيد كتابة كل ملف أصلي. أما الملف المفرد فيُشفَّر ويُفك تشفيره وحده بلا أرشيف.</string>
+    <string name="settings_help_compat_q">هل يستطيع أحد فتح ملفي بدون AgePony؟</string>
+    <string name="settings_help_compat_a">نعم. يكتب AgePony ملفات age قياسية، فتفتحها أداة سطر الأوامر age وعملاء age الآخرون بالمفتاح المطابق أو بعبارة المرور. لست مقيَّدًا بتطبيق بعينه.</string>
+    <string name="settings_help_lose_q">ماذا يحدث إن حذفت هوية أو فقدتها؟</string>
+    <string name="settings_help_lose_a">الهوية تحمل مفتاحًا خاصًا. بدونه لا يستطيع أحد، ولا أنت، فتح الملفات المشفَّرة إلى تلك الهوية. حذف الهوية ينقلها الآن إلى «المحذوفة مؤخرًا» مدةً من الزمن لتتمكن من استعادتها، لكن متى حُذفت نهائيًا تعذَّر استرجاعها. إن كانت مهمة فصدِّر نسخة منها واحفظها في مكان آمن.</string>
+    <string name="settings_help_pq_q">ما الهوية المقاومة للحوسبة الكمّية؟</string>
+    <string name="settings_help_pq_a">هي هوية هجينة تجمع X25519 التقليدي مع ML-KEM، وهو نظام مصمَّم لمقاومة الحواسيب الكمّية المستقبلية. الملفات المشفَّرة إليها تبقى محمية حتى من مهاجم يسجِّلها الآن ليكسرها لاحقًا. وهي متوافقة تمامًا مع أدوات age التي تدعم المستلِم الهجين.</string>
+    <string name="settings_help_sign_q">هل أستطيع توقيع ملف دون تشفيره؟</string>
+    <string name="settings_help_sign_a">نعم. خيار «توقيع ملف» في تبويب «الملفات» ينشئ توقيعًا منفصلًا يثبت به الآخرون أن الملف صادر عنك، وخيار «التحقق من توقيع» يتحقق من توقيعات الأشخاص المدرجين في قائمة «الموقِّعون الموثوقون». التوقيع والتشفير منفصلان: لك أن تجري أحدهما أو كليهما.</string>
+    <string name="settings_help_footer">ما زلت عالقًا؟ في «الإعدادات» زر «إرسال تعليقات» يفتح رسالة بريد إلكتروني إلى NorseHorse.</string>
+
+    <!-- Open-source licenses (license names stay literal in code) -->
+    <string name="settings_licenses_intro">AgePony مفتوح المصدر ويقوم على هذه المشاريع. يبقى كل منها خاضعًا لترخيصه، والنصوص الكاملة للتراخيص متاحة لدى كل مشروع.</string>
+    <string name="settings_licenses_footer">يطبِّق AgePony صيغة ملفات age المفتوحة. شيفرة التشفير الخاصة به (agepony-core) جزء من AgePony وتُنشر بالترخيص نفسه الذي يُنشر به التطبيق. رابط الشيفرة المصدرية في «الإعدادات» ضمن «حول التطبيق».</string>
+    <string name="settings_dep_jetpack">Android Jetpack (Core, Lifecycle, Activity, Fragment, Biometric)</string>
+    <string name="settings_dep_compose">Jetpack Compose (UI, Foundation, Material 3, Material Icons)</string>
+    
+    <string name="settings_dep_kotlin">مكتبة Kotlin القياسية</string>
+    
+    <string name="settings_dep_zxing">ZXing core (ترميز رموز QR وقراءتها)</string>
+    <string name="settings_dep_desugar">Android core library desugaring (desugar_jdk_libs)</string>
+    <string name="settings_dep_play_review">Google Play In-App Review (في نسخة Play فقط، وليست في نسخة F-Droid)</string>
+    <!-- 5.1.0: Biometrics only lock (iOS E6) and the first-password owner check (iOS H-1) -->
+    <string name="settings_lock_biometric_only">المقاييس الحيوية فقط</string>
+    <string name="settings_lock_fingerprint_only">بصمة الإصبع فقط</string>
+    <string name="settings_lock_biometric_only_detail_pin">لا يفتح الخزنة إلا المقاييس الحيوية أو رمز PIN الخاص بك. قفل شاشة الهاتف لا يفتحها. إذا أُضيفت بصمة إصبع أو وجه أو أُزيل أحدهما، أدخل رمز PIN مرة واحدة ثم فعِّل المقاييس الحيوية من جديد.</string>
+    <string name="settings_lock_biometric_only_detail_password">لا يفتح الخزنة إلا المقاييس الحيوية أو كلمة مرورك. قفل شاشة الهاتف لا يفتحها. إذا أُضيفت بصمة إصبع أو وجه أو أُزيل أحدهما، أدخل كلمة المرور مرة واحدة ثم فعِّل المقاييس الحيوية من جديد.</string>
+    <string name="settings_lock_biometric_only_detail_none">لا يفتح الخزنة إلا المقاييس الحيوية أو كلمة مرور التطبيق، ولا يفتحها قفل شاشة الهاتف أبدًا. يتطلب كلمة مرور أو رمز PIN ليكون طريق العودة إلى الخزنة.</string>
+    <string name="settings_biometric_only_dialog_body">لن يفتح الخزنة إلا المقاييس الحيوية أو كلمة مرور التطبيق أو رمز PIN. قفل شاشة الهاتف لن يفتحها. إذا أُضيفت بصمة إصبع أو وجه أو أُزيل أحدهما، تتوقف المقاييس الحيوية عن فتح الخزنة إلى أن تدخل كلمة المرور أو رمز PIN مرة واحدة.</string>
+    <string name="settings_biometric_only_dialog_needs_secret">اضبط كلمة مرور أو رمز PIN أولًا، فهو طريق العودة إلى الخزنة.</string>
+    <string name="settings_biometric_only_turn_on">تفعيل</string>
+    <string name="settings_biometric_only_set_secret">ضبط كلمة مرور أو رمز PIN</string>
+    <string name="settings_confirm_set_secret">أكِّد أنك أنت لضبط كلمة مرور أو رمز PIN</string>
+    <string name="settings_confirm_change_lock">أكِّد أنك أنت لتغيير طريقة قفل AgePony</string>
+    <string name="settings_biometric_only_off_note">فتح القفل بالمقاييس الحيوية متوقف إلى أن تؤكِّد بالمقاييس الحيوية من جديد. وإلى ذلك الحين تُفتح الخزنة بكلمة مرور التطبيق أو رمز PIN.</string>
+    <string name="settings_biometric_only_turn_on_again">إعادة التفعيل</string>
+    <string name="settings_secret_type">النوع</string>
+    <string name="settings_work_factor_option">2^%1$d، نحو %2$d ميغابايت</string>
+    <string name="settings_work_factor_option_default">2^%1$d، نحو %2$d ميغابايت (افتراضي age)</string>
+    <!-- 5.2.0: in-app language picker -->
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_app">لغة التطبيق</string>
+    <string name="settings_language_system">لغة النظام الافتراضية</string>
+    <string name="settings_language_footer">يتبع AgePony لغة هاتفك ما لم تختر لغة هنا. وفي Android 13 والإصدارات الأحدث يمكنك تغييرها أيضًا من إعدادات لغة التطبيقات في Android.</string>
+    <!-- 5.2.0: Also encrypt to -->
+    <string name="settings_also_encrypt_to">التشفير أيضًا إلى</string>
+    <string name="settings_also_encrypt_to_none">لا أحد</string>
+    <plurals name="settings_also_encrypt_to_count">
+        <item quantity="zero">%1$d مفاتيح</item>
+        <item quantity="one">%1$d مفتاح</item>
+        <item quantity="two">%1$d مفتاحان</item>
+        <item quantity="few">%1$d مفاتيح</item>
+        <item quantity="many">%1$d مفتاحًا</item>
+        <item quantity="other">%1$d مفتاح</item>
+    </plurals>
+    <string name="settings_also_encrypt_to_detail">مستلِمون محفوظون يُحدَّدون عند كل تشفير، إضافةً إلى من تختارهم.</string>
+    <string name="settings_also_encrypt_to_intro">كل ملف ونص تشفِّره يُشفَّر إلى المفاتيح المحدَّدة هنا إضافةً إلى المفاتيح التي تختارها. اختر مفاتيح نسختها احتياطيًا، ليبقى الملف المشفَّر إلى المفتاح العتادي لهذا الهاتف قابلًا للفتح إن ضاع الهاتف.</string>
+    <string name="settings_also_encrypt_to_empty">لا يوجد مستلِمون محفوظون بعد. أضف مستلِمًا من تبويب «الهويات» ضمن «المستلِمون»، ثم اختره هنا.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="settings_security_hardware_title">المفاتيح العتادية وما يزيلها</string>
+    <string name="settings_security_hardware_body">المفتاح العتادي محفوظ في العتاد الآمن لهذا الهاتف ولا يمكن نسخه إلى خارجه. يعرض كل مفتاح ما يطلبه في صفحته ضمن «الهويات». المفتاح الذي لا يطلب تأكيدًا يُفتح مع الخزنة. والمفتاح الذي يطلب بصمة إصبعك أو وجهك أو قفل الشاشة يستمر في العمل حين تضيف بصمة إصبع أو وجهًا أو تزيل أحدهما، لكن Android يحذفه إذا أزلت قفل الشاشة. وفي Android 10 والإصدارات الأقدم، مفتاح التوقيع الذي يطلب تأكيدًا مرتبط ببصمات الأصابع المسجَّلة وقت إنشائه، وإضافة بصمة جديدة تتلفه. شفِّر الملفات المهمة إلى مفتاح ثانٍ نسخته احتياطيًا.</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">نسخ كل شيء احتياطيًا</string>
+    <string name="settings_backup_restore">الاستعادة من نسخة احتياطية</string>
+    <string name="backup_title">نسخ كل شيء احتياطيًا</string>
+    <string name="backup_intro">يحفظ هذا الخيار ملفًا واحدًا فيه مفاتيحك ومستلِموك وموقِّعوك الموثوقون وملاحظاتك وإعداداتك، مشفَّرًا بعبارة مرور تختارها. وهو ملف age قياسي: يفتحه الأمر age -d بعبارة المرور، دون حاجة إلى AgePony.</string>
+    <string name="backup_holds_title">في النسخة الاحتياطية</string>
+    <string name="backup_count_identities">الهويات</string>
+    <string name="backup_count_recipients">المستلِمون</string>
+    <string name="backup_count_signers">الموقِّعون الموثوقون</string>
+    <string name="backup_count_notes">الملاحظات</string>
+    <string name="backup_count_settings">الإعدادات</string>
+    <string name="backup_settings_included">مضمَّنة</string>
+    <string name="backup_never_included">كلمة مرور التطبيق وكلمة مرور الإكراه وإعدادات القفل لا تدخل في النسخة الاحتياطية أبدًا. والمفاتيح المحذوفة مؤخرًا لا تدخل فيها أيضًا.</string>
+    <string name="backup_not_included_title">غير مضمَّنة</string>
+    <string name="backup_not_included_body">هذه المفاتيح محفوظة في العتاد الآمن لهذا الهاتف ولا يمكن أن تغادره:</string>
+    <string name="backup_passphrase_title">عبارة مرور النسخة الاحتياطية</string>
+    <string name="backup_passphrase_hint">لا يمكن فتح النسخة الاحتياطية بدون عبارة المرور هذه. دوِّنها واحفظها بعيدًا عن الملف.</string>
+    <string name="backup_low_memory">لا تتوفر في هذا الجهاز الآن ذاكرة حرة كافية لمعامل الجهد لعبارة المرور. أغلق التطبيقات الأخرى، أو اخفض معامل الجهد في «الإعدادات»، ثم حاول مجددًا.</string>
+    <string name="backup_save">حفظ النسخة الاحتياطية</string>
+    <string name="backup_working">جارٍ تشفير النسخة الاحتياطية…</string>
+    <string name="backup_saved">تم حفظ النسخة الاحتياطية</string>
+    <string name="backup_saved_detail">حُفظت باسم %1$s. احتفظ بها في مكان آمن، وأبقِ عبارة المرور بعيدة عنها.</string>
+    <string name="backup_error_save">تعذَّر حفظ النسخة الاحتياطية.</string>
+    <string name="backup_error_build">تعذَّر إنشاء النسخة الاحتياطية.</string>
+    <string name="restore_title">الاستعادة من نسخة احتياطية</string>
+    <string name="restore_intro">اختر ملف نسخة احتياطية أنشأه AgePony على Android أو iPhone. لن يُستبدل شيء مما في التطبيق.</string>
+    <string name="restore_pick">اختيار ملف النسخة الاحتياطية</string>
+    <string name="restore_file_label">ملف النسخة الاحتياطية</string>
+    <string name="restore_open">فتح النسخة الاحتياطية</string>
+    <string name="restore_opening">جارٍ فتح النسخة الاحتياطية…</string>
+    <string name="restore_holds_title">في هذه النسخة الاحتياطية</string>
+    <string name="restore_count_new">%1$d، الجديد منها %2$d</string>
+    <string name="restore_merge_note">يُتخطى ما لديك من قبل من مفاتيح ومستلِمين وموقِّعين وملاحظات. والمفتاح المستعاد لا يصبح مفتاح التشفير لنفسك من تلقاء نفسه أبدًا.</string>
+    <string name="restore_settings_switch">استعادة الإعدادات أيضًا</string>
+    <string name="restore_settings_detail">تُستبدل اللغة ومدة القفل التلقائي وافتراضيات التشفير وخيار الخادم الوكيل وقائمة «التشفير أيضًا إلى» بما في النسخة الاحتياطية. كلمة مرور التطبيق وإعدادات القفل لا تتغير.</string>
+    <string name="restore_newer">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من AgePony. كل ما لا يفهمه هذا الإصدار يُترك.</string>
+    <string name="restore_confirm">استعادة</string>
+    <string name="restore_done">اكتملت الاستعادة</string>
+    <string name="restore_added_title">تمت الإضافة</string>
+    <string name="restore_skipped">تم التخطي، موجود من قبل</string>
+    <string name="restore_settings_restored">تمت الاستعادة</string>
+    <string name="restore_error_read">تعذَّرت قراءة هذا الملف.</string>
+    <string name="restore_error_too_big">هذا الملف أكبر من أن يكون نسخة احتياطية من AgePony.</string>
+
+    <!-- 5.3.0 RC7: Settings opens on six pages. -->
+    <string name="settings_category_security">الأمان والخصوصية</string>
+    <string name="settings_category_security_summary">القفل، كلمة المرور أو رمز PIN، كلمة مرور الإكراه، القفل التلقائي، لقطات الشاشة</string>
+    <string name="settings_category_encryption">التشفير</string>
+    <string name="settings_category_encryption_summary">افتراضيات الملفات الجديدة، «التشفير أيضًا إلى»، معامل الجهد لعبارة المرور</string>
+    <string name="settings_category_keys">المفاتيح والموقِّعون</string>
+    <string name="settings_category_keys_summary">الهوية النشطة، الخادم الوكيل لجلب المفاتيح من GitHub، المحذوفة مؤخرًا</string>
+    <string name="settings_category_backup">النسخ الاحتياطي والنقل</string>
+    <string name="settings_category_backup_summary">إرسال المفاتيح أو استقبالها، الاستعادة من نسخة احتياطية ورقية، نسخ كل شيء احتياطيًا، إعادة الضبط</string>
+    <string name="settings_category_appearance">المظهر واللغة</string>
+    <string name="settings_category_appearance_summary">لغة التطبيق</string>
+    <string name="settings_category_help">المساعدة ومعلومات التطبيق</string>
+    <string name="settings_category_help_summary">المساعدة، التعليقات، الإصدار، التراخيص، تطبيقات أخرى</string>
+    <string name="settings_more_hashpony_detail">حساب تجزئة الملفات والتحقق منها على طريقة sha256sum</string>
+    <string name="settings_more_stegpony_detail">إخفاء الرسائل المشفَّرة في صور عادية</string>
+    <string name="settings_more_tappony_detail">لمس علامة NFC وإرسالها إلى خادمك الخاص</string>
+</resources>

@@ -318,4 +318,21 @@
     <string name="restore_settings_restored">Restaurés</string>
     <string name="restore_error_read">Impossible de lire ce fichier.</string>
     <string name="restore_error_too_big">Ce fichier est trop volumineux pour être une sauvegarde AgePony.</string>
+
+    <!-- 5.3.0 RC7: Settings opens on six pages. -->
+    <string name="settings_category_security">Sécurité et confidentialité</string>
+    <string name="settings_category_security_summary">Verrouillage, mot de passe ou code PIN, code de contrainte, verrouillage automatique, captures d\'écran</string>
+    <string name="settings_category_encryption">Chiffrement</string>
+    <string name="settings_category_encryption_summary">Options par défaut des nouveaux fichiers, « Chiffrer aussi pour », facteur de travail de la phrase secrète</string>
+    <string name="settings_category_keys">Clés et signataires</string>
+    <string name="settings_category_keys_summary">Identité active, proxy pour la récupération de clés sur GitHub, supprimés récemment</string>
+    <string name="settings_category_backup">Sauvegarde et transfert</string>
+    <string name="settings_category_backup_summary">Envoyer ou recevoir des clés, restaurer depuis une sauvegarde papier, tout sauvegarder, réinitialiser</string>
+    <string name="settings_category_appearance">Apparence et langue</string>
+    <string name="settings_category_appearance_summary">Langue de l\'application</string>
+    <string name="settings_category_help">Aide et informations</string>
+    <string name="settings_category_help_summary">Aide, commentaires, version, licences, autres applications</string>
+    <string name="settings_more_hashpony_detail">Calculez et vérifiez l\'empreinte de vos fichiers, comme le fait sha256sum</string>
+    <string name="settings_more_stegpony_detail">Cachez des messages chiffrés dans des images ordinaires</string>
+    <string name="settings_more_tappony_detail">Scannez un tag NFC et envoyez-le à votre propre serveur</string>
 </resources>

@@ -347,4 +347,21 @@
     <string name="restore_settings_restored">Restored</string>
     <string name="restore_error_read">Couldn\'t read that file.</string>
     <string name="restore_error_too_big">That file is too large to be an AgePony backup.</string>
+
+    <!-- 5.3.0 RC7: Settings opens on six pages. Title and one line saying what is on the page. -->
+    <string name="settings_category_security">Security &amp; privacy</string>
+    <string name="settings_category_security_summary">Lock, password or PIN, duress, auto-lock, screenshots</string>
+    <string name="settings_category_encryption">Encryption</string>
+    <string name="settings_category_encryption_summary">Defaults for new files, Also encrypt to, passphrase work factor</string>
+    <string name="settings_category_keys">Keys &amp; signers</string>
+    <string name="settings_category_keys_summary">Active identity, proxy for the GitHub key fetch, recently deleted</string>
+    <string name="settings_category_backup">Backup &amp; transfer</string>
+    <string name="settings_category_backup_summary">Send or receive keys, restore from paper, back up everything, reset</string>
+    <string name="settings_category_appearance">Appearance &amp; language</string>
+    <string name="settings_category_appearance_summary">App language</string>
+    <string name="settings_category_help">Help &amp; about</string>
+    <string name="settings_category_help_summary">Help, feedback, version, licenses, more apps</string>
+    <string name="settings_more_hashpony_detail">Hash and verify files the way sha256sum does</string>
+    <string name="settings_more_stegpony_detail">Hide encrypted messages in ordinary images</string>
+    <string name="settings_more_tappony_detail">Tap an NFC tag and send it to your own server</string>
 </resources>

@@ -4,4 +4,6 @@ AgePony 5.3.0
 - Descriptografe com chaves YubiKey pós-quânticas do age-plugin-yubikey 0.6.0
 - Importe uma identidade de um arquivo, inclusive chave criptografada com frase secreta
 - Descriptografe com chave de segurança FIDO2, compatível com age-plugin-fido2-hmac
-- Backup de tudo em um arquivo criptografado (chaves, destinatários, signatários, notas, configurações), restaurável no Android ou iPhone
+- Backup de tudo em um arquivo criptografado, restaurável no Android ou iPhone
+- Agora em ucraniano, persa e árabe
+- Configurações divididas em seis páginas

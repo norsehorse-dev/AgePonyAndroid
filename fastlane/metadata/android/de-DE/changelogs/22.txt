@@ -4,4 +4,6 @@ AgePony 5.3.0
 - Entschlüsseln mit quantensicheren YubiKey-Schlüsseln (age-plugin-yubikey 0.6.0)
 - Identität aus Datei importieren, auch aus Schlüsseldatei mit Passphrase
 - Entschlüsseln mit FIDO2-Sicherheitsschlüssel, kompatibel mit age-plugin-fido2-hmac
-- Alles verschlüsselt in eine Datei sichern (Schlüssel, Empfänger, Signierer, Notizen, Einstellungen), auf Android oder iPhone wiederherstellen
+- Alles verschlüsselt in eine Datei sichern, auf Android oder iPhone wiederherstellen
+- Jetzt auf Ukrainisch, Persisch und Arabisch
+- Einstellungen auf sechs Seiten
