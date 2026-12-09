@@ -53,11 +53,15 @@
     <string name="error_import_wrong_passphrase">这个密钥的密码短语错误。</string>
     <string name="error_import_unsupported">AgePony 无法导入这类密钥。支持的有 age 密钥、SSH Ed25519 和 RSA 密钥，以及 YubiKey 身份。</string>
     <string name="error_import_malformed">这不是 AgePony 能读取的密钥。请检查是否完整复制了全部内容。</string>
+    <string name="error_import_fido2_old">此身份使用旧版 age-plugin-fido2-hmac 格式，AgePony 不支持。请使用当前版本的插件创建新身份。</string>
+    <string name="error_import_fido2_mismatch">这个安全密钥给出的公钥与文件中写的不一致。请检查密钥和文件是否都正确。</string>
 
     <string name="error_recipient_empty">请先粘贴收件人。</string>
     <string name="error_recipient_bad_quantum_safe">这不是有效的抗量子 age 收件人。</string>
     <string name="error_recipient_bad_tag">这不是有效的 age 硬件密钥收件人。</string>
     <string name="error_recipient_bad_yubikey">这不是有效的 YubiKey 收件人。</string>
+    <string name="error_recipient_bad_fido2">这不是有效的安全密钥收件人。</string>
+    <string name="error_recipient_fido2_old">此收件人使用旧版 age-plugin-fido2-hmac 格式，AgePony 不支持。</string>
     <string name="error_recipient_bad_age">这不是有效的 age 收件人。请检查是否有错字或缺少部分内容。</string>
     <string name="error_recipient_bad_ssh">这不是 AgePony 能使用的 SSH 公钥。</string>
     <string name="error_recipient_bad_ssh_ed25519">这个 ssh-ed25519 密钥不是有效的公钥。</string>
@@ -101,6 +105,7 @@
     <string name="error_sk_bad_answer">安全密钥的响应无法识别。请再次贴近。</string>
     <string name="error_sk_denied">安全密钥拒绝了该请求。</string>
     <string name="error_sk_no_credential">这个安全密钥中没有此身份的密钥。</string>
+    <string name="error_sk_no_hmac_secret">这个安全密钥无法存放 age 密钥：它不支持 hmac-secret。</string>
     <string name="error_sk_touch_timeout">等待触摸安全密钥超时。请重试。</string>
     <string name="error_sk_pin_blocked">安全密钥的 PIN 码已被锁定。需要重置密钥才能再次使用。</string>
     <string name="error_sk_pin_auth_blocked">PIN 码错误次数过多。请先把密钥拿开，然后再次贴近。</string>

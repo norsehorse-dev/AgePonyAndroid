@@ -18,13 +18,15 @@
     <string name="identities_gen_title_ssh">Clave de firma SSH</string>
     <string name="identities_gen_title_hardware">Clave de hardware</string>
     <string name="identities_gen_title_security">Llave de seguridad</string>
-    <string name="identities_gen_chooser_intro">Elige el tipo de clave que quieres crear. Las claves age, poscuánticas y de descifrado de hardware cifran y descifran. La clave SSH firma y también puede recibir archivos. Las claves de firma de hardware y las llaves de seguridad solo firman; no pueden descifrar.</string>
+    <string name="identities_gen_title_fido2">Llave de seguridad para descifrar</string>
+    <string name="identities_gen_chooser_intro">Elige el tipo de clave que quieres crear. Las claves age, poscuánticas y de descifrado de hardware cifran y descifran, igual que una llave de seguridad para descifrar. La clave SSH firma y también puede recibir archivos. Las claves de firma de hardware y las llaves de seguridad para firmar solo firman; no pueden descifrar.</string>
     <string name="identities_gen_option_x25519">age X25519 (software)</string>
     <string name="identities_gen_option_quantum_safe">Poscuántica (ML-KEM-768)</string>
     <string name="identities_gen_option_hardware_decrypt">Clave de descifrado de hardware (este dispositivo)</string>
     <string name="identities_gen_option_ssh">Clave de firma SSH (Ed25519)</string>
     <string name="identities_gen_option_hardware">Clave de firma de hardware (este dispositivo)</string>
-    <string name="identities_gen_option_security">Llave de seguridad (FIDO por NFC)</string>
+    <string name="identities_gen_option_security">Llave de seguridad para firmar (FIDO)</string>
+    <string name="identities_gen_option_fido2">Llave de seguridad para descifrar (FIDO2)</string>
     <string name="identities_name_label">Nombre</string>
     <string name="identities_generate">Generar</string>
     <string name="identities_generating">Generando…</string>
@@ -36,6 +38,7 @@
     <string name="identities_default_name_hardware">clave de hardware</string>
     <string name="identities_default_name_hardware_decrypt">clave de descifrado de hardware</string>
     <string name="identities_default_name_security">llave de seguridad</string>
+    <string name="identities_default_name_fido2">llave de seguridad (descifrado)</string>
     <string name="identities_default_name_yubikey">YubiKey %1$s</string>
     <string name="identities_default_name_yubikey_plain">YubiKey</string>
     <string name="identities_default_name_ssh_rsa">SSH RSA</string>
@@ -64,6 +67,14 @@
     <string name="identities_error_enroll_failed">No se pudo registrar. Comprueba que NFC está activado y mantén la llave quieta.</string>
     <string name="identities_enroll">Registrar</string>
     <string name="identities_enroll_busy">Acerca tu llave…</string>
+    <string name="identities_gen_fido2_body">Crea una clave age en una llave de seguridad FIDO2 (YubiKey, Token2), igual que lo hace age-plugin-fido2-hmac, así que la clave también funciona con ese plugin en un ordenador. Funciona por NFC o USB-C. En este teléfono no se guarda nada secreto.</string>
+    <string name="identities_fido2_pq_hint">En un ordenador, una clave poscuántica requiere age-plugin-fido2-hmac 0.6.0 o posterior.</string>
+    <string name="identities_fido2_pin_switch">Pedir el PIN de la llave para descifrar</string>
+    <string name="identities_fido2_pin_hint">Esto no se puede cambiar después. Sin el PIN, cualquiera que tenga la llave de seguridad puede descifrar.</string>
+    <string name="identities_fido2_tap_hint">Cuando toques Crear, acerca la llave de seguridad a la parte trasera del teléfono y sigue las indicaciones: por NFC te pide que apartes la llave y la vuelvas a acercar. O conecta la llave y tócala cada vez que te lo pida. Después, guarda una copia de la identidad que aparece en su página: sin ella no se pueden abrir los archivos de esta clave, ni siquiera con la llave de seguridad en la mano.</string>
+    <string name="identities_fido2_lift_key">Aparta la llave del teléfono y vuelve a acercarla a la parte trasera.</string>
+    <string name="identities_error_fido2_pin_required">Esta llave necesita su PIN. Introdúcelo arriba y vuelve a tocar Crear.</string>
+    <string name="identities_error_fido2_create_failed">No se pudo crear la clave. Mantén quieta la llave de seguridad, o déjala conectada, y vuelve a intentarlo.</string>
     <string name="identities_import_intro">Pega una cadena AGE-SECRET-KEY-1…, una cadena poscuántica AGE-SECRET-KEY-PQ-1…, una clave privada OpenSSH completa (-----BEGIN OPENSSH PRIVATE KEY-----) o una identidad YubiKey de age-plugin-yubikey (AGE-PLUGIN-YUBIKEY-1…). Para una identidad YubiKey tendrás que acercar la llave una vez para leer su clave.</string>
     <string name="identities_import_key_label">Clave</string>
     <string name="identities_import_passphrase_label">Frase de contraseña (solo si la clave OpenSSH está cifrada)</string>
@@ -118,6 +129,7 @@
     <string name="identities_type_hardware_tag">Clave de descifrado de hardware (P-256)</string>
     <string name="identities_type_hardware_tag_pq">Clave de descifrado de hardware, poscuántica</string>
     <string name="identities_type_yubikey">YubiKey (PIV P-256)</string>
+    <string name="identities_type_fido2">Llave de seguridad (age, FIDO2)</string>
 
     <string name="identities_recipients_empty_title">Aún no hay destinatarios</string>
     <string name="identities_recipients_empty_body">Un destinatario es la clave pública de otra persona, para que puedas cifrarle archivos. Pega una, escanea un código QR u obtén claves de GitHub.</string>
@@ -149,6 +161,7 @@
     <string name="identities_rtype_yubikey">YubiKey (P-256)</string>
     <string name="identities_rtype_tag">Clave de hardware (age1tag)</string>
     <string name="identities_rtype_tag_pq">Clave de hardware, poscuántica (age1tagpq)</string>
+    <string name="identities_rtype_fido2">Llave de seguridad (age1fido2-hmac)</string>
     <string name="identities_source_pasted">Pegado</string>
     <string name="identities_source_scanned">Escaneado</string>
     <string name="identities_source_github">GitHub</string>

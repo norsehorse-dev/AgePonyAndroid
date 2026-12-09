@@ -215,6 +215,7 @@
     <string name="security_confirm_failed_title">Impossible de vérifier que c\'est bien vous</string>
     <string name="security_confirm_subtitle">Confirmez que c\'est bien vous</string>
     <string name="security_sk_pin_body">Saisissez le code PIN de votre clé de sécurité pour autoriser la signature.</string>
+    <string name="security_sk_decrypt_pin_body">Saisissez le code PIN de votre clé de sécurité pour déchiffrer.</string>
     <string name="app_scan_hint">Pointez l\'appareil photo vers un code QR contenant un destinataire age ou une clé publique SSH.</string>
     <string name="app_scan_permission_needed">L\'accès à l\'appareil photo est nécessaire pour scanner des codes QR.</string>
     <string name="app_scan_allow_camera">Autoriser l\'accès à l\'appareil photo</string>

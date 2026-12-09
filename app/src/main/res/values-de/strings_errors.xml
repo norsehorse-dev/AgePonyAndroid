@@ -53,11 +53,15 @@
     <string name="error_import_wrong_passphrase">Falsche Passphrase für diesen Schlüssel.</string>
     <string name="error_import_unsupported">AgePony kann diese Art von Schlüssel nicht importieren. Unterstützt werden age-Schlüssel, SSH-Schlüssel vom Typ Ed25519 und RSA sowie YubiKey-Identitäten.</string>
     <string name="error_import_malformed">Das ist kein Schlüssel, den AgePony lesen kann. Prüfe, ob du ihn vollständig kopiert hast.</string>
+    <string name="error_import_fido2_old">Diese Identität verwendet das ältere Format von age-plugin-fido2-hmac, das AgePony nicht unterstützt. Erstelle mit einer aktuellen Version des Plugins eine neue Identität.</string>
+    <string name="error_import_fido2_mismatch">Dieser Sicherheitsschlüssel ergibt nicht den öffentlichen Schlüssel, der in der Datei steht. Prüfe, ob es der richtige Schlüssel und die richtige Datei ist.</string>
 
     <string name="error_recipient_empty">Füge zuerst einen Empfänger ein.</string>
     <string name="error_recipient_bad_quantum_safe">Das ist kein gültiger quantensicherer age-Empfänger.</string>
     <string name="error_recipient_bad_tag">Das ist kein gültiger age-Empfänger für einen Hardwareschlüssel.</string>
     <string name="error_recipient_bad_yubikey">Das ist kein gültiger YubiKey-Empfänger.</string>
+    <string name="error_recipient_bad_fido2">Das ist kein gültiger Sicherheitsschlüssel-Empfänger.</string>
+    <string name="error_recipient_fido2_old">Dieser Empfänger verwendet das ältere Format von age-plugin-fido2-hmac, das AgePony nicht unterstützt.</string>
     <string name="error_recipient_bad_age">Das ist kein gültiger age-Empfänger. Prüfe ihn auf Tippfehler oder fehlende Teile.</string>
     <string name="error_recipient_bad_ssh">Das ist kein öffentlicher SSH-Schlüssel, den AgePony verwenden kann.</string>
     <string name="error_recipient_bad_ssh_ed25519">Dieser ssh-ed25519-Schlüssel ist kein gültiger öffentlicher Schlüssel.</string>
@@ -101,6 +105,7 @@
     <string name="error_sk_bad_answer">Die Antwort des Sicherheitsschlüssels war unverständlich. Halte ihn noch einmal ans Telefon.</string>
     <string name="error_sk_denied">Der Sicherheitsschlüssel hat die Anfrage abgelehnt.</string>
     <string name="error_sk_no_credential">Dieser Sicherheitsschlüssel enthält nicht den Schlüssel für diese Identität.</string>
+    <string name="error_sk_no_hmac_secret">Dieser Sicherheitsschlüssel kann keine age-Schlüssel aufnehmen: Er unterstützt hmac-secret nicht.</string>
     <string name="error_sk_touch_timeout">Der Sicherheitsschlüssel hat zu lange auf eine Berührung gewartet. Versuche es noch einmal.</string>
     <string name="error_sk_pin_blocked">Die PIN des Sicherheitsschlüssels ist gesperrt. Setze den Schlüssel zurück, um ihn wieder zu verwenden.</string>
     <string name="error_sk_pin_auth_blocked">Zu viele falsche PINs. Nimm den Schlüssel weg und halte ihn dann noch einmal ans Telefon.</string>

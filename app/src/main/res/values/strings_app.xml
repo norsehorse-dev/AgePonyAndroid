@@ -249,6 +249,7 @@
     <string name="security_confirm_failed_title">Couldn\'t confirm it\'s you</string>
     <string name="security_confirm_subtitle">Confirm it\'s you</string>
     <string name="security_sk_pin_body">Enter your security key PIN to authorize signing.</string>
+    <string name="security_sk_decrypt_pin_body">Enter your security key PIN to decrypt.</string>
 
     <!-- QR scanner -->
     <string name="app_scan_hint">Point the camera at a QR code containing an age recipient or SSH public key.</string>

@@ -18,13 +18,15 @@
     <string name="identities_gen_title_ssh">Chiave di firma SSH</string>
     <string name="identities_gen_title_hardware">Chiave hardware</string>
     <string name="identities_gen_title_security">Chiave di sicurezza</string>
-    <string name="identities_gen_chooser_intro">Scegli il tipo di chiave da creare. Le chiavi age, post-quantistiche e hardware di decifratura cifrano e decifrano. La chiave SSH firma e può anche ricevere file. Le chiavi hardware di firma e le chiavi di sicurezza servono solo a firmare; non possono decifrare.</string>
+    <string name="identities_gen_title_fido2">Chiave di sicurezza per la decifratura</string>
+    <string name="identities_gen_chooser_intro">Scegli il tipo di chiave da creare. Le chiavi age, post-quantistiche e hardware di decifratura cifrano e decifrano, e lo stesso vale per una chiave di sicurezza per la decifratura. La chiave SSH firma e può anche ricevere file. Le chiavi hardware di firma e le chiavi di sicurezza per la firma servono solo a firmare; non possono decifrare.</string>
     <string name="identities_gen_option_x25519">age X25519 (software)</string>
     <string name="identities_gen_option_quantum_safe">Post-quantistica (ML-KEM-768)</string>
     <string name="identities_gen_option_hardware_decrypt">Chiave hardware di decifratura (questo dispositivo)</string>
     <string name="identities_gen_option_ssh">Chiave di firma SSH (Ed25519)</string>
     <string name="identities_gen_option_hardware">Chiave hardware di firma (questo dispositivo)</string>
-    <string name="identities_gen_option_security">Chiave di sicurezza (FIDO tramite NFC)</string>
+    <string name="identities_gen_option_security">Chiave di sicurezza per la firma (FIDO)</string>
+    <string name="identities_gen_option_fido2">Chiave di sicurezza per la decifratura (FIDO2)</string>
     <string name="identities_name_label">Nome</string>
     <string name="identities_generate">Genera</string>
     <string name="identities_generating">Generazione in corso…</string>
@@ -36,6 +38,7 @@
     <string name="identities_default_name_hardware">Chiave hardware</string>
     <string name="identities_default_name_hardware_decrypt">Chiave hardware di decifratura</string>
     <string name="identities_default_name_security">Chiave di sicurezza</string>
+    <string name="identities_default_name_fido2">Chiave di sicurezza (decifratura)</string>
     <string name="identities_default_name_yubikey">YubiKey %1$s</string>
     <string name="identities_default_name_yubikey_plain">YubiKey</string>
     <string name="identities_default_name_ssh_rsa">SSH RSA</string>
@@ -64,6 +67,14 @@
     <string name="identities_error_enroll_failed">Registrazione non riuscita. Assicurati che l\'NFC sia attivo e tieni ferma la chiave.</string>
     <string name="identities_enroll">Registra</string>
     <string name="identities_enroll_busy">Avvicina la chiave…</string>
+    <string name="identities_gen_fido2_body">Crea una chiave age su una chiave di sicurezza FIDO2 (YubiKey, Token2) nello stesso modo di age-plugin-fido2-hmac, così la chiave funziona anche con quel plugin su un computer. Funziona tramite NFC o USB-C. Su questo telefono non viene conservato nulla di segreto.</string>
+    <string name="identities_fido2_pq_hint">Su un computer, una chiave post-quantistica richiede age-plugin-fido2-hmac 0.6.0 o versioni successive.</string>
+    <string name="identities_fido2_pin_switch">Chiedi il PIN della chiave per decifrare</string>
+    <string name="identities_fido2_pin_hint">Questa scelta non si può cambiare in seguito. Senza il PIN, chiunque abbia in mano la chiave di sicurezza può decifrare.</string>
+    <string name="identities_fido2_tap_hint">Quando tocchi Crea, tieni la chiave di sicurezza appoggiata al retro del telefono e segui le istruzioni: con NFC ti viene chiesto di sollevare la chiave e di appoggiarla di nuovo. Oppure collega la chiave e toccala ogni volta che ti viene chiesto. Poi conserva una copia dell\'identità mostrata nella sua pagina: senza quella copia i file destinati a questa chiave non si possono aprire, nemmeno con la chiave di sicurezza in mano.</string>
+    <string name="identities_fido2_lift_key">Solleva la chiave dal telefono, poi appoggiala di nuovo al retro.</string>
+    <string name="identities_error_fido2_pin_required">Questa chiave richiede il suo PIN. Inseriscilo qui sopra e tocca di nuovo Crea.</string>
+    <string name="identities_error_fido2_create_failed">Impossibile creare la chiave. Tieni ferma la chiave di sicurezza, oppure lasciala collegata, e riprova.</string>
     <string name="identities_import_intro">Incolla una stringa AGE-SECRET-KEY-1…, una stringa post-quantistica AGE-SECRET-KEY-PQ-1…, una chiave privata OpenSSH completa (-----BEGIN OPENSSH PRIVATE KEY-----) oppure un\'identità YubiKey di age-plugin-yubikey (AGE-PLUGIN-YUBIKEY-1…). Per un\'identità YubiKey ti verrà chiesto di avvicinare la chiave una volta per leggerla.</string>
     <string name="identities_import_key_label">Chiave</string>
     <string name="identities_import_passphrase_label">Passphrase (solo se la chiave OpenSSH è cifrata)</string>
@@ -117,6 +128,7 @@
     <string name="identities_type_hardware_tag">Chiave hardware di decifratura (P-256)</string>
     <string name="identities_type_hardware_tag_pq">Chiave hardware di decifratura, post-quantistica</string>
     <string name="identities_type_yubikey">YubiKey (PIV P-256)</string>
+    <string name="identities_type_fido2">Chiave di sicurezza (age, FIDO2)</string>
     <string name="identities_recipients_empty_title">Ancora nessun destinatario</string>
     <string name="identities_recipients_empty_body">Un destinatario è la chiave pubblica di un\'altra persona, che ti permette di cifrare file per lei. Incollane una, scansiona un codice QR o recupera le chiavi da GitHub.</string>
     <string name="identities_recipient_not_found">Destinatario non trovato.</string>
@@ -147,6 +159,7 @@
     <string name="identities_rtype_yubikey">YubiKey (P-256)</string>
     <string name="identities_rtype_tag">Chiave hardware (age1tag)</string>
     <string name="identities_rtype_tag_pq">Chiave hardware, post-quantistica (age1tagpq)</string>
+    <string name="identities_rtype_fido2">Chiave di sicurezza (age1fido2-hmac)</string>
     <string name="identities_source_pasted">Incollato</string>
     <string name="identities_source_scanned">Scansionato</string>
     <string name="identities_source_github">GitHub</string>

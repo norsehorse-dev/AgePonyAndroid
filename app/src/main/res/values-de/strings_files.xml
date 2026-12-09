@@ -84,6 +84,10 @@
 
     <string name="files_decrypt_pick_intro">Wähle eine age-Datei aus (.age, binär oder im Textformat). AgePony probiert zuerst deine Identitäten und fragt dann nach einer Passphrase, falls die Datei eine braucht. Dateien werden gestreamt, die Größe spielt also keine Rolle.</string>
     <string name="files_decrypt_no_identity">Keine passende Identität in deinem Tresor. Wenn diese Datei mit einer Passphrase verschlüsselt wurde, gib sie ein.</string>
+    <string name="files_decrypt_security_key_hint">Wenn diese Datei für einen FIDO2-Sicherheitsschlüssel (age-plugin-fido2-hmac) erstellt wurde, kannst du es mit deinem versuchen.</string>
+    <string name="files_decrypt_try_security_key">Sicherheitsschlüssel ausprobieren</string>
+    <string name="files_decrypt_security_key_no_match">Dieser Sicherheitsschlüssel öffnet diese Datei nicht.</string>
+    <string name="files_decrypt_fido2_old_format">Diese Datei verwendet das ältere Format von age-plugin-fido2-hmac, das AgePony nicht öffnen kann.</string>
     <string name="files_decrypt_wrong_passphrase">Falsche Passphrase, oder diese Datei ist nicht mit einer Passphrase verschlüsselt.</string>
     <string name="files_decrypt_done">Entschlüsselt</string>
     <string name="files_decrypt_original_name">Ursprünglicher Name in der signierten Datei: %1$s</string>

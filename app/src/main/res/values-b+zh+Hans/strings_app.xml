@@ -215,6 +215,7 @@
     <string name="security_confirm_failed_title">无法确认是你本人</string>
     <string name="security_confirm_subtitle">确认是你本人</string>
     <string name="security_sk_pin_body">输入安全密钥的 PIN 码以授权签名。</string>
+    <string name="security_sk_decrypt_pin_body">输入安全密钥的 PIN 码以解密。</string>
 
     <string name="app_scan_hint">将相机对准包含 age 收件人或 SSH 公钥的二维码。</string>
     <string name="app_scan_permission_needed">需要相机权限才能扫描二维码。</string>

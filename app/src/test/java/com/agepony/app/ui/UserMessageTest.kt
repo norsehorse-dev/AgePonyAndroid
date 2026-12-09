@@ -139,6 +139,10 @@ class UserMessageTest {
             add(Piv.PivException(raw, 0x6A82, it, foundSerial = 123L, expectedSerial = 456L))
         }
         add(Piv.PivException(raw, 0, Piv.PivException.Reason.NO_KEY_IN_SLOT))
+        // age-plugin-fido2-hmac strings (5.3.0)
+        com.agepony.core.recipients.Fido2Hmac.FormatException.Reason.entries.forEach {
+            add(com.agepony.core.recipients.Fido2Hmac.FormatException(it, raw))
+        }
 
         // age format
         add(Age.NoMatchingIdentityException())

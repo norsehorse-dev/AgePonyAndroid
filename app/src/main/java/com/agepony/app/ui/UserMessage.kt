@@ -17,6 +17,7 @@ import com.agepony.app.security.nfc.SecurityKeyTransport
 import com.agepony.app.security.piv.YubiKeyBroker
 import com.agepony.app.signing.FileSigner
 import com.agepony.app.vault.FileEncryptorException
+import com.agepony.core.recipients.Fido2Hmac
 import com.agepony.app.vault.IdentityImportException
 import com.agepony.app.vault.KekUnavailableException
 import com.agepony.app.vault.NoMatchingVaultIdentityException
@@ -182,6 +183,8 @@ object UserMessage {
             IdentityImportException.Kind.UNSUPPORTED -> res(R.string.error_import_unsupported)
             IdentityImportException.Kind.MALFORMED -> res(R.string.error_import_malformed)
             IdentityImportException.Kind.FILE_TOO_LARGE -> res(R.string.error_import_file_too_large)
+            IdentityImportException.Kind.OLD_FIDO2_FORMAT -> res(R.string.error_import_fido2_old)
+            IdentityImportException.Kind.KEY_MISMATCH -> res(R.string.error_import_fido2_mismatch)
         }
         is RecipientImportException -> recipientImport(e)
 
@@ -220,6 +223,7 @@ object UserMessage {
             SecurityKeyService.SecurityKeyException.Reason.NO_PIN_SET -> res(R.string.error_sk_no_pin_set)
             SecurityKeyService.SecurityKeyException.Reason.KEY_ERROR -> ctap(e.ctapCode ?: -1)
             SecurityKeyService.SecurityKeyException.Reason.BAD_ANSWER -> res(R.string.error_sk_bad_answer)
+            SecurityKeyService.SecurityKeyException.Reason.NO_HMAC_SECRET -> res(R.string.error_sk_no_hmac_secret)
         }
         is Ctap2.CtapError -> ctap(e.code)
         is Cbor.CborException -> res(R.string.error_sk_bad_answer)
@@ -242,6 +246,12 @@ object UserMessage {
             PivData.HybridKeyException.Reason.DAMAGED -> res(R.string.error_piv_hybrid_damaged)
         }
         is YubiKeyHybridSeedMismatch -> res(R.string.error_piv_hybrid_damaged)
+        // An age-plugin-fido2-hmac string that turned up outside the import screens (5.3.0)
+        is Fido2Hmac.FormatException -> when (e.reason) {
+            Fido2Hmac.FormatException.Reason.LEGACY_VERSION -> res(R.string.error_import_fido2_old)
+            Fido2Hmac.FormatException.Reason.UNSUPPORTED_VERSION -> res(R.string.error_import_unsupported)
+            Fido2Hmac.FormatException.Reason.MALFORMED -> res(R.string.error_import_malformed)
+        }
 
         // age format
         is Age.NoMatchingIdentityException -> res(R.string.error_no_matching_identity)
@@ -354,6 +364,8 @@ object UserMessage {
             else -> res(R.string.error_github_network)
         }
         RecipientImportException.Reason.TOO_LARGE -> res(R.string.error_github_too_large)
+        RecipientImportException.Reason.BAD_FIDO2 -> res(R.string.error_recipient_bad_fido2)
+        RecipientImportException.Reason.OLD_FIDO2_FORMAT -> res(R.string.error_recipient_fido2_old)
     }
 
     private fun biometric(code: Int): UiText = when {

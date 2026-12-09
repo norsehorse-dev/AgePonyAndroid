@@ -2,6 +2,8 @@ package com.agepony.app.vault
 
 import android.content.Context
 import com.agepony.app.R
+import com.agepony.core.recipients.Fido2Hmac
+import com.agepony.core.recipients.Fido2HmacRecipient
 import com.agepony.core.recipients.HybridRecipient
 import com.agepony.core.recipients.MIN_RSA_RECIPIENT_BITS
 import com.agepony.core.recipients.P256Recipient
@@ -38,7 +40,7 @@ class RecipientImportException(
     enum class Reason {
         EMPTY, BAD_QUANTUM_SAFE, BAD_HARDWARE_TAG, BAD_YUBIKEY, BAD_AGE, BAD_SSH, BAD_SSH_ED25519,
         UNRECOGNIZED, INVALID_USERNAME, NO_KEYS, NO_USABLE_KEYS, HTTP_ERROR, EMPTY_RESPONSE,
-        NETWORK, TOO_LARGE,
+        NETWORK, TOO_LARGE, BAD_FIDO2, OLD_FIDO2_FORMAT,
     }
 }
 
@@ -104,6 +106,27 @@ object RecipientImport {
             return RecipientCandidate(
                 type = StoredRecipientType.YUBIKEY_P256,
                 publicKeyB64 = b64e(recipient.compressedPublicKey),
+                sshComment = null,
+                defaultName = shortAgeName(t),
+                source = StoredRecipientSource.PASTE_AGE,
+                sourceMetadata = null,
+            )
+        }
+
+        // age-plugin-fido2-hmac recipients (5.3.0): age1fido2-hmac1... Before "age1" as well.
+        if (Fido2Hmac.isRecipient(t)) {
+            val recipient = try {
+                Fido2HmacRecipient(t)
+            } catch (e: Exception) {
+                val old = (e as? Fido2Hmac.FormatException)?.reason == Fido2Hmac.FormatException.Reason.LEGACY_VERSION
+                throw RecipientImportException(
+                    if (old) RecipientImportException.Reason.OLD_FIDO2_FORMAT else RecipientImportException.Reason.BAD_FIDO2,
+                    cause = e,
+                )
+            }
+            return RecipientCandidate(
+                type = StoredRecipientType.FIDO2_HMAC,
+                publicKeyB64 = b64e(recipient.toBytes()),
                 sshComment = null,
                 defaultName = shortAgeName(t),
                 source = StoredRecipientSource.PASTE_AGE,

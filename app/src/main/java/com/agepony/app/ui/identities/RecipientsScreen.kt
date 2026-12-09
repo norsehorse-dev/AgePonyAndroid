@@ -579,7 +579,7 @@ private fun candidateKeySummary(candidate: RecipientCandidate): String {
         ?: return candidate.defaultName
     return when (candidate.type) {
         StoredRecipientType.X25519, StoredRecipientType.MLKEM768X25519, StoredRecipientType.YUBIKEY_P256,
-        StoredRecipientType.TAG, StoredRecipientType.TAG_PQ ->
+        StoredRecipientType.TAG, StoredRecipientType.TAG_PQ, StoredRecipientType.FIDO2_HMAC ->
             if (full.length <= 24) full else "${full.take(14)}…${full.takeLast(5)}"
 
         StoredRecipientType.SSH_ED25519, StoredRecipientType.SSH_RSA -> {
@@ -605,6 +605,7 @@ private fun typeLabel(t: StoredRecipientType): Int = when (t) {
     StoredRecipientType.YUBIKEY_P256 -> R.string.identities_rtype_yubikey
     StoredRecipientType.TAG -> R.string.identities_rtype_tag
     StoredRecipientType.TAG_PQ -> R.string.identities_rtype_tag_pq
+    StoredRecipientType.FIDO2_HMAC -> R.string.identities_rtype_fido2
 }
 
 /** Where a recipient came from, as a row label (sentence start). */

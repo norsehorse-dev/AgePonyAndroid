@@ -1,6 +1,7 @@
 AgePony 5.3.0
 
-- Criptografe uma pasta inteira de uma vez. Ela vira um único pacote criptografado que mantém as subpastas
+- Criptografe uma pasta inteira de uma vez
 - Extraia uma pasta criptografada direto para uma pasta ao descriptografá-la
 - Descriptografe com chaves pós-quânticas de YubiKey criadas pelo age-plugin-yubikey 0.6.0 e importe as identidades que ele gera
 - Importe uma identidade de um arquivo, inclusive de um arquivo de chaves criptografado com uma frase secreta
+- Descriptografia com chave de segurança FIDO2: crie uma chave no app ou importe uma criada pelo age-plugin-fido2-hmac

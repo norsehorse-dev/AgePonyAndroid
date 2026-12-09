@@ -1,6 +1,7 @@
 AgePony 5.3.0
 
-- Cifra una carpeta entera en un solo paso. Se convierte en un solo paquete cifrado que conserva sus subcarpetas
+- Cifra una carpeta entera en un solo paso
 - Extrae una carpeta cifrada directamente a una carpeta al descifrarla
 - Descifra con claves poscuánticas de YubiKey creadas con age-plugin-yubikey 0.6.0 e importa las identidades que genera
 - Importa una identidad desde un archivo, incluso un archivo de claves cifrado con una frase de contraseña
+- Descifrado con llave de seguridad FIDO2: crea una clave en la app o importa una creada con age-plugin-fido2-hmac

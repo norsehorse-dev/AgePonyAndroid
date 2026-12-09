@@ -1,6 +1,7 @@
 AgePony 5.3.0
 
-- Chiffrez un dossier entier en une seule étape. Il devient une seule archive chiffrée qui conserve ses sous-dossiers
+- Chiffrez un dossier entier en une seule étape
 - Extrayez un dossier chiffré directement dans un dossier lors du déchiffrement
 - Déchiffrez avec les clés YubiKey post-quantiques créées par age-plugin-yubikey 0.6.0 et importez les identités qu'il produit
 - Importez une identité depuis un fichier, y compris un fichier de clés chiffré avec une phrase secrète
+- Déchiffrez avec une clé de sécurité FIDO2 : créez-la dans AgePony ou importez-la depuis age-plugin-fido2-hmac

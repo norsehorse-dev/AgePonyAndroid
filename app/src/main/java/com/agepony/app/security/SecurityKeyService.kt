@@ -1,13 +1,17 @@
 package com.agepony.app.security
 
 import androidx.fragment.app.FragmentActivity
+import com.agepony.app.security.nfc.SecurityKeyTransport
 import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.StoredIdentityType
 import com.agepony.app.vault.b64d
 import com.agepony.app.vault.b64e
+import com.agepony.core.fido.Cbor
 import com.agepony.core.fido.CoseKey
 import com.agepony.core.fido.Ctap2
+import com.agepony.core.fido.HmacSecret
 import com.agepony.core.fido.PinProtocolV1
+import com.agepony.core.recipients.Fido2Hmac
 import com.agepony.core.signing.SSHSig
 import com.agepony.core.signing.SSHSigner
 import java.security.SecureRandom
@@ -40,7 +44,7 @@ class SecurityKeyService(
         val reason: SecurityKeyException.Reason = SecurityKeyException.Reason.BAD_ANSWER,
         val ctapCode: Int? = null,
     ) : Exception(message, cause) {
-        enum class Reason { BAD_ANSWER, NO_PIN_SET, KEY_ERROR }
+        enum class Reason { BAD_ANSWER, NO_PIN_SET, KEY_ERROR, NO_HMAC_SECRET }
     }
     class PinRequiredException(message: String = "security key requires a PIN") : Exception(message)
     class WrongPinException(message: String = "Incorrect PIN.") : Exception(message)
@@ -51,6 +55,10 @@ class SecurityKeyService(
     }
 
     private val rng = SecureRandom()
+
+    private companion object {
+        const val TRACE_TAG = "AgePonyFido"
+    }
 
     enum class Algorithm(val cose: Long, val type: StoredIdentityType) {
         ED25519(Ctap2.ALG_EDDSA, StoredIdentityType.SK_ED25519),
@@ -185,6 +193,149 @@ class SecurityKeyService(
     }
 
     /**
+     * Debug builds only: log each CTAP command's number and status for the fido2-hmac flows
+     * (`adb logcat -s AgePonyFido`), to see which step a key refuses. Never the payloads: a
+     * request can hold an encrypted PIN hash, an answer a PIN token or a wrapped secret.
+     */
+    private fun traced(session: CtapSession, label: String): CtapSession {
+        val debuggable = activity.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
+        if (!debuggable) return session
+        android.util.Log.d(TRACE_TAG, "$label: ${session.javaClass.simpleName}")
+        return object : CtapSession {
+            override fun ctap(frame: ByteArray): ByteArray {
+                val command = frame.firstOrNull()?.toInt()?.and(0xff) ?: -1
+                // clientPin (0x06) says which subcommand in key 2: 2 getKeyAgreement, 5 getPinToken.
+                val sub = if (command == 0x06) {
+                    runCatching { Cbor.asLong(Cbor.asMap(Cbor.decode(frame.copyOfRange(1, frame.size)))[2L]) }.getOrNull()
+                } else {
+                    null
+                }
+                val name = "cmd 0x%02x%s, %d bytes".format(command, sub?.let { " sub $it" } ?: "", frame.size)
+                try {
+                    val answer = session.ctap(frame)
+                    android.util.Log.d(TRACE_TAG, "$label: $name -> ok, ${answer.size} bytes")
+                    return answer
+                } catch (e: Ctap2.CtapError) {
+                    android.util.Log.d(TRACE_TAG, "$label: $name -> CTAP 0x%02x".format(e.code))
+                    throw e
+                } catch (e: Exception) {
+                    android.util.Log.d(TRACE_TAG, "$label: $name -> ${e.javaClass.simpleName}")
+                    throw e
+                }
+            }
+        }
+    }
+
+    /** A new age-plugin-fido2-hmac credential (5.3.0): what the identity stores, and the secret it gives. */
+    class Fido2HmacCreated(val challenge: Fido2Hmac.Challenge, val secret: ByteArray)
+
+    /**
+     * The hmac-secret output for [challenge] (5.3.0): one getAssertion for its credential with
+     * its salt. The PIN is sent only for a challenge made to need it, because an assertion with
+     * user verification answers from a different secret than one without.
+     */
+    suspend fun hmacSecret(challenge: Fido2Hmac.Challenge, pin: String?): ByteArray {
+        if (challenge.requirePin && pin == null) throw PinRequiredException()
+        return SecurityKeyLink(activity).withSecurityKey { session ->
+            hmacSecretIn(traced(session, "hmac-secret"), challenge, if (challenge.requirePin) pin else null)
+        }
+    }
+
+    /**
+     * Make a credential for age-plugin-fido2-hmac and read its secret once (5.3.0):
+     * makeCredential with the hmac-secret extension, non-resident, under the plugin's relying
+     * party, then a getAssertion with a fresh salt. [pin] is sent to makeCredential when the key
+     * asks for it ([PinRequiredException] says so), and to the assertion only with [requirePin].
+     *
+     * The two run in separate sessions. Both need user presence, and over NFC a tap counts as
+     * presence once: a YubiKey answers a second request in the same tap with 0x34, "power
+     * cycle needed", the code it also uses for too many wrong PINs. So after makeCredential over
+     * NFC this waits for the key to be lifted ([onLiftKey] true while it waits, for the screen
+     * to say so) and the assertion takes a second tap. Over USB it is a touch for each.
+     */
+    suspend fun createFido2Hmac(requirePin: Boolean, pin: String?, onLiftKey: (Boolean) -> Unit = {}): Fido2HmacCreated {
+        if (requirePin && pin == null) throw PinRequiredException()
+        val link = SecurityKeyLink(activity)
+        val challenge = link.withSecurityKey { session ->
+            val made = makeFido2HmacCredential(traced(session, "create, session 1 (makeCredential)"), requirePin, pin)
+            if (session is SecurityKeyTransport.Session) {
+                onLiftKey(true)
+                try {
+                    session.awaitRemoval()
+                } finally {
+                    onLiftKey(false)
+                }
+            }
+            made
+        }
+        val secret = link.withSecurityKey { session ->
+            hmacSecretIn(traced(session, "create, session 2 (getAssertion)"), challenge, if (requirePin) pin else null)
+        }
+        return Fido2HmacCreated(challenge, secret)
+    }
+
+    /** makeCredential for [createFido2Hmac], with a fresh salt for the new credential. */
+    private suspend fun makeFido2HmacCredential(session: CtapSession, requirePin: Boolean, pin: String?): Fido2Hmac.Challenge {
+        val clientDataHash = ByteArray(32).also { rng.nextBytes(it) }
+        val userId = ByteArray(32).also { rng.nextBytes(it) }
+        // A random user name, as the plugin writes: nothing on the key says what it is for.
+        val userName = b64e(ByteArray(6).also { rng.nextBytes(it) })
+        val response = runCommand(session, clientDataHash, pin) { pinUvAuthParam ->
+            Ctap2.buildMakeCredential(
+                clientDataHash = clientDataHash,
+                rpId = Fido2Hmac.RELYING_PARTY,
+                userId = userId,
+                userName = userName,
+                algorithms = listOf(Ctap2.ALG_ES256, Ctap2.ALG_EDDSA),
+                residentKey = false,
+                pinUvAuthParam = pinUvAuthParam,
+                pinUvAuthProtocol = pinUvAuthParam?.let { PinProtocolV1.VERSION },
+                hmacSecret = true,
+            )
+        }
+        val credentialId = Ctap2.parseMakeCredential(response).authData.credentialId
+            ?: throw SecurityKeyException("authenticator returned no credentialId")
+        val salt = ByteArray(Fido2Hmac.SALT_SIZE).also { rng.nextBytes(it) }
+        return try {
+            Fido2Hmac.Challenge(credentialId, salt, requirePin)
+        } catch (e: Fido2Hmac.FormatException) {
+            throw SecurityKeyException("unusable credentialId", e)
+        }
+    }
+
+    /**
+     * getAssertion with the hmac-secret extension, in a live session. The key agreement that
+     * wraps the salt is the one the PIN handshake uses, so there is one getKeyAgreement either
+     * way. A key that sends no output back has no hmac-secret, or the credential was made
+     * without it.
+     */
+    private fun hmacSecretIn(session: CtapSession, challenge: Fido2Hmac.Challenge, pin: String?): ByteArray {
+        val clientDataHash = ByteArray(32).also { rng.nextBytes(it) }
+        val (enc, response) = try {
+            val agreed = PinProtocolV1.encapsulate(Ctap2.parseGetKeyAgreement(session.ctap(Ctap2.buildGetKeyAgreement())))
+            val pinUvAuthParam = pin?.let { pinUvAuthParam(session, agreed, it, clientDataHash) }
+            agreed to session.ctap(
+                Ctap2.buildGetAssertion(
+                    rpId = Fido2Hmac.RELYING_PARTY,
+                    clientDataHash = clientDataHash,
+                    allowCredentialIds = listOf(challenge.credentialId),
+                    up = true,
+                    pinUvAuthParam = pinUvAuthParam,
+                    pinUvAuthProtocol = pinUvAuthParam?.let { PinProtocolV1.VERSION },
+                    hmacSecret = HmacSecret.request(agreed, challenge.salt),
+                )
+            )
+        } catch (e: Ctap2.CtapError) {
+            throw if (e.code == Ctap2.ERR_PIN_INVALID) WrongPinException() else mapCtapError(e)
+        }
+        return try {
+            HmacSecret.output(Ctap2.parseGetAssertion(response).authData, enc.sharedSecret)
+        } catch (e: Cbor.CborException) {
+            throw SecurityKeyException("no hmac-secret output", e, SecurityKeyException.Reason.NO_HMAC_SECRET)
+        }
+    }
+
+    /**
      * Run a CTAP command, handling clientPin. [build] produces the request given an
      * optional pinUvAuthParam. On the first attempt no PIN is sent; if the authenticator
      * returns 0x36 and a [pinProvider] exists, the PIN token is obtained in this same
@@ -234,7 +385,16 @@ class SecurityKeyService(
         clientDataHash: ByteArray,
     ): ByteArray {
         val authKeyAgreement = Ctap2.parseGetKeyAgreement(session.ctap(Ctap2.buildGetKeyAgreement()))
-        val enc = PinProtocolV1.encapsulate(authKeyAgreement)
+        return pinUvAuthParam(session, PinProtocolV1.encapsulate(authKeyAgreement), pin, clientDataHash)
+    }
+
+    /** The rest of the handshake, for a key agreement already made ([enc]). */
+    private fun pinUvAuthParam(
+        session: CtapSession,
+        enc: PinProtocolV1.Encapsulation,
+        pin: String,
+        clientDataHash: ByteArray,
+    ): ByteArray {
         val pinHashEnc = PinProtocolV1.pinHashEnc(enc.sharedSecret, pin)
         val tokenEnc = Ctap2.parseGetPinToken(
             session.ctap(Ctap2.buildGetPinToken(enc.platformCose, pinHashEnc))

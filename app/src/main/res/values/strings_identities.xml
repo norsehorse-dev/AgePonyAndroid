@@ -19,13 +19,15 @@
     <string name="identities_gen_title_ssh">SSH signing key</string>
     <string name="identities_gen_title_hardware">Hardware key</string>
     <string name="identities_gen_title_security">Security key</string>
-    <string name="identities_gen_chooser_intro">Pick the kind of key to create. age, quantum-safe and hardware decryption keys encrypt and decrypt. The SSH key signs and can also receive files. Hardware signing keys and security keys only sign; they can\'t decrypt.</string>
+    <string name="identities_gen_title_fido2">Security key for decryption</string>
+    <string name="identities_gen_chooser_intro">Pick the kind of key to create. age, quantum-safe and hardware decryption keys encrypt and decrypt, and so does a security key for decryption. The SSH key signs and can also receive files. Hardware signing keys and security keys for signing only sign; they can\'t decrypt.</string>
     <string name="identities_gen_option_x25519">age X25519 (software)</string>
     <string name="identities_gen_option_quantum_safe">Quantum-safe (ML-KEM-768)</string>
     <string name="identities_gen_option_hardware_decrypt">Hardware decryption key (this device)</string>
     <string name="identities_gen_option_ssh">SSH signing key (Ed25519)</string>
     <string name="identities_gen_option_hardware">Hardware signing key (this device)</string>
-    <string name="identities_gen_option_security">Security key (FIDO over NFC)</string>
+    <string name="identities_gen_option_security">Security key for signing (FIDO)</string>
+    <string name="identities_gen_option_fido2">Security key for decryption (FIDO2)</string>
     <string name="identities_name_label">Name</string>
     <string name="identities_generate">Generate</string>
     <string name="identities_generating">Generating…</string>
@@ -37,6 +39,7 @@
     <string name="identities_default_name_hardware">hardware key</string>
     <string name="identities_default_name_hardware_decrypt">hardware decryption key</string>
     <string name="identities_default_name_security">security key</string>
+    <string name="identities_default_name_fido2">security key (decryption)</string>
     <string name="identities_default_name_yubikey">YubiKey %1$s</string>
     <string name="identities_default_name_yubikey_plain">YubiKey</string>
     <string name="identities_default_name_ssh_rsa">SSH RSA</string>
@@ -65,6 +68,14 @@
     <string name="identities_error_enroll_failed">Enrollment failed. Make sure NFC is on and hold the key steady.</string>
     <string name="identities_enroll">Enroll</string>
     <string name="identities_enroll_busy">Tap your key…</string>
+    <string name="identities_gen_fido2_body">Makes an age key on a FIDO2 security key (YubiKey, Token2), the same way age-plugin-fido2-hmac does, so the key also works with that plugin on a computer. It works over NFC or USB-C. Nothing secret is kept on this phone.</string>
+    <string name="identities_fido2_pq_hint">On a computer, a quantum-safe key needs age-plugin-fido2-hmac 0.6.0 or later.</string>
+    <string name="identities_fido2_pin_switch">Ask for the key\'s PIN to decrypt</string>
+    <string name="identities_fido2_pin_hint">This can\'t be changed later. Without it, anyone holding the security key can decrypt.</string>
+    <string name="identities_fido2_tap_hint">When you tap Create, hold your security key to the back of the phone and follow the prompts: over NFC it asks you to lift the key and hold it again. Or plug the key in and touch it each time it asks. Afterwards, keep a copy of the identity shown on its page: files for this key can\'t be opened without it, even with the security key in hand.</string>
+    <string name="identities_fido2_lift_key">Lift the key off the phone, then hold it to the back again.</string>
+    <string name="identities_error_fido2_pin_required">This key needs its PIN. Enter it above and tap Create again.</string>
+    <string name="identities_error_fido2_create_failed">Couldn\'t create the key. Hold the security key steady, or leave it plugged in, and try again.</string>
     <string name="identities_import_intro">Paste an AGE-SECRET-KEY-1… string, a quantum-safe AGE-SECRET-KEY-PQ-1… string, a full OpenSSH private key (-----BEGIN OPENSSH PRIVATE KEY-----), or a YubiKey identity from age-plugin-yubikey (AGE-PLUGIN-YUBIKEY-1…). A YubiKey identity asks for one tap to read its key.</string>
     <string name="identities_import_key_label">Key</string>
     <string name="identities_import_passphrase_label">Passphrase (only if the OpenSSH key is encrypted)</string>
@@ -120,6 +131,7 @@
     <string name="identities_type_hardware_tag">Hardware decryption key (P-256)</string>
     <string name="identities_type_hardware_tag_pq">Hardware decryption key, quantum-safe</string>
     <string name="identities_type_yubikey">YubiKey (PIV P-256)</string>
+    <string name="identities_type_fido2">Security key (age, FIDO2)</string>
 
     <!-- Recipients -->
     <string name="identities_recipients_empty_title">No recipients yet</string>
@@ -151,6 +163,7 @@
     <string name="identities_rtype_yubikey">YubiKey (P-256)</string>
     <string name="identities_rtype_tag">Hardware key (age1tag)</string>
     <string name="identities_rtype_tag_pq">Hardware key, quantum-safe (age1tagpq)</string>
+    <string name="identities_rtype_fido2">Security key (age1fido2-hmac)</string>
     <string name="identities_source_pasted">Pasted</string>
     <string name="identities_source_scanned">Scanned</string>
     <string name="identities_source_github">GitHub</string>

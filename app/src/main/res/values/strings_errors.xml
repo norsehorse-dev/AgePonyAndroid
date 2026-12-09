@@ -67,12 +67,16 @@
     <string name="error_import_wrong_passphrase">Wrong passphrase for this key.</string>
     <string name="error_import_unsupported">AgePony can\'t import this kind of key. It takes age keys, SSH Ed25519 and RSA keys, and YubiKey identities.</string>
     <string name="error_import_malformed">That isn\'t a key AgePony can read. Check that you copied all of it.</string>
+    <string name="error_import_fido2_old">This identity uses the older age-plugin-fido2-hmac format, which AgePony doesn\'t support. Make a new identity with a current version of the plugin.</string>
+    <string name="error_import_fido2_mismatch">This security key doesn\'t give the public key written in the file. Check that it is the right key and the right file.</string>
 
     <!-- Adding recipients -->
     <string name="error_recipient_empty">Paste a recipient first.</string>
     <string name="error_recipient_bad_quantum_safe">That isn\'t a valid quantum-safe age recipient.</string>
     <string name="error_recipient_bad_tag">That isn\'t a valid age hardware key recipient.</string>
     <string name="error_recipient_bad_yubikey">That isn\'t a valid YubiKey recipient.</string>
+    <string name="error_recipient_bad_fido2">That isn\'t a valid security key recipient.</string>
+    <string name="error_recipient_fido2_old">This recipient uses the older age-plugin-fido2-hmac format, which AgePony doesn\'t support.</string>
     <string name="error_recipient_bad_age">That isn\'t a valid age recipient. Check it for typos or a missing part.</string>
     <string name="error_recipient_bad_ssh">That isn\'t an SSH public key AgePony can use.</string>
     <string name="error_recipient_bad_ssh_ed25519">That ssh-ed25519 key isn\'t a valid public key.</string>
@@ -125,6 +129,7 @@
     <string name="error_sk_bad_answer">The security key\'s answer didn\'t make sense. Tap it again.</string>
     <string name="error_sk_denied">The security key refused the request.</string>
     <string name="error_sk_no_credential">This security key doesn\'t hold the key for this identity.</string>
+    <string name="error_sk_no_hmac_secret">This security key can\'t hold age keys: it has no hmac-secret support.</string>
     <string name="error_sk_touch_timeout">The security key timed out waiting for a touch. Try again.</string>
     <string name="error_sk_pin_blocked">The security key\'s PIN is blocked. Reset the key to use it again.</string>
     <string name="error_sk_pin_auth_blocked">Too many wrong PINs. Take the key away, then tap it again.</string>

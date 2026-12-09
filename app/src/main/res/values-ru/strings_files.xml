@@ -96,6 +96,10 @@
 
     <string name="files_decrypt_pick_intro">Выберите файл age (.age, двоичный или в текстовом формате). AgePony сначала пробует ваши идентичности, а затем, если нужно, предлагает ввести парольную фразу. Файлы обрабатываются потоком, поэтому размер не ограничен.</string>
     <string name="files_decrypt_no_identity">В вашем хранилище нет подходящей идентичности. Если файл зашифрован парольной фразой, введите её.</string>
+    <string name="files_decrypt_security_key_hint">Если этот файл создан для ключа безопасности FIDO2 (age-plugin-fido2-hmac), можно попробовать ваш ключ.</string>
+    <string name="files_decrypt_try_security_key">Попробовать ключ безопасности</string>
+    <string name="files_decrypt_security_key_no_match">Этот ключ безопасности не открывает этот файл.</string>
+    <string name="files_decrypt_fido2_old_format">Этот файл использует старый формат age-plugin-fido2-hmac, который AgePony открыть не может.</string>
     <string name="files_decrypt_wrong_passphrase">Неверная парольная фраза, или файл зашифрован не парольной фразой.</string>
     <string name="files_decrypt_done">Расшифровано</string>
     <string name="files_decrypt_original_name">Исходное имя в подписанном файле: %1$s</string>

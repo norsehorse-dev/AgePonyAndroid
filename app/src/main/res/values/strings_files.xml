@@ -90,6 +90,10 @@
     <!-- Decrypt a file -->
     <string name="files_decrypt_pick_intro">Pick an age file (.age, binary or armored). AgePony tries your identities first, then offers a passphrase if the file needs one. Files are streamed, so size is not a limit.</string>
     <string name="files_decrypt_no_identity">No matching identity in your vault. If this file was encrypted with a passphrase, enter it.</string>
+    <string name="files_decrypt_security_key_hint">If this file was made for a FIDO2 security key (age-plugin-fido2-hmac), you can try yours.</string>
+    <string name="files_decrypt_try_security_key">Try a security key</string>
+    <string name="files_decrypt_security_key_no_match">That security key doesn\'t open this file.</string>
+    <string name="files_decrypt_fido2_old_format">This file uses the older age-plugin-fido2-hmac format, which AgePony can\'t open.</string>
     <string name="files_decrypt_wrong_passphrase">Wrong passphrase, or this file isn\'t passphrase-encrypted.</string>
     <string name="files_decrypt_done">Decrypted</string>
     <string name="files_decrypt_original_name">Original name inside the signed file: %1$s</string>

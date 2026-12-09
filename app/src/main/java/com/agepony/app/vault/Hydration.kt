@@ -4,6 +4,10 @@ import android.content.Context
 import com.agepony.app.R
 import com.agepony.core.recipients.AgeIdentity
 import com.agepony.core.recipients.AgeRecipient
+import com.agepony.app.security.Fido2HmacBroker
+import com.agepony.core.recipients.Fido2Hmac
+import com.agepony.core.recipients.Fido2HmacIdentity
+import com.agepony.core.recipients.Fido2HmacRecipient
 import com.agepony.core.recipients.HybridIdentity
 import com.agepony.core.recipients.HybridRecipient
 import com.agepony.core.recipients.P256Recipient
@@ -101,6 +105,11 @@ fun StoredIdentity.toAgeIdentity(): AgeIdentity = when (type) {
             YubiKeyIdentity(stub, pub, YubiKeyBroker.keyAgreement(stub, id, yubiKeyPinPolicy))
         }
     }
+    // A FIDO2 security key (5.3.0). This answers only for `fido2-hmac` stanzas that name its
+    // credential and salt, and taps when one is opened. A file made for the native recipient
+    // says nothing about a key, so that is tried only when the user asks (DecryptFlow).
+    StoredIdentityType.FIDO2_HMAC ->
+        Fido2HmacIdentity(Fido2Hmac.identityFromBytes(b64d(privateKeyB64)), Fido2HmacBroker.key)
 }
 
 /**
@@ -131,6 +140,9 @@ fun StoredIdentity.toAgeRecipient(): AgeRecipient = when (type) {
     StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ -> TagRecipient(b64d(publicKeyB64))
     // piv-p256, which every age-plugin-yubikey version can decrypt; the tag stanza for a hybrid key.
     StoredIdentityType.YUBIKEY_PIV -> yubiKeyRecipient(b64d(publicKeyB64))
+    // The native recipient, as the plugin's identity file gives it: files made for it don't
+    // say a security key is involved.
+    StoredIdentityType.FIDO2_HMAC -> Fido2Hmac.nativeRecipient(b64d(publicKeyB64))
 }
 
 fun StoredIdentity.publicDisplayString(): String = when (type) {
@@ -148,6 +160,7 @@ fun StoredIdentity.publicDisplayString(): String = when (type) {
     StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ ->
         TagRecipient(b64d(publicKeyB64)).toBech32()
     StoredIdentityType.YUBIKEY_PIV -> yubiKeyRecipientString(b64d(publicKeyB64))
+    StoredIdentityType.FIDO2_HMAC -> Fido2Hmac.nativeRecipientString(b64d(publicKeyB64))
 }
 
 fun StoredIdentity.privateDisplayString(context: Context): String = when (type) {
@@ -163,6 +176,9 @@ fun StoredIdentity.privateDisplayString(context: Context): String = when (type) 
         context.getString(R.string.core_private_hardware_tag)
     // The age-plugin-yubikey identity line: a pointer to the slot, safe to copy to a computer.
     StoredIdentityType.YUBIKEY_PIV -> YubiKeyStub.fromBytes(b64d(privateKeyB64)).encode()
+    // The age-plugin-fido2-hmac identity line: the credential id and salt, no secret. It is
+    // needed to open files made for this key, so it is worth keeping a copy.
+    StoredIdentityType.FIDO2_HMAC -> Fido2Hmac.encodeIdentity(Fido2Hmac.identityFromBytes(b64d(privateKeyB64)))
 }
 
 /**
@@ -175,7 +191,8 @@ fun StoredIdentity.isPrivateKeyExportable(): Boolean = when (type) {
     StoredIdentityType.X25519,
     StoredIdentityType.MLKEM768X25519,
     StoredIdentityType.SSH_RSA,
-    StoredIdentityType.YUBIKEY_PIV -> true
+    StoredIdentityType.YUBIKEY_PIV,
+    StoredIdentityType.FIDO2_HMAC -> true
     else -> false
 }
 
@@ -197,6 +214,7 @@ fun StoredRecipient.toAgeRecipient(): AgeRecipient = when (type) {
     }
     StoredRecipientType.YUBIKEY_P256 -> P256Recipient(b64d(publicKeyB64))
     StoredRecipientType.TAG, StoredRecipientType.TAG_PQ -> TagRecipient(b64d(publicKeyB64))
+    StoredRecipientType.FIDO2_HMAC -> Fido2HmacRecipient.fromBytes(b64d(publicKeyB64))
 }
 
 fun StoredRecipient.publicDisplayString(): String = when (type) {
@@ -206,6 +224,7 @@ fun StoredRecipient.publicDisplayString(): String = when (type) {
     StoredRecipientType.SSH_RSA -> String(b64d(publicKeyB64), Charsets.UTF_8)
     StoredRecipientType.YUBIKEY_P256 -> P256Recipient(b64d(publicKeyB64)).toBech32()
     StoredRecipientType.TAG, StoredRecipientType.TAG_PQ -> TagRecipient(b64d(publicKeyB64)).toBech32()
+    StoredRecipientType.FIDO2_HMAC -> Fido2HmacRecipient.fromBytes(b64d(publicKeyB64)).toBech32()
 }
 
 /**
@@ -220,4 +239,5 @@ fun RecipientCandidate.publicDisplayString(): String = when (type) {
     StoredRecipientType.SSH_RSA -> String(b64d(publicKeyB64), Charsets.UTF_8)
     StoredRecipientType.YUBIKEY_P256 -> P256Recipient(b64d(publicKeyB64)).toBech32()
     StoredRecipientType.TAG, StoredRecipientType.TAG_PQ -> TagRecipient(b64d(publicKeyB64)).toBech32()
+    StoredRecipientType.FIDO2_HMAC -> Fido2HmacRecipient.fromBytes(b64d(publicKeyB64)).toBech32()
 }

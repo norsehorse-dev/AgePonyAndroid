@@ -26,6 +26,8 @@ object AuthenticatorData {
         val credentialId: ByteArray?,
         val credentialPublicKey: CoseKey.Decoded?,
         val raw: ByteArray,
+        /** The extension outputs after the header (and attested data), when the ED flag is set (5.3.0). */
+        val extensions: Map<*, *>? = null,
     ) {
         val userPresent: Boolean get() = flags and FLAG_UP != 0
         val userVerified: Boolean get() = flags and FLAG_UV != 0
@@ -53,6 +55,13 @@ object AuthenticatorData {
             pub = CoseKey.decode(Cbor.asMap(coseMap))
         }
 
-        return Parsed(rpIdHash, flags, signCount, aaguid, credentialId, pub, authData)
+        // Extension outputs are one CBOR map keyed by extension name (hmac-secret, 5.3.0).
+        var extensions: Map<*, *>? = null
+        if (flags and FLAG_ED != 0) {
+            extensions = Cbor.decodeValue(buf) as? Map<*, *>
+                ?: throw Cbor.CborException("authenticatorData extensions are not a map")
+        }
+
+        return Parsed(rpIdHash, flags, signCount, aaguid, credentialId, pub, authData, extensions)
     }
 }

@@ -9,7 +9,9 @@ import androidx.appcompat.app.AppCompatActivity
 import com.agepony.app.installWindowProtection
 import com.agepony.app.security.ClipboardGuard
 import com.agepony.app.security.keystore.HardwareAuthBroker
+import com.agepony.app.security.Fido2HmacBroker
 import com.agepony.app.security.piv.YubiKeyBroker
+import com.agepony.app.ui.security.SecurityKeyPromptHost
 import com.agepony.app.ui.security.YubiKeyPromptHost
 import com.agepony.app.ui.VaultGate
 import com.agepony.app.ui.passphrase.PassphraseOnlyScreen
@@ -33,11 +35,13 @@ class ShareActivity : AppCompatActivity() {
         super.onResume()
         HardwareAuthBroker.attach(this)
         YubiKeyBroker.attach(this)
+        Fido2HmacBroker.attach(this)
     }
 
     override fun onPause() {
         HardwareAuthBroker.detach(this)
         YubiKeyBroker.detach(this)
+        Fido2HmacBroker.detach(this)
         super.onPause()
     }
 
@@ -87,6 +91,7 @@ class ShareActivity : AppCompatActivity() {
                     )
                 }
                 YubiKeyPromptHost()
+                SecurityKeyPromptHost()
             }
         }
     }

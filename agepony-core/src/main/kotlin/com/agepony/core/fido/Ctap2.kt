@@ -42,6 +42,7 @@ object Ctap2 {
     private const val MC_RP = 2L
     private const val MC_USER = 3L
     private const val MC_PUB_KEY_CRED_PARAMS = 4L
+    private const val MC_EXTENSIONS = 6L
     private const val MC_OPTIONS = 7L
     private const val MC_PIN_UV_AUTH_PARAM = 8L
     private const val MC_PIN_UV_AUTH_PROTOCOL = 9L
@@ -50,6 +51,7 @@ object Ctap2 {
     private const val GA_RP_ID = 1L
     private const val GA_CLIENT_DATA_HASH = 2L
     private const val GA_ALLOW_LIST = 3L
+    private const val GA_EXTENSIONS = 4L
     private const val GA_OPTIONS = 5L
     private const val GA_PIN_UV_AUTH_PARAM = 6L
     private const val GA_PIN_UV_AUTH_PROTOCOL = 7L
@@ -88,6 +90,7 @@ object Ctap2 {
         residentKey: Boolean = true,
         pinUvAuthParam: ByteArray? = null,
         pinUvAuthProtocol: Int? = null,
+        hmacSecret: Boolean = false,
     ): ByteArray {
         val params = algorithms.map { alg ->
             val p = LinkedHashMap<Any, Any?>()
@@ -100,6 +103,8 @@ object Ctap2 {
         map[MC_RP] = linkedMapOf<Any, Any?>("id" to rpId)
         map[MC_USER] = linkedMapOf<Any, Any?>("id" to userId, "name" to userName)
         map[MC_PUB_KEY_CRED_PARAMS] = params
+        // Ask for a credential that can answer hmac-secret later (5.3.0).
+        if (hmacSecret) map[MC_EXTENSIONS] = linkedMapOf<Any, Any?>(HmacSecret.EXTENSION to true)
         map[MC_OPTIONS] = linkedMapOf<Any, Any?>("rk" to residentKey)
         if (pinUvAuthParam != null) {
             map[MC_PIN_UV_AUTH_PARAM] = pinUvAuthParam
@@ -120,6 +125,7 @@ object Ctap2 {
         uv: Boolean = false,
         pinUvAuthParam: ByteArray? = null,
         pinUvAuthProtocol: Int? = null,
+        hmacSecret: HmacSecret.Request? = null,
     ): ByteArray {
         val allow = allowCredentialIds.map {
             val d = LinkedHashMap<Any, Any?>()
@@ -135,6 +141,7 @@ object Ctap2 {
         map[GA_RP_ID] = rpId
         map[GA_CLIENT_DATA_HASH] = clientDataHash
         if (allow.isNotEmpty()) map[GA_ALLOW_LIST] = allow
+        if (hmacSecret != null) map[GA_EXTENSIONS] = linkedMapOf<Any, Any?>(HmacSecret.EXTENSION to hmacSecret.toCbor())
         map[GA_OPTIONS] = options
         if (pinUvAuthParam != null) {
             map[GA_PIN_UV_AUTH_PARAM] = pinUvAuthParam

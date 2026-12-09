@@ -1,9 +1,11 @@
 package com.agepony.app.vault
 
+import com.agepony.app.security.Fido2HmacBroker
 import com.agepony.app.security.piv.YubiKeyBroker
 import com.agepony.core.Age
 import com.agepony.core.piv.YubiKeyIdentityFile
 import com.agepony.core.piv.YubiKeyPinPolicy
+import com.agepony.core.recipients.Fido2Hmac
 import com.agepony.core.recipients.HybridIdentity
 import com.agepony.core.recipients.YubiKeyStub
 import com.agepony.core.recipients.SSHEd25519Identity
@@ -23,7 +25,7 @@ import java.util.UUID
 
 /** [kind] is what the app shows; the message is internal and never shown (5.1.0, UI plan U5). */
 class IdentityImportException(val kind: Kind, message: String, cause: Throwable? = null) : Exception(message, cause) {
-    enum class Kind { PASSPHRASE_REQUIRED, WRONG_PASSPHRASE, UNSUPPORTED, MALFORMED, FILE_TOO_LARGE }
+    enum class Kind { PASSPHRASE_REQUIRED, WRONG_PASSPHRASE, UNSUPPORTED, MALFORMED, FILE_TOO_LARGE, OLD_FIDO2_FORMAT, KEY_MISMATCH }
 }
 
 object IdentityImport {
@@ -190,6 +192,80 @@ object IdentityImport {
             privateKeyB64 = b64e(file.stub.toBytes()),
             createdAt = System.currentTimeMillis(),
         ).withYubiKeyPinPolicy(policy)
+    }
+
+    // ---- age-plugin-fido2-hmac (5.3.0) ----
+
+    /** The identity line of an age-plugin-fido2-hmac identity file, or of a bare paste. */
+    private fun fido2HmacLine(text: String): String? =
+        text.lineSequence().map { it.trim() }.firstOrNull { !it.startsWith("#") && Fido2Hmac.isIdentity(it) }
+
+    /** True when [text] holds an `AGE-PLUGIN-FIDO2-HMAC-1` identity line. */
+    fun isFido2HmacIdentity(text: String): Boolean = fido2HmacLine(text) != null
+
+    /** The recipients an identity file states in its `# public key` comments. */
+    private fun statedPublicKeys(text: String): List<String> =
+        text.lineSequence().map { it.trim() }
+            .filter { it.startsWith("#") && it.contains("public key", ignoreCase = true) }
+            .map { it.substringAfter(':', "").trim() }
+            .filter { it.startsWith("age1") }
+            .toList()
+
+    /**
+     * Import an age-plugin-fido2-hmac identity (5.3.0). The line holds a credential id and a
+     * salt and no key, so [readSecret] taps the security key once (PIN first, when the identity
+     * was made to need it) and the public key is worked out from what the key answers. A key
+     * that doesn't hold the credential says so, which is how the wrong key is caught.
+     *
+     * The line doesn't say whether the key is used as X25519 or as a post-quantum key, and the
+     * same secret serves as either. The plugin's file does: `# public key:` for X25519 and
+     * `# public key (pq safe):` for post-quantum. With only the post-quantum line the record is
+     * post-quantum; otherwise X25519, which every version of the plugin opens. A stated key
+     * that the security key doesn't give is refused.
+     */
+    fun fromFido2Hmac(
+        text: String,
+        name: String,
+        names: DefaultKeyNames,
+        readSecret: (Fido2Hmac.Challenge) -> ByteArray = Fido2HmacBroker::secret,
+    ): StoredIdentity {
+        val line = fido2HmacLine(text)
+            ?: throw IdentityImportException(IdentityImportException.Kind.MALFORMED, "no fido2-hmac identity line")
+        val challenge = try {
+            Fido2Hmac.parseIdentity(line)
+        } catch (e: Fido2Hmac.FormatException) {
+            throw IdentityImportException(
+                when (e.reason) {
+                    Fido2Hmac.FormatException.Reason.LEGACY_VERSION -> IdentityImportException.Kind.OLD_FIDO2_FORMAT
+                    Fido2Hmac.FormatException.Reason.UNSUPPORTED_VERSION -> IdentityImportException.Kind.UNSUPPORTED
+                    Fido2Hmac.FormatException.Reason.MALFORMED -> IdentityImportException.Kind.MALFORMED
+                },
+                "Not a usable AGE-PLUGIN-FIDO2-HMAC-1… identity.",
+                e,
+            )
+        }
+        val stated = statedPublicKeys(text)
+        val classic = stated.firstOrNull { !it.startsWith("age1pq1") && !Fido2Hmac.isRecipient(it) }
+        val quantumSafe = stated.firstOrNull { it.startsWith("age1pq1") }
+        val postQuantum = classic == null && quantumSafe != null
+        val secret = readSecret(challenge)
+        val publicKey = try {
+            Fido2Hmac.publicKey(secret, postQuantum)
+        } finally {
+            secret.fill(0)
+        }
+        val expected = if (postQuantum) quantumSafe else classic
+        if (expected != null && expected != Fido2Hmac.nativeRecipientString(publicKey)) {
+            throw IdentityImportException(IdentityImportException.Kind.KEY_MISMATCH, "the key's answer doesn't give the stated public key")
+        }
+        return StoredIdentity(
+            id = UUID.randomUUID().toString(),
+            name = name.trim().ifBlank { names.identity(StoredIdentityType.FIDO2_HMAC) },
+            type = StoredIdentityType.FIDO2_HMAC,
+            publicKeyB64 = b64e(publicKey),
+            privateKeyB64 = b64e(Fido2Hmac.identityBytes(challenge)),
+            createdAt = System.currentTimeMillis(),
+        )
     }
 
     /** Import an OpenSSH private key PEM (ed25519 and rsa). */

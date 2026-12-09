@@ -53,11 +53,15 @@
     <string name="error_import_wrong_passphrase">Неверная парольная фраза для этого ключа.</string>
     <string name="error_import_unsupported">AgePony не может импортировать ключ такого типа. Поддерживаются ключи age, ключи SSH Ed25519 и RSA, а также идентичности YubiKey.</string>
     <string name="error_import_malformed">AgePony не может прочитать этот ключ. Проверьте, что вы скопировали его целиком.</string>
+    <string name="error_import_fido2_old">Эта идентичность использует старый формат age-plugin-fido2-hmac, который AgePony не поддерживает. Создайте новую идентичность с помощью актуальной версии плагина.</string>
+    <string name="error_import_fido2_mismatch">Этот ключ безопасности не даёт открытый ключ, записанный в файле. Проверьте, что это нужный ключ и нужный файл.</string>
 
     <string name="error_recipient_empty">Сначала вставьте получателя.</string>
     <string name="error_recipient_bad_quantum_safe">Это недействительный постквантовый получатель age.</string>
     <string name="error_recipient_bad_tag">Это недействительный получатель age для аппаратного ключа.</string>
     <string name="error_recipient_bad_yubikey">Это недействительный получатель YubiKey.</string>
+    <string name="error_recipient_bad_fido2">Это недействительный получатель ключа безопасности.</string>
+    <string name="error_recipient_fido2_old">Этот получатель использует старый формат age-plugin-fido2-hmac, который AgePony не поддерживает.</string>
     <string name="error_recipient_bad_age">Это недействительный получатель age. Проверьте, нет ли в нём опечаток и не пропущена ли часть.</string>
     <string name="error_recipient_bad_ssh">Это не открытый ключ SSH, который может использовать AgePony.</string>
     <string name="error_recipient_bad_ssh_ed25519">Этот ключ ssh-ed25519 не является действительным открытым ключом.</string>
@@ -101,6 +105,7 @@
     <string name="error_sk_bad_answer">Ключ безопасности дал непонятный ответ. Приложите его ещё раз.</string>
     <string name="error_sk_denied">Ключ безопасности отклонил запрос.</string>
     <string name="error_sk_no_credential">На этом ключе безопасности нет ключа для этой идентичности.</string>
+    <string name="error_sk_no_hmac_secret">На этом ключе безопасности нельзя хранить ключи age: он не поддерживает hmac-secret.</string>
     <string name="error_sk_touch_timeout">Ключ безопасности не дождался касания. Повторите попытку.</string>
     <string name="error_sk_pin_blocked">PIN-код ключа безопасности заблокирован. Чтобы снова пользоваться ключом, сбросьте его.</string>
     <string name="error_sk_pin_auth_blocked">Слишком много неверных PIN-кодов. Уберите ключ, затем приложите его снова.</string>

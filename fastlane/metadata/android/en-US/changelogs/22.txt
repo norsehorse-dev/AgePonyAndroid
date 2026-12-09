@@ -4,3 +4,4 @@ AgePony 5.3.0
 - Extract an encrypted folder straight back into a folder when you decrypt it
 - Decrypt with quantum-safe YubiKey keys made by age-plugin-yubikey 0.6.0, and import identities it writes
 - Import an identity from a file, including a key file encrypted with a passphrase
+- Decrypt with a FIDO2 security key: make a key in the app, or import one made by age-plugin-fido2-hmac

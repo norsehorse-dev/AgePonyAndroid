@@ -18,13 +18,15 @@
     <string name="identities_gen_title_ssh">SSH-Signaturschlüssel</string>
     <string name="identities_gen_title_hardware">Hardwareschlüssel</string>
     <string name="identities_gen_title_security">Sicherheitsschlüssel</string>
-    <string name="identities_gen_chooser_intro">Wähle die Art des Schlüssels. age-, quantensichere und Hardwareschlüssel zum Entschlüsseln können ver- und entschlüsseln. Der SSH-Schlüssel signiert und kann auch Dateien empfangen. Hardwareschlüssel zum Signieren und Sicherheitsschlüssel signieren nur; entschlüsseln können sie nicht.</string>
+    <string name="identities_gen_title_fido2">Sicherheitsschlüssel zum Entschlüsseln</string>
+    <string name="identities_gen_chooser_intro">Wähle die Art des Schlüssels. age-, quantensichere und Hardwareschlüssel zum Entschlüsseln können ver- und entschlüsseln, ebenso ein Sicherheitsschlüssel zum Entschlüsseln. Der SSH-Schlüssel signiert und kann auch Dateien empfangen. Hardwareschlüssel zum Signieren und Sicherheitsschlüssel zum Signieren signieren nur; entschlüsseln können sie nicht.</string>
     <string name="identities_gen_option_x25519">age X25519 (Software)</string>
     <string name="identities_gen_option_quantum_safe">Quantensicher (ML-KEM-768)</string>
     <string name="identities_gen_option_hardware_decrypt">Hardwareschlüssel zum Entschlüsseln (dieses Gerät)</string>
     <string name="identities_gen_option_ssh">SSH-Signaturschlüssel (Ed25519)</string>
     <string name="identities_gen_option_hardware">Hardwareschlüssel zum Signieren (dieses Gerät)</string>
-    <string name="identities_gen_option_security">Sicherheitsschlüssel (FIDO über NFC)</string>
+    <string name="identities_gen_option_security">Sicherheitsschlüssel zum Signieren (FIDO)</string>
+    <string name="identities_gen_option_fido2">Sicherheitsschlüssel zum Entschlüsseln (FIDO2)</string>
     <string name="identities_name_label">Name</string>
     <string name="identities_generate">Erzeugen</string>
     <string name="identities_generating">Wird erzeugt…</string>
@@ -36,6 +38,7 @@
     <string name="identities_default_name_hardware">Hardwareschlüssel</string>
     <string name="identities_default_name_hardware_decrypt">Hardwareschlüssel zum Entschlüsseln</string>
     <string name="identities_default_name_security">Sicherheitsschlüssel</string>
+    <string name="identities_default_name_fido2">Sicherheitsschlüssel (Entschlüsselung)</string>
     <string name="identities_default_name_yubikey">YubiKey %1$s</string>
     <string name="identities_default_name_yubikey_plain">YubiKey</string>
     <string name="identities_default_name_ssh_rsa">SSH RSA</string>
@@ -64,6 +67,14 @@
     <string name="identities_error_enroll_failed">Registrierung fehlgeschlagen. Prüfe, ob NFC eingeschaltet ist, und halte den Schlüssel ruhig.</string>
     <string name="identities_enroll">Registrieren</string>
     <string name="identities_enroll_busy">Halte deinen Schlüssel ans Telefon…</string>
+    <string name="identities_gen_fido2_body">Erstellt einen age-Schlüssel auf einem FIDO2-Sicherheitsschlüssel (YubiKey, Token2), auf dieselbe Weise wie age-plugin-fido2-hmac. So funktioniert der Schlüssel auch mit diesem Plugin am Computer. Das geht über NFC oder USB-C. Auf diesem Telefon wird nichts Geheimes gespeichert.</string>
+    <string name="identities_fido2_pq_hint">Am Computer braucht ein quantensicherer Schlüssel age-plugin-fido2-hmac 0.6.0 oder neuer.</string>
+    <string name="identities_fido2_pin_switch">Zum Entschlüsseln die PIN des Schlüssels verlangen</string>
+    <string name="identities_fido2_pin_hint">Das lässt sich später nicht ändern. Ohne PIN kann jeder entschlüsseln, der den Sicherheitsschlüssel in der Hand hat.</string>
+    <string name="identities_fido2_tap_hint">Wenn du auf „Erstellen“ tippst, halte deinen Sicherheitsschlüssel an die Rückseite des Telefons und folge den Anweisungen: Bei NFC wirst du aufgefordert, den Schlüssel vom Telefon zu nehmen und ihn erneut daran zu halten. Oder stecke den Schlüssel ein und berühre ihn jedes Mal, wenn du dazu aufgefordert wirst. Bewahre danach eine Kopie der Identität auf, die auf der Seite dieses Schlüssels angezeigt wird: Ohne sie lassen sich Dateien für diesen Schlüssel nicht öffnen, auch nicht mit dem Sicherheitsschlüssel in der Hand.</string>
+    <string name="identities_fido2_lift_key">Nimm den Schlüssel vom Telefon und halte ihn dann wieder an die Rückseite.</string>
+    <string name="identities_error_fido2_pin_required">Dieser Schlüssel braucht seine PIN. Gib sie oben ein und tippe noch einmal auf „Erstellen“.</string>
+    <string name="identities_error_fido2_create_failed">Der Schlüssel konnte nicht erstellt werden. Halte den Sicherheitsschlüssel ruhig oder lass ihn eingesteckt und versuche es noch einmal.</string>
     <string name="identities_import_intro">Füge einen AGE-SECRET-KEY-1…-String ein, einen quantensicheren AGE-SECRET-KEY-PQ-1…-String, einen vollständigen privaten OpenSSH-Schlüssel (-----BEGIN OPENSSH PRIVATE KEY-----) oder eine YubiKey-Identität aus age-plugin-yubikey (AGE-PLUGIN-YUBIKEY-1…). Bei einer YubiKey-Identität musst du den Schlüssel einmal ans Telefon halten, damit er gelesen werden kann.</string>
     <string name="identities_import_key_label">Schlüssel</string>
     <string name="identities_import_passphrase_label">Passphrase (nur wenn der OpenSSH-Schlüssel verschlüsselt ist)</string>
@@ -118,6 +129,7 @@
     <string name="identities_type_hardware_tag">Hardwareschlüssel zum Entschlüsseln (P-256)</string>
     <string name="identities_type_hardware_tag_pq">Hardwareschlüssel zum Entschlüsseln, quantensicher</string>
     <string name="identities_type_yubikey">YubiKey (PIV P-256)</string>
+    <string name="identities_type_fido2">Sicherheitsschlüssel (age, FIDO2)</string>
 
     <string name="identities_recipients_empty_title">Noch keine Empfänger</string>
     <string name="identities_recipients_empty_body">Ein Empfänger ist der öffentliche Schlüssel einer anderen Person, damit du Dateien für sie verschlüsseln kannst. Füge einen ein, scanne einen QR-Code oder rufe Schlüssel von GitHub ab.</string>
@@ -148,6 +160,7 @@
     <string name="identities_rtype_yubikey">YubiKey (P-256)</string>
     <string name="identities_rtype_tag">Hardwareschlüssel (age1tag)</string>
     <string name="identities_rtype_tag_pq">Hardwareschlüssel, quantensicher (age1tagpq)</string>
+    <string name="identities_rtype_fido2">Sicherheitsschlüssel (age1fido2-hmac)</string>
     <string name="identities_source_pasted">Eingefügt</string>
     <string name="identities_source_scanned">Gescannt</string>
     <string name="identities_source_github">GitHub</string>

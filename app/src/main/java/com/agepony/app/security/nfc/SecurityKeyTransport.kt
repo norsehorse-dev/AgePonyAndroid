@@ -130,6 +130,34 @@ class SecurityKeyTransport(private val activity: FragmentActivity) {
         }
 
         /**
+         * Block until the key has been taken off the phone, or [timeoutMs] passes (5.3.0). A
+         * key counts one NFC tap as one show of user presence, so a flow that needs presence
+         * twice has to see the key leave the field and come back; a tag that is merely found
+         * again while it sits there has not been powered off. Selecting the applet is the probe:
+         * it changes nothing on the key, and it fails once the key is out of range.
+         */
+        fun awaitRemoval(timeoutMs: Long = 60_000) {
+            val deadline = System.nanoTime() + timeoutMs * 1_000_000
+            val select = buildApdu(0x00, 0xA4, 0x04, 0x00, fidoAid, le = 256)
+            while (System.nanoTime() < deadline) {
+                try {
+                    if (!isoDep.isConnected) return
+                    isoDep.transceive(select)
+                } catch (e: IOException) {
+                    return
+                } catch (e: IllegalStateException) {
+                    return
+                }
+                try {
+                    Thread.sleep(150)
+                } catch (e: InterruptedException) {
+                    Thread.currentThread().interrupt()
+                    return
+                }
+            }
+        }
+
+        /**
          * Send a CTAP2 frame (command byte + CBOR) and return the full CTAP response
          * (status byte + CBOR). Handles keepalive and response chaining.
          */

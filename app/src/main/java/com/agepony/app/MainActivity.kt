@@ -12,7 +12,9 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.agepony.app.security.ClipboardGuard
 import com.agepony.app.security.keystore.HardwareAuthBroker
+import com.agepony.app.security.Fido2HmacBroker
 import com.agepony.app.security.piv.YubiKeyBroker
+import com.agepony.app.ui.security.SecurityKeyPromptHost
 import com.agepony.app.ui.security.YubiKeyPromptHost
 import com.agepony.app.ui.VaultGate
 import com.agepony.app.ui.theme.AgePonyTheme
@@ -28,11 +30,13 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         HardwareAuthBroker.attach(this)
         YubiKeyBroker.attach(this)
+        Fido2HmacBroker.attach(this)
     }
 
     override fun onPause() {
         HardwareAuthBroker.detach(this)
         YubiKeyBroker.detach(this)
+        Fido2HmacBroker.detach(this)
         super.onPause()
     }
 
@@ -59,6 +63,7 @@ class MainActivity : AppCompatActivity() {
             AgePonyTheme {
                 VaultGate(vaultViewModel)
                 YubiKeyPromptHost()
+                SecurityKeyPromptHost()
             }
         }
     }

@@ -78,6 +78,10 @@
 
     <string name="files_decrypt_pick_intro">选择一个 age 文件（.age，二进制或文本格式）。AgePony 会先尝试你的身份，如果文件需要，再提示输入密码短语。文件以流式方式处理，因此大小不受限制。</string>
     <string name="files_decrypt_no_identity">保险库中没有匹配的身份。如果此文件是用密码短语加密的，请输入密码短语。</string>
+    <string name="files_decrypt_security_key_hint">如果此文件是为 FIDO2 安全密钥（age-plugin-fido2-hmac）加密的，可以用你的安全密钥试一试。</string>
+    <string name="files_decrypt_try_security_key">尝试使用安全密钥</string>
+    <string name="files_decrypt_security_key_no_match">这个安全密钥无法打开此文件。</string>
+    <string name="files_decrypt_fido2_old_format">此文件使用旧版 age-plugin-fido2-hmac 格式，AgePony 无法打开。</string>
     <string name="files_decrypt_wrong_passphrase">密码短语错误，或此文件并非用密码短语加密。</string>
     <string name="files_decrypt_done">已解密</string>
     <string name="files_decrypt_original_name">签名文件内的原始名称：%1$s</string>

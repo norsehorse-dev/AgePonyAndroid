@@ -48,10 +48,14 @@
     <string name="error_import_wrong_passphrase">Phrase secrète incorrecte pour cette clé.</string>
     <string name="error_import_unsupported">AgePony ne peut pas importer ce type de clé. Il accepte les clés age, les clés SSH Ed25519 et RSA, et les identités YubiKey.</string>
     <string name="error_import_malformed">Ce n\'est pas une clé qu\'AgePony sait lire. Vérifiez que vous l\'avez copiée en entier.</string>
+    <string name="error_import_fido2_old">Cette identité utilise l\'ancien format d\'age-plugin-fido2-hmac, qu\'AgePony ne prend pas en charge. Créez une nouvelle identité avec une version récente du plugin.</string>
+    <string name="error_import_fido2_mismatch">Cette clé de sécurité ne donne pas la clé publique inscrite dans le fichier. Vérifiez qu\'il s\'agit de la bonne clé et du bon fichier.</string>
     <string name="error_recipient_empty">Collez d\'abord un destinataire.</string>
     <string name="error_recipient_bad_quantum_safe">Ce n\'est pas un destinataire age post-quantique valide.</string>
     <string name="error_recipient_bad_tag">Ce n\'est pas un destinataire age de clé matérielle valide.</string>
     <string name="error_recipient_bad_yubikey">Ce n\'est pas un destinataire YubiKey valide.</string>
+    <string name="error_recipient_bad_fido2">Ce n\'est pas un destinataire de clé de sécurité valide.</string>
+    <string name="error_recipient_fido2_old">Ce destinataire utilise l\'ancien format d\'age-plugin-fido2-hmac, qu\'AgePony ne prend pas en charge.</string>
     <string name="error_recipient_bad_age">Ce n\'est pas un destinataire age valide. Vérifiez qu\'il n\'y a pas de faute de frappe ni de partie manquante.</string>
     <string name="error_recipient_bad_ssh">Ce n\'est pas une clé publique SSH qu\'AgePony peut utiliser.</string>
     <string name="error_recipient_bad_ssh_ed25519">Cette clé ssh-ed25519 n\'est pas une clé publique valide.</string>
@@ -92,6 +96,7 @@
     <string name="error_sk_bad_answer">La réponse de la clé de sécurité est incohérente. Approchez-la à nouveau.</string>
     <string name="error_sk_denied">La clé de sécurité a refusé la demande.</string>
     <string name="error_sk_no_credential">Cette clé de sécurité ne contient pas la clé de cette identité.</string>
+    <string name="error_sk_no_hmac_secret">Cette clé de sécurité ne peut pas contenir de clés age : elle ne prend pas en charge hmac-secret.</string>
     <string name="error_sk_touch_timeout">La clé de sécurité n\'a pas été touchée à temps. Réessayez.</string>
     <string name="error_sk_pin_blocked">Le code PIN de la clé de sécurité est bloqué. Réinitialisez la clé pour pouvoir l\'utiliser à nouveau.</string>
     <string name="error_sk_pin_auth_blocked">Trop de codes PIN incorrects. Éloignez la clé, puis approchez-la à nouveau.</string>

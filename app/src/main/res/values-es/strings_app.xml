@@ -227,6 +227,7 @@
     <string name="security_confirm_failed_title">No se pudo confirmar tu identidad</string>
     <string name="security_confirm_subtitle">Confirma que eres tú</string>
     <string name="security_sk_pin_body">Introduce el PIN de tu llave de seguridad para autorizar la firma.</string>
+    <string name="security_sk_decrypt_pin_body">Introduce el PIN de tu llave de seguridad para descifrar.</string>
 
     <string name="app_scan_hint">Apunta la cámara a un código QR que contenga un destinatario age o una clave pública SSH.</string>
     <string name="app_scan_permission_needed">Se necesita acceso a la cámara para escanear códigos QR.</string>

@@ -78,7 +78,8 @@ class FileSigner(
         StoredIdentityType.SK_ED25519, StoredIdentityType.SK_ECDSA_P256 ->
             SecurityKeyService(activity).signSSHSIG(identity, message, namespace, pin)
 
-        StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ, StoredIdentityType.YUBIKEY_PIV ->
+        StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ, StoredIdentityType.YUBIKEY_PIV,
+        StoredIdentityType.FIDO2_HMAC ->
             throw FileSignerException(FileSignerException.Reason.DECRYPT_ONLY_KEY)
     }
 
@@ -138,7 +139,8 @@ class FileSigner(
         StoredIdentityType.MLKEM768X25519 ->
             throw FileSignerException(FileSignerException.Reason.QUANTUM_SAFE_CANNOT_SIGN)
 
-        StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ, StoredIdentityType.YUBIKEY_PIV ->
+        StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ, StoredIdentityType.YUBIKEY_PIV,
+        StoredIdentityType.FIDO2_HMAC ->
             throw FileSignerException(FileSignerException.Reason.DECRYPT_ONLY_KEY)
     }
 

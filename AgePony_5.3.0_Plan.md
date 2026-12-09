@@ -19,7 +19,7 @@ Keep reporter correspondence out of this plan. Credit is by issue number.
 | 3. Unpack to a folder on decrypt | Needed by 1 | RC2 | Done, green Dec 8 (`37ebca3`) |
 | 4. Decrypt with a hybrid YubiKey key (age-plugin-yubikey 0.6.0) | #10 | RC3 | Done, green Dec 8 |
 | 5. Import a passphrase-encrypted identity file | #18 | RC3 | Done, green Dec 8 |
-| 6. FIDO2 hmac-secret identities (age-plugin-fido2-hmac) | #10 | RC4 | Not started |
+| 6. FIDO2 hmac-secret identities (age-plugin-fido2-hmac) | #10 | RC4 | Done, green Dec 8 |
 | 7. Full backup file (keys, recipients, signers, notes, settings) | #21 | RC5 | Not started |
 | 8. Ukrainian | Decided Dec 6 | RC6 | Not started |
 | 9. Right-to-left layout, with Persian and Arabic | Decided Dec 6 | RC6 | Not started |
@@ -372,6 +372,85 @@ plugin on a computer and a recorded CTAP session.
 **Device.** An identity made with the plugin on a computer: a file encrypted there opens on the
 phone over NFC and over USB-C, and the other way round.
 
+**Spike result (Dec 8, age-plugin-fido2-hmac 0.6.0).**
+
+- The key is the 32-byte output of the FIDO2 hmac-secret extension for one credential and one
+  32-byte salt, under the relying party `age-encryption.org`. Those 32 bytes are used directly
+  as a native age secret: an X25519 scalar, or the seed of a post-quantum `mlkem768x25519`
+  identity, which is the plugin's default since 0.6.0. The same output serves as either, and
+  the identity string does not say which.
+- A credential answers from a different secret when the assertion is made with user
+  verification. So "needs the PIN" is fixed when the identity is made, and the PIN is sent only
+  for an identity made that way.
+- Layouts, each with a big-endian u16 version first. Identity `AGE-PLUGIN-FIDO2-HMAC-1`, v2:
+  `pin flag || salt || credential id`. Recipient `age1fido2-hmac1`, v2:
+  `X25519 key || pin flag || salt || credential id`; v3: the same with the 1216-byte hybrid
+  key. Stanza `fido2-hmac`, v2: five arguments, `b64(00 02)`, the native share (an X25519
+  share of 43 characters, or a `mlkem768x25519` enc), `b64(pin flag)`, `b64(salt)`,
+  `b64(credential id)`, with the native stanza's body.
+- Two ways to use it. With a separate identity, files are made for the native recipient
+  (`age1...` or `age1pq1...`) and carry ordinary `X25519` or `mlkem768x25519` stanzas: nothing
+  in the file says a security key is involved, and the identity string is needed to decrypt.
+  Without one, files are made for the `age1fido2-hmac1` recipient and the stanza itself
+  carries the credential id and salt, so the key alone opens them.
+- The plugin's identity file states the public key in comments: `# public key:` for X25519,
+  `# public key (pq safe):` for post-quantum.
+- Version 1 of all three (a symmetric scheme, salt in the stanza) is the plugin's old format.
+  Decided Dec 8: not supported; each place it can turn up says so in words.
+- The plugin ships no literal test vectors and needs libfido2 to build, so the fixtures are
+  made by a script that follows the layouts above, with the age CLI for the file. The two
+  fixed "no identity" strings the plugin accepts came out of that script's Bech32 unchanged,
+  which checks the encoding against the plugin's.
+
+**As built.**
+
+- Core. `recipients/Fido2Hmac.kt`: the three encodings; `Fido2HmacRecipient` (wraps to the
+  native key and writes the `fido2-hmac` stanza); `Fido2HmacIdentity`, a hardware identity
+  that answers only for `fido2-hmac` stanzas naming its credential and salt (any of them when
+  it has none), asks the key once per credential and keeps the answer for that decrypt;
+  `Fido2HmacUnlocked`, the key after a tap, an ordinary identity that also opens native
+  stanzas. `fido/HmacSecret.kt`: the extension with PIN protocol 1, salt and output encrypted
+  under the key agreement's shared secret. `Ctap2` takes the extension on makeCredential and
+  getAssertion; `AuthenticatorData` reads extension outputs.
+- Vault. A new identity type and a new recipient type, both `fido2Hmac` on the wire (iOS uses
+  the same name). The identity record holds the native public key and the identity payload; no
+  secret. The recipient record holds the recipient payload. A version of AgePony before 5.3.0
+  can't read a vault or a transfer that holds either.
+- Decrypting. A `fido2-hmac` stanza for a vault identity is opened like a YubiKey stanza: PIN
+  prompt if the identity needs it, then the tap or touch (`security/Fido2HmacBroker.kt`, with
+  its dialogs in `ui/security/SecurityKeyPromptHost.kt`). A file that no vault key opens goes
+  to the passphrase screen as before; there, decided Dec 8, a "Try a security key" button
+  shows when the file has a `fido2-hmac` stanza, or has native stanzas and the vault holds a
+  security-key identity. Nothing asks for a tap before that button is pressed. When the vault holds more
+  than one security-key identity that could be behind a native stanza, the button asks which
+  key to try: each try costs a tap and perhaps a PIN, so they are never tried in turn (the
+  first build did that, capped at four, and looped through PIN and tap on device). After the tap
+  the key is an ordinary identity for the rest of that decrypt, so the hidden name and the
+  folder choice work as for any key file, and it is wiped when the screen is left.
+- Importing. An identity line, alone or as the plugin's file, costs one tap to work out the
+  public key. With only the post-quantum comment the record is post-quantum; otherwise X25519,
+  which every version of the plugin decrypts. A stated public key that the security key
+  doesn't give is refused. `age1fido2-hmac1` recipients are accepted wherever recipients are
+  pasted.
+- Generating (Q7). A new key type, "Security key for decryption": makeCredential (not
+  resident, hmac-secret on, a random user name as the plugin writes) and then one
+  getAssertion. Post-quantum by default, as in the plugin. "Ask for the key's PIN to decrypt"
+  is set here and can't be changed. The two steps both need user presence, and over NFC a tap
+  counts as presence once: a YubiKey answers the second request in the same tap with CTAP
+  0x34 (seen on device Dec 8, with no PIN involved). So the steps run in separate sessions,
+  and over NFC the app waits for the key to be lifted and asks for it again.
+- Encrypting to one of these identities uses its native recipient, as the plugin's
+  separate-identity mode does.
+
+**Limits in 5.3.0.**
+
+- PIN protocol 1 only, as for signing. A key that offers only protocol 2 isn't supported yet.
+- The "Try a security key" button is on the file decrypt screen. Text decrypt, the share
+  sheet and Inspect open `fido2-hmac` stanzas for vault identities, and nothing else.
+- The quantum-safe badge in the lists goes by key type, so a post-quantum security key shows
+  no badge; its public key starts `age1pq1`.
+- The decrypted long-term key is in memory for the length of a decrypt, as it is in the plugin.
+
 ## RC5
 
 ### 7. Full backup file
@@ -498,7 +577,7 @@ Q numbers match the iOS plan. A numbers are Android only.
 | Q3 | More than one folder, or files plus a folder, in one run? | Decided Dec 6: not in 5.3.0. One folder per run. |
 | Q4 | Passphrase files with Hide file name already use a tar wrapper. A folder archive inside it is a tar in a tar. | Decided Dec 6: keep the two layers. The 5.2.x reader treats a wrapper with more than one payload entry as damaged (`archive/NamedBundle.kt:292`), and "One archive" with Hide file name and a passphrase is already a tar in the wrapper. One wrapper would be a format change. |
 | Q6 | Does a tagpq YubiKey decrypt take one tap or two? | One, if the seed read and the ECDH fit one session. The spike in item 4 settles it. |
-| Q7 | Generate fido2-hmac identities in the app, or import only? | Import and decrypt first. Generation after the spike. |
+| Q7 | Generate fido2-hmac identities in the app, or import only? | Decided Dec 8: both. The app makes credentials as well as importing them. |
 | Q9 | Backup file: passphrase only, or also "encrypt to one of my age keys"? | Passphrase in 5.3.0. The key option needs a clear warning and can follow. |
 | Q10 | Restore: merge only, or also "replace everything"? | Merge only. |
 | Q11 | Scheduled or automatic backups? | No. Manual only. |

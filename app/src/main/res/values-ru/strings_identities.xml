@@ -18,13 +18,15 @@
     <string name="identities_gen_title_ssh">Ключ подписи SSH</string>
     <string name="identities_gen_title_hardware">Аппаратный ключ</string>
     <string name="identities_gen_title_security">Ключ безопасности</string>
-    <string name="identities_gen_chooser_intro">Выберите тип создаваемого ключа. Ключи age, постквантовые ключи и аппаратные ключи расшифровки шифруют и расшифровывают. Ключ SSH подписывает и может также принимать файлы. Аппаратные ключи подписи и ключи безопасности только подписывают; расшифровывать они не могут.</string>
+    <string name="identities_gen_title_fido2">Ключ безопасности для расшифровки</string>
+    <string name="identities_gen_chooser_intro">Выберите тип создаваемого ключа. Ключи age, постквантовые ключи и аппаратные ключи расшифровки шифруют и расшифровывают, как и ключ безопасности для расшифровки. Ключ SSH подписывает и может также принимать файлы. Аппаратные ключи подписи и ключи безопасности для подписи только подписывают; расшифровывать они не могут.</string>
     <string name="identities_gen_option_x25519">age X25519 (программный)</string>
     <string name="identities_gen_option_quantum_safe">Постквантовый (ML-KEM-768)</string>
     <string name="identities_gen_option_hardware_decrypt">Аппаратный ключ расшифровки (это устройство)</string>
     <string name="identities_gen_option_ssh">Ключ подписи SSH (Ed25519)</string>
     <string name="identities_gen_option_hardware">Аппаратный ключ подписи (это устройство)</string>
-    <string name="identities_gen_option_security">Ключ безопасности (FIDO через NFC)</string>
+    <string name="identities_gen_option_security">Ключ безопасности для подписи (FIDO)</string>
+    <string name="identities_gen_option_fido2">Ключ безопасности для расшифровки (FIDO2)</string>
     <string name="identities_name_label">Имя</string>
     <string name="identities_generate">Сгенерировать</string>
     <string name="identities_generating">Генерация…</string>
@@ -36,6 +38,7 @@
     <string name="identities_default_name_hardware">аппаратный ключ</string>
     <string name="identities_default_name_hardware_decrypt">аппаратный ключ расшифровки</string>
     <string name="identities_default_name_security">ключ безопасности</string>
+    <string name="identities_default_name_fido2">ключ безопасности (расшифровка)</string>
     <string name="identities_default_name_yubikey">YubiKey %1$s</string>
     <string name="identities_default_name_yubikey_plain">YubiKey</string>
     <string name="identities_default_name_ssh_rsa">SSH RSA</string>
@@ -64,6 +67,14 @@
     <string name="identities_error_enroll_failed">Не удалось зарегистрировать ключ. Убедитесь, что NFC включён, и держите ключ неподвижно.</string>
     <string name="identities_enroll">Зарегистрировать</string>
     <string name="identities_enroll_busy">Приложите ключ…</string>
+    <string name="identities_gen_fido2_body">Создаёт ключ age на ключе безопасности FIDO2 (YubiKey, Token2) тем же способом, что и age-plugin-fido2-hmac, поэтому ключ работает и с этим плагином на компьютере. Работает через NFC или USB-C. На этом телефоне не хранится ничего секретного.</string>
+    <string name="identities_fido2_pq_hint">На компьютере для постквантового ключа нужен age-plugin-fido2-hmac версии 0.6.0 или новее.</string>
+    <string name="identities_fido2_pin_switch">Запрашивать PIN-код ключа для расшифровки</string>
+    <string name="identities_fido2_pin_hint">Позже это изменить нельзя. Если не включить, расшифровывать сможет любой, у кого в руках ключ безопасности.</string>
+    <string name="identities_fido2_tap_hint">Когда нажмёте «Создать», приложите ключ безопасности к задней панели телефона и следуйте подсказкам: при работе по NFC потребуется убрать ключ и приложить его снова. Либо подключите ключ и касайтесь его каждый раз, когда появится запрос. После этого сохраните копию идентичности, показанной на странице ключа: без неё файлы для этого ключа не открыть, даже если ключ безопасности у вас в руках.</string>
+    <string name="identities_fido2_lift_key">Уберите ключ от телефона, затем снова приложите его к задней панели.</string>
+    <string name="identities_error_fido2_pin_required">Этому ключу нужен его PIN-код. Введите его выше и снова нажмите «Создать».</string>
+    <string name="identities_error_fido2_create_failed">Не удалось создать ключ. Держите ключ безопасности неподвижно или не отключайте его и попробуйте ещё раз.</string>
     <string name="identities_import_intro">Вставьте строку AGE-SECRET-KEY-1…, постквантовую строку AGE-SECRET-KEY-PQ-1…, полный закрытый ключ OpenSSH (-----BEGIN OPENSSH PRIVATE KEY-----) или идентичность YubiKey из age-plugin-yubikey (AGE-PLUGIN-YUBIKEY-1…). Чтобы прочитать ключ идентичности YubiKey, его нужно один раз приложить.</string>
     <string name="identities_import_key_label">Ключ</string>
     <string name="identities_import_passphrase_label">Парольная фраза (только если ключ OpenSSH зашифрован)</string>
@@ -118,6 +129,7 @@
     <string name="identities_type_hardware_tag">Аппаратный ключ расшифровки (P-256)</string>
     <string name="identities_type_hardware_tag_pq">Аппаратный ключ расшифровки, постквантовый</string>
     <string name="identities_type_yubikey">YubiKey (PIV P-256)</string>
+    <string name="identities_type_fido2">Ключ безопасности (age, FIDO2)</string>
 
     <string name="identities_recipients_empty_title">Получателей пока нет</string>
     <string name="identities_recipients_empty_body">Получатель — это чужой открытый ключ: с ним вы можете шифровать файлы для его владельца. Вставьте ключ, отсканируйте QR-код или загрузите ключи с GitHub.</string>
@@ -150,6 +162,7 @@
     <string name="identities_rtype_yubikey">YubiKey (P-256)</string>
     <string name="identities_rtype_tag">Аппаратный ключ (age1tag)</string>
     <string name="identities_rtype_tag_pq">Аппаратный ключ, постквантовый (age1tagpq)</string>
+    <string name="identities_rtype_fido2">Ключ безопасности (age1fido2-hmac)</string>
     <string name="identities_source_pasted">Вставлен</string>
     <string name="identities_source_scanned">Отсканирован</string>
     <string name="identities_source_github">GitHub</string>

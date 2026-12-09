@@ -89,8 +89,14 @@ object FileEncryptor {
     /** Room left for everything else while scrypt holds its block. */
     private const val SCRYPT_HEADROOM = 32L * 1024 * 1024
 
-    /** What scrypt will allocate, in one block, at [workFactor]. Independent of file size. */
-    fun scryptMemoryBytes(workFactor: Int): Long = Scrypt.memoryBytes(1 shl workFactor, 8)
+    /**
+     * What scrypt will allocate, in one block, at [workFactor]. Independent of file size. A
+     * factor past 30 is more than any device holds, and `1 shl 40` on an Int wraps round to a
+     * small number, which would wave the file through; so those report a size nothing fits
+     * (half of Long.MAX_VALUE, leaving room to add headroom without overflowing).
+     */
+    fun scryptMemoryBytes(workFactor: Int): Long =
+        if (workFactor !in 0..30) Long.MAX_VALUE / 2 else Scrypt.memoryBytes(1 shl workFactor, 8)
 
     /** Free heap right now, as the JVM sees it. */
     fun freeHeapBytes(): Long {

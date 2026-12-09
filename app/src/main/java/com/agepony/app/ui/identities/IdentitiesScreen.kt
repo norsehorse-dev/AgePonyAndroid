@@ -56,6 +56,7 @@ import com.agepony.app.vault.Vault
 import com.agepony.app.vault.b64e
 import com.agepony.app.vault.isPostQuantum
 import com.agepony.app.vault.publicDisplayString
+import com.agepony.core.recipients.Fido2Hmac
 import com.agepony.core.recipients.HybridIdentity
 import com.agepony.core.recipients.SSHEd25519Identity
 import com.agepony.core.recipients.X25519Identity
@@ -369,6 +370,7 @@ private enum class GenKeyType(@param:StringRes val title: Int) {
     SSH_ED25519(R.string.identities_gen_title_ssh),
     HARDWARE(R.string.identities_gen_title_hardware),
     SECURITY(R.string.identities_gen_title_security),
+    SECURITY_DECRYPT(R.string.identities_gen_title_fido2),
 }
 
 @Composable
@@ -388,6 +390,7 @@ private fun GenerateIdentity(
         GenKeyType.SSH_ED25519 -> GenerateEd25519(vault, onDone)
         GenKeyType.HARDWARE -> GenerateHardwareKey(vault, onDone)
         GenKeyType.SECURITY -> GenerateSecurityKey(vault, onDone)
+        GenKeyType.SECURITY_DECRYPT -> GenerateFido2HmacKey(vault, onDone)
     }
 }
 
@@ -408,6 +411,8 @@ private fun GenerateTypeChooser(onPick: (GenKeyType) -> Unit, @Suppress("UNUSED_
             if (HardwareTagKeyService.isSupported) {
                 add(GenKeyType.HARDWARE_DECRYPT to R.string.identities_gen_option_hardware_decrypt)
             }
+            // A FIDO2 security key as a decryption key (5.3.0, age-plugin-fido2-hmac).
+            add(GenKeyType.SECURITY_DECRYPT to R.string.identities_gen_option_fido2)
             add(GenKeyType.SSH_ED25519 to R.string.identities_gen_option_ssh)
             add(GenKeyType.HARDWARE to R.string.identities_gen_option_hardware)
             add(GenKeyType.SECURITY to R.string.identities_gen_option_security)
@@ -829,6 +834,135 @@ private fun GenerateSecurityKey(vault: Vault, onDone: () -> Unit) {
     }
 }
 
+/**
+ * A decryption key on a FIDO2 security key (5.3.0), made the way age-plugin-fido2-hmac makes
+ * one, so the same key opens the same files on a computer with the plugin. One tap makes the
+ * credential and reads its secret once, to work out the public key; the vault keeps the public
+ * key and the credential id and salt, and no secret. The PIN is asked for when the key wants it
+ * to make a credential, or when the identity is set to need it for every decrypt.
+ */
+@Composable
+private fun GenerateFido2HmacKey(vault: Vault, onDone: () -> Unit) {
+    val activity = LocalContext.current as? FragmentActivity
+    var name by rememberSaveable { mutableStateOf("") }
+    var postQuantum by rememberSaveable { mutableStateOf(true) }
+    var requirePin by rememberSaveable { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    var pin by remember { mutableStateOf("") } // not saveable (audit L-23)
+    var needsPin by remember { mutableStateOf(false) }
+    // Over NFC the key has to be lifted and held again between the two steps.
+    var liftKey by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+
+    Column(
+        Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(
+            stringResource(R.string.identities_gen_fido2_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it },
+            label = { Text(stringResource(R.string.identities_name_label)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        SwitchRow(
+            title = stringResource(R.string.post_quantum_label),
+            checked = postQuantum,
+            onCheckedChange = { postQuantum = it },
+            subtitle = stringResource(R.string.identities_fido2_pq_hint),
+        )
+        SwitchRow(
+            title = stringResource(R.string.identities_fido2_pin_switch),
+            checked = requirePin,
+            onCheckedChange = { requirePin = it; error = null },
+            subtitle = stringResource(R.string.identities_fido2_pin_hint),
+        )
+        if (requirePin || needsPin) {
+            OutlinedTextField(
+                value = pin,
+                onValueChange = { pin = it; error = null },
+                label = { Text(stringResource(R.string.identities_security_pin_label)) },
+                singleLine = true,
+                visualTransformation = PasswordVisualTransformation(),
+                // A FIDO2 PIN may hold letters as well as digits.
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        Text(
+            stringResource(R.string.identities_fido2_tap_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (busy) {
+            Text(
+                if (liftKey) stringResource(R.string.identities_fido2_lift_key) else securityKeyWorkingText(),
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        if (error != null) ErrorText(error!!)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(
+                onClick = {
+                    val act = activity ?: run { error = context.getString(R.string.identities_error_nfc_screen); return@Button }
+                    if (busy) return@Button
+                    val typed = pin.ifBlank { null }
+                    if (requirePin && typed == null) {
+                        error = context.getString(R.string.identities_error_fido2_pin_required)
+                        return@Button
+                    }
+                    val wantsPin = requirePin
+                    val quantumSafe = postQuantum
+                    busy = true; error = null; liftKey = false
+                    scope.launch {
+                        try {
+                            val label = name.trim().ifBlank { context.getString(R.string.identities_default_name_fido2) }
+                            val stored = withContext(Dispatchers.IO) {
+                                val created = SecurityKeyService(act).createFido2Hmac(wantsPin, typed) { liftKey = it }
+                                val publicKey = try {
+                                    Fido2Hmac.publicKey(created.secret, quantumSafe)
+                                } finally {
+                                    created.secret.fill(0)
+                                }
+                                StoredIdentity(
+                                    id = UUID.randomUUID().toString(),
+                                    name = label,
+                                    type = StoredIdentityType.FIDO2_HMAC,
+                                    publicKeyB64 = b64e(publicKey),
+                                    privateKeyB64 = b64e(Fido2Hmac.identityBytes(created.challenge)),
+                                    createdAt = System.currentTimeMillis(),
+                                )
+                            }
+                            vault.addIdentity(stored)
+                            busy = false
+                            onDone()
+                        } catch (e: SecurityKeyService.PinRequiredException) {
+                            needsPin = true
+                            error = context.getString(R.string.identities_error_fido2_pin_required)
+                            busy = false
+                        } catch (e: SecurityKeyService.WrongPinException) {
+                            error = context.getString(R.string.identities_error_pin_wrong)
+                            busy = false
+                        } catch (e: Exception) {
+                            error = UserMessage.textUnlessCancelled(context, e, R.string.identities_error_fido2_create_failed)
+                            busy = false
+                        }
+                    }
+                },
+                enabled = activity != null,
+                modifier = Modifier.weight(1f),
+            ) { Text(stringResource(if (busy) R.string.identities_creating else R.string.identities_create)) }
+        }
+    }
+}
+
 @Composable
 private fun ImportIdentity(vault: Vault, onDone: () -> Unit, onCancel: () -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
@@ -888,6 +1022,10 @@ private fun ImportIdentity(vault: Vault, onDone: () -> Unit, onCancel: () -> Uni
                     context.getString(R.string.identities_default_name_yubikey, serial.toString())
                 }),
             )
+        } else if (IdentityImport.isFido2HmacIdentity(text)) {
+            // An age-plugin-fido2-hmac identity, bare or as the plugin's file (5.3.0). One tap
+            // on the security key gives the public key; the prompt asks for it.
+            listOf(IdentityImport.fromFido2Hmac(text, name, DefaultKeyNames.from(context)))
         } else {
             // Covers both AGE-SECRET-KEY-1… and AGE-SECRET-KEY-PQ-1…, alone or as the lines
             // of a key file with its comments; anything else is read as an OpenSSH key.

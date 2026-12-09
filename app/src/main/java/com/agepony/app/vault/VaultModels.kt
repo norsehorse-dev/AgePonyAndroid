@@ -37,7 +37,12 @@ enum class StoredIdentityType {
     @SerialName("hardwareTagPQ") HARDWARE_TAG_PQ,
     // 5.0.0: an age-plugin-yubikey key in a YubiKey PIV slot. publicKeyB64 = 33-byte compressed
     // point, privateKeyB64 = the 9-byte AGE-PLUGIN-YUBIKEY stub (a pointer, not a secret).
-    @SerialName("yubikeyPiv") YUBIKEY_PIV
+    @SerialName("yubikeyPiv") YUBIKEY_PIV,
+    // 5.3.0: an age-plugin-fido2-hmac key on a FIDO2 security key. publicKeyB64 = the native age
+    // public key the key's hmac-secret output gives (32-byte X25519 or 1216-byte hybrid),
+    // privateKeyB64 = the identity payload `00 02 || pin flag || salt || credential id` (what
+    // AGE-PLUGIN-FIDO2-HMAC-1 encodes: a pointer, not a secret).
+    @SerialName("fido2Hmac") FIDO2_HMAC
 }
 
 /**
@@ -58,6 +63,7 @@ val StoredIdentityType.isSigningOnly: Boolean
         StoredIdentityType.HARDWARE_TAG -> false
         StoredIdentityType.HARDWARE_TAG_PQ -> false
         StoredIdentityType.YUBIKEY_PIV -> false
+        StoredIdentityType.FIDO2_HMAC -> false
     }
 
 /** True for identities whose private key is bound to this device's Keystore (cannot be moved or backed up). */
@@ -79,7 +85,10 @@ enum class StoredRecipientType {
     @SerialName("yubikeyP256") YUBIKEY_P256,
     // 5.0.0: age v1.3 tag recipients (age1tag1 / age1tagpq1), usually hardware keys elsewhere.
     @SerialName("tag") TAG,
-    @SerialName("tagPQ") TAG_PQ
+    @SerialName("tagPQ") TAG_PQ,
+    // 5.3.0: an age1fido2-hmac recipient. publicKeyB64 = the recipient payload, version first:
+    // `00 02 || X25519 key` or `00 03 || hybrid key`, then `pin flag || salt || credential id`.
+    @SerialName("fido2Hmac") FIDO2_HMAC
 }
 
 /** True for post-quantum (hybrid ML-KEM-768) recipient types. */

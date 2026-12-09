@@ -215,6 +215,7 @@
     <string name="security_confirm_failed_title">Impossibile confermare che sei tu</string>
     <string name="security_confirm_subtitle">Conferma che sei tu</string>
     <string name="security_sk_pin_body">Inserisci il PIN della chiave di sicurezza per autorizzare la firma.</string>
+    <string name="security_sk_decrypt_pin_body">Inserisci il PIN della chiave di sicurezza per decifrare.</string>
     <string name="app_scan_hint">Inquadra un codice QR che contiene un destinatario age o una chiave pubblica SSH.</string>
     <string name="app_scan_permission_needed">Per scansionare i codici QR serve l\'accesso alla fotocamera.</string>
     <string name="app_scan_allow_camera">Consenti l\'accesso alla fotocamera</string>

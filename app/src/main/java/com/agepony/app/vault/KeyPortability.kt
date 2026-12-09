@@ -5,6 +5,7 @@ import com.agepony.app.R
 import com.agepony.core.crypto.P256Curve
 import com.agepony.core.portability.KeyTransfer
 import com.agepony.core.portability.PaperBackup
+import com.agepony.core.recipients.Fido2Hmac
 import com.agepony.core.recipients.HybridIdentity
 import com.agepony.core.recipients.SSHEd25519Identity
 import com.agepony.core.recipients.YubiKeyStub
@@ -70,6 +71,13 @@ object KeyPortability {
                 iso(identity.createdAt),
             )
         }
+        // A plugin identity line; `age -i` uses it with age-plugin-fido2-hmac installed (5.3.0).
+        StoredIdentityType.FIDO2_HMAC -> KeyTransfer.IdentityLine(
+            identity.name,
+            Fido2Hmac.nativeRecipientString(b64d(identity.publicKeyB64)),
+            Fido2Hmac.encodeIdentity(Fido2Hmac.identityFromBytes(b64d(identity.privateKeyB64))),
+            iso(identity.createdAt),
+        )
         else -> null
     }
 
@@ -174,6 +182,14 @@ object KeyPortability {
             StoredIdentityType.SK_ED25519, StoredIdentityType.SK_ECDSA_P256 ->
                 b64d(identity.privateKeyB64).size in 1..MAX_CREDENTIAL_ID &&
                     skPublicWireIsWellFormed(identity.type, b64d(identity.publicKeyB64))
+            // No secret travels here either (5.3.0): the record points at a credential on a
+            // security key, and only that key can show the public key is the right one. What can
+            // be checked is that both halves read: a version 2 identity and a native public key.
+            StoredIdentityType.FIDO2_HMAC -> {
+                Fido2Hmac.identityFromBytes(b64d(identity.privateKeyB64))
+                Fido2Hmac.nativeRecipient(b64d(identity.publicKeyB64))
+                true
+            }
             // Device-bound keys never travel (isTransferable filters them first).
             StoredIdentityType.HARDWARE_KEY, StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ -> false
         }
@@ -334,6 +350,7 @@ object KeyPortability {
             StoredIdentityType.HARDWARE_TAG -> R.string.identities_type_hardware_tag
             StoredIdentityType.HARDWARE_TAG_PQ -> R.string.identities_type_hardware_tag_pq
             StoredIdentityType.YUBIKEY_PIV -> R.string.identities_type_yubikey
+            StoredIdentityType.FIDO2_HMAC -> R.string.identities_type_fido2
         }
     )
 
@@ -346,6 +363,7 @@ object KeyPortability {
             StoredRecipientType.YUBIKEY_P256 -> R.string.identities_rtype_yubikey
             StoredRecipientType.TAG -> R.string.identities_rtype_tag
             StoredRecipientType.TAG_PQ -> R.string.identities_rtype_tag_pq
+            StoredRecipientType.FIDO2_HMAC -> R.string.identities_rtype_fido2
         }
     )
 
@@ -355,7 +373,7 @@ object KeyPortability {
      * prove the pairing. Null for the rest, which [isConsistent] checks in full.
      */
     fun unverifiableNote(context: Context, identity: StoredIdentity): String? = when (identity.type) {
-        StoredIdentityType.SK_ED25519, StoredIdentityType.SK_ECDSA_P256 ->
+        StoredIdentityType.SK_ED25519, StoredIdentityType.SK_ECDSA_P256, StoredIdentityType.FIDO2_HMAC ->
             context.getString(R.string.core_transfer_lives_on_security_key)
         StoredIdentityType.YUBIKEY_PIV ->
             context.getString(R.string.core_transfer_lives_on_yubikey)

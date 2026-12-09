@@ -221,6 +221,7 @@
     <string name="security_confirm_failed_title">Bestätigung fehlgeschlagen</string>
     <string name="security_confirm_subtitle">Bestätige, dass du es bist</string>
     <string name="security_sk_pin_body">Gib die PIN deines Sicherheitsschlüssels ein, um das Signieren zu erlauben.</string>
+    <string name="security_sk_decrypt_pin_body">Gib die PIN deines Sicherheitsschlüssels ein, um zu entschlüsseln.</string>
 
     <string name="app_scan_hint">Richte die Kamera auf einen QR-Code mit einem age-Empfänger oder einem öffentlichen SSH-Schlüssel.</string>
     <string name="app_scan_permission_needed">Zum Scannen von QR-Codes ist Kamerazugriff nötig.</string>

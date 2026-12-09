@@ -48,10 +48,14 @@
     <string name="error_import_wrong_passphrase">Passphrase errata per questa chiave.</string>
     <string name="error_import_unsupported">AgePony non può importare questo tipo di chiave. Accetta chiavi age, chiavi SSH Ed25519 e RSA e identità YubiKey.</string>
     <string name="error_import_malformed">Non è una chiave che AgePony sa leggere. Controlla di averla copiata per intero.</string>
+    <string name="error_import_fido2_old">Questa identità usa il vecchio formato di age-plugin-fido2-hmac, che AgePony non supporta. Crea una nuova identità con una versione attuale del plugin.</string>
+    <string name="error_import_fido2_mismatch">Questa chiave di sicurezza non restituisce la chiave pubblica scritta nel file. Controlla che siano la chiave giusta e il file giusto.</string>
     <string name="error_recipient_empty">Incolla prima un destinatario.</string>
     <string name="error_recipient_bad_quantum_safe">Non è un destinatario age post-quantistico valido.</string>
     <string name="error_recipient_bad_tag">Non è un destinatario age valido per chiave hardware.</string>
     <string name="error_recipient_bad_yubikey">Non è un destinatario YubiKey valido.</string>
+    <string name="error_recipient_bad_fido2">Non è un destinatario valido per una chiave di sicurezza.</string>
+    <string name="error_recipient_fido2_old">Questo destinatario usa il vecchio formato di age-plugin-fido2-hmac, che AgePony non supporta.</string>
     <string name="error_recipient_bad_age">Non è un destinatario age valido. Controlla che non ci siano errori di battitura o parti mancanti.</string>
     <string name="error_recipient_bad_ssh">Non è una chiave pubblica SSH che AgePony può usare.</string>
     <string name="error_recipient_bad_ssh_ed25519">Quella chiave ssh-ed25519 non è una chiave pubblica valida.</string>
@@ -92,6 +96,7 @@
     <string name="error_sk_bad_answer">La risposta della chiave di sicurezza non aveva senso. Toccala di nuovo.</string>
     <string name="error_sk_denied">La chiave di sicurezza ha rifiutato la richiesta.</string>
     <string name="error_sk_no_credential">Questa chiave di sicurezza non contiene la chiave di questa identità.</string>
+    <string name="error_sk_no_hmac_secret">Questa chiave di sicurezza non può contenere chiavi age: non supporta hmac-secret.</string>
     <string name="error_sk_touch_timeout">Tempo scaduto in attesa del tocco sulla chiave di sicurezza. Riprova.</string>
     <string name="error_sk_pin_blocked">Il PIN della chiave di sicurezza è bloccato. Reimposta la chiave per usarla di nuovo.</string>
     <string name="error_sk_pin_auth_blocked">Troppi PIN errati. Allontana la chiave, poi avvicinala di nuovo.</string>

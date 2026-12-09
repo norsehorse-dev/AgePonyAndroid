@@ -88,6 +88,10 @@
     <string name="files_encrypt_oom">Mémoire insuffisante pour terminer ce chiffrement. Les fichiers sont traités en flux, c\'est donc inhabituel. Fermez d\'autres applications et réessayez, cela devrait régler le problème.</string>
     <string name="files_decrypt_pick_intro">Choisissez un fichier age (.age, binaire ou au format texte). AgePony essaie d\'abord vos identités, puis propose une phrase secrète si le fichier en demande une. Les fichiers sont traités en flux, la taille n\'est donc pas une limite.</string>
     <string name="files_decrypt_no_identity">Aucune identité correspondante dans votre coffre. Si ce fichier a été chiffré avec une phrase secrète, saisissez-la.</string>
+    <string name="files_decrypt_security_key_hint">Si ce fichier a été créé pour une clé de sécurité FIDO2 (age-plugin-fido2-hmac), vous pouvez essayer la vôtre.</string>
+    <string name="files_decrypt_try_security_key">Essayer une clé de sécurité</string>
+    <string name="files_decrypt_security_key_no_match">Cette clé de sécurité n\'ouvre pas ce fichier.</string>
+    <string name="files_decrypt_fido2_old_format">Ce fichier utilise l\'ancien format d\'age-plugin-fido2-hmac, qu\'AgePony ne peut pas ouvrir.</string>
     <string name="files_decrypt_wrong_passphrase">Phrase secrète incorrecte, ou ce fichier n\'est pas chiffré par phrase secrète.</string>
     <string name="files_decrypt_done">Déchiffré</string>
     <string name="files_decrypt_original_name">Nom d\'origine dans le fichier signé : %1$s</string>

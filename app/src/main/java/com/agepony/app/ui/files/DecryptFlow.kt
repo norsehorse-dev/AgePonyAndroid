@@ -11,10 +11,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
@@ -22,6 +24,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +48,8 @@ import com.agepony.app.vault.toAgeIdentity
 import com.agepony.core.Age
 import com.agepony.core.archive.SignedBundle
 import com.agepony.core.recipients.AgeIdentity
+import com.agepony.core.recipients.Fido2Hmac
+import com.agepony.core.recipients.Fido2HmacUnlocked
 import com.agepony.core.recipients.ScryptIdentity
 import com.agepony.core.signing.SSHSig
 import com.agepony.core.signing.SignatureStanza
@@ -131,6 +136,20 @@ fun DecryptFlow(
     var nameNote by remember { mutableStateOf<NameNote>(NameNote.None) }
     // The name the save picker offered: the hidden real name when it could be read first.
     var offeredName by remember { mutableStateOf<String?>(null) }
+    // A FIDO2 security key (5.3.0, age-plugin-fido2-hmac). What the header leaves to try with
+    // one, offered as a button beside the passphrase field and never tried unasked; and the
+    // key once it has been tapped, an ordinary identity for the rest of this decrypt.
+    var keyOffer by remember { mutableStateOf(SecurityKeyOffer.NONE) }
+    var keyIdentities by remember { mutableStateOf<List<Fido2HmacUnlocked>>(emptyList()) }
+    var choosingKey by remember { mutableStateOf(false) }
+    fun forgetSecurityKey() {
+        keyIdentities.forEach { it.close() }
+        keyIdentities = emptyList()
+        keyOffer = SecurityKeyOffer.NONE
+        choosingKey = false
+    }
+    // The tapped key is the long-term age key: it doesn't outlive this screen.
+    DisposableEffect(Unit) { onDispose { keyIdentities.forEach { it.close() } } }
     // The file is a folder archive or a bundle, seen in the first chunk (5.3.0): offer to
     // extract it before anything is saved.
     var archive by remember { mutableStateOf(false) }
@@ -152,7 +171,7 @@ fun DecryptFlow(
             return@rememberLauncherForActivityResult
         }
         val pass = if (usePassphrase) passphrase else null
-        val identities = vault.identities.mapNotNull { runCatching { it.toAgeIdentity() }.getOrNull() }
+        val identities = vault.identities.mapNotNull { runCatching { it.toAgeIdentity() }.getOrNull() } + keyIdentities
         val known = vault.identities.toList()
         val signers = vault.signers.toList()
         error = null
@@ -219,7 +238,7 @@ fun DecryptFlow(
             return@rememberLauncherForActivityResult
         }
         val pass = if (usePassphrase) passphrase else null
-        val identities = vault.identities.mapNotNull { runCatching { it.toAgeIdentity() }.getOrNull() }
+        val identities = vault.identities.mapNotNull { runCatching { it.toAgeIdentity() }.getOrNull() } + keyIdentities
         val known = vault.identities.toList()
         val signers = vault.signers.toList()
         val offered = offeredName ?: FileEncryptor.decryptedName(ref.name)
@@ -288,6 +307,7 @@ fun DecryptFlow(
         offeredName = null
         archive = false
         unpackNote = null
+        forgetSecurityKey()
         stage = DecryptStage.PROBING
         scope.launch {
             try {
@@ -311,6 +331,8 @@ fun DecryptFlow(
                         createOutput.launch(offered)
                     }
                 } else {
+                    val stored = vault.identities.toList()
+                    keyOffer = withContext(Dispatchers.IO) { securityKeyOffer(context, ref, stored) }
                     usePassphrase = true
                     stage = DecryptStage.NEED_PASSPHRASE
                 }
@@ -325,6 +347,42 @@ fun DecryptFlow(
         ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
         if (uri != null) beginDecrypt(uri)
+    }
+
+    // "Try a security key" (5.3.0): tap for [candidates] in turn until one opens the file, then
+    // carry on as for any key file, with the name and the archive check read up front.
+    fun trySecurityKey(candidates: List<Fido2Hmac.Challenge>) {
+        val ref = source ?: return
+        error = null
+        stage = DecryptStage.PROBING
+        scope.launch {
+            try {
+                val unlocked = withContext(Dispatchers.IO) {
+                    unlockWithSecurityKey(candidates) { headerOpensWith(context, ref, listOf(it)) }
+                }
+                if (unlocked == null) {
+                    error = context.getString(R.string.files_decrypt_security_key_no_match)
+                    stage = DecryptStage.NEED_PASSPHRASE
+                } else {
+                    keyIdentities.forEach { it.close() }
+                    keyIdentities = listOf(unlocked)
+                    usePassphrase = false
+                    val peek = withContext(Dispatchers.IO) { peekStart(context, ref, listOf(unlocked), null) }
+                    val offered = offerName(ref, peek?.hidden)
+                    offeredName = offered
+                    if (peek?.archive == true) {
+                        archive = true
+                        stage = DecryptStage.CHOOSE
+                    } else {
+                        vault.autoLockSuppressed = true
+                        createOutput.launch(offered)
+                    }
+                }
+            } catch (e: Exception) {
+                error = UserMessage.textUnlessCancelled(context, e, R.string.files_decrypt_failed)
+                stage = DecryptStage.NEED_PASSPHRASE
+            }
+        }
     }
 
     // Once only: survives rotation, so a recreated screen doesn't reopen the save picker.
@@ -356,6 +414,7 @@ fun DecryptFlow(
     }
 
     fun reset() {
+        forgetSecurityKey()
         source = null; passphrase = ""; usePassphrase = false
         error = null; savedName = null; originalName = null; verdict = null
         signatureFailed = false; nameCovered = true; signatureNote = null
@@ -507,6 +566,58 @@ fun DecryptFlow(
                     enabled = passphrase.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text(stringResource(R.string.files_decrypt_action)) }
+                // A file that may be for a FIDO2 security key (5.3.0). Nothing asks for a tap
+                // until this is pressed: the file's native stanzas don't say who they are for.
+                if (keyOffer.oldFormat) {
+                    Text(
+                        stringResource(R.string.files_decrypt_fido2_old_format),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (!keyOffer.isEmpty) {
+                    Text(
+                        stringResource(R.string.files_decrypt_security_key_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            val offer = keyOffer
+                            when {
+                                // The file names its credential: try what it names.
+                                offer.named.isNotEmpty() -> trySecurityKey(offer.named)
+                                offer.own.size == 1 -> trySecurityKey(listOf(offer.own[0].challenge))
+                                // Several keys could be behind it, and each try is a tap: ask which.
+                                else -> choosingKey = true
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.files_decrypt_try_security_key)) }
+                }
+                if (choosingKey) {
+                    AlertDialog(
+                        onDismissRequest = { choosingKey = false },
+                        title = { Text(stringResource(R.string.files_decrypt_try_security_key)) },
+                        text = {
+                            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+                                keyOffer.own.forEach { owned ->
+                                    TextButton(
+                                        onClick = {
+                                            choosingKey = false
+                                            trySecurityKey(listOf(owned.challenge))
+                                        },
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) { Text(owned.name) }
+                                }
+                            }
+                        },
+                        confirmButton = {},
+                        dismissButton = {
+                            TextButton(onClick = { choosingKey = false }) { Text(stringResource(R.string.action_cancel)) }
+                        },
+                    )
+                }
                 TextButton(onClick = onClose) { Text(stringResource(R.string.action_cancel)) }
             }
 
@@ -799,6 +910,23 @@ private fun nameLog(context: android.content.Context, message: String) {
 /** The name to offer in the save picker: the hidden real name when it was read, else the outer one stripped of `.age`. */
 private fun offerName(source: SourceRef, found: HideFileName.Found?): String =
     (found as? HideFileName.Found.Name)?.safeName ?: FileEncryptor.decryptedName(source.name)
+
+/** [SecurityKeyOffer] for the file at [source]; nothing to offer when its header doesn't read. */
+private fun securityKeyOffer(
+    context: android.content.Context,
+    source: SourceRef,
+    identities: List<StoredIdentity>,
+): SecurityKeyOffer =
+    try {
+        val (armored, input) = FileEncryptor.sniffArmored(SafIo.openInput(context, source.uri))
+        val stanzas = input.use { stream ->
+            val binary: InputStream = if (armored) com.agepony.core.Armor.decodingSource(stream) else stream
+            Age.parseHeaderStream(binary).stanzas
+        }
+        securityKeyOffer(stanzas, identities)
+    } catch (e: Exception) {
+        SecurityKeyOffer.NONE
+    }
 
 /**
  * Can any of [identities] unwrap this file? Reads the age header and stops there, so this costs

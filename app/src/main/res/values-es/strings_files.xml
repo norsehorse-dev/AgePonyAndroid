@@ -90,6 +90,10 @@
 
     <string name="files_decrypt_pick_intro">Elige un archivo age (.age, binario o en formato de texto). AgePony prueba primero tus identidades y, si el archivo lo necesita, te pide una frase de contraseña. Los archivos se procesan por partes, así que el tamaño no es un límite.</string>
     <string name="files_decrypt_no_identity">No hay ninguna identidad que coincida en tu bóveda. Si este archivo se cifró con una frase de contraseña, introdúcela.</string>
+    <string name="files_decrypt_security_key_hint">Si este archivo se cifró para una llave de seguridad FIDO2 (age-plugin-fido2-hmac), puedes probar con la tuya.</string>
+    <string name="files_decrypt_try_security_key">Probar con una llave de seguridad</string>
+    <string name="files_decrypt_security_key_no_match">Esa llave de seguridad no abre este archivo.</string>
+    <string name="files_decrypt_fido2_old_format">Este archivo usa el formato antiguo de age-plugin-fido2-hmac, que AgePony no puede abrir.</string>
     <string name="files_decrypt_wrong_passphrase">La frase de contraseña es incorrecta o este archivo no está cifrado con frase de contraseña.</string>
     <string name="files_decrypt_done">Descifrado</string>
     <string name="files_decrypt_original_name">Nombre original dentro del archivo firmado: %1$s</string>

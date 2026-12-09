@@ -88,6 +88,10 @@
     <string name="files_encrypt_oom">Memoria insufficiente per completare questa cifratura. I file vengono elaborati in streaming, quindi è insolito. Chiudere le altre app e riprovare dovrebbe risolvere.</string>
     <string name="files_decrypt_pick_intro">Scegli un file age (.age, binario o armor). AgePony prova prima le tue identità, poi propone una passphrase se il file ne richiede una. I file vengono elaborati in streaming, quindi la dimensione non è un limite.</string>
     <string name="files_decrypt_no_identity">Nessuna identità corrispondente nella cassaforte. Se questo file è stato cifrato con una passphrase, inseriscila.</string>
+    <string name="files_decrypt_security_key_hint">Se questo file è stato creato per una chiave di sicurezza FIDO2 (age-plugin-fido2-hmac), puoi provare con la tua.</string>
+    <string name="files_decrypt_try_security_key">Prova con una chiave di sicurezza</string>
+    <string name="files_decrypt_security_key_no_match">Questa chiave di sicurezza non apre questo file.</string>
+    <string name="files_decrypt_fido2_old_format">Questo file usa il vecchio formato di age-plugin-fido2-hmac, che AgePony non può aprire.</string>
     <string name="files_decrypt_wrong_passphrase">Passphrase errata, oppure questo file non è cifrato con una passphrase.</string>
     <string name="files_decrypt_done">Decifrato</string>
     <string name="files_decrypt_original_name">Nome originale all\'interno del file firmato: %1$s</string>

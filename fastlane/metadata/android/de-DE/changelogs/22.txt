@@ -1,6 +1,7 @@
 AgePony 5.3.0
 
-- Einen ganzen Ordner in einem Schritt verschlüsseln. Er wird zu einem verschlüsselten Archiv, die Unterordner bleiben erhalten
+- Einen ganzen Ordner in einem Schritt verschlüsseln
 - Einen verschlüsselten Ordner beim Entschlüsseln direkt wieder in einen Ordner entpacken
 - Mit quantensicheren YubiKey-Schlüsseln aus age-plugin-yubikey 0.6.0 entschlüsseln und dessen Identitäten importieren
 - Eine Identität aus einer Datei importieren, auch aus einer mit einer Passphrase verschlüsselten Schlüsseldatei
+- Mit FIDO2-Sicherheitsschlüssel entschlüsseln: neu erstellen oder aus age-plugin-fido2-hmac importieren

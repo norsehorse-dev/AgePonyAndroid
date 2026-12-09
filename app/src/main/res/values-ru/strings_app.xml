@@ -233,6 +233,7 @@
     <string name="security_confirm_failed_title">Не удалось подтвердить, что это вы</string>
     <string name="security_confirm_subtitle">Подтвердите, что это вы</string>
     <string name="security_sk_pin_body">Введите PIN-код ключа безопасности, чтобы разрешить подпись.</string>
+    <string name="security_sk_decrypt_pin_body">Введите PIN-код ключа безопасности, чтобы расшифровать.</string>
 
     <string name="app_scan_hint">Наведите камеру на QR-код с получателем age или открытым ключом SSH.</string>
     <string name="app_scan_permission_needed">Чтобы сканировать QR-коды, нужен доступ к камере.</string>

@@ -307,6 +307,7 @@ private fun typeLabel(t: StoredIdentityType): Int = when (t) {
     StoredIdentityType.HARDWARE_TAG -> R.string.identities_type_hardware_tag
     StoredIdentityType.HARDWARE_TAG_PQ -> R.string.identities_type_hardware_tag_pq
     StoredIdentityType.YUBIKEY_PIV -> R.string.identities_type_yubikey
+    StoredIdentityType.FIDO2_HMAC -> R.string.identities_type_fido2
 }
 
 /**
