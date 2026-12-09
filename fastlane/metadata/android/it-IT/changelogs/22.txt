@@ -1,7 +1,7 @@
 AgePony 5.3.0
 
-- Cifra un'intera cartella in un solo passaggio
-- Estrai una cartella cifrata direttamente in una cartella quando la decifri
-- Decifra con le chiavi YubiKey post-quantistiche create da age-plugin-yubikey 0.6.0 e importa le identità che genera
-- Importa un'identità da un file, anche da un file di chiavi cifrato con una passphrase
-- Decifratura con una chiave di sicurezza FIDO2: crea una chiave in AgePony o importane una creata con age-plugin-fido2-hmac
+- Cifra un'intera cartella in un solo passaggio e, alla decifratura, riottieni la cartella
+- Decifra con chiavi YubiKey post-quantistiche di age-plugin-yubikey 0.6.0
+- Importa un'identità da file, anche da un file di chiave cifrato con passphrase
+- Decifra con una chiave di sicurezza FIDO2, compatibile con age-plugin-fido2-hmac
+- Backup di tutto in un unico file cifrato (chiavi, destinatari, firmatari, note, impostazioni), ripristinabile su Android o iPhone

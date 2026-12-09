@@ -274,4 +274,48 @@
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
     <string name="settings_security_hardware_title">Chaves de hardware e o que as remove</string>
     <string name="settings_security_hardware_body">Uma chave de hardware fica no hardware seguro deste celular e não pode ser copiada para fora. Cada uma mostra o que pede na própria página, em Identidades. Uma chave sem solicitação abre junto com o cofre. Uma chave que pede sua digital, seu rosto ou o bloqueio de tela continua funcionando quando você adiciona ou remove uma digital ou um rosto, mas o Android a exclui se você remover o bloqueio de tela. No Android 10 e anteriores, uma chave de assinatura com solicitação fica vinculada às digitais configuradas quando foi criada, e adicionar uma a destrói. Criptografe arquivos importantes também para uma segunda chave da qual você tenha backup.</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">Fazer backup de tudo</string>
+    <string name="settings_backup_restore">Restaurar de um backup</string>
+    <string name="backup_title">Fazer backup de tudo</string>
+    <string name="backup_intro">Isto salva um único arquivo com suas chaves, destinatários, signatários confiáveis, notas e configurações, criptografado com uma frase secreta que você escolhe. É um arquivo age padrão: o age -d o abre com a frase secreta, sem o AgePony.</string>
+    <string name="backup_holds_title">No backup</string>
+    <string name="backup_count_identities">Identidades</string>
+    <string name="backup_count_recipients">Destinatários</string>
+    <string name="backup_count_signers">Signatários confiáveis</string>
+    <string name="backup_count_notes">Notas</string>
+    <string name="backup_count_settings">Configurações</string>
+    <string name="backup_settings_included">Incluídas</string>
+    <string name="backup_never_included">A senha do app, a senha de coação e as configurações de bloqueio nunca entram no backup. As chaves excluídas recentemente também ficam de fora.</string>
+    <string name="backup_not_included_title">Não incluídas</string>
+    <string name="backup_not_included_body">Estas chaves ficam no hardware seguro deste celular e não podem sair dele:</string>
+    <string name="backup_passphrase_title">Frase secreta do backup</string>
+    <string name="backup_passphrase_hint">Não é possível abrir o backup sem esta frase secreta. Anote-a e guarde-a separada do arquivo.</string>
+    <string name="backup_low_memory">Este dispositivo não tem memória livre suficiente agora para o fator de trabalho da frase secreta. Feche outros apps ou reduza o fator de trabalho em Configurações e tente de novo.</string>
+    <string name="backup_save">Salvar backup</string>
+    <string name="backup_working">Criptografando o backup…</string>
+    <string name="backup_saved">Backup salvo</string>
+    <string name="backup_saved_detail">Salvo como %1$s. Guarde-o em um lugar seguro e mantenha a frase secreta separada dele.</string>
+    <string name="backup_error_save">Não foi possível salvar o backup.</string>
+    <string name="backup_error_build">Não foi possível criar o backup.</string>
+    <string name="restore_title">Restaurar de um backup</string>
+    <string name="restore_intro">Escolha um arquivo de backup criado pelo AgePony no Android ou no iPhone. Nada do que já está no app é substituído.</string>
+    <string name="restore_pick">Escolher arquivo de backup</string>
+    <string name="restore_file_label">Arquivo de backup</string>
+    <string name="restore_open">Abrir backup</string>
+    <string name="restore_opening">Abrindo o backup…</string>
+    <string name="restore_holds_title">Neste backup</string>
+    <string name="restore_count_new">%1$d, %2$d a adicionar</string>
+    <string name="restore_merge_note">Chaves, destinatários, signatários e notas que você já tem são ignorados. Uma chave restaurada nunca passa a ser, por conta própria, a sua chave de Criptografar para mim.</string>
+    <string name="restore_settings_switch">Restaurar também as configurações</string>
+    <string name="restore_settings_detail">Substitui o idioma, o tempo do bloqueio automático, os padrões de criptografia, a escolha de proxy e a lista Criptografar também para pelos que estão no backup. A senha do app e as configurações de bloqueio não mudam.</string>
+    <string name="restore_newer">Este backup foi criado por uma versão mais recente do AgePony. Tudo o que esta versão não entende fica de fora.</string>
+    <string name="restore_confirm">Restaurar</string>
+    <string name="restore_done">Restauração concluída</string>
+    <string name="restore_added_title">Adicionados</string>
+    <string name="restore_skipped">Ignorados, já estavam aqui</string>
+    <string name="restore_settings_restored">Restauradas</string>
+    <string name="restore_error_read">Não foi possível ler esse arquivo.</string>
+    <string name="restore_error_too_big">Esse arquivo é grande demais para ser um backup do AgePony.</string>
 </resources>

@@ -162,4 +162,9 @@
     <string name="error_piv_hybrid_missing">这个 YubiKey 上没有此密钥的抗量子部分，因此无法打开该文件。</string>
     <string name="error_piv_hybrid_damaged">无法读取 YubiKey 上此密钥的抗量子部分。它可能已损坏，或属于另一个密钥。</string>
     <string name="error_import_file_too_large">这个文件太大，不可能是密钥文件。</string>
+
+    <!-- 5.3.0 RC5: the full backup file (#21) -->
+    <string name="error_backup_not_backup">这个文件不是 AgePony 备份。</string>
+    <string name="error_backup_is_transfer">这是密钥传输，不是备份。</string>
+    <string name="error_backup_too_many">这个备份的条目太多，无法读取。</string>
 </resources>

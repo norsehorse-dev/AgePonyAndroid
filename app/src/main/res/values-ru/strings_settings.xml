@@ -299,4 +299,48 @@
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
     <string name="settings_security_hardware_title">Аппаратные ключи и что их удаляет</string>
     <string name="settings_security_hardware_body">Аппаратный ключ хранится в защищённом оборудовании этого телефона, и скопировать его оттуда нельзя. Каждый такой ключ показывает, что он запрашивает, на своей странице в разделе «Идентичности». Ключ без запроса открывается вместе с хранилищем. Ключ, который запрашивает отпечаток, лицо или блокировку экрана, продолжает работать, когда вы добавляете или удаляете отпечаток или лицо, но Android удаляет его, если снять блокировку экрана. В Android 10 и более ранних версиях ключ подписи с запросом привязан к отпечаткам, настроенным при его создании, и добавление нового отпечатка его уничтожает. Шифруйте важные файлы ещё и для второго ключа, у которого есть резервная копия.</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">Сохранить всё в резервной копии</string>
+    <string name="settings_backup_restore">Восстановить из резервной копии</string>
+    <string name="backup_title">Сохранить всё в резервной копии</string>
+    <string name="backup_intro">В один файл сохраняются ваши ключи, получатели, доверенные подписанты, заметки и настройки. Файл шифруется парольной фразой, которую вы выбираете. Это стандартный файл age: команда age -d открывает его с парольной фразой, без AgePony.</string>
+    <string name="backup_holds_title">В резервной копии</string>
+    <string name="backup_count_identities">Идентичности</string>
+    <string name="backup_count_recipients">Получатели</string>
+    <string name="backup_count_signers">Доверенные подписанты</string>
+    <string name="backup_count_notes">Заметки</string>
+    <string name="backup_count_settings">Настройки</string>
+    <string name="backup_settings_included">Входят</string>
+    <string name="backup_never_included">Пароль приложения, тревожный пароль и настройки блокировки никогда не попадают в резервную копию. Недавно удалённые ключи в неё тоже не входят.</string>
+    <string name="backup_not_included_title">Не входят в копию</string>
+    <string name="backup_not_included_body">Эти ключи хранятся в защищённом оборудовании этого телефона и не могут его покинуть:</string>
+    <string name="backup_passphrase_title">Парольная фраза резервной копии</string>
+    <string name="backup_passphrase_hint">Без этой парольной фразы резервную копию не открыть. Запишите её и храните отдельно от файла.</string>
+    <string name="backup_low_memory">Сейчас на этом устройстве не хватает свободной памяти для коэффициента сложности парольной фразы. Закройте другие приложения или уменьшите коэффициент сложности в настройках и повторите попытку.</string>
+    <string name="backup_save">Сохранить резервную копию</string>
+    <string name="backup_working">Шифрование резервной копии…</string>
+    <string name="backup_saved">Резервная копия сохранена</string>
+    <string name="backup_saved_detail">Сохранено как %1$s. Храните файл в надёжном месте, а парольную фразу отдельно от него.</string>
+    <string name="backup_error_save">Не удалось сохранить резервную копию.</string>
+    <string name="backup_error_build">Не удалось создать резервную копию.</string>
+    <string name="restore_title">Восстановить из резервной копии</string>
+    <string name="restore_intro">Выберите файл резервной копии, созданный AgePony на Android или iPhone. Ничего из того, что уже есть в приложении, не будет заменено.</string>
+    <string name="restore_pick">Выбрать файл резервной копии</string>
+    <string name="restore_file_label">Файл резервной копии</string>
+    <string name="restore_open">Открыть резервную копию</string>
+    <string name="restore_opening">Открытие резервной копии…</string>
+    <string name="restore_holds_title">В этой резервной копии</string>
+    <string name="restore_count_new">%1$d, новых: %2$d</string>
+    <string name="restore_merge_note">Ключи, получатели, подписанты и заметки, которые у вас уже есть, пропускаются. Восстановленный ключ никогда не становится вашим ключом шифрования для себя автоматически.</string>
+    <string name="restore_settings_switch">Также восстановить настройки</string>
+    <string name="restore_settings_detail">Заменяет язык, время автоблокировки, параметры шифрования по умолчанию, выбор прокси и список «Также шифровать для» теми, что сохранены в резервной копии. Пароль приложения и настройки блокировки не меняются.</string>
+    <string name="restore_newer">Эта резервная копия создана более новой версией AgePony. Всё, что эта версия не понимает, будет пропущено.</string>
+    <string name="restore_confirm">Восстановить</string>
+    <string name="restore_done">Восстановление завершено</string>
+    <string name="restore_added_title">Добавлено</string>
+    <string name="restore_skipped">Пропущено, уже есть</string>
+    <string name="restore_settings_restored">Восстановлены</string>
+    <string name="restore_error_read">Не удалось прочитать этот файл.</string>
+    <string name="restore_error_too_big">Этот файл слишком велик для резервной копии AgePony.</string>
 </resources>

@@ -34,7 +34,7 @@ object KeyTransfer {
     private const val IDENTITIES_FILE = "identities.txt"
     private const val METADATA_FILE = "agepony.json"
     private const val SSH_DIR = "ssh/"
-    private const val MAX_ENTRIES = 512
+    internal const val MAX_ENTRIES = 512
 
     /** [reason] is what the app shows; the message stays internal (5.1.0, UI plan U5). */
     class TransferException(
@@ -71,9 +71,19 @@ object KeyTransfer {
         }
     }
 
-    fun pack(bundle: Bundle): ByteArray {
+    fun pack(bundle: Bundle): ByteArray =
+        TarArchive.create(listOf(formatEntry(FORMAT_LINE)) + bundleEntries(bundle))
+
+    internal fun formatEntry(line: String): TarArchive.Entry =
+        TarArchive.Entry(FORMAT_FILE, (line + "\n").toByteArray(Charsets.UTF_8))
+
+    /** The FORMAT line of an archive's entries, trimmed, or null when there is none. */
+    internal fun formatLine(entries: List<TarArchive.Entry>): String? =
+        entries.firstOrNull { it.name == FORMAT_FILE }?.data?.toString(Charsets.UTF_8)?.trim()
+
+    /** The bundle's own entries, without FORMAT: shared with the full backup file (5.3.0). */
+    internal fun bundleEntries(bundle: Bundle): List<TarArchive.Entry> {
         val entries = ArrayList<TarArchive.Entry>()
-        entries += TarArchive.Entry(FORMAT_FILE, (FORMAT_LINE + "\n").toByteArray(Charsets.UTF_8))
         entries += TarArchive.Entry(IDENTITIES_FILE, bundle.identitiesTxt.toByteArray(Charsets.UTF_8))
         val used = HashSet<String>()
         for ((name, pem) in bundle.sshKeys) {
@@ -84,7 +94,19 @@ object KeyTransfer {
             entries += TarArchive.Entry(SSH_DIR + unique, pem.toByteArray(Charsets.UTF_8))
         }
         entries += TarArchive.Entry(METADATA_FILE, bundle.metadataJson.toByteArray(Charsets.UTF_8))
-        return TarArchive.create(entries)
+        return entries
+    }
+
+    /** Read the bundle's entries back, whatever else the archive holds. */
+    internal fun bundleOf(entries: List<TarArchive.Entry>): Bundle {
+        val byName = entries.associateBy { it.name }
+        val ssh = entries.filter { it.name.startsWith(SSH_DIR) && it.name.length > SSH_DIR.length }
+            .associate { it.name.removePrefix(SSH_DIR) to it.data.toString(Charsets.UTF_8) }
+        return Bundle(
+            identitiesTxt = byName[IDENTITIES_FILE]?.data?.toString(Charsets.UTF_8).orEmpty(),
+            sshKeys = ssh,
+            metadataJson = byName[METADATA_FILE]?.data?.toString(Charsets.UTF_8).orEmpty(),
+        )
     }
 
     fun unpack(tar: ByteArray): Bundle {
@@ -98,13 +120,7 @@ object KeyTransfer {
         val format = byName[FORMAT_FILE]?.data?.toString(Charsets.UTF_8)?.trim()
             ?: throw TransferException("This isn't an AgePony key transfer (no FORMAT entry).")
         if (format != FORMAT_LINE) throw TransferException("Unsupported transfer format: $format", reason = TransferException.Reason.UNSUPPORTED_FORMAT)
-        val ssh = entries.filter { it.name.startsWith(SSH_DIR) && it.name.length > SSH_DIR.length }
-            .associate { it.name.removePrefix(SSH_DIR) to it.data.toString(Charsets.UTF_8) }
-        return Bundle(
-            identitiesTxt = byName[IDENTITIES_FILE]?.data?.toString(Charsets.UTF_8).orEmpty(),
-            sshKeys = ssh,
-            metadataJson = byName[METADATA_FILE]?.data?.toString(Charsets.UTF_8).orEmpty(),
-        )
+        return bundleOf(entries)
     }
 
     /** Encrypt [bundle] to the receiving device's one-time recipient. Binary age output. */

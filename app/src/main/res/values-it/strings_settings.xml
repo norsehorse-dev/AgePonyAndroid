@@ -274,4 +274,48 @@
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
     <string name="settings_security_hardware_title">Le chiavi hardware e cosa le rimuove</string>
     <string name="settings_security_hardware_body">Una chiave hardware risiede nell\'hardware sicuro di questo telefono e non può essere copiata fuori. Ognuna mostra cosa chiede nella propria pagina, in Identità. Una chiave senza richiesta si apre con la cassaforte. Una chiave che chiede l\'impronta, il volto o il blocco schermo continua a funzionare quando aggiungi o rimuovi un\'impronta o un volto, ma Android la elimina se rimuovi il blocco schermo. Su Android 10 e precedenti, una chiave di firma con richiesta è legata alle impronte configurate quando è stata creata, e aggiungerne una la distrugge. Cifra i file importanti anche per una seconda chiave di cui hai un backup.</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">Esegui il backup di tutto</string>
+    <string name="settings_backup_restore">Ripristina da un backup</string>
+    <string name="backup_title">Esegui il backup di tutto</string>
+    <string name="backup_intro">Viene salvato un unico file con le tue chiavi, i destinatari, i firmatari attendibili, le note e le impostazioni, cifrato con una passphrase scelta da te. È un file age standard: age -d lo apre con la passphrase, senza AgePony.</string>
+    <string name="backup_holds_title">Nel backup</string>
+    <string name="backup_count_identities">Identità</string>
+    <string name="backup_count_recipients">Destinatari</string>
+    <string name="backup_count_signers">Firmatari attendibili</string>
+    <string name="backup_count_notes">Note</string>
+    <string name="backup_count_settings">Impostazioni</string>
+    <string name="backup_settings_included">Incluse</string>
+    <string name="backup_never_included">La password dell\'app, la password di coercizione e le impostazioni di blocco non sono mai nel backup. Restano fuori anche le chiavi in Eliminati di recente.</string>
+    <string name="backup_not_included_title">Non incluse</string>
+    <string name="backup_not_included_body">Queste chiavi sono custodite dall\'hardware sicuro di questo telefono e non possono lasciarlo:</string>
+    <string name="backup_passphrase_title">Passphrase del backup</string>
+    <string name="backup_passphrase_hint">Senza questa passphrase il backup non può essere aperto. Annotala e conservala separata dal file.</string>
+    <string name="backup_low_memory">Al momento questo dispositivo non ha abbastanza memoria libera per il fattore di lavoro della passphrase. Chiudi altre app, oppure riduci il fattore di lavoro in Impostazioni, e riprova.</string>
+    <string name="backup_save">Salva backup</string>
+    <string name="backup_working">Cifratura del backup in corso…</string>
+    <string name="backup_saved">Backup salvato</string>
+    <string name="backup_saved_detail">Salvato come %1$s. Conservalo in un luogo sicuro e tieni la passphrase separata dal file.</string>
+    <string name="backup_error_save">Impossibile salvare il backup.</string>
+    <string name="backup_error_build">Impossibile creare il backup.</string>
+    <string name="restore_title">Ripristina da un backup</string>
+    <string name="restore_intro">Scegli un file di backup creato da AgePony su Android o iPhone. Nulla di ciò che è già nell\'app viene sostituito.</string>
+    <string name="restore_pick">Scegli file di backup</string>
+    <string name="restore_file_label">File di backup</string>
+    <string name="restore_open">Apri backup</string>
+    <string name="restore_opening">Apertura del backup in corso…</string>
+    <string name="restore_holds_title">In questo backup</string>
+    <string name="restore_count_new">%1$d, %2$d da aggiungere</string>
+    <string name="restore_merge_note">Le chiavi, i destinatari, i firmatari e le note che hai già vengono saltati. Una chiave ripristinata non diventa mai da sola la chiave con cui cifri per te stesso.</string>
+    <string name="restore_settings_switch">Ripristina anche le impostazioni</string>
+    <string name="restore_settings_detail">Sostituisce la lingua, il tempo di blocco automatico, le impostazioni predefinite di cifratura, la scelta del proxy e l\'elenco Cifra anche per con quelli del backup. La password dell\'app e le impostazioni di blocco non cambiano.</string>
+    <string name="restore_newer">Questo backup è stato creato da una versione più recente di AgePony. Tutto ciò che questa versione non riconosce viene escluso.</string>
+    <string name="restore_confirm">Ripristina</string>
+    <string name="restore_done">Ripristino completato</string>
+    <string name="restore_added_title">Elementi aggiunti</string>
+    <string name="restore_skipped">Saltati, già presenti</string>
+    <string name="restore_settings_restored">Ripristinate</string>
+    <string name="restore_error_read">Impossibile leggere questo file.</string>
+    <string name="restore_error_too_big">Questo file è troppo grande per essere un backup AgePony.</string>
 </resources>

@@ -20,7 +20,7 @@ Keep reporter correspondence out of this plan. Credit is by issue number.
 | 4. Decrypt with a hybrid YubiKey key (age-plugin-yubikey 0.6.0) | #10 | RC3 | Done, green Dec 8 |
 | 5. Import a passphrase-encrypted identity file | #18 | RC3 | Done, green Dec 8 |
 | 6. FIDO2 hmac-secret identities (age-plugin-fido2-hmac) | #10 | RC4 | Done, green Dec 8 |
-| 7. Full backup file (keys, recipients, signers, notes, settings) | #21 | RC5 | Not started |
+| 7. Full backup file (keys, recipients, signers, notes, settings) | #21 | RC5 | Written, waiting on build and device test |
 | 8. Ukrainian | Decided Dec 6 | RC6 | Not started |
 | 9. Right-to-left layout, with Persian and Arabic | Decided Dec 6 | RC6 | Not started |
 
@@ -493,6 +493,39 @@ format line is read as far as it is understood. `age -d` on a computer yields th
 
 **Device.** Back up on the phone, erase the vault, restore, and compare identities, recipients,
 signers, notes and settings. Restore the same file on iOS.
+
+**As built.**
+
+- Core: `portability/BackupFile.kt`, format `agepony.com/backup v1`. The tar holds `FORMAT`,
+  the key transfer's own entries (`identities.txt`, `ssh/<name>`, `agepony.json`), `notes.json`
+  and `settings.json`. `KeyTransfer` shares its entry writer and reader with it and is
+  otherwise unchanged. Reading is forgiving: an unknown entry is ignored, a missing one reads
+  as empty, and a later format version is read as far as it is understood and the screen says
+  so. A key transfer is named as one.
+- `notes.json` is `{"notes":[{"id","title","bodyCiphertextB64","createdAt","updatedAt"}]}`,
+  times in milliseconds. A note whose body is not an age file is dropped.
+- `settings.json` is one object with every field optional: `language`, `autoLockSeconds`,
+  `encryptToSelf`, `armor`, `hideFileName`, `passphraseMode`, `scryptWorkFactor`,
+  `proxy` (`type`, `host`, `port`) and `alsoEncryptTo` (saved recipients as `type` and
+  `publicKeyB64`, because ids are made new on restore). `theme` and `clipboardClearSeconds`
+  are iOS's. A reader applies the fields it has a setting for and ignores the rest.
+- App: `vault/FullBackup.kt` builds, seals, opens, reads and merges. The file is a binary age
+  file under the passphrase at the work factor from Settings, with the same memory guard as
+  any passphrase file. `ui/portability/BackupScreens.kt` has the two screens, reached from
+  Settings under "Move and back up keys".
+- Backing up asks for the owner check first, as sending keys does.
+- Restore shows what the file holds and how much of it is new, then merges. Keys, recipients
+  and signers go through the transfer's own import, so the same consistency checks apply and a
+  restored key never becomes the encrypt-to-self key. Notes are skipped by id. Settings are
+  the one thing that is overwritten, behind a switch that is on by default.
+
+**Decided while building.**
+
+- Proxy user name and password are not in the file. The choice, host and port are.
+- Allow screenshots and erase after failed attempts are treated as lock settings and stay out.
+- Every trusted signer in the backup that AgePony can enforce is restored, without the
+  per-signer ticks a key transfer asks for: the file is the user's own, under their passphrase.
+- A backup over 32 MiB is refused on restore, since it is decrypted in memory.
 
 ## RC6
 

@@ -303,4 +303,48 @@
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
     <string name="settings_security_hardware_title">Hardware keys and what removes them</string>
     <string name="settings_security_hardware_body">A hardware key lives in this phone\'s secure hardware and can\'t be copied out. Each one shows what it asks for on its own page under Identities. A key with no prompt opens with the vault. A key that asks for your fingerprint, face or screen lock keeps working when you add or remove a fingerprint or face, but Android deletes it if you remove the screen lock. On Android 10 and earlier, a signing key that asks for a prompt is tied to the fingerprints set up when it was made, and adding one destroys it. Encrypt important files to a second key you have backed up.</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">Back up everything</string>
+    <string name="settings_backup_restore">Restore from a backup</string>
+    <string name="backup_title">Back up everything</string>
+    <string name="backup_intro">This saves one file with your keys, recipients, trusted signers, notes and settings, encrypted with a passphrase you choose. It is a standard age file: age -d opens it with the passphrase, without AgePony.</string>
+    <string name="backup_holds_title">In the backup</string>
+    <string name="backup_count_identities">Identities</string>
+    <string name="backup_count_recipients">Recipients</string>
+    <string name="backup_count_signers">Trusted signers</string>
+    <string name="backup_count_notes">Notes</string>
+    <string name="backup_count_settings">Settings</string>
+    <string name="backup_settings_included">Included</string>
+    <string name="backup_never_included">The app password, the duress password and the lock settings are never in the backup. Recently deleted keys are left out too.</string>
+    <string name="backup_not_included_title">Not included</string>
+    <string name="backup_not_included_body">These keys are held by this phone\'s secure hardware and can\'t leave it:</string>
+    <string name="backup_passphrase_title">Passphrase for the backup</string>
+    <string name="backup_passphrase_hint">The backup can\'t be opened without this passphrase. Write it down and keep it apart from the file.</string>
+    <string name="backup_low_memory">This device doesn\'t have enough free memory for the passphrase work factor right now. Close other apps, or lower the work factor in Settings, and try again.</string>
+    <string name="backup_save">Save backup</string>
+    <string name="backup_working">Encrypting the backup…</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_saved_detail">Saved as %1$s. Keep it somewhere safe, and keep the passphrase apart from it.</string>
+    <string name="backup_error_save">Couldn\'t save the backup.</string>
+    <string name="backup_error_build">Couldn\'t make the backup.</string>
+    <string name="restore_title">Restore from a backup</string>
+    <string name="restore_intro">Choose a backup file made by AgePony on Android or iPhone. Nothing already in the app is replaced.</string>
+    <string name="restore_pick">Choose backup file</string>
+    <string name="restore_file_label">Backup file</string>
+    <string name="restore_open">Open backup</string>
+    <string name="restore_opening">Opening the backup…</string>
+    <string name="restore_holds_title">In this backup</string>
+    <string name="restore_count_new">%1$d, %2$d new</string>
+    <string name="restore_merge_note">Keys, recipients, signers and notes you already have are skipped. A restored key never becomes your encrypt-to-self key on its own.</string>
+    <string name="restore_settings_switch">Also restore settings</string>
+    <string name="restore_settings_detail">Replaces the language, auto-lock time, encryption defaults, proxy choice and Also encrypt to list with the ones in the backup. The app password and lock settings don\'t change.</string>
+    <string name="restore_newer">This backup was made by a newer version of AgePony. Anything this version doesn\'t understand is left out.</string>
+    <string name="restore_confirm">Restore</string>
+    <string name="restore_done">Restore finished</string>
+    <string name="restore_added_title">Added</string>
+    <string name="restore_skipped">Skipped, already here</string>
+    <string name="restore_settings_restored">Restored</string>
+    <string name="restore_error_read">Couldn\'t read that file.</string>
+    <string name="restore_error_too_big">That file is too large to be an AgePony backup.</string>
 </resources>

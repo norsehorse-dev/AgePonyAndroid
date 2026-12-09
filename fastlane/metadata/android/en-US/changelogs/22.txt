@@ -1,7 +1,7 @@
 AgePony 5.3.0
 
-- Encrypt a whole folder in one step. It becomes one encrypted archive with its subfolders kept
-- Extract an encrypted folder straight back into a folder when you decrypt it
-- Decrypt with quantum-safe YubiKey keys made by age-plugin-yubikey 0.6.0, and import identities it writes
-- Import an identity from a file, including a key file encrypted with a passphrase
-- Decrypt with a FIDO2 security key: make a key in the app, or import one made by age-plugin-fido2-hmac
+- Encrypt a whole folder in one step, and unpack it back into a folder when you decrypt
+- Decrypt with quantum-safe YubiKey keys from age-plugin-yubikey 0.6.0
+- Import an identity from a file, including a passphrase-encrypted key file
+- Decrypt with a FIDO2 security key, compatible with age-plugin-fido2-hmac
+- Back up everything to one encrypted file (keys, recipients, signers, notes, settings) and restore it on Android or iPhone

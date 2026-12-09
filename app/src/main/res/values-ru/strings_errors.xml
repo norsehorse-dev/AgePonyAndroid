@@ -165,4 +165,9 @@
     <string name="error_piv_hybrid_missing">На этом YubiKey нет постквантовой части этого ключа, поэтому он не может открыть файл.</string>
     <string name="error_piv_hybrid_damaged">Не удаётся прочитать постквантовую часть этого ключа на YubiKey. Возможно, она повреждена или относится к другому ключу.</string>
     <string name="error_import_file_too_large">Этот файл слишком большой для файла ключей.</string>
+
+    <!-- 5.3.0 RC5: the full backup file (#21) -->
+    <string name="error_backup_not_backup">Этот файл не является резервной копией AgePony.</string>
+    <string name="error_backup_is_transfer">Это передача ключей, а не резервная копия.</string>
+    <string name="error_backup_too_many">В этой резервной копии слишком много записей, прочитать её не удаётся.</string>
 </resources>

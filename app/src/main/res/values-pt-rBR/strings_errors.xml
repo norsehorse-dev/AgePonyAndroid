@@ -164,4 +164,9 @@
     <string name="error_piv_hybrid_missing">Esta YubiKey não tem a parte pós-quântica desta chave, então não consegue abrir o arquivo.</string>
     <string name="error_piv_hybrid_damaged">Não foi possível ler a parte pós-quântica desta chave na YubiKey. Ela pode estar danificada ou pertencer a outra chave.</string>
     <string name="error_import_file_too_large">Esse arquivo é grande demais para ser um arquivo de chaves.</string>
+
+    <!-- 5.3.0 RC5: the full backup file (#21) -->
+    <string name="error_backup_not_backup">Esse arquivo não é um backup do AgePony.</string>
+    <string name="error_backup_is_transfer">Isso é uma transferência de chaves, não um backup.</string>
+    <string name="error_backup_too_many">Esse backup tem entradas demais para ser lido.</string>
 </resources>

@@ -43,6 +43,8 @@ import com.agepony.app.vault.ProxyConfig
 import com.agepony.app.vault.ProxyType
 import com.agepony.app.vault.VaultViewModel
 import com.agepony.app.ui.portability.PaperRestoreScreen
+import com.agepony.app.ui.portability.BackupEverythingScreen
+import com.agepony.app.ui.portability.RestoreBackupScreen
 import com.agepony.app.ui.portability.ReceiveKeysScreen
 import com.agepony.app.ui.portability.SendKeysScreen
 import androidx.compose.foundation.layout.heightIn
@@ -83,7 +85,7 @@ import com.agepony.app.i18n.AppLanguageOption
 // password can't be removed while it is the mode. Setting the first password asks the owner to
 // confirm with a biometric or the screen lock first (iOS H-1).
 //
-private enum class SettingsSub { HELP, SECURITY, LICENSES, TRASH, SEND_KEYS, RECEIVE_KEYS, PAPER_RESTORE, LANGUAGE, ALSO_ENCRYPT_TO }
+private enum class SettingsSub { HELP, SECURITY, LICENSES, TRASH, SEND_KEYS, RECEIVE_KEYS, PAPER_RESTORE, LANGUAGE, ALSO_ENCRYPT_TO, BACKUP, RESTORE_BACKUP }
 private enum class ProxyMode { OFF, ORBOT, CUSTOM }
 
 @Composable
@@ -170,6 +172,8 @@ fun SettingsScreen(
         SettingsSub.PAPER_RESTORE -> { PaperRestoreScreen(vault = vault, onBack = { subScreen = null }, modifier = modifier); return }
         SettingsSub.LANGUAGE -> { LanguageScreen(onBack = { subScreen = null }, modifier = modifier); return }
         SettingsSub.ALSO_ENCRYPT_TO -> { AlsoEncryptToScreen(vault = vault, onBack = { subScreen = null }, modifier = modifier); return }
+        SettingsSub.BACKUP -> { BackupEverythingScreen(vault = vault, onBack = { subScreen = null }, modifier = modifier); return }
+        SettingsSub.RESTORE_BACKUP -> { RestoreBackupScreen(vault = vault, onBack = { subScreen = null }, modifier = modifier); return }
         null -> {}
     }
 
@@ -731,6 +735,9 @@ fun SettingsScreen(
         ActionRow(label = stringResource(R.string.settings_send_keys), onClick = { subScreen = SettingsSub.SEND_KEYS })
         ActionRow(label = stringResource(R.string.settings_receive_keys), onClick = { subScreen = SettingsSub.RECEIVE_KEYS })
         ActionRow(label = stringResource(R.string.settings_paper_restore), onClick = { subScreen = SettingsSub.PAPER_RESTORE })
+        // 5.3.0 (#21): one file for keys, recipients, signers, notes and settings.
+        ActionRow(label = stringResource(R.string.settings_backup_everything), onClick = { subScreen = SettingsSub.BACKUP })
+        ActionRow(label = stringResource(R.string.settings_backup_restore), onClick = { subScreen = SettingsSub.RESTORE_BACKUP })
         Text(
             stringResource(R.string.settings_keys_detail),
             style = MaterialTheme.typography.bodySmall,

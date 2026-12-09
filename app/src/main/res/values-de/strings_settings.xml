@@ -281,4 +281,48 @@
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
     <string name="settings_security_hardware_title">Hardware-Schlüssel und was sie entfernt</string>
     <string name="settings_security_hardware_body">Ein Hardware-Schlüssel liegt in der sicheren Hardware dieses Telefons und lässt sich nicht herauskopieren. Jeder zeigt auf seiner Seite unter Identitäten, wonach er fragt. Ein Schlüssel ohne Abfrage öffnet sich mit dem Tresor. Ein Schlüssel, der nach Fingerabdruck, Gesicht oder Displaysperre fragt, funktioniert weiter, wenn du einen Fingerabdruck oder ein Gesicht hinzufügst oder entfernst, aber Android löscht ihn, wenn du die Displaysperre entfernst. Unter Android 10 und älter ist ein Signaturschlüssel mit Abfrage an die Fingerabdrücke gebunden, die bei seiner Erstellung eingerichtet waren, und ein neuer Fingerabdruck zerstört ihn. Verschlüssele wichtige Dateien zusätzlich für einen zweiten Schlüssel, den du gesichert hast.</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">Alles sichern</string>
+    <string name="settings_backup_restore">Aus Backup wiederherstellen</string>
+    <string name="backup_title">Alles sichern</string>
+    <string name="backup_intro">Dabei wird eine einzige Datei mit deinen Schlüsseln, Empfängern, vertrauenswürdigen Signierern, Notizen und Einstellungen gespeichert, verschlüsselt mit einer Passphrase deiner Wahl. Es ist eine standardkonforme age-Datei: age -d öffnet sie mit der Passphrase, auch ohne AgePony.</string>
+    <string name="backup_holds_title">Im Backup</string>
+    <string name="backup_count_identities">Identitäten</string>
+    <string name="backup_count_recipients">Empfänger</string>
+    <string name="backup_count_signers">Vertrauenswürdige Signierer</string>
+    <string name="backup_count_notes">Notizen</string>
+    <string name="backup_count_settings">Einstellungen</string>
+    <string name="backup_settings_included">Enthalten</string>
+    <string name="backup_never_included">Das App-Passwort, das Notfall-Passwort und die Sperreinstellungen sind nie im Backup enthalten. Auch zuletzt gelöschte Schlüssel werden nicht mitgesichert.</string>
+    <string name="backup_not_included_title">Nicht enthalten</string>
+    <string name="backup_not_included_body">Diese Schlüssel liegen in der sicheren Hardware dieses Telefons und können sie nicht verlassen:</string>
+    <string name="backup_passphrase_title">Passphrase für das Backup</string>
+    <string name="backup_passphrase_hint">Ohne diese Passphrase lässt sich das Backup nicht öffnen. Schreib sie auf und bewahre sie getrennt von der Datei auf.</string>
+    <string name="backup_low_memory">Auf diesem Gerät ist gerade nicht genug Speicher frei für den Arbeitsfaktor der Passphrase. Schließe andere Apps oder senke den Arbeitsfaktor in den Einstellungen und versuche es noch einmal.</string>
+    <string name="backup_save">Backup speichern</string>
+    <string name="backup_working">Backup wird verschlüsselt…</string>
+    <string name="backup_saved">Backup gespeichert</string>
+    <string name="backup_saved_detail">Als %1$s gespeichert. Bewahre die Datei an einem sicheren Ort auf und die Passphrase getrennt davon.</string>
+    <string name="backup_error_save">Das Backup konnte nicht gespeichert werden.</string>
+    <string name="backup_error_build">Das Backup konnte nicht erstellt werden.</string>
+    <string name="restore_title">Aus Backup wiederherstellen</string>
+    <string name="restore_intro">Wähle eine Backup-Datei aus, die AgePony auf Android oder iPhone erstellt hat. Was schon in der App ist, wird nicht ersetzt.</string>
+    <string name="restore_pick">Backup-Datei auswählen</string>
+    <string name="restore_file_label">Backup-Datei</string>
+    <string name="restore_open">Backup öffnen</string>
+    <string name="restore_opening">Backup wird geöffnet…</string>
+    <string name="restore_holds_title">In diesem Backup</string>
+    <string name="restore_count_new">%1$d, davon %2$d neu</string>
+    <string name="restore_merge_note">Schlüssel, Empfänger, Signierer und Notizen, die du schon hast, werden übersprungen. Ein wiederhergestellter Schlüssel wird nie von selbst zu deinem Schlüssel für „Für dich selbst verschlüsseln“.</string>
+    <string name="restore_settings_switch">Auch Einstellungen wiederherstellen</string>
+    <string name="restore_settings_detail">Ersetzt die Sprache, die Zeit bis zur automatischen Sperre, die Standardeinstellungen für die Verschlüsselung, die Proxy-Auswahl und die Liste „Zusätzlich verschlüsseln für“ durch die Werte aus dem Backup. Das App-Passwort und die Sperreinstellungen ändern sich nicht.</string>
+    <string name="restore_newer">Dieses Backup wurde mit einer neueren Version von AgePony erstellt. Was diese Version nicht versteht, wird ausgelassen.</string>
+    <string name="restore_confirm">Wiederherstellen</string>
+    <string name="restore_done">Wiederherstellung abgeschlossen</string>
+    <string name="restore_added_title">Hinzugefügt</string>
+    <string name="restore_skipped">Übersprungen, schon vorhanden</string>
+    <string name="restore_settings_restored">Wiederhergestellt</string>
+    <string name="restore_error_read">Diese Datei konnte nicht gelesen werden.</string>
+    <string name="restore_error_too_big">Diese Datei ist zu groß für ein AgePony-Backup.</string>
 </resources>

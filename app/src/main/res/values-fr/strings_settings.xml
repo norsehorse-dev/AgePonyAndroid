@@ -274,4 +274,48 @@
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
     <string name="settings_security_hardware_title">Les clés matérielles et ce qui les supprime</string>
     <string name="settings_security_hardware_body">Une clé matérielle réside dans le matériel sécurisé de ce téléphone et ne peut pas en être copiée. Chacune indique ce qu\'elle demande sur sa page, dans Identités. Une clé sans demande s\'ouvre avec le coffre. Une clé qui demande votre empreinte, votre visage ou le verrouillage de l\'écran continue de fonctionner quand vous ajoutez ou retirez une empreinte ou un visage, mais Android la supprime si vous retirez le verrouillage de l\'écran. Sous Android 10 et versions antérieures, une clé de signature avec demande est liée aux empreintes enregistrées lors de sa création, et en ajouter une la détruit. Chiffrez aussi les fichiers importants pour une seconde clé que vous avez sauvegardée.</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">Tout sauvegarder</string>
+    <string name="settings_backup_restore">Restaurer depuis une sauvegarde</string>
+    <string name="backup_title">Tout sauvegarder</string>
+    <string name="backup_intro">Cette opération enregistre un seul fichier contenant vos clés, destinataires, signataires de confiance, notes et paramètres, chiffré avec une phrase secrète de votre choix. C\'est un fichier age standard : age -d l\'ouvre avec la phrase secrète, sans AgePony.</string>
+    <string name="backup_holds_title">Dans la sauvegarde</string>
+    <string name="backup_count_identities">Identités</string>
+    <string name="backup_count_recipients">Destinataires</string>
+    <string name="backup_count_signers">Signataires de confiance</string>
+    <string name="backup_count_notes">Notes</string>
+    <string name="backup_count_settings">Paramètres</string>
+    <string name="backup_settings_included">Inclus</string>
+    <string name="backup_never_included">Le mot de passe de l\'application, le mot de passe de contrainte et les paramètres de verrouillage ne figurent jamais dans la sauvegarde. Les clés supprimées récemment en sont exclues elles aussi.</string>
+    <string name="backup_not_included_title">Non incluses</string>
+    <string name="backup_not_included_body">Ces clés sont conservées dans le matériel sécurisé de ce téléphone et ne peuvent pas en sortir :</string>
+    <string name="backup_passphrase_title">Phrase secrète de la sauvegarde</string>
+    <string name="backup_passphrase_hint">Sans cette phrase secrète, la sauvegarde ne peut pas être ouverte. Notez-la et conservez-la séparément du fichier.</string>
+    <string name="backup_low_memory">Cet appareil n\'a pas assez de mémoire libre en ce moment pour le facteur de travail de la phrase secrète. Fermez d\'autres applications, ou baissez le facteur de travail dans Paramètres, puis réessayez.</string>
+    <string name="backup_save">Enregistrer la sauvegarde</string>
+    <string name="backup_working">Chiffrement de la sauvegarde…</string>
+    <string name="backup_saved">Sauvegarde enregistrée</string>
+    <string name="backup_saved_detail">Enregistrée sous le nom %1$s. Conservez-la en lieu sûr, et gardez la phrase secrète séparément.</string>
+    <string name="backup_error_save">Impossible d\'enregistrer la sauvegarde.</string>
+    <string name="backup_error_build">Impossible de créer la sauvegarde.</string>
+    <string name="restore_title">Restaurer depuis une sauvegarde</string>
+    <string name="restore_intro">Choisissez un fichier de sauvegarde créé par AgePony sur Android ou iPhone. Rien de ce qui se trouve déjà dans l\'application n\'est remplacé.</string>
+    <string name="restore_pick">Choisir le fichier de sauvegarde</string>
+    <string name="restore_file_label">Fichier de sauvegarde</string>
+    <string name="restore_open">Ouvrir la sauvegarde</string>
+    <string name="restore_opening">Ouverture de la sauvegarde…</string>
+    <string name="restore_holds_title">Dans cette sauvegarde</string>
+    <string name="restore_count_new">%1$d, dont %2$d à ajouter</string>
+    <string name="restore_merge_note">Les clés, destinataires, signataires et notes que vous avez déjà sont ignorés. Une clé restaurée ne devient jamais d\'elle-même votre clé de chiffrement pour vous-même.</string>
+    <string name="restore_settings_switch">Restaurer aussi les paramètres</string>
+    <string name="restore_settings_detail">Remplace la langue, le délai de verrouillage automatique, les options de chiffrement par défaut, le choix du proxy et la liste « Chiffrer aussi pour » par ceux de la sauvegarde. Le mot de passe de l\'application et les paramètres de verrouillage ne changent pas.</string>
+    <string name="restore_newer">Cette sauvegarde a été créée par une version plus récente d\'AgePony. Tout ce que cette version ne comprend pas est laissé de côté.</string>
+    <string name="restore_confirm">Restaurer</string>
+    <string name="restore_done">Restauration terminée</string>
+    <string name="restore_added_title">Éléments ajoutés</string>
+    <string name="restore_skipped">Ignorés, déjà présents</string>
+    <string name="restore_settings_restored">Restaurés</string>
+    <string name="restore_error_read">Impossible de lire ce fichier.</string>
+    <string name="restore_error_too_big">Ce fichier est trop volumineux pour être une sauvegarde AgePony.</string>
 </resources>

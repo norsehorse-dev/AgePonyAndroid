@@ -198,4 +198,9 @@
     <string name="error_piv_hybrid_missing">This YubiKey doesn\'t have the quantum-safe part of this key, so it can\'t open the file.</string>
     <string name="error_piv_hybrid_damaged">The quantum-safe part of this key on the YubiKey can\'t be read. It may be damaged, or belong to another key.</string>
     <string name="error_import_file_too_large">That file is too large to be a key file.</string>
+
+    <!-- 5.3.0 RC5: the full backup file (#21) -->
+    <string name="error_backup_not_backup">That file isn\'t an AgePony backup.</string>
+    <string name="error_backup_is_transfer">That is a key transfer, not a backup.</string>
+    <string name="error_backup_too_many">That backup has too many entries to read.</string>
 </resources>

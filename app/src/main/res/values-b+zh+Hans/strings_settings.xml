@@ -272,4 +272,48 @@
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
     <string name="settings_security_hardware_title">硬件密钥以及什么会移除它们</string>
     <string name="settings_security_hardware_body">硬件密钥存放在本手机的安全硬件中，无法复制出来。每个密钥都会在“身份”下它自己的页面上显示它需要什么。无需验证的密钥随保险库一起可用。需要指纹、面部或屏幕锁定的密钥，在你添加或移除指纹或面部后仍可使用，但如果你移除屏幕锁定，Android 会删除它。在 Android 10 及更早版本上，需要验证的签名密钥与创建时已设置的指纹绑定，添加新指纹会销毁它。重要文件请同时加密给另一把你已备份的密钥。</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">备份全部内容</string>
+    <string name="settings_backup_restore">从备份恢复</string>
+    <string name="backup_title">备份全部内容</string>
+    <string name="backup_intro">这会保存一个文件，其中包含你的密钥、收件人、受信任的签名者、笔记和设置，并用你选择的密码短语加密。它是标准的 age 文件：不需要 AgePony，用 age -d 和密码短语就能打开。</string>
+    <string name="backup_holds_title">备份内容</string>
+    <string name="backup_count_identities">身份</string>
+    <string name="backup_count_recipients">收件人</string>
+    <string name="backup_count_signers">受信任的签名者</string>
+    <string name="backup_count_notes">笔记</string>
+    <string name="backup_count_settings">设置</string>
+    <string name="backup_settings_included">已包含</string>
+    <string name="backup_never_included">应用密码、胁迫密码和锁定设置绝不会包含在备份中。最近删除的密钥也不会包含在内。</string>
+    <string name="backup_not_included_title">未包含</string>
+    <string name="backup_not_included_body">以下密钥由这部手机的安全硬件保管，无法离开这部手机：</string>
+    <string name="backup_passphrase_title">备份的密码短语</string>
+    <string name="backup_passphrase_hint">没有这个密码短语就无法打开备份。请把它写下来，并与备份文件分开保管。</string>
+    <string name="backup_low_memory">此设备当前可用内存不足，无法满足密码短语的工作因子。请关闭其他应用，或在“设置”中降低工作因子，然后重试。</string>
+    <string name="backup_save">保存备份</string>
+    <string name="backup_working">正在加密备份…</string>
+    <string name="backup_saved">备份已保存</string>
+    <string name="backup_saved_detail">已保存为 %1$s。请将它存放在安全的地方，并把密码短语与它分开保管。</string>
+    <string name="backup_error_save">无法保存备份。</string>
+    <string name="backup_error_build">无法创建备份。</string>
+    <string name="restore_title">从备份恢复</string>
+    <string name="restore_intro">选择由 Android 或 iPhone 上的 AgePony 创建的备份文件。应用中已有的内容不会被替换。</string>
+    <string name="restore_pick">选择备份文件</string>
+    <string name="restore_file_label">备份文件</string>
+    <string name="restore_open">打开备份</string>
+    <string name="restore_opening">正在打开备份…</string>
+    <string name="restore_holds_title">此备份的内容</string>
+    <string name="restore_count_new">%1$d，新增 %2$d</string>
+    <string name="restore_merge_note">你已有的密钥、收件人、签名者和笔记会被跳过。恢复的密钥绝不会自动成为你“加密给自己”的密钥。</string>
+    <string name="restore_settings_switch">同时恢复设置</string>
+    <string name="restore_settings_detail">用备份中的设置替换语言、自动锁定时间、加密默认设置、代理选择和“同时加密给”列表。应用密码和锁定设置不会改变。</string>
+    <string name="restore_newer">此备份由更新版本的 AgePony 创建。当前版本无法识别的内容会被略过。</string>
+    <string name="restore_confirm">恢复</string>
+    <string name="restore_done">恢复完成</string>
+    <string name="restore_added_title">已添加</string>
+    <string name="restore_skipped">已跳过（已存在）</string>
+    <string name="restore_settings_restored">已恢复</string>
+    <string name="restore_error_read">无法读取这个文件。</string>
+    <string name="restore_error_too_big">这个文件太大，不可能是 AgePony 备份。</string>
 </resources>

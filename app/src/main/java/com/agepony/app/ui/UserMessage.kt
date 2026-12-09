@@ -51,6 +51,7 @@ import com.agepony.core.fido.Ctap2
 import com.agepony.core.piv.Piv
 import com.agepony.core.piv.PivData
 import com.agepony.core.recipients.YubiKeyHybridSeedMismatch
+import com.agepony.core.portability.BackupFile
 import com.agepony.core.portability.KeyTransfer
 import com.agepony.core.portability.LanTransfer
 import com.agepony.core.portability.PaperBackup
@@ -291,6 +292,11 @@ object UserMessage {
         is TarArchive.TarException -> res(R.string.error_tar_damaged)
 
         // Moving keys
+        is BackupFile.BackupException -> when (e.reason) {
+            BackupFile.BackupException.Reason.NOT_A_BACKUP -> res(R.string.error_backup_not_backup)
+            BackupFile.BackupException.Reason.KEY_TRANSFER -> res(R.string.error_backup_is_transfer)
+            BackupFile.BackupException.Reason.TOO_MANY_ENTRIES -> res(R.string.error_backup_too_many)
+        }
         is KeyTransfer.TransferException -> when (e.reason) {
             KeyTransfer.TransferException.Reason.NOT_A_TRANSFER -> res(R.string.error_transfer_not_transfer)
             KeyTransfer.TransferException.Reason.TOO_MANY_ENTRIES -> res(R.string.error_transfer_too_many)

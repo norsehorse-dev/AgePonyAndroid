@@ -42,6 +42,7 @@ import com.agepony.core.crypto.RSAOAEP
 import com.agepony.core.fido.Cbor
 import com.agepony.core.fido.Ctap2
 import com.agepony.core.piv.Piv
+import com.agepony.core.portability.BackupFile
 import com.agepony.core.portability.KeyTransfer
 import com.agepony.core.portability.LanTransfer
 import com.agepony.core.portability.PaperBackup
@@ -174,6 +175,7 @@ class UserMessageTest {
 
         // Moving keys
         KeyTransfer.TransferException.Reason.entries.forEach { add(KeyTransfer.TransferException(raw, null, it)) }
+        BackupFile.BackupException.Reason.entries.forEach { add(BackupFile.BackupException(raw, it)) }
         LanTransfer.LanTransferException.Reason.entries.forEach { add(LanTransfer.LanTransferException(raw, it)) }
         PaperBackup.PaperBackupException.Reason.entries.forEach { add(PaperBackup.PaperBackupException(raw, null, it)) }
 
