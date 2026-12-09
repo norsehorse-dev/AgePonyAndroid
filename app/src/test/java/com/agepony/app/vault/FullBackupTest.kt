@@ -235,6 +235,23 @@ class FullBackupTest {
         assertTrue(back.settings.isEmpty)
     }
 
+    @Test
+    fun theWorkFactorIsOnlyRestoredFromABackupThisPlatformMade() {
+        val built = FullBackup.contents(listOf(x25519("laptop")), emptyList(), emptyList(), emptyList(), settings)
+        assertEquals("AgePony Android", FullBackup.writer(built.keys.metadataJson))
+        assertEquals(16, FullBackup.read(built, TestKeyNames).settings.scryptWorkFactor)
+        val fromIos = BackupFile.Contents(
+            KeyTransfer.Bundle(built.keys.identitiesTxt, emptyMap(), built.keys.metadataJson.replace("AgePony Android", "AgePony iOS")),
+            built.notesJson, built.settingsJson,
+        )
+        val read = FullBackup.read(fromIos, TestKeyNames)
+        assertNull(read.settings.scryptWorkFactor)
+        assertEquals(settings.copy(scryptWorkFactor = null), read.settings)
+        assertEquals(listOf("laptop"), read.keys.identities.map { it.name })
+        assertNull(FullBackup.writer(""))
+        assertNull(FullBackup.writer("""{"app":7}"""))
+    }
+
     // ---- Merge ----
 
     @Test

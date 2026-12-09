@@ -20,7 +20,7 @@ Keep reporter correspondence out of this plan. Credit is by issue number.
 | 4. Decrypt with a hybrid YubiKey key (age-plugin-yubikey 0.6.0) | #10 | RC3 | Done, green Dec 8 |
 | 5. Import a passphrase-encrypted identity file | #18 | RC3 | Done, green Dec 8 |
 | 6. FIDO2 hmac-secret identities (age-plugin-fido2-hmac) | #10 | RC4 | Done, green Dec 8 |
-| 7. Full backup file (keys, recipients, signers, notes, settings) | #21 | RC5 | Written, waiting on build and device test |
+| 7. Full backup file (keys, recipients, signers, notes, settings) | #21 | RC5 | Done, green Dec 8 |
 | 8. Ukrainian | Decided Dec 6 | RC6 | Not started |
 | 9. Right-to-left layout, with Persian and Arabic | Decided Dec 6 | RC6 | Not started |
 
@@ -507,8 +507,10 @@ signers, notes and settings. Restore the same file on iOS.
 - `settings.json` is one object with every field optional: `language`, `autoLockSeconds`,
   `encryptToSelf`, `armor`, `hideFileName`, `passphraseMode`, `scryptWorkFactor`,
   `proxy` (`type`, `host`, `port`) and `alsoEncryptTo` (saved recipients as `type` and
-  `publicKeyB64`, because ids are made new on restore). `theme` and `clipboardClearSeconds`
-  are iOS's. A reader applies the fields it has a setting for and ignores the rest.
+  `publicKeyB64`, because ids are made new on restore). `clipboardClearSeconds` is iOS's. A
+  reader applies the fields it has a setting for and ignores the rest. `scryptWorkFactor` is
+  only restored from a backup the same platform wrote (the `app` field of `agepony.json`):
+  iOS runs a lower default, and a restore should not move either app onto the other's.
 - App: `vault/FullBackup.kt` builds, seals, opens, reads and merges. The file is a binary age
   file under the passphrase at the work factor from Settings, with the same memory guard as
   any passphrase file. `ui/portability/BackupScreens.kt` has the two screens, reached from

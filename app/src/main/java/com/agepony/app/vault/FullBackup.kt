@@ -34,7 +34,7 @@ import java.time.LocalDate
 //                     armor
 //                     hideFileName
 //                     passphraseMode
-//                     scryptWorkFactor
+//                     scryptWorkFactor        applied only on the platform that wrote it
 //                     proxy                   {"type","host","port"}: no user name or password
 //                     alsoEncryptTo           [{"type","publicKeyB64"}]: saved recipients by key,
 //                                             since ids are made new on restore
@@ -156,12 +156,25 @@ object FullBackup {
      * Read what [contents] holds. Each record is decoded on its own, so one this version doesn't
      * understand is skipped and the rest still restore. Keys are checked as a transfer's are.
      */
-    fun read(contents: BackupFile.Contents, names: DefaultKeyNames): Incoming = Incoming(
-        keys = KeyPortability.readBundle(contents.keys, names),
-        notes = readNotes(contents.notesJson),
-        settings = readSettings(contents.settingsJson),
-        newerFormat = contents.newerFormat,
-    )
+    fun read(contents: BackupFile.Contents, names: DefaultKeyNames): Incoming {
+        val settings = readSettings(contents.settingsJson)
+        return Incoming(
+            keys = KeyPortability.readBundle(contents.keys, names),
+            notes = readNotes(contents.notesJson),
+            // The work factor is tuned per platform (iOS runs a lower default), so it is only
+            // restored from a backup this platform made.
+            settings = if (writer(contents.keys.metadataJson) == APP_NAME) settings else settings.copy(scryptWorkFactor = null),
+            newerFormat = contents.newerFormat,
+        )
+    }
+
+    /** What `agepony.json` says wrote it. */
+    private val APP_NAME = TransferMetadata().app
+
+    /** The `app` field of agepony.json: which AgePony wrote the backup. */
+    internal fun writer(metadataJson: String): String? = runCatching {
+        (json.parseToJsonElement(metadataJson).jsonObject["app"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+    }.getOrNull()
 
     internal fun readNotes(notesJson: String): List<StoredNote> {
         val root = runCatching { json.parseToJsonElement(notesJson).jsonObject }.getOrNull() ?: return emptyList()
