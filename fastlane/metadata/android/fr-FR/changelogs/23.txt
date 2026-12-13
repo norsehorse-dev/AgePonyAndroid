@@ -1,0 +1,3 @@
+AgePony 5.3.1
+
+- Texte et Notes suivent maintenant le facteur de travail de la phrase secrète choisi dans Paramètres. Ils utilisaient toujours la valeur par défaut, si bien qu'un texte chiffré sur un téléphone avec peu de mémoire libre ne pouvait pas y être déchiffré

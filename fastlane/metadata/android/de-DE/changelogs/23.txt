@@ -1,0 +1,3 @@
+AgePony 5.3.1
+
+- Text und Notizen verwenden jetzt den in den Einstellungen gewählten Arbeitsfaktor der Passphrase. Bisher galt immer der Standardwert, sodass sich auf einem Gerät mit wenig freiem Speicher verschlüsselter Text dort nicht entschlüsseln ließ

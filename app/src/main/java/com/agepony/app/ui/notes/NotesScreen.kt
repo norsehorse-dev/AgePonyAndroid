@@ -218,7 +218,7 @@ private fun CreateNote(
                     scope.launch {
                         try {
                             val cipher = withContext(Dispatchers.Default) {
-                                FileEncryptor.encrypt(bodyBytes, emptyList(), pass, armor = false)
+                                FileEncryptor.encrypt(bodyBytes, emptyList(), pass, armor = false, workFactor = vault.scryptWorkFactor)
                             }
                             vault.addNote(
                                 StoredNote(
@@ -389,7 +389,7 @@ private fun NoteDetail(
                             scope.launch {
                                 try {
                                     val cipher = withContext(Dispatchers.Default) {
-                                        FileEncryptor.encrypt(bodyBytes, emptyList(), pass, armor = false)
+                                        FileEncryptor.encrypt(bodyBytes, emptyList(), pass, armor = false, workFactor = vault.scryptWorkFactor)
                                     }
                                     val updated = StoredNote(
                                         id = note.id,

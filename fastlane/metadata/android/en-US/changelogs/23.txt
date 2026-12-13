@@ -1,0 +1,3 @@
+AgePony 5.3.1
+
+- Text and Notes now follow the passphrase work factor set in Settings. They always used the default before, so text encrypted on a phone with little free memory could not be decrypted on it

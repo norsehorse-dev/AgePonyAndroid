@@ -300,7 +300,7 @@ internal fun TextEncrypt(
                         result = if (signWith != null && activity != null) {
                             // Hash (and, for key recipients, wrap the file key) first, then sign,
                             // which is where a security key is tapped, then encrypt.
-                            val prepared = withContext(Dispatchers.Default) { TextSignature.prepare(text, r, p) }
+                            val prepared = withContext(Dispatchers.Default) { TextSignature.prepare(text, r, p, workFactor = vault.scryptWorkFactor) }
                             signingNow = true
                             val signature = try {
                                 FileSigner(activity).signHashed(signWith, prepared.messageHash, prepared.namespace, pin)
@@ -310,7 +310,7 @@ internal fun TextEncrypt(
                             withContext(Dispatchers.Default) { TextSignature.finish(prepared, signature) }
                         } else {
                             val out = withContext(Dispatchers.Default) {
-                                FileEncryptor.encrypt(text.toByteArray(Charsets.UTF_8), r, p, armor = true)
+                                FileEncryptor.encrypt(text.toByteArray(Charsets.UTF_8), r, p, armor = true, workFactor = vault.scryptWorkFactor)
                             }
                             String(out, Charsets.UTF_8)
                         }

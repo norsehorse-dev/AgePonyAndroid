@@ -1,0 +1,3 @@
+AgePony 5.3.1
+
+- Texto e Notas agora usam o fator de trabalho da frase secreta escolhido em Configurações. Antes usavam sempre o valor padrão, e um texto criptografado em um telefone com pouca memória livre não podia ser descriptografado nele
