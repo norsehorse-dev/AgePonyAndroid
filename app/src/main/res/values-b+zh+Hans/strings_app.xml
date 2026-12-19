@@ -59,7 +59,7 @@
     <string name="sign_sk_pin_wrong">PIN 码不正确。请重试。</string>
     <string name="sign_failed">无法为文件签名。</string>
     <string name="sign_intro">生成一个分离式签名，作为单独的小文件保存在原文件旁边。请将两个文件一起发送；原文件本身不会被修改或加密。</string>
-    <string name="sign_no_keys">你的保险库中还没有签名密钥。请先在“身份”中添加 SSH 密钥、硬件密钥或安全密钥。</string>
+    <string name="sign_no_keys">你的保险库中还没有签名密钥。请先在“身份”中添加 SSH 密钥、硬件密钥、安全密钥或 Minisign 密钥。</string>
     <string name="sign_with">签名密钥</string>
     <string name="sign_sk_pin_label">安全密钥 PIN 码</string>
     <string name="sign_pick_file">选择要签名的文件…</string>
@@ -90,7 +90,7 @@
     <string name="sign_signers_import">导入签名者文件…</string>
     <string name="sign_signers_promote">从已保存的收件人添加…</string>
     <string name="sign_signers_export">导出为签名者文件…</string>
-    <string name="sign_signers_not_ssh_line">这看起来不像一行 SSH 公钥。</string>
+    <string name="sign_signers_not_ssh_line">这看起来不像一行 SSH 公钥，也不像 Minisign 公钥。</string>
     <string name="sign_signers_added">已添加“%1$s”。</string>
     <string name="sign_signers_already_listed">该密钥已在列表中。</string>
     <string name="sign_signers_recipient_unreadable">无法读取该收件人的密钥。</string>
@@ -105,7 +105,7 @@
     </plurals>
     <string name="sign_signers_import_action">导入</string>
     <string name="sign_signers_paste_title">粘贴公钥</string>
-    <string name="sign_signers_paste_body">一行 SSH 公钥，例如 id_ed25519.pub 文件的内容。</string>
+    <string name="sign_signers_paste_body">一行 SSH 公钥，例如 id_ed25519.pub 文件的内容；或者 minisign.pub 文件中的 Minisign 公钥。</string>
     <string name="sign_signers_name_label">名称</string>
     <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… 或 ssh-rsa AAAA…</string>
     <string name="sign_signers_add">添加</string>
@@ -113,7 +113,7 @@
     <string name="sign_signers_promote_body">为加密而保存的收件人尚未被信任用于签名。选择一个收件人，将其密钥添加到受信任的签名者中。</string>
 
     <string name="sign_verify_not_ssh_signature">这看起来不像 SSH 签名。</string>
-    <string name="sign_verify_intro">请先选择文件，再选择它的签名（随文件附带的 .sig 文件）。文件只会被读取，绝不会被修改。</string>
+    <string name="sign_verify_intro">请先选择文件，再选择它的签名（随文件附带的 .sig、.minisig 或 .minisig2 文件）。文件只会被读取，绝不会被修改。</string>
     <string name="sign_verify_pick_file">选择文件…</string>
     <string name="sign_verify_working">正在验证签名…</string>
     <string name="sign_verify_signed_by">签名者：%1$s</string>
@@ -262,8 +262,8 @@
     <string name="text_sign_result_footer">请将签名与文本一起发送。对方可以用“验证文本”进行验证，也可以在电脑上使用 ssh-keygen 和签名者文件验证：</string>
     <string name="text_sign_another">为另一段文本签名</string>
     <string name="text_verify_input_label">已签名的文本</string>
-    <string name="text_verify_input_footer">请按签名时的原样粘贴文本。空格或换行有任何改动，签名都会验证失败。</string>
-    <string name="text_verify_signature_label">签名（-----BEGIN SSH SIGNATURE-----）</string>
+    <string name="text_verify_input_footer">请按签名时的原样粘贴文本，而不是签名。空格或换行有任何改动，签名都会验证失败。</string>
+    <string name="text_verify_signature_label">签名（SSH 或 Minisign）</string>
     <string name="text_verify_paste_signature">粘贴签名</string>
     <string name="text_verify_action">验证</string>
     <string name="text_verify_mismatch">签名与此文本不匹配。</string>
@@ -276,7 +276,7 @@
     <string name="sign_working_security_key_touch">请触摸安全密钥…</string>
 
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
-    <string name="sign_verify_batch_intro">要一次验证多个，请把文件和它们的 .sig 文件一起选中，或选择一个文件夹。名为 X 的文件会用同一文件夹中的 X.sig 来验证。</string>
+    <string name="sign_verify_batch_intro">要一次验证多个，请把文件和它们的签名文件一起选中，或选择一个文件夹。名为 X 的文件会用同一文件夹中的 X.sig 和 X.minisig 来验证。</string>
     <string name="sign_verify_pick_many">选择多个文件…</string>
     <string name="sign_verify_pick_folder">选择文件夹…</string>
     <string name="sign_verify_batch_progress">正在验证第 %1$d 个，共 %2$d 个…</string>
@@ -292,4 +292,53 @@
 
     <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
     <string name="sign_verify_namespace_label">命名空间</string>
+    <!-- 5.4.0 -->
+    <string name="sign_verify_step_file">第 1 步，共 2 步：文件</string>
+    <string name="sign_verify_step_signature">第 2 步，共 2 步：它的签名</string>
+    <string name="sign_verify_signature_prompt">现在请选择随 %1$s 附带的签名：它的 .sig、.minisig 或 .minisig2 文件。它通常在同一文件夹中，文件名相同，只是多了这个后缀。</string>
+    <string name="sign_verify_pick_signature">选择签名…</string>
+    <string name="sign_verify_pick_other_file">选择其他文件…</string>
+    <string name="text_verify_signature_in_text">这看起来是签名，而不是被签名的文本。签名应填在下方的字段中，被签名的文本填在这里。</string>
+    <string name="text_verify_move_signature">移到签名字段</string>
+    <string name="text_verify_minisign_header">Minisign 签名，密钥 %1$s</string>
+    <string name="text_verify_minisign_matched">将使用你保存的密钥“%1$s”进行验证。</string>
+    <string name="text_verify_minisign_pick">你保存的密钥中没有这个密钥 ID。请选择一个用于验证，或点按“验证”提供签名者的公钥。</string>
+    <string name="text_verify_minisign_no_keys">你没有保存任何 Minisign 密钥。请点按“验证”提供签名者的公钥。</string>
+    <string name="sign_minisign_comment_label">可信注释（可选）</string>
+    <string name="sign_minisign_comment_hint">签名所覆盖的一行文字，例如版本号。留空时，会填入时间和文件名。</string>
+    <string name="sign_minisign_done_body">请将签名文件和原文件一起发送。任何拥有你公钥的人都可以这样验证：</string>
+    <string name="sign_minisign_unknown_detail">对于你提供的公钥，签名是有效的，但这个密钥既不是你的，也不在你的受信任签名者列表中。如果你知道它属于谁，请添加它，这样以后的签名就会显示对方的名称。</string>
+    <string name="sign_minisign_not_checked_title">未验证</string>
+    <string name="sign_minisign_not_checked_detail">这是 Minisign 2（SLH-DSA）签名。AgePony 目前还无法验证这类签名，因此它不能说明这个文件的任何情况。</string>
+    <string name="sign_minisign_need_key_title">需要签名者的公钥</string>
+    <string name="sign_minisign_need_key_detail">此签名由密钥 %1$s 生成，而你的 Minisign 密钥和受信任的签名者中都没有这个 ID。Minisign 签名不包含公钥，因此请选择你的一个密钥来尝试，或提供签名者的公钥。</string>
+    <string name="sign_minisign_legacy_title">旧式签名</string>
+    <string name="sign_minisign_legacy_detail">此签名使用 Minisign 的旧版格式，minisign 本身除非明确要求，否则会拒绝这种格式。它仍然可以被验证。</string>
+    <string name="sign_minisign_check_legacy">仍然验证</string>
+    <string name="sign_minisign_reason_mismatch">这个文件不是被签名的那个，或者签名之后被改动过。</string>
+    <string name="sign_minisign_reason_mismatch_slhdsa">这个文件不是被签名的那个，或者文件或可信注释在签名之后被改动过。</string>
+    <string name="sign_minisign_reason_comment">文件匹配，但签名中的可信注释被改动过。</string>
+    <string name="sign_minisign_reason_malformed">该签名文件不完整或已损坏。</string>
+    <string name="sign_minisign_type_ed25519">Minisign（Ed25519）</string>
+    <string name="sign_minisign_type_ed25519_legacy">Minisign（Ed25519，旧版格式）</string>
+    <string name="sign_minisign_type_slh_dsa">Minisign 2（SLH-DSA）</string>
+    <string name="sign_minisign_key_id_label">密钥 ID</string>
+    <string name="sign_minisign_comment_shown_label">可信注释</string>
+    <string name="sign_minisign_paste_key_label">签名者的公钥（其 minisign.pub 中的那一行）</string>
+    <string name="sign_minisign_check_with_key">用此密钥验证</string>
+    <string name="sign_minisign_stored_keys">用你的某个密钥验证</string>
+    <string name="sign_minisign_stored_own">你的密钥 · %1$s</string>
+    <string name="sign_minisign_stored_signer">受信任的签名者 · %1$s</string>
+    <string name="sign_minisign_other_key">或提供签名者的公钥</string>
+    <string name="sign_minisign_choose_key_file">选择公钥文件…</string>
+    <string name="sign_minisign_picked_not_it">你选择的密钥（%1$s）不是生成此签名的密钥。</string>
+    <string name="sign_minisign_paste_not_key">这不是 Minisign 公钥。</string>
+    <string name="sign_minisign_paste_other_key">这是另一个密钥（%1$s）。此签名是用别的密钥生成的。</string>
+    <string name="text_sign_minisign_result_footer">请将签名与文本一起发送。将它们原样（一个字节都不改）保存为 text.txt 和 %1$s 后，对方可以这样验证：</string>
+    <string name="batch_minisign_signed_by">签名者：%1$s（Minisign）</string>
+    <string name="batch_minisign_not_checked">Minisign 2 签名。AgePony 目前还无法验证这类签名。</string>
+    <string name="batch_minisign_no_key">Minisign 签名来自密钥 %1$s，该密钥不在你的保险库中。请单独验证此文件，以提供签名者的公钥。</string>
+    <string name="batch_minisign_legacy">旧式 Minisign 签名。请单独验证此文件来检查它。</string>
+    <string name="sign_working_security_key_plug">请插入安全密钥，或开启 NFC 后将其贴近手机。</string>
+    <string name="sign_working_security_key_plug_only">请插入安全密钥…</string>
 </resources>

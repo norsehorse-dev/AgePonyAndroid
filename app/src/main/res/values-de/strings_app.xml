@@ -61,7 +61,7 @@
     <string name="sign_sk_pin_wrong">Falsche PIN. Versuche es noch einmal.</string>
     <string name="sign_failed">Die Datei konnte nicht signiert werden.</string>
     <string name="sign_intro">Erzeugt eine separate Signatur, die als eigene kleine Datei neben dem Original gespeichert wird. Sende beide Dateien; die Datei selbst wird weder verändert noch verschlüsselt.</string>
-    <string name="sign_no_keys">Dein Tresor enthält noch keine Signaturschlüssel. Füge zuerst unter „Identitäten“ einen SSH-Schlüssel, einen Hardwareschlüssel oder einen Sicherheitsschlüssel hinzu.</string>
+    <string name="sign_no_keys">Dein Tresor enthält noch keine Signaturschlüssel. Füge zuerst unter „Identitäten“ einen SSH-Schlüssel, einen Hardwareschlüssel, einen Sicherheitsschlüssel oder einen Minisign-Schlüssel hinzu.</string>
     <string name="sign_with">Signieren mit</string>
     <string name="sign_sk_pin_label">PIN des Sicherheitsschlüssels</string>
     <string name="sign_pick_file">Datei zum Signieren auswählen…</string>
@@ -95,7 +95,7 @@
     <string name="sign_signers_import">Signiererdatei importieren…</string>
     <string name="sign_signers_promote">Gespeicherten Empfänger übernehmen…</string>
     <string name="sign_signers_export">Als Signiererdatei exportieren…</string>
-    <string name="sign_signers_not_ssh_line">Das sieht nicht nach einer Zeile mit einem öffentlichen SSH-Schlüssel aus.</string>
+    <string name="sign_signers_not_ssh_line">Das sieht weder nach einer Zeile mit einem öffentlichen SSH-Schlüssel noch nach einem öffentlichen Minisign-Schlüssel aus.</string>
     <string name="sign_signers_added">„%1$s“ hinzugefügt.</string>
     <string name="sign_signers_already_listed">Dieser Schlüssel ist bereits auf der Liste.</string>
     <string name="sign_signers_recipient_unreadable">Der Schlüssel dieses Empfängers konnte nicht gelesen werden.</string>
@@ -111,7 +111,7 @@
     </plurals>
     <string name="sign_signers_import_action">Importieren</string>
     <string name="sign_signers_paste_title">Öffentlichen Schlüssel einfügen</string>
-    <string name="sign_signers_paste_body">Eine Zeile mit einem öffentlichen SSH-Schlüssel, etwa der Inhalt einer id_ed25519.pub.</string>
+    <string name="sign_signers_paste_body">Eine Zeile mit einem öffentlichen SSH-Schlüssel, etwa der Inhalt einer id_ed25519.pub, oder ein öffentlicher Minisign-Schlüssel aus einer minisign.pub.</string>
     <string name="sign_signers_name_label">Name</string>
     <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… oder ssh-rsa AAAA…</string>
     <string name="sign_signers_add">Hinzufügen</string>
@@ -119,7 +119,7 @@
     <string name="sign_signers_promote_body">Ein für die Verschlüsselung gespeicherter Empfänger gilt für Signaturen noch nicht als vertrauenswürdig. Wähle einen aus, um seinen Schlüssel zu deinen vertrauenswürdigen Signierern hinzuzufügen.</string>
 
     <string name="sign_verify_not_ssh_signature">Das sieht nicht nach einer SSH-Signatur aus.</string>
-    <string name="sign_verify_intro">Wähle zuerst die Datei aus, dann ihre Signatur (die .sig, die dazu mitgeschickt wurde). Die Datei wird nur gelesen, nie verändert.</string>
+    <string name="sign_verify_intro">Wähle zuerst die Datei aus, dann ihre Signatur (die .sig, .minisig oder .minisig2, die dazu mitgeschickt wurde). Die Datei wird nur gelesen, nie verändert.</string>
     <string name="sign_verify_pick_file">Datei auswählen…</string>
     <string name="sign_verify_working">Signatur wird geprüft…</string>
     <string name="sign_verify_signed_by">Signiert von %1$s</string>
@@ -269,8 +269,8 @@
     <string name="text_sign_result_footer">Sende das zusammen mit dem Text. Die andere Person prüft es mit „Text prüfen“ oder an einem Computer mit ssh-keygen und einer Signiererdatei:</string>
     <string name="text_sign_another">Weiteren Text signieren</string>
     <string name="text_verify_input_label">Signierter Text</string>
-    <string name="text_verify_input_footer">Füge den Text genau so ein, wie er signiert wurde. Schon ein geändertes Leerzeichen oder ein geänderter Zeilenumbruch lässt die Signaturprüfung fehlschlagen.</string>
-    <string name="text_verify_signature_label">Signatur (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_input_footer">Füge den Text genau so ein, wie er signiert wurde, nicht die Signatur. Schon ein geändertes Leerzeichen oder ein geänderter Zeilenumbruch lässt die Signaturprüfung fehlschlagen.</string>
+    <string name="text_verify_signature_label">Signatur (SSH oder Minisign)</string>
     <string name="text_verify_paste_signature">Signatur einfügen</string>
     <string name="text_verify_action">Prüfen</string>
     <string name="text_verify_mismatch">Die Signatur passt nicht zu diesem Text.</string>
@@ -283,7 +283,7 @@
     <string name="sign_working_security_key_touch">Berühre deinen Sicherheitsschlüssel…</string>
 
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
-    <string name="sign_verify_batch_intro">Um viele auf einmal zu prüfen, wähle die Dateien zusammen mit ihren .sig-Dateien aus oder wähle einen Ordner. Eine Datei namens X wird gegen X.sig im selben Ordner geprüft.</string>
+    <string name="sign_verify_batch_intro">Um viele auf einmal zu prüfen, wähle die Dateien zusammen mit ihren Signaturdateien aus oder wähle einen Ordner. Eine Datei namens X wird gegen X.sig und X.minisig im selben Ordner geprüft.</string>
     <string name="sign_verify_pick_many">Mehrere Dateien auswählen…</string>
     <string name="sign_verify_pick_folder">Einen Ordner auswählen…</string>
     <string name="sign_verify_batch_progress">%1$d von %2$d wird geprüft…</string>
@@ -299,4 +299,53 @@
 
     <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
     <string name="sign_verify_namespace_label">Namespace</string>
+    <!-- 5.4.0 -->
+    <string name="sign_verify_step_file">Schritt 1 von 2: die Datei</string>
+    <string name="sign_verify_step_signature">Schritt 2 von 2: ihre Signatur</string>
+    <string name="sign_verify_signature_prompt">Wähle jetzt die Signatur aus, die zu %1$s mitgeschickt wurde: ihre .sig-, .minisig- oder .minisig2-Datei. Sie liegt meist im selben Ordner und hat denselben Namen plus diese Endung.</string>
+    <string name="sign_verify_pick_signature">Signatur auswählen…</string>
+    <string name="sign_verify_pick_other_file">Andere Datei auswählen…</string>
+    <string name="text_verify_signature_in_text">Das sieht nach einer Signatur aus, nicht nach dem signierten Text. Die Signatur gehört in das Feld darunter, der signierte Text hierher.</string>
+    <string name="text_verify_move_signature">In das Signaturfeld verschieben</string>
+    <string name="text_verify_minisign_header">Minisign-Signatur, Schlüssel %1$s</string>
+    <string name="text_verify_minisign_matched">Sie wird mit deinem gespeicherten Schlüssel „%1$s“ geprüft.</string>
+    <string name="text_verify_minisign_pick">Keiner deiner gespeicherten Schlüssel hat diese Schlüssel-ID. Wähle einen zum Prüfen aus oder tippe auf „Prüfen“, um den öffentlichen Schlüssel des Signierers anzugeben.</string>
+    <string name="text_verify_minisign_no_keys">Du hast keine gespeicherten Minisign-Schlüssel. Tippe auf „Prüfen“, um den öffentlichen Schlüssel des Signierers anzugeben.</string>
+    <string name="sign_minisign_comment_label">Vertrauenswürdiger Kommentar (optional)</string>
+    <string name="sign_minisign_comment_hint">Eine Zeile, die von der Signatur mit abgedeckt wird, etwa eine Version. Bleibt sie leer, enthält sie die Uhrzeit und den Dateinamen.</string>
+    <string name="sign_minisign_done_body">Sende die Signaturdatei zusammen mit dem Original. Jeder mit deinem öffentlichen Schlüssel kann sie so prüfen:</string>
+    <string name="sign_minisign_unknown_detail">Die Signatur ist für den angegebenen öffentlichen Schlüssel gültig, aber dieser Schlüssel gehört nicht dir und steht nicht auf deiner Liste vertrauenswürdiger Signierer. Wenn du weißt, wem er gehört, füge ihn hinzu, damit künftige Signaturen den Namen dieser Person tragen.</string>
+    <string name="sign_minisign_not_checked_title">Nicht geprüft</string>
+    <string name="sign_minisign_not_checked_detail">Das ist eine Minisign-2-Signatur (SLH-DSA). AgePony kann solche Signaturen noch nicht prüfen, daher sagt sie nichts über diese Datei aus.</string>
+    <string name="sign_minisign_need_key_title">Der öffentliche Schlüssel des Signierers wird benötigt</string>
+    <string name="sign_minisign_need_key_detail">Diese Signatur wurde mit dem Schlüssel %1$s erstellt, und keiner deiner Minisign-Schlüssel oder vertrauenswürdigen Signierer hat diese ID. Eine Minisign-Signatur enthält ihren öffentlichen Schlüssel nicht. Wähle daher einen deiner Schlüssel zum Ausprobieren aus oder gib den des Signierers an.</string>
+    <string name="sign_minisign_legacy_title">Signatur im alten Format</string>
+    <string name="sign_minisign_legacy_detail">Diese Signatur verwendet das alte Format von Minisign, das minisign selbst nur auf ausdrücklichen Wunsch akzeptiert. Sie kann trotzdem geprüft werden.</string>
+    <string name="sign_minisign_check_legacy">Trotzdem prüfen</string>
+    <string name="sign_minisign_reason_mismatch">Diese Datei ist nicht die, die signiert wurde, oder sie wurde danach verändert.</string>
+    <string name="sign_minisign_reason_mismatch_slhdsa">Die Datei ist nicht die, die signiert wurde, oder die Datei oder der vertrauenswürdige Kommentar wurde danach verändert.</string>
+    <string name="sign_minisign_reason_comment">Die Datei stimmt überein, aber der vertrauenswürdige Kommentar in der Signatur wurde verändert.</string>
+    <string name="sign_minisign_reason_malformed">Diese Signaturdatei ist unvollständig oder beschädigt.</string>
+    <string name="sign_minisign_type_ed25519">Minisign (Ed25519)</string>
+    <string name="sign_minisign_type_ed25519_legacy">Minisign (Ed25519, altes Format)</string>
+    <string name="sign_minisign_type_slh_dsa">Minisign 2 (SLH-DSA)</string>
+    <string name="sign_minisign_key_id_label">Schlüssel-ID</string>
+    <string name="sign_minisign_comment_shown_label">Vertrauenswürdiger Kommentar</string>
+    <string name="sign_minisign_paste_key_label">Öffentlicher Schlüssel des Signierers (die Zeile aus seiner minisign.pub)</string>
+    <string name="sign_minisign_check_with_key">Mit diesem Schlüssel prüfen</string>
+    <string name="sign_minisign_stored_keys">Mit einem deiner Schlüssel prüfen</string>
+    <string name="sign_minisign_stored_own">Dein Schlüssel · %1$s</string>
+    <string name="sign_minisign_stored_signer">Vertrauenswürdiger Signierer · %1$s</string>
+    <string name="sign_minisign_other_key">Oder den öffentlichen Schlüssel des Signierers angeben</string>
+    <string name="sign_minisign_choose_key_file">Datei mit öffentlichem Schlüssel auswählen…</string>
+    <string name="sign_minisign_picked_not_it">Der ausgewählte Schlüssel (%1$s) hat diese Signatur nicht erstellt.</string>
+    <string name="sign_minisign_paste_not_key">Das ist kein öffentlicher Minisign-Schlüssel.</string>
+    <string name="sign_minisign_paste_other_key">Das ist ein anderer Schlüssel (%1$s). Die Signatur wurde mit einem anderen erstellt.</string>
+    <string name="text_sign_minisign_result_footer">Sende diese Signatur zusammen mit dem Text. Byte für Byte unverändert als text.txt und %1$s gespeichert, lassen sie sich so prüfen:</string>
+    <string name="batch_minisign_signed_by">Signiert von %1$s (Minisign)</string>
+    <string name="batch_minisign_not_checked">Minisign-2-Signatur. AgePony kann solche Signaturen noch nicht prüfen.</string>
+    <string name="batch_minisign_no_key">Minisign-Signatur vom Schlüssel %1$s, der nicht in deinem Tresor ist. Prüfe diese Datei einzeln, um den öffentlichen Schlüssel des Signierers anzugeben.</string>
+    <string name="batch_minisign_legacy">Minisign-Signatur im alten Format. Sie lässt sich prüfen, wenn du diese Datei einzeln prüfst.</string>
+    <string name="sign_working_security_key_plug">Stecke deinen Sicherheitsschlüssel ein oder schalte NFC ein, um ihn ans Telefon zu halten.</string>
+    <string name="sign_working_security_key_plug_only">Stecke deinen Sicherheitsschlüssel ein…</string>
 </resources>

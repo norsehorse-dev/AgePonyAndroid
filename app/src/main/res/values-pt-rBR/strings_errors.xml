@@ -20,8 +20,8 @@
     <string name="error_no_matching_identity">Nenhuma das suas identidades consegue abrir este arquivo.</string>
     <string name="error_wrong_passphrase">Frase secreta incorreta, ou este arquivo não foi criptografado com uma frase secreta.</string>
     <string name="error_mismatched_labels">Alguns destes destinatários não podem compartilhar um arquivo com os outros, como chaves pós-quânticas e clássicas.</string>
-    <string name="error_scrypt_memory_decrypt">Abrir este arquivo exige cerca de %1$d MB para derivar a chave da frase secreta, e só há cerca de %2$d MB livres neste celular. O fator de trabalho foi definido quando o arquivo foi criado, então, se você tem o original, criptografe-o de novo com um fator de trabalho menor.</string>
-    <string name="error_scrypt_memory_encrypt">Uma frase secreta com fator de trabalho 2^%1$d exige cerca de %2$d MB, e só há cerca de %3$d MB livres neste celular. Diminua o fator de trabalho da frase secreta em Configurações ou criptografe para um destinatário.</string>
+    <string name="error_scrypt_memory_decrypt">Abrir este arquivo exige cerca de %1$d MB de memória de trabalho para derivar a chave da frase secreta, e o AgePony só tem cerca de %2$d MB livres agora. Isso é a memória do app, não o espaço de armazenamento. Feche o AgePony completamente, abra-o de novo e descriptografe o arquivo antes de qualquer outra coisa.</string>
+    <string name="error_scrypt_memory_encrypt">Uma frase secreta com fator de trabalho 2^%1$d exige cerca de %2$d MB de memória de trabalho, e o AgePony só tem cerca de %3$d MB livres agora. Isso é a memória do app, não o espaço de armazenamento. Diminua o fator de trabalho da frase secreta em Configurações ou criptografe para um destinatário.</string>
 
     <string name="error_not_age_file">Esse não é um arquivo criptografado com age.</string>
     <string name="error_header_damaged">O cabeçalho age do arquivo está danificado.</string>
@@ -169,4 +169,15 @@
     <string name="error_backup_not_backup">Esse arquivo não é um backup do AgePony.</string>
     <string name="error_backup_is_transfer">Isso é uma transferência de chaves, não um backup.</string>
     <string name="error_backup_too_many">Esse backup tem entradas demais para ser lido.</string>
+    <!-- 5.4.0 -->
+    <string name="error_scrypt_memory_decrypt_limit">Abrir este arquivo exige cerca de %1$d MB de memória de trabalho para derivar a chave da frase secreta, e um app neste celular pode usar no máximo cerca de %2$d MB. Isso é a memória do app, não o espaço de armazenamento. O fator de trabalho foi definido quando o arquivo foi criado, então, se você tem o original, criptografe-o de novo com um fator de trabalho menor.</string>
+    <string name="error_recipient_signing_only_ssh">Essa é uma chave ssh-mldsa44-ed25519, que só assina: o age não consegue criptografar para ela. Adicione-a em Signatários confiáveis para verificar as assinaturas dela ou importe a chave privada dela em Identidades para assinar com ela.</string>
+    <string name="error_sign_minisign_key">Esta é uma chave Minisign. Ela assina arquivos como .minisig ou .minisig2 e não consegue gerar uma assinatura SSH.</string>
+    <string name="error_minisign_format">Esse não é um arquivo Minisign que o AgePony consiga ler. Ele pode estar incompleto ou danificado.</string>
+    <string name="error_minisign_wrong_password">Essa senha não abre esta chave.</string>
+    <string name="error_minisign_damaged_key">Esta chave secreta está danificada.</string>
+    <string name="error_minisign_password_needed">Esta chave secreta tem senha. Digite-a para importar a chave.</string>
+    <string name="error_minisign_unsupported">Este arquivo Minisign usa um formato que o AgePony não suporta.</string>
+    <string name="error_minisign_comment">O comentário confiável precisa ser uma única linha de texto comum, sem quebras de linha.</string>
+    <string name="error_minisign_key_memory">Verificar a senha desta chave exige cerca de %1$d MB de memória, e este celular tem cerca de %2$d MB livres agora. Feche outros apps e tente de novo. Se ainda assim não houver memória suficiente, remova a senha da chave no computador com minisign -C -W e importe-a de novo.</string>
 </resources>

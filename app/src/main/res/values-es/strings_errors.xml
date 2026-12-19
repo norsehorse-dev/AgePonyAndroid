@@ -20,8 +20,8 @@
     <string name="error_no_matching_identity">Ninguna de tus identidades puede abrir este archivo.</string>
     <string name="error_wrong_passphrase">La frase de contraseña es incorrecta o este archivo no está cifrado con una frase de contraseña.</string>
     <string name="error_mismatched_labels">Algunos de estos destinatarios no pueden compartir un archivo con los demás, por ejemplo las claves poscuánticas y las clásicas.</string>
-    <string name="error_scrypt_memory_decrypt">Para abrir este archivo hacen falta unos %1$d MB para derivar la clave de su frase de contraseña, y en este teléfono solo hay unos %2$d MB libres. El factor de trabajo se fijó al crear el archivo, así que, si tienes el original, vuelve a cifrarlo con un factor de trabajo más bajo.</string>
-    <string name="error_scrypt_memory_encrypt">Una frase de contraseña con factor de trabajo 2^%1$d necesita unos %2$d MB, y en este teléfono solo hay unos %3$d MB libres. Baja el factor de trabajo de la frase de contraseña en Ajustes o cifra para un destinatario.</string>
+    <string name="error_scrypt_memory_decrypt">Para abrir este archivo hacen falta unos %1$d MB de memoria de trabajo para derivar la clave de su frase de contraseña, y ahora mismo AgePony solo tiene unos %2$d MB libres. Es la memoria de la app, no el espacio de almacenamiento. Cierra AgePony por completo, vuelve a abrirlo y descifra primero el archivo.</string>
+    <string name="error_scrypt_memory_encrypt">Una frase de contraseña con factor de trabajo 2^%1$d necesita unos %2$d MB de memoria de trabajo, y ahora mismo AgePony solo tiene unos %3$d MB libres. Es la memoria de la app, no el espacio de almacenamiento. Baja el factor de trabajo de la frase de contraseña en Ajustes o cifra para un destinatario.</string>
 
     <string name="error_not_age_file">Ese archivo no está cifrado con age.</string>
     <string name="error_header_damaged">El encabezado age del archivo está dañado.</string>
@@ -169,4 +169,15 @@
     <string name="error_backup_not_backup">Ese archivo no es una copia de seguridad de AgePony.</string>
     <string name="error_backup_is_transfer">Eso es una transferencia de claves, no una copia de seguridad.</string>
     <string name="error_backup_too_many">Esa copia de seguridad tiene demasiadas entradas para poder leerla.</string>
+    <!-- 5.4.0 -->
+    <string name="error_scrypt_memory_decrypt_limit">Para abrir este archivo hacen falta unos %1$d MB de memoria de trabajo para derivar la clave de su frase de contraseña, y una app de este teléfono puede usar como máximo unos %2$d MB. Es la memoria de la app, no el espacio de almacenamiento. El factor de trabajo se fijó al crear el archivo, así que, si tienes el original, vuelve a cifrarlo con un factor de trabajo más bajo.</string>
+    <string name="error_recipient_signing_only_ssh">Es una clave ssh-mldsa44-ed25519, que solo firma: age no puede cifrar para ella. Añádela en Firmantes de confianza para comprobar sus firmas, o importa su clave privada en Identidades para firmar con ella.</string>
+    <string name="error_sign_minisign_key">Es una clave Minisign. Firma archivos como .minisig o .minisig2 y no puede crear una firma SSH.</string>
+    <string name="error_minisign_format">Ese no es un archivo Minisign que AgePony pueda leer. Puede que esté incompleto o dañado.</string>
+    <string name="error_minisign_wrong_password">Esa contraseña no abre esta clave.</string>
+    <string name="error_minisign_damaged_key">Esta clave secreta está dañada.</string>
+    <string name="error_minisign_password_needed">Esta clave secreta tiene contraseña. Introdúcela para importar la clave.</string>
+    <string name="error_minisign_unsupported">Este archivo Minisign usa un formato que AgePony no admite.</string>
+    <string name="error_minisign_comment">El comentario de confianza tiene que ser una sola línea de texto normal, sin saltos de línea.</string>
+    <string name="error_minisign_key_memory">Comprobar la contraseña de esta clave necesita unos %1$d MB de memoria, y ahora mismo este teléfono tiene unos %2$d MB libres. Cierra otras apps y vuelve a intentarlo. Si sigue sin caber, quita la contraseña de la clave en la computadora con minisign -C -W y vuelve a importarla.</string>
 </resources>

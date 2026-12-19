@@ -140,4 +140,9 @@
     <string name="core_password_only_biometric_password">„Nur Biometrie“ braucht dein Passwort als Weg zurück, falls sich deine Biometrie ändert. Wähle oben eine andere Sperre, bevor du es entfernst.</string>
     <string name="core_yubikey_tap_read_usb">Halte deinen YubiKey an die Rückseite des Telefons oder stecke ihn ein, um seinen age-Schlüssel zu lesen.</string>
     <string name="core_yubikey_tap_decrypt_usb">Halte deinen YubiKey zum Entschlüsseln an die Rückseite des Telefons, oder stecke ihn ein und berühre ihn, wenn er blinkt.</string>
+    <!-- 5.4.0 -->
+    <string name="core_private_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519: Der private Schlüssel verlässt die App als OpenSSH-Schlüsseldatei, die mit einer Passphrase gesperrt ist, nicht als Text. Verwende dazu unten „Private Schlüsseldatei speichern“.</string>
+    <string name="core_private_minisign">Minisign-Schlüssel: Exportiere ihn als minisign.key-Datei, um ihn mit minisign an einem Computer zu verwenden.</string>
+    <string name="core_yubikey_plug_nfc_off">Stecke deinen YubiKey ein und berühre ihn, wenn er blinkt, oder schalte NFC ein, um ihn an die Rückseite des Telefons zu halten.</string>
+    <string name="core_yubikey_plug_only">Stecke deinen YubiKey ein und berühre ihn, wenn er blinkt.</string>
 </resources>

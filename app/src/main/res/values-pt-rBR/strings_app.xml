@@ -63,7 +63,7 @@
     <string name="sign_sk_pin_wrong">PIN incorreto. Tente de novo.</string>
     <string name="sign_failed">Não foi possível assinar o arquivo.</string>
     <string name="sign_intro">Gera uma assinatura separada, salva como um pequeno arquivo próprio ao lado do original. Envie os dois. O arquivo em si não é alterado nem criptografado.</string>
-    <string name="sign_no_keys">Ainda não há chaves de assinatura no seu cofre. Primeiro adicione uma chave SSH, uma chave de hardware ou uma chave de segurança em Identidades.</string>
+    <string name="sign_no_keys">Ainda não há chaves de assinatura no seu cofre. Primeiro adicione uma chave SSH, uma chave de hardware, uma chave de segurança ou uma chave Minisign em Identidades.</string>
     <string name="sign_with">Assinar com</string>
     <string name="sign_sk_pin_label">PIN da chave de segurança</string>
     <string name="sign_pick_file">Escolher um arquivo para assinar…</string>
@@ -100,7 +100,7 @@
     <string name="sign_signers_import">Importar um arquivo de signatários…</string>
     <string name="sign_signers_promote">Promover um destinatário salvo…</string>
     <string name="sign_signers_export">Exportar como arquivo de signatários…</string>
-    <string name="sign_signers_not_ssh_line">Isso não parece uma linha de chave pública SSH.</string>
+    <string name="sign_signers_not_ssh_line">Isso não parece uma linha de chave pública SSH nem uma chave pública Minisign.</string>
     <string name="sign_signers_added">“%1$s” adicionado.</string>
     <string name="sign_signers_already_listed">Essa chave já está na lista.</string>
     <string name="sign_signers_recipient_unreadable">Não foi possível ler a chave desse destinatário.</string>
@@ -117,7 +117,7 @@
     </plurals>
     <string name="sign_signers_import_action">Importar</string>
     <string name="sign_signers_paste_title">Colar uma chave pública</string>
-    <string name="sign_signers_paste_body">Uma linha de chave pública SSH, como o conteúdo de um id_ed25519.pub.</string>
+    <string name="sign_signers_paste_body">Uma linha de chave pública SSH, como o conteúdo de um id_ed25519.pub, ou uma chave pública Minisign de um minisign.pub.</string>
     <string name="sign_signers_name_label">Nome</string>
     <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… ou ssh-rsa AAAA…</string>
     <string name="sign_signers_add">Adicionar</string>
@@ -125,7 +125,7 @@
     <string name="sign_signers_promote_body">Um destinatário salvo para criptografia ainda não é confiável para assinaturas. Escolha um para adicionar a chave dele aos seus signatários confiáveis.</string>
 
     <string name="sign_verify_not_ssh_signature">Isso não parece uma assinatura SSH.</string>
-    <string name="sign_verify_intro">Escolha primeiro o arquivo e depois a assinatura dele (o .sig que veio junto). O arquivo é apenas lido, nunca alterado.</string>
+    <string name="sign_verify_intro">Escolha primeiro o arquivo e depois a assinatura dele (o .sig, .minisig ou .minisig2 que veio junto). O arquivo é apenas lido, nunca alterado.</string>
     <string name="sign_verify_pick_file">Escolher o arquivo…</string>
     <string name="sign_verify_working">Verificando a assinatura…</string>
     <string name="sign_verify_signed_by">Assinado por %1$s</string>
@@ -276,8 +276,8 @@
     <string name="text_sign_result_footer">Envie isto junto com o texto. A outra pessoa verifica com Verificar texto ou, em um computador, com o ssh-keygen e um arquivo de signatários:</string>
     <string name="text_sign_another">Assinar outro texto</string>
     <string name="text_verify_input_label">Texto assinado</string>
-    <string name="text_verify_input_footer">Cole o texto exatamente como foi assinado. Um espaço ou uma quebra de linha diferente faz a assinatura falhar.</string>
-    <string name="text_verify_signature_label">Assinatura (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_input_footer">Cole o texto exatamente como foi assinado, não a assinatura. Um espaço ou uma quebra de linha diferente faz a assinatura falhar.</string>
+    <string name="text_verify_signature_label">Assinatura (SSH ou Minisign)</string>
     <string name="text_verify_paste_signature">Colar assinatura</string>
     <string name="text_verify_action">Verificar</string>
     <string name="text_verify_mismatch">A assinatura não corresponde a este texto.</string>
@@ -290,7 +290,7 @@
     <string name="sign_working_security_key_touch">Toque na sua chave de segurança…</string>
 
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
-    <string name="sign_verify_batch_intro">Para verificar vários de uma vez, escolha os arquivos junto com seus arquivos .sig, ou escolha uma pasta. Um arquivo chamado X é verificado com X.sig na mesma pasta.</string>
+    <string name="sign_verify_batch_intro">Para verificar vários de uma vez, escolha os arquivos junto com seus arquivos de assinatura, ou escolha uma pasta. Um arquivo chamado X é verificado com X.sig e X.minisig na mesma pasta.</string>
     <string name="sign_verify_pick_many">Escolher vários arquivos…</string>
     <string name="sign_verify_pick_folder">Escolher uma pasta…</string>
     <string name="sign_verify_batch_progress">Verificando %1$d de %2$d…</string>
@@ -306,4 +306,53 @@
 
     <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
     <string name="sign_verify_namespace_label">Namespace</string>
+    <!-- 5.4.0 -->
+    <string name="sign_verify_step_file">Etapa 1 de 2: o arquivo</string>
+    <string name="sign_verify_step_signature">Etapa 2 de 2: a assinatura dele</string>
+    <string name="sign_verify_signature_prompt">Agora escolha a assinatura que veio com %1$s: o arquivo .sig, .minisig ou .minisig2 dele. Normalmente fica na mesma pasta, com o mesmo nome mais essa terminação.</string>
+    <string name="sign_verify_pick_signature">Escolher a assinatura…</string>
+    <string name="sign_verify_pick_other_file">Escolher outro arquivo…</string>
+    <string name="text_verify_signature_in_text">Isso parece uma assinatura, não o texto que ela assina. A assinatura vai no campo abaixo, e o texto assinado vai aqui.</string>
+    <string name="text_verify_move_signature">Mover para o campo de assinatura</string>
+    <string name="text_verify_minisign_header">Assinatura Minisign, chave %1$s</string>
+    <string name="text_verify_minisign_matched">Ela será verificada com a sua chave guardada “%1$s”.</string>
+    <string name="text_verify_minisign_pick">Nenhuma das suas chaves guardadas tem este ID de chave. Escolha uma para verificar ou toque em Verificar para informar a chave pública do signatário.</string>
+    <string name="text_verify_minisign_no_keys">Você não tem chaves Minisign guardadas. Toque em Verificar para informar a chave pública do signatário.</string>
+    <string name="sign_minisign_comment_label">Comentário confiável (opcional)</string>
+    <string name="sign_minisign_comment_hint">Uma linha coberta pela assinatura, como uma versão. Se ficar em branco, contém o horário e o nome do arquivo.</string>
+    <string name="sign_minisign_done_body">Envie o arquivo de assinatura junto com o original. Qualquer pessoa com a sua chave pública pode verificá-la:</string>
+    <string name="sign_minisign_unknown_detail">A assinatura é válida para a chave pública que você informou, mas essa chave não é sua e não está na sua lista de signatários confiáveis. Se você sabe de quem ela é, adicione-a para que as próximas assinaturas mostrem o nome da pessoa.</string>
+    <string name="sign_minisign_not_checked_title">Não verificada</string>
+    <string name="sign_minisign_not_checked_detail">Esta é uma assinatura Minisign 2 (SLH-DSA). O AgePony ainda não consegue verificar esse tipo, então isso não indica nada sobre este arquivo.</string>
+    <string name="sign_minisign_need_key_title">É preciso a chave pública do signatário</string>
+    <string name="sign_minisign_need_key_detail">Esta assinatura foi feita com a chave %1$s, e nenhuma das suas chaves Minisign nem dos seus signatários confiáveis tem esse ID. Uma assinatura Minisign não traz a própria chave pública, então escolha uma das suas chaves para tentar ou informe a do signatário.</string>
+    <string name="sign_minisign_legacy_title">Assinatura no formato antigo</string>
+    <string name="sign_minisign_legacy_detail">Esta assinatura usa o formato antigo do Minisign, que o próprio minisign recusa, a menos que isso seja pedido. Ela ainda pode ser verificada.</string>
+    <string name="sign_minisign_check_legacy">Verificar mesmo assim</string>
+    <string name="sign_minisign_reason_mismatch">Este arquivo não é o que foi assinado, ou foi alterado depois.</string>
+    <string name="sign_minisign_reason_mismatch_slhdsa">O arquivo não é o que foi assinado, ou o arquivo ou o comentário confiável foi alterado depois.</string>
+    <string name="sign_minisign_reason_comment">O arquivo confere, mas o comentário confiável da assinatura foi alterado.</string>
+    <string name="sign_minisign_reason_malformed">Esse arquivo de assinatura está incompleto ou danificado.</string>
+    <string name="sign_minisign_type_ed25519">Minisign (Ed25519)</string>
+    <string name="sign_minisign_type_ed25519_legacy">Minisign (Ed25519, formato antigo)</string>
+    <string name="sign_minisign_type_slh_dsa">Minisign 2 (SLH-DSA)</string>
+    <string name="sign_minisign_key_id_label">ID da chave</string>
+    <string name="sign_minisign_comment_shown_label">Comentário confiável</string>
+    <string name="sign_minisign_paste_key_label">Chave pública do signatário (a linha do minisign.pub dele)</string>
+    <string name="sign_minisign_check_with_key">Verificar com esta chave</string>
+    <string name="sign_minisign_stored_keys">Verificar com uma das suas chaves</string>
+    <string name="sign_minisign_stored_own">Sua chave · %1$s</string>
+    <string name="sign_minisign_stored_signer">Signatário confiável · %1$s</string>
+    <string name="sign_minisign_other_key">Ou informe a chave pública do signatário</string>
+    <string name="sign_minisign_choose_key_file">Escolher um arquivo de chave pública…</string>
+    <string name="sign_minisign_picked_not_it">A chave que você escolheu (%1$s) não fez esta assinatura.</string>
+    <string name="sign_minisign_paste_not_key">Isso não é uma chave pública Minisign.</string>
+    <string name="sign_minisign_paste_other_key">Essa é outra chave (%1$s). A assinatura foi feita com uma diferente.</string>
+    <string name="text_sign_minisign_result_footer">Envie esta assinatura junto com o texto. Depois de salvos como text.txt e %1$s sem alterar um único byte, a verificação é feita com:</string>
+    <string name="batch_minisign_signed_by">Assinado por %1$s (Minisign)</string>
+    <string name="batch_minisign_not_checked">Assinatura Minisign 2. O AgePony ainda não consegue verificar esse tipo.</string>
+    <string name="batch_minisign_no_key">Assinatura Minisign da chave %1$s, que não está no seu cofre. Verifique este arquivo sozinho para informar a chave pública do signatário.</string>
+    <string name="batch_minisign_legacy">Assinatura Minisign no formato antigo. Verifique este arquivo sozinho para conferi-la.</string>
+    <string name="sign_working_security_key_plug">Conecte sua chave de segurança ou ative o NFC para aproximá-la do celular.</string>
+    <string name="sign_working_security_key_plug_only">Conecte sua chave de segurança…</string>
 </resources>

@@ -20,8 +20,8 @@
     <string name="error_no_matching_identity">你的身份都无法打开这个文件。</string>
     <string name="error_wrong_passphrase">密码短语错误，或者这个文件不是用密码短语加密的。</string>
     <string name="error_mismatched_labels">其中有些收件人不能与其他收件人共用一个文件，例如抗量子密钥和传统密钥。</string>
-    <string name="error_scrypt_memory_decrypt">打开这个文件需要大约 %1$d MB 内存来派生密码短语密钥，而这部手机只有大约 %2$d MB 可用。工作因子是在创建文件时设定的，如果原文件在你手上，请用较低的工作因子重新加密。</string>
-    <string name="error_scrypt_memory_encrypt">工作因子为 2^%1$d 的密码短语需要大约 %2$d MB 内存，而这部手机只有大约 %3$d MB 可用。请在“设置”中降低密码短语的工作因子，或改为加密给收件人。</string>
+    <string name="error_scrypt_memory_decrypt">打开这个文件需要大约 %1$d MB 运行内存来派生密码短语密钥，而 AgePony 目前只有大约 %2$d MB 可用。这里指的是应用的运行内存，不是存储空间。请彻底关闭 AgePony，重新打开后先解密这个文件。</string>
+    <string name="error_scrypt_memory_encrypt">工作因子为 2^%1$d 的密码短语需要大约 %2$d MB 运行内存，而 AgePony 目前只有大约 %3$d MB 可用。这里指的是应用的运行内存，不是存储空间。请在“设置”中降低密码短语的工作因子，或改为加密给收件人。</string>
 
     <string name="error_not_age_file">这不是 age 加密文件。</string>
     <string name="error_header_damaged">文件的 age 头部已损坏。</string>
@@ -167,4 +167,15 @@
     <string name="error_backup_not_backup">这个文件不是 AgePony 备份。</string>
     <string name="error_backup_is_transfer">这是密钥传输，不是备份。</string>
     <string name="error_backup_too_many">这个备份的条目太多，无法读取。</string>
+    <!-- 5.4.0 -->
+    <string name="error_scrypt_memory_decrypt_limit">打开这个文件需要大约 %1$d MB 运行内存来派生密码短语密钥，而这部手机上的应用最多只能使用大约 %2$d MB。这里指的是应用的运行内存，不是存储空间。工作因子是在创建文件时设定的，如果原文件在你手上，请用较低的工作因子重新加密。</string>
+    <string name="error_recipient_signing_only_ssh">这是 ssh-mldsa44-ed25519 密钥，只能用于签名：age 无法加密给它。请将它添加到“受信任的签名者”中以验证其签名，或在“身份”中导入它的私钥以用它签名。</string>
+    <string name="error_sign_minisign_key">这是 Minisign 密钥。它会把文件签名为 .minisig 或 .minisig2，无法生成 SSH 签名。</string>
+    <string name="error_minisign_format">这不是 AgePony 能读取的 Minisign 文件。它可能不完整或已损坏。</string>
+    <string name="error_minisign_wrong_password">该密码无法打开此密钥。</string>
+    <string name="error_minisign_damaged_key">此私钥已损坏。</string>
+    <string name="error_minisign_password_needed">此私钥设有密码。请输入密码以导入密钥。</string>
+    <string name="error_minisign_unsupported">此 Minisign 文件使用了 AgePony 不支持的格式。</string>
+    <string name="error_minisign_comment">可信注释必须是一行普通文本，不能包含换行。</string>
+    <string name="error_minisign_key_memory">验证此密钥的密码需要大约 %1$d MB 内存，而这部手机目前只有大约 %2$d MB 可用。请关闭其他应用后重试。如果仍然不够，请在电脑上用 minisign -C -W 移除密钥的密码，然后重新导入。</string>
 </resources>

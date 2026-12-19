@@ -160,4 +160,9 @@
     <string name="core_password_only_biometric_password">В режиме «Только биометрия» пароль нужен, чтобы войти, если ваша биометрия изменится. Прежде чем удалять его, выберите выше другой способ блокировки.</string>
     <string name="core_yubikey_tap_read_usb">Приложите YubiKey к задней панели телефона или подключите его, чтобы прочитать его ключ age.</string>
     <string name="core_yubikey_tap_decrypt_usb">Приложите YubiKey к задней панели телефона, чтобы расшифровать, или подключите его и коснитесь, если он мигает.</string>
+    <!-- 5.4.0 -->
+    <string name="core_private_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519: закрытый ключ покидает приложение только как файл ключа OpenSSH, защищённый парольной фразой, а не как текст. Используйте «Сохранить файл закрытого ключа» ниже.</string>
+    <string name="core_private_minisign">Ключ Minisign: экспортируйте его как файл minisign.key, чтобы использовать с minisign на компьютере.</string>
+    <string name="core_yubikey_plug_nfc_off">Подключите YubiKey и коснитесь его, если он мигает, или включите NFC, чтобы приложить его к задней панели телефона.</string>
+    <string name="core_yubikey_plug_only">Подключите YubiKey и коснитесь его, если он мигает.</string>
 </resources>

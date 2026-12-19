@@ -20,8 +20,8 @@
     <string name="error_no_matching_identity">Keine deiner Identitäten kann diese Datei öffnen.</string>
     <string name="error_wrong_passphrase">Falsche Passphrase, oder diese Datei ist nicht mit einer Passphrase verschlüsselt.</string>
     <string name="error_mismatched_labels">Einige dieser Empfänger können nicht zusammen mit den anderen in einer Datei stehen, zum Beispiel quantensichere und klassische Schlüssel.</string>
-    <string name="error_scrypt_memory_decrypt">Zum Öffnen dieser Datei werden etwa %1$d MB gebraucht, um den Schlüssel aus der Passphrase abzuleiten, auf diesem Telefon sind aber nur etwa %2$d MB frei. Der Arbeitsfaktor wurde beim Erstellen der Datei festgelegt. Wenn du über das Original verfügst, verschlüssele es mit einem niedrigeren Arbeitsfaktor neu.</string>
-    <string name="error_scrypt_memory_encrypt">Eine Passphrase mit Arbeitsfaktor 2^%1$d braucht etwa %2$d MB, auf diesem Telefon sind aber nur etwa %3$d MB frei. Senke den Arbeitsfaktor für Passphrasen in den Einstellungen oder verschlüssele stattdessen für einen Empfänger.</string>
+    <string name="error_scrypt_memory_decrypt">Zum Öffnen dieser Datei werden etwa %1$d MB Arbeitsspeicher gebraucht, um den Schlüssel aus der Passphrase abzuleiten, AgePony hat gerade aber nur etwa %2$d MB frei. Gemeint ist der Arbeitsspeicher der App, nicht der Speicherplatz. Beende AgePony vollständig, öffne die App wieder und entschlüssele zuerst diese Datei.</string>
+    <string name="error_scrypt_memory_encrypt">Eine Passphrase mit Arbeitsfaktor 2^%1$d braucht etwa %2$d MB Arbeitsspeicher, AgePony hat gerade aber nur etwa %3$d MB frei. Gemeint ist der Arbeitsspeicher der App, nicht der Speicherplatz. Senke den Arbeitsfaktor für Passphrasen in den Einstellungen oder verschlüssele stattdessen für einen Empfänger.</string>
 
     <string name="error_not_age_file">Das ist keine mit age verschlüsselte Datei.</string>
     <string name="error_header_damaged">Der age-Header der Datei ist beschädigt.</string>
@@ -168,4 +168,15 @@
     <string name="error_backup_not_backup">Diese Datei ist kein AgePony-Backup.</string>
     <string name="error_backup_is_transfer">Das ist eine Schlüsselübertragung, kein Backup.</string>
     <string name="error_backup_too_many">Dieses Backup enthält zu viele Einträge und kann nicht gelesen werden.</string>
+    <!-- 5.4.0 -->
+    <string name="error_scrypt_memory_decrypt_limit">Zum Öffnen dieser Datei werden etwa %1$d MB Arbeitsspeicher gebraucht, um den Schlüssel aus der Passphrase abzuleiten, eine App kann auf diesem Telefon aber höchstens etwa %2$d MB nutzen. Gemeint ist der Arbeitsspeicher der App, nicht der Speicherplatz. Der Arbeitsfaktor wurde beim Erstellen der Datei festgelegt. Wenn du über das Original verfügst, verschlüssele es mit einem niedrigeren Arbeitsfaktor neu.</string>
+    <string name="error_recipient_signing_only_ssh">Das ist ein ssh-mldsa44-ed25519-Schlüssel, der nur signiert: age kann nicht dafür verschlüsseln. Füge ihn unter „Vertrauenswürdige Signierer“ hinzu, um seine Signaturen zu prüfen, oder importiere seinen privaten Schlüssel unter „Identitäten“, um damit zu signieren.</string>
+    <string name="error_sign_minisign_key">Das ist ein Minisign-Schlüssel. Er signiert Dateien als .minisig oder .minisig2 und kann keine SSH-Signatur erstellen.</string>
+    <string name="error_minisign_format">Das ist keine Minisign-Datei, die AgePony lesen kann. Sie ist möglicherweise unvollständig oder beschädigt.</string>
+    <string name="error_minisign_wrong_password">Mit diesem Passwort lässt sich dieser Schlüssel nicht öffnen.</string>
+    <string name="error_minisign_damaged_key">Dieser geheime Schlüssel ist beschädigt.</string>
+    <string name="error_minisign_password_needed">Dieser geheime Schlüssel hat ein Passwort. Gib es ein, um den Schlüssel zu importieren.</string>
+    <string name="error_minisign_unsupported">Diese Minisign-Datei verwendet ein Format, das AgePony nicht unterstützt.</string>
+    <string name="error_minisign_comment">Der vertrauenswürdige Kommentar muss eine einzelne Zeile normaler Text sein, ohne Zeilenumbrüche.</string>
+    <string name="error_minisign_key_memory">Zum Prüfen des Passworts dieses Schlüssels werden etwa %1$d MB Arbeitsspeicher gebraucht, auf diesem Telefon sind gerade aber nur etwa %2$d MB frei. Schließe andere Apps und versuche es noch einmal. Reicht es dann immer noch nicht, entferne das Passwort des Schlüssels am Computer mit minisign -C -W und importiere ihn dann erneut.</string>
 </resources>

@@ -77,7 +77,7 @@
     <string name="sign_sk_pin_wrong">رمز PIN غير صحيح. حاول مجددًا.</string>
     <string name="sign_failed">تعذَّر توقيع الملف.</string>
     <string name="sign_intro">ينتج توقيعًا منفصلًا يُحفظ في ملف صغير مستقل بجوار الملف الأصلي. أرسل الاثنين معًا؛ فالملف نفسه لا يتغير ولا يُشفَّر.</string>
-    <string name="sign_no_keys">لا توجد مفاتيح توقيع في خزنتك بعد. أضف أولًا مفتاح SSH أو مفتاحًا عتاديًا أو مفتاح أمان من «الهويات».</string>
+    <string name="sign_no_keys">لا توجد مفاتيح توقيع في خزنتك بعد. أضف أولًا مفتاح SSH أو مفتاحًا عتاديًا أو مفتاح أمان أو مفتاح Minisign من «الهويات».</string>
     <string name="sign_with">التوقيع باستخدام</string>
     <string name="sign_sk_pin_label">رمز PIN لمفتاح الأمان</string>
     <string name="sign_pick_file">اختيار ملف لتوقيعه…</string>
@@ -125,7 +125,7 @@
     <string name="sign_signers_import">استيراد ملف موقِّعين…</string>
     <string name="sign_signers_promote">اعتماد مستلِم محفوظ…</string>
     <string name="sign_signers_export">تصدير بصيغة ملف موقِّعين…</string>
-    <string name="sign_signers_not_ssh_line">لا يبدو هذا سطر مفتاح SSH عام.</string>
+    <string name="sign_signers_not_ssh_line">لا يبدو هذا سطر مفتاح SSH عام ولا مفتاح Minisign عامًا.</string>
     <!-- %1$s: the signer name -->
     <string name="sign_signers_added">تمت إضافة «%1$s».</string>
     <string name="sign_signers_already_listed">هذا المفتاح موجود في القائمة من قبل.</string>
@@ -147,7 +147,7 @@
     </plurals>
     <string name="sign_signers_import_action">استيراد</string>
     <string name="sign_signers_paste_title">لصق مفتاح عام</string>
-    <string name="sign_signers_paste_body">سطر مفتاح SSH عام، مثل محتوى ملف id_ed25519.pub.</string>
+    <string name="sign_signers_paste_body">سطر مفتاح SSH عام، مثل محتوى ملف id_ed25519.pub، أو مفتاح Minisign عام من ملف minisign.pub.</string>
     <string name="sign_signers_name_label">الاسم</string>
     <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… أو ssh-rsa AAAA…</string>
     <string name="sign_signers_add">إضافة</string>
@@ -156,7 +156,7 @@
 
     <!-- Verify a signature -->
     <string name="sign_verify_not_ssh_signature">لا يبدو هذا توقيع SSH.</string>
-    <string name="sign_verify_intro">اختر الملف أولًا ثم توقيعه (ملف .sig المرفق به). يُقرأ الملف فقط ولا يُغيَّر أبدًا.</string>
+    <string name="sign_verify_intro">اختر الملف أولًا ثم توقيعه (ملف .sig أو .minisig أو .minisig2 المرفق به). يُقرأ الملف فقط ولا يُغيَّر أبدًا.</string>
     <string name="sign_verify_pick_file">اختيار الملف…</string>
     <string name="sign_verify_working">جارٍ التحقق من التوقيع…</string>
     <!-- %1$s: the trusted signer name -->
@@ -332,8 +332,8 @@
     <string name="text_sign_result_footer">أرسل هذا مع النص. يتحقق منه الطرف الآخر عبر «التحقق من نص»، أو على حاسوب باستخدام ssh-keygen وملف موقِّعين:</string>
     <string name="text_sign_another">توقيع نص آخر</string>
     <string name="text_verify_input_label">النص الموقَّع</string>
-    <string name="text_verify_input_footer">الصق النص كما وُقِّع تمامًا. تغيُّر مسافة واحدة أو فاصل سطر يُفشل التحقق من التوقيع.</string>
-    <string name="text_verify_signature_label">التوقيع (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_input_footer">الصق النص كما وُقِّع تمامًا، لا التوقيع. تغيُّر مسافة واحدة أو فاصل سطر يُفشل التحقق من التوقيع.</string>
+    <string name="text_verify_signature_label">التوقيع (SSH أو Minisign)</string>
     <string name="text_verify_paste_signature">لصق التوقيع</string>
     <string name="text_verify_action">التحقق</string>
     <string name="text_verify_mismatch">التوقيع لا يطابق هذا النص.</string>
@@ -346,7 +346,7 @@
     <string name="sign_working_security_key_touch">المس مفتاح الأمان…</string>
 
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
-    <string name="sign_verify_batch_intro">للتحقق من عدة ملفات دفعة واحدة، اختر الملفات مع ملفات .sig الخاصة بها، أو اختر مجلدًا. الملف المسمى X يُتحقق منه مقابل X.sig في المجلد نفسه.</string>
+    <string name="sign_verify_batch_intro">للتحقق من عدة ملفات دفعة واحدة، اختر الملفات مع ملفات توقيعها، أو اختر مجلدًا. الملف المسمى X يُتحقق منه مقابل X.sig وX.minisig في المجلد نفسه.</string>
     <string name="sign_verify_pick_many">اختيار عدة ملفات…</string>
     <string name="sign_verify_pick_folder">اختيار مجلد…</string>
     <string name="sign_verify_batch_progress">جارٍ التحقق: %1$d من %2$d…</string>
@@ -362,4 +362,53 @@
 
     <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
     <string name="sign_verify_namespace_label">نطاق الأسماء</string>
+    <!-- 5.4.0 -->
+    <string name="sign_verify_step_file">الخطوة 1 من 2: الملف</string>
+    <string name="sign_verify_step_signature">الخطوة 2 من 2: توقيعه</string>
+    <string name="sign_verify_signature_prompt">اختر الآن التوقيع المرفق بـ %1$s: ملف .sig أو .minisig أو .minisig2 الخاص به. يكون عادةً في المجلد نفسه، بالاسم نفسه مع تلك اللاحقة.</string>
+    <string name="sign_verify_pick_signature">اختيار التوقيع…</string>
+    <string name="sign_verify_pick_other_file">اختيار ملف آخر…</string>
+    <string name="text_verify_signature_in_text">يبدو هذا توقيعًا، لا النص الموقَّع. التوقيع مكانه في الحقل أدناه، أما النص الذي وُقِّع فمكانه هنا.</string>
+    <string name="text_verify_move_signature">نقله إلى حقل التوقيع</string>
+    <string name="text_verify_minisign_header">توقيع Minisign، المفتاح %1$s</string>
+    <string name="text_verify_minisign_matched">سيُتحقق منه بمفتاحك المحفوظ «%1$s».</string>
+    <string name="text_verify_minisign_pick">لا يحمل أي من مفاتيحك المحفوظة معرِّف المفتاح هذا. اختر مفتاحًا للتحقق به، أو انقر «التحقق» لتقديم المفتاح العام للموقِّع.</string>
+    <string name="text_verify_minisign_no_keys">ليس لديك مفاتيح Minisign محفوظة. انقر «التحقق» لتقديم المفتاح العام للموقِّع.</string>
+    <string name="sign_minisign_comment_label">تعليق موثوق (اختياري)</string>
+    <string name="sign_minisign_comment_hint">سطر واحد يشمله التوقيع، كرقم إصدار مثلًا. إن تُرك فارغًا فسيحوي الوقت واسم الملف.</string>
+    <string name="sign_minisign_done_body">أرسل ملف التوقيع مع الملف الأصلي. يستطيع كل من يملك مفتاحك العام التحقق منه:</string>
+    <string name="sign_minisign_unknown_detail">التوقيع صالح للمفتاح العام الذي قدَّمته، لكن هذا المفتاح ليس من مفاتيحك وليس في قائمة موقِّعيك الموثوقين. إن كنت تعرف صاحبه فأضفه لتحمل توقيعاته القادمة اسمه.</string>
+    <string name="sign_minisign_not_checked_title">لم يُتحقق منه</string>
+    <string name="sign_minisign_not_checked_detail">هذا توقيع Minisign 2 (SLH-DSA). لا يستطيع AgePony التحقق من هذا النوع بعد، فهو لا يقول شيئًا عن هذا الملف.</string>
+    <string name="sign_minisign_need_key_title">يلزم المفتاح العام للموقِّع</string>
+    <string name="sign_minisign_need_key_detail">أُنشئ هذا التوقيع بالمفتاح %1$s، ولا يحمل هذا المعرِّف أي من مفاتيح Minisign لديك ولا أي من موقِّعيك الموثوقين. توقيع Minisign لا يتضمن مفتاحه العام، فاختر أحد مفاتيحك لتجربته، أو قدِّم مفتاح الموقِّع.</string>
+    <string name="sign_minisign_legacy_title">توقيع بالصيغة القديمة</string>
+    <string name="sign_minisign_legacy_detail">يستخدم هذا التوقيع الصيغة القديمة لـ Minisign، وهي صيغة يرفضها minisign نفسه ما لم يُطلب منه قبولها. لا يزال التحقق منه ممكنًا.</string>
+    <string name="sign_minisign_check_legacy">التحقق منه على أي حال</string>
+    <string name="sign_minisign_reason_mismatch">هذا الملف ليس الملف الذي وُقِّع، أو أنه تغيَّر بعد التوقيع.</string>
+    <string name="sign_minisign_reason_mismatch_slhdsa">هذا الملف ليس الملف الذي وُقِّع، أو أن الملف أو التعليق الموثوق تغيَّر بعد التوقيع.</string>
+    <string name="sign_minisign_reason_comment">الملف مطابق، لكن التعليق الموثوق في التوقيع قد تغيَّر.</string>
+    <string name="sign_minisign_reason_malformed">ملف التوقيع هذا مبتور أو تالف.</string>
+    <string name="sign_minisign_type_ed25519">Minisign (Ed25519)</string>
+    <string name="sign_minisign_type_ed25519_legacy">Minisign (Ed25519، الصيغة القديمة)</string>
+    <string name="sign_minisign_type_slh_dsa">Minisign 2 (SLH-DSA)</string>
+    <string name="sign_minisign_key_id_label">معرِّف المفتاح</string>
+    <string name="sign_minisign_comment_shown_label">التعليق الموثوق</string>
+    <string name="sign_minisign_paste_key_label">المفتاح العام للموقِّع (السطر الموجود في ملف minisign.pub الخاص به)</string>
+    <string name="sign_minisign_check_with_key">التحقق بهذا المفتاح</string>
+    <string name="sign_minisign_stored_keys">التحقق بأحد مفاتيحك</string>
+    <string name="sign_minisign_stored_own">مفتاحك · %1$s</string>
+    <string name="sign_minisign_stored_signer">موقِّع موثوق · %1$s</string>
+    <string name="sign_minisign_other_key">أو قدِّم المفتاح العام للموقِّع</string>
+    <string name="sign_minisign_choose_key_file">اختيار ملف مفتاح عام…</string>
+    <string name="sign_minisign_picked_not_it">المفتاح الذي اخترته (%1$s) ليس هو الذي أنشأ هذا التوقيع.</string>
+    <string name="sign_minisign_paste_not_key">هذا ليس مفتاح Minisign عامًا.</string>
+    <string name="sign_minisign_paste_other_key">هذا مفتاح مختلف (%1$s). أُنشئ التوقيع بمفتاح آخر.</string>
+    <string name="text_sign_minisign_result_footer">أرسل هذا التوقيع مع النص. بعد حفظهما باسمي text.txt و%1$s دون تغيير بايت واحد، يتحقق منهما الطرف الآخر بالأمر:</string>
+    <string name="batch_minisign_signed_by">وقَّعه %1$s (Minisign)</string>
+    <string name="batch_minisign_not_checked">توقيع Minisign 2. لا يستطيع AgePony التحقق من هذا النوع بعد.</string>
+    <string name="batch_minisign_no_key">توقيع Minisign من المفتاح %1$s، وهو ليس في خزنتك. تحقق من هذا الملف وحده لتقديم المفتاح العام للموقِّع.</string>
+    <string name="batch_minisign_legacy">توقيع Minisign بالصيغة القديمة. تحقق من هذا الملف وحده للتحقق منه.</string>
+    <string name="sign_working_security_key_plug">وصِّل مفتاح الأمان، أو شغِّل NFC لتقريبه من الهاتف.</string>
+    <string name="sign_working_security_key_plug_only">وصِّل مفتاح الأمان…</string>
 </resources>

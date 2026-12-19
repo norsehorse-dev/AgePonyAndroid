@@ -63,7 +63,7 @@
     <string name="sign_sk_pin_wrong">PIN incorrecto. Vuelve a intentarlo.</string>
     <string name="sign_failed">No se pudo firmar el archivo.</string>
     <string name="sign_intro">Crea una firma separada que se guarda como un archivo pequeño junto al original. Envía los dos; el archivo en sí no se modifica ni se cifra.</string>
-    <string name="sign_no_keys">Aún no hay claves de firma en tu bóveda. Primero añade una clave SSH, una clave de hardware o una llave de seguridad en Identidades.</string>
+    <string name="sign_no_keys">Aún no hay claves de firma en tu bóveda. Primero añade una clave SSH, una clave de hardware, una llave de seguridad o una clave Minisign en Identidades.</string>
     <string name="sign_with">Firmar con</string>
     <string name="sign_sk_pin_label">PIN de la llave de seguridad</string>
     <string name="sign_pick_file">Elegir un archivo para firmar…</string>
@@ -100,7 +100,7 @@
     <string name="sign_signers_import">Importar un archivo de firmantes…</string>
     <string name="sign_signers_promote">Usar un destinatario guardado…</string>
     <string name="sign_signers_export">Exportar como archivo de firmantes…</string>
-    <string name="sign_signers_not_ssh_line">Eso no parece una línea de clave pública SSH.</string>
+    <string name="sign_signers_not_ssh_line">Eso no parece una línea de clave pública SSH ni una clave pública Minisign.</string>
     <string name="sign_signers_added">Se añadió «%1$s».</string>
     <string name="sign_signers_already_listed">Esa clave ya está en la lista.</string>
     <string name="sign_signers_recipient_unreadable">No se pudo leer la clave de ese destinatario.</string>
@@ -117,7 +117,7 @@
     </plurals>
     <string name="sign_signers_import_action">Importar</string>
     <string name="sign_signers_paste_title">Pegar una clave pública</string>
-    <string name="sign_signers_paste_body">Una línea de clave pública SSH, como el contenido de un id_ed25519.pub.</string>
+    <string name="sign_signers_paste_body">Una línea de clave pública SSH, como el contenido de un id_ed25519.pub, o una clave pública Minisign de un minisign.pub.</string>
     <string name="sign_signers_name_label">Nombre</string>
     <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… o ssh-rsa AAAA…</string>
     <string name="sign_signers_add">Añadir</string>
@@ -125,7 +125,7 @@
     <string name="sign_signers_promote_body">Un destinatario guardado para cifrar todavía no es de confianza para las firmas. Elige uno para añadir su clave a tus firmantes de confianza.</string>
 
     <string name="sign_verify_not_ssh_signature">Eso no parece una firma SSH.</string>
-    <string name="sign_verify_intro">Elige primero el archivo y luego su firma (el .sig que venía con él). El archivo solo se lee, nunca se modifica.</string>
+    <string name="sign_verify_intro">Elige primero el archivo y luego su firma (el .sig, .minisig o .minisig2 que venía con él). El archivo solo se lee, nunca se modifica.</string>
     <string name="sign_verify_pick_file">Elegir el archivo…</string>
     <string name="sign_verify_working">Comprobando la firma…</string>
     <string name="sign_verify_signed_by">Firmado por %1$s</string>
@@ -276,8 +276,8 @@
     <string name="text_sign_result_footer">Envía esto junto con el texto. La otra persona lo comprueba con «Verificar texto» o, en una computadora, con ssh-keygen y un archivo de firmantes:</string>
     <string name="text_sign_another">Firmar otro texto</string>
     <string name="text_verify_input_label">Texto firmado</string>
-    <string name="text_verify_input_footer">Pega el texto exactamente como se firmó. Si cambia un espacio o un salto de línea, la firma falla.</string>
-    <string name="text_verify_signature_label">Firma (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_input_footer">Pega el texto exactamente como se firmó, no la firma. Si cambia un espacio o un salto de línea, la firma falla.</string>
+    <string name="text_verify_signature_label">Firma (SSH o Minisign)</string>
     <string name="text_verify_paste_signature">Pegar firma</string>
     <string name="text_verify_action">Verificar</string>
     <string name="text_verify_mismatch">La firma no coincide con este texto.</string>
@@ -290,7 +290,7 @@
     <string name="sign_working_security_key_touch">Toca tu llave de seguridad…</string>
 
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
-    <string name="sign_verify_batch_intro">Para comprobar muchos a la vez, elige los archivos junto con sus archivos .sig, o elige una carpeta. Un archivo llamado X se comprueba con X.sig de la misma carpeta.</string>
+    <string name="sign_verify_batch_intro">Para comprobar muchos a la vez, elige los archivos junto con sus archivos de firma, o elige una carpeta. Un archivo llamado X se comprueba con X.sig y X.minisig de la misma carpeta.</string>
     <string name="sign_verify_pick_many">Elegir varios archivos…</string>
     <string name="sign_verify_pick_folder">Elegir una carpeta…</string>
     <string name="sign_verify_batch_progress">Comprobando %1$d de %2$d…</string>
@@ -306,4 +306,53 @@
 
     <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
     <string name="sign_verify_namespace_label">Espacio de nombres</string>
+    <!-- 5.4.0 -->
+    <string name="sign_verify_step_file">Paso 1 de 2: el archivo</string>
+    <string name="sign_verify_step_signature">Paso 2 de 2: su firma</string>
+    <string name="sign_verify_signature_prompt">Ahora elige la firma que venía con %1$s: su archivo .sig, .minisig o .minisig2. Suele estar en la misma carpeta, con el mismo nombre y esa terminación añadida.</string>
+    <string name="sign_verify_pick_signature">Elegir la firma…</string>
+    <string name="sign_verify_pick_other_file">Elegir otro archivo…</string>
+    <string name="text_verify_signature_in_text">Eso parece una firma, no el texto que firma. La firma va en el campo de abajo y el texto firmado va aquí.</string>
+    <string name="text_verify_move_signature">Moverla al campo de la firma</string>
+    <string name="text_verify_minisign_header">Firma Minisign, clave %1$s</string>
+    <string name="text_verify_minisign_matched">Se comprobará con tu clave guardada «%1$s».</string>
+    <string name="text_verify_minisign_pick">Ninguna de tus claves guardadas tiene este ID de clave. Elige una para comprobarla o toca Verificar para indicar la clave pública del firmante.</string>
+    <string name="text_verify_minisign_no_keys">No tienes claves Minisign guardadas. Toca Verificar para indicar la clave pública del firmante.</string>
+    <string name="sign_minisign_comment_label">Comentario de confianza (opcional)</string>
+    <string name="sign_minisign_comment_hint">Una línea que cubre la firma, como una versión. Si lo dejas vacío, contiene la hora y el nombre del archivo.</string>
+    <string name="sign_minisign_done_body">Envía el archivo de firma junto con el original. Cualquiera que tenga tu clave pública puede comprobarlo:</string>
+    <string name="sign_minisign_unknown_detail">La firma es válida para la clave pública que indicaste, pero esa clave no es tuya y no está en tu lista de firmantes de confianza. Si sabes de quién es, añádela para que las próximas firmas muestren su nombre.</string>
+    <string name="sign_minisign_not_checked_title">Sin comprobar</string>
+    <string name="sign_minisign_not_checked_detail">Es una firma Minisign 2 (SLH-DSA). AgePony aún no puede comprobar estas firmas, así que no dice nada sobre este archivo.</string>
+    <string name="sign_minisign_need_key_title">Hace falta la clave pública del firmante</string>
+    <string name="sign_minisign_need_key_detail">Esta firma se hizo con la clave %1$s, y ninguna de tus claves Minisign ni de tus firmantes de confianza tiene ese ID. Una firma Minisign no incluye su clave pública, así que elige una de tus claves para probar o indica la del firmante.</string>
+    <string name="sign_minisign_legacy_title">Firma de estilo antiguo</string>
+    <string name="sign_minisign_legacy_detail">Esta firma usa el formato antiguo de Minisign, que el propio minisign rechaza salvo que se le pida. Aun así se puede comprobar.</string>
+    <string name="sign_minisign_check_legacy">Comprobarla de todos modos</string>
+    <string name="sign_minisign_reason_mismatch">Este no es el archivo que se firmó, o se modificó después.</string>
+    <string name="sign_minisign_reason_mismatch_slhdsa">Este no es el archivo que se firmó, o el archivo o el comentario de confianza se modificaron después.</string>
+    <string name="sign_minisign_reason_comment">El archivo coincide, pero el comentario de confianza de la firma se modificó.</string>
+    <string name="sign_minisign_reason_malformed">Ese archivo de firma está incompleto o dañado.</string>
+    <string name="sign_minisign_type_ed25519">Minisign (Ed25519)</string>
+    <string name="sign_minisign_type_ed25519_legacy">Minisign (Ed25519, formato antiguo)</string>
+    <string name="sign_minisign_type_slh_dsa">Minisign 2 (SLH-DSA)</string>
+    <string name="sign_minisign_key_id_label">ID de clave</string>
+    <string name="sign_minisign_comment_shown_label">Comentario de confianza</string>
+    <string name="sign_minisign_paste_key_label">Clave pública del firmante (la línea de su minisign.pub)</string>
+    <string name="sign_minisign_check_with_key">Comprobar con esta clave</string>
+    <string name="sign_minisign_stored_keys">Comprobar con una de tus claves</string>
+    <string name="sign_minisign_stored_own">Tu clave · %1$s</string>
+    <string name="sign_minisign_stored_signer">Firmante de confianza · %1$s</string>
+    <string name="sign_minisign_other_key">O indica la clave pública del firmante</string>
+    <string name="sign_minisign_choose_key_file">Elegir un archivo de clave pública…</string>
+    <string name="sign_minisign_picked_not_it">La clave que elegiste (%1$s) no hizo esta firma.</string>
+    <string name="sign_minisign_paste_not_key">Eso no es una clave pública Minisign.</string>
+    <string name="sign_minisign_paste_other_key">Esa es otra clave (%1$s). La firma se hizo con una distinta.</string>
+    <string name="text_sign_minisign_result_footer">Envía esta firma junto con el texto. Si se guardan como text.txt y %1$s sin cambiar ni un byte, se comprueban con:</string>
+    <string name="batch_minisign_signed_by">Firmado por %1$s (Minisign)</string>
+    <string name="batch_minisign_not_checked">Firma Minisign 2. AgePony aún no puede comprobar estas firmas.</string>
+    <string name="batch_minisign_no_key">Firma Minisign de la clave %1$s, que no está en tu bóveda. Verifica este archivo por separado para indicar la clave pública del firmante.</string>
+    <string name="batch_minisign_legacy">Firma Minisign de estilo antiguo. Verifica este archivo por separado para comprobarla.</string>
+    <string name="sign_working_security_key_plug">Conecta tu llave de seguridad o activa el NFC para acercarla.</string>
+    <string name="sign_working_security_key_plug_only">Conecta tu llave de seguridad…</string>
 </resources>

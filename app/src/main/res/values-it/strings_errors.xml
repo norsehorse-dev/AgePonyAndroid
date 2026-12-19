@@ -18,8 +18,8 @@
     <string name="error_no_matching_identity">Nessuna delle tue identità può aprire questo file.</string>
     <string name="error_wrong_passphrase">Passphrase errata, oppure questo file non è cifrato con una passphrase.</string>
     <string name="error_mismatched_labels">Alcuni di questi destinatari non possono condividere un file con gli altri, ad esempio chiavi post-quantistiche e chiavi classiche.</string>
-    <string name="error_scrypt_memory_decrypt">Per aprire questo file servono circa %1$d MB per derivare la chiave dalla passphrase, ma su questo telefono ne sono liberi solo circa %2$d MB. Il fattore di lavoro è stato scelto quando il file è stato creato, quindi se hai l\'originale, cifralo di nuovo con un fattore di lavoro più basso.</string>
-    <string name="error_scrypt_memory_encrypt">Una passphrase con fattore di lavoro 2^%1$d richiede circa %2$d MB, ma su questo telefono ne sono liberi solo circa %3$d MB. Riduci il fattore di lavoro della passphrase in Impostazioni, oppure cifra per un destinatario.</string>
+    <string name="error_scrypt_memory_decrypt">Per aprire questo file servono circa %1$d MB di memoria di lavoro per derivare la chiave dalla passphrase, ma al momento AgePony ne ha liberi solo circa %2$d MB. Si tratta della memoria dell\'app, non dello spazio di archiviazione. Chiudi completamente AgePony, riaprila e decifra questo file per primo.</string>
+    <string name="error_scrypt_memory_encrypt">Una passphrase con fattore di lavoro 2^%1$d richiede circa %2$d MB di memoria di lavoro, ma al momento AgePony ne ha liberi solo circa %3$d MB. Si tratta della memoria dell\'app, non dello spazio di archiviazione. Riduci il fattore di lavoro della passphrase in Impostazioni, oppure cifra per un destinatario.</string>
     <string name="error_not_age_file">Non è un file cifrato con age.</string>
     <string name="error_header_damaged">L\'intestazione age del file è danneggiata.</string>
     <string name="error_header_too_large">L\'intestazione age del file è troppo grande per essere letta.</string>
@@ -158,4 +158,15 @@
     <string name="error_backup_not_backup">Questo file non è un backup AgePony.</string>
     <string name="error_backup_is_transfer">Questo è un trasferimento di chiavi, non un backup.</string>
     <string name="error_backup_too_many">Questo backup contiene troppe voci per essere letto.</string>
+    <!-- 5.4.0 -->
+    <string name="error_scrypt_memory_decrypt_limit">Per aprire questo file servono circa %1$d MB di memoria di lavoro per derivare la chiave dalla passphrase, ma su questo telefono un\'app può usarne al massimo circa %2$d MB. Si tratta della memoria dell\'app, non dello spazio di archiviazione. Il fattore di lavoro è stato scelto quando il file è stato creato, quindi se hai l\'originale, cifralo di nuovo con un fattore di lavoro più basso.</string>
+    <string name="error_recipient_signing_only_ssh">Questa è una chiave ssh-mldsa44-ed25519, che serve solo a firmare: age non può cifrare per essa. Aggiungila in Firmatari attendibili per verificarne le firme, oppure importa la sua chiave privata in Identità per firmare con essa.</string>
+    <string name="error_sign_minisign_key">Questa è una chiave Minisign. Firma i file come .minisig o .minisig2 e non può creare una firma SSH.</string>
+    <string name="error_minisign_format">Non è un file Minisign che AgePony riesce a leggere. Potrebbe essere troncato o danneggiato.</string>
+    <string name="error_minisign_wrong_password">Quella password non apre questa chiave.</string>
+    <string name="error_minisign_damaged_key">Questa chiave segreta è danneggiata.</string>
+    <string name="error_minisign_password_needed">Questa chiave segreta ha una password. Inseriscila per importare la chiave.</string>
+    <string name="error_minisign_unsupported">Questo file Minisign usa un formato che AgePony non supporta.</string>
+    <string name="error_minisign_comment">Il commento attendibile deve essere una sola riga di testo normale, senza a capo.</string>
+    <string name="error_minisign_key_memory">Per verificare la password di questa chiave servono circa %1$d MB di memoria, e al momento questo telefono ne ha liberi circa %2$d MB. Chiudi le altre app e riprova. Se ancora non basta, rimuovi la password della chiave sul computer con minisign -C -W, poi importala di nuovo.</string>
 </resources>

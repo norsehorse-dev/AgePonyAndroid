@@ -150,4 +150,9 @@
     <string name="core_password_only_biometric_password">O modo Somente biometria precisa da sua senha como forma de voltar a entrar se sua biometria mudar. Escolha outro bloqueio acima antes de remover a senha.</string>
     <string name="core_yubikey_tap_read_usb">Aproxime sua YubiKey da parte de trás do celular, ou conecte-a, para ler a chave age dela.</string>
     <string name="core_yubikey_tap_decrypt_usb">Aproxime sua YubiKey da parte de trás do celular para descriptografar, ou conecte-a e toque nela se piscar.</string>
+    <!-- 5.4.0 -->
+    <string name="core_private_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519: a chave privada sai do app como um arquivo de chave OpenSSH protegido por uma frase secreta, não como texto. Use Salvar o arquivo de chave privada abaixo.</string>
+    <string name="core_private_minisign">Chave Minisign: exporte-a como um arquivo minisign.key para usá-la com o minisign em um computador.</string>
+    <string name="core_yubikey_plug_nfc_off">Conecte sua YubiKey e toque nela se piscar, ou ative o NFC para aproximá-la da parte de trás do celular.</string>
+    <string name="core_yubikey_plug_only">Conecte sua YubiKey e toque nela se piscar.</string>
 </resources>

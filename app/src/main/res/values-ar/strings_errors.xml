@@ -30,9 +30,9 @@
     <string name="error_wrong_passphrase">عبارة المرور غير صحيحة، أو هذا الملف ليس مشفَّرًا بعبارة مرور.</string>
     <string name="error_mismatched_labels">بعض هؤلاء المستلِمين لا يمكن أن يجتمعوا مع غيرهم في ملف واحد، كالمفاتيح المقاومة للحوسبة الكمّية والمفاتيح التقليدية.</string>
     <!-- %1$d: megabytes needed; %2$d: megabytes free -->
-    <string name="error_scrypt_memory_decrypt">فتح هذا الملف يحتاج إلى نحو %1$d ميغابايت لاشتقاق مفتاح عبارة المرور، والمتاح على هذا الهاتف نحو %2$d ميغابايت فقط. معامل الجهد حُدِّد عند إنشاء الملف، فإن كان الأصل بحوزتك فشفِّره من جديد بمعامل جهد أقل.</string>
+    <string name="error_scrypt_memory_decrypt">فتح هذا الملف يحتاج إلى نحو %1$d ميغابايت من ذاكرة العمل لاشتقاق مفتاح عبارة المرور، والمتاح لـ AgePony الآن نحو %2$d ميغابايت فقط. المقصود ذاكرة التطبيق، لا مساحة التخزين. أغلق AgePony تمامًا ثم افتحه مجددًا وفُكَّ تشفير الملف قبل أي شيء آخر.</string>
     <!-- %1$d: work factor exponent; %2$d: megabytes needed; %3$d: megabytes free -->
-    <string name="error_scrypt_memory_encrypt">عبارة المرور بمعامل جهد 2^%1$d تحتاج إلى نحو %2$d ميغابايت، والمتاح على هذا الهاتف نحو %3$d ميغابايت فقط. اخفض معامل الجهد لعبارة المرور في «الإعدادات»، أو شفِّر إلى مستلِم بدلًا من ذلك.</string>
+    <string name="error_scrypt_memory_encrypt">عبارة المرور بمعامل جهد 2^%1$d تحتاج إلى نحو %2$d ميغابايت من ذاكرة العمل، والمتاح لـ AgePony الآن نحو %3$d ميغابايت فقط. المقصود ذاكرة التطبيق، لا مساحة التخزين. اخفض معامل الجهد لعبارة المرور في «الإعدادات»، أو شفِّر إلى مستلِم بدلًا من ذلك.</string>
 
     <!-- age format -->
     <string name="error_not_age_file">ذلك ليس ملفًا مشفَّرًا بصيغة age.</string>
@@ -207,4 +207,15 @@
     <string name="error_backup_not_backup">ذلك الملف ليس نسخة احتياطية من AgePony.</string>
     <string name="error_backup_is_transfer">ذلك نقل مفاتيح لا نسخة احتياطية.</string>
     <string name="error_backup_too_many">في تلك النسخة الاحتياطية مدخلات أكثر من أن تُقرأ.</string>
+    <!-- 5.4.0 -->
+    <string name="error_scrypt_memory_decrypt_limit">فتح هذا الملف يحتاج إلى نحو %1$d ميغابايت من ذاكرة العمل لاشتقاق مفتاح عبارة المرور، وأقصى ما يمكن لتطبيق على هذا الهاتف استخدامه نحو %2$d ميغابايت. المقصود ذاكرة التطبيق، لا مساحة التخزين. معامل الجهد حُدِّد عند إنشاء الملف، فإن كان الأصل بحوزتك فشفِّره من جديد بمعامل جهد أقل.</string>
+    <string name="error_recipient_signing_only_ssh">هذا مفتاح ssh-mldsa44-ed25519، وهو للتوقيع فقط: لا يستطيع age التشفير إليه. أضفه في «الموقِّعون الموثوقون» للتحقق من توقيعاته، أو استورِد مفتاحه الخاص في «الهويات» للتوقيع به.</string>
+    <string name="error_sign_minisign_key">هذا مفتاح Minisign. يوقِّع الملفات بصيغة .minisig أو .minisig2 ولا يستطيع إنشاء توقيع SSH.</string>
+    <string name="error_minisign_format">هذا ليس ملف Minisign يستطيع AgePony قراءته. ربما يكون مبتورًا أو تالفًا.</string>
+    <string name="error_minisign_wrong_password">كلمة المرور هذه لا تفتح هذا المفتاح.</string>
+    <string name="error_minisign_damaged_key">هذا المفتاح السري تالف.</string>
+    <string name="error_minisign_password_needed">لهذا المفتاح السري كلمة مرور. أدخلها لاستيراد المفتاح.</string>
+    <string name="error_minisign_unsupported">يستخدم ملف Minisign هذا صيغة لا يدعمها AgePony.</string>
+    <string name="error_minisign_comment">يجب أن يكون التعليق الموثوق سطرًا واحدًا من نص عادي، بلا فواصل أسطر.</string>
+    <string name="error_minisign_key_memory">التحقق من كلمة مرور هذا المفتاح يحتاج إلى نحو %1$d ميغابايت من الذاكرة، والمتاح على هذا الهاتف الآن نحو %2$d ميغابايت. أغلق التطبيقات الأخرى وحاول مجددًا. إن لم تكفِ الذاكرة بعد ذلك، فأزِل كلمة مرور المفتاح على الحاسوب بالأمر minisign -C -W، ثم استورِده من جديد.</string>
 </resources>

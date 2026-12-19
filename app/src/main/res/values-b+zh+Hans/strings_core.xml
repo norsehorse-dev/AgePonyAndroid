@@ -130,4 +130,9 @@
     <string name="core_password_only_biometric_password">“仅生物识别”需要你的密码，以便在生物识别信息变化时重新进入。移除它之前，请先在上方选择其他锁定方式。</string>
     <string name="core_yubikey_tap_read_usb">请将 YubiKey 贴近手机背面，或将其插入手机，以读取其中的 age 密钥。</string>
     <string name="core_yubikey_tap_decrypt_usb">请将 YubiKey 贴近手机背面以解密，或将其插入手机，并在它闪烁时触摸一下。</string>
+    <!-- 5.4.0 -->
+    <string name="core_private_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519：私钥以受密码短语保护的 OpenSSH 密钥文件形式导出，而不是以文本形式。请使用下方的“保存私钥文件”。</string>
+    <string name="core_private_minisign">Minisign 密钥：将其导出为 minisign.key 文件，即可在电脑上配合 minisign 使用。</string>
+    <string name="core_yubikey_plug_nfc_off">请插入 YubiKey，并在它闪烁时触摸一下；或者开启 NFC，将它贴近手机背面。</string>
+    <string name="core_yubikey_plug_only">请插入 YubiKey，并在它闪烁时触摸一下。</string>
 </resources>

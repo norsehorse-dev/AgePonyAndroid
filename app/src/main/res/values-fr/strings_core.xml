@@ -139,4 +139,9 @@
     <string name="core_password_only_biometric_password">Le mode Biométrie uniquement a besoin de votre mot de passe comme moyen de revenir dans le coffre si votre biométrie change. Choisissez un autre verrouillage ci-dessus avant de le supprimer.</string>
     <string name="core_yubikey_tap_read_usb">Approchez votre YubiKey du dos du téléphone, ou branchez-la, pour lire sa clé age.</string>
     <string name="core_yubikey_tap_decrypt_usb">Approchez votre YubiKey du dos du téléphone pour déchiffrer, ou branchez-la et touchez-la si elle clignote.</string>
+    <!-- 5.4.0 -->
+    <string name="core_private_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519 : la clé privée quitte l\'application sous forme de fichier de clé OpenSSH verrouillé par une phrase secrète, pas sous forme de texte. Utilisez Enregistrer le fichier de clé privée ci-dessous.</string>
+    <string name="core_private_minisign">Clé Minisign : exportez-la en fichier minisign.key pour l\'utiliser avec minisign sur un ordinateur.</string>
+    <string name="core_yubikey_plug_nfc_off">Branchez votre YubiKey et touchez-la si elle clignote, ou activez le NFC pour l\'approcher du dos du téléphone.</string>
+    <string name="core_yubikey_plug_only">Branchez votre YubiKey et touchez-la si elle clignote.</string>
 </resources>

@@ -160,4 +160,9 @@
     <string name="core_password_only_biometric_password">«فقط زیست‌سنجی» به گذرواژهٔ شما نیاز دارد تا اگر زیست‌سنجی‌تان تغییر کرد، راه برگشت به گاوصندوق باشد. پیش از برداشتن گذرواژه، در بالا قفل دیگری انتخاب کنید.</string>
     <string name="core_yubikey_tap_read_usb">YubiKey خود را به پشت تلفن بچسبانید و نگه دارید، یا آن را وصل کنید، تا کلید age آن خوانده شود.</string>
     <string name="core_yubikey_tap_decrypt_usb">برای رمزگشایی، YubiKey خود را به پشت تلفن بچسبانید و نگه دارید، یا آن را وصل کنید و اگر چشمک زد لمسش کنید.</string>
+    <!-- 5.4.0 -->
+    <string name="core_private_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519: کلید خصوصی به‌صورت متن از برنامه خارج نمی‌شود، بلکه به‌صورت فایل کلید OpenSSH که با عبارت عبور قفل شده است. از گزینهٔ «ذخیرهٔ فایل کلید خصوصی» در پایین استفاده کنید.</string>
+    <string name="core_private_minisign">کلید Minisign: برای استفاده با minisign روی رایانه، آن را به‌صورت فایل minisign.key صادر کنید.</string>
+    <string name="core_yubikey_plug_nfc_off">YubiKey خود را وصل کنید و اگر چشمک زد لمسش کنید، یا NFC را روشن کنید تا آن را به پشت تلفن بچسبانید و نگه دارید.</string>
+    <string name="core_yubikey_plug_only">YubiKey خود را وصل کنید و اگر چشمک زد لمسش کنید.</string>
 </resources>

@@ -200,4 +200,9 @@
     <string name="core_password_only_biometric_password">خيار «المقاييس الحيوية فقط» يحتاج إلى كلمة المرور سبيلًا للعودة إن تغيرت مقاييسك الحيوية. اختر قفلًا آخر أعلاه قبل إزالتها.</string>
     <string name="core_yubikey_tap_read_usb">أبقِ مفتاح YubiKey ملامسًا لظهر الهاتف، أو وصِّله، لقراءة مفتاح age المخزَّن عليه.</string>
     <string name="core_yubikey_tap_decrypt_usb">أبقِ مفتاح YubiKey ملامسًا لظهر الهاتف لفك التشفير، أو وصِّله والمسه إن ومض.</string>
+    <!-- 5.4.0 -->
+    <string name="core_private_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519: يغادر المفتاح الخاص التطبيق بصفته ملف مفتاح OpenSSH مقفلًا بعبارة مرور، لا نصًّا. استخدم «حفظ ملف المفتاح الخاص» أدناه.</string>
+    <string name="core_private_minisign">مفتاح Minisign: صدِّره ملفَّ minisign.key لاستخدامه مع minisign على حاسوب.</string>
+    <string name="core_yubikey_plug_nfc_off">وصِّل مفتاح YubiKey والمسه إن ومض، أو شغِّل NFC لإبقائه ملامسًا لظهر الهاتف.</string>
+    <string name="core_yubikey_plug_only">وصِّل مفتاح YubiKey والمسه إن ومض.</string>
 </resources>

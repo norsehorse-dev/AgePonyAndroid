@@ -22,7 +22,7 @@ came by email.
 | 4. Minisign keys and signatures (Ed25519, `.minisig`) | Email request, 2026-12-14 | RC2 | Green 2026-12-18 on both (build and device pass) |
 | 5. Minisign 2 keys and signatures (SLH-DSA, `.minisig2`) | Email request, 2026-12-14 | RC3 | Android written 2026-12-18; unit tests next |
 | 6. Minisign keys in backups, paper and transfer | Needed by 4, 5 | RC3 | Android written 2026-12-18; unit tests next |
-| 7. New strings in all eleven languages | Every release | RC4 | Planned |
+| 7. New strings in all eleven languages | Every release | RC4 | Android written 2026-12-19: 103 new and 12 reworded keys in all ten languages, `check_strings.py` clean for them |
 | 8. `ssh-mldsa44-ed25519` keys: import, sign, verify | #23 | RC3 | Android written 2026-12-18 from ssh-keygen 10.6p2 fixtures; unit tests next (iOS 5.4.0 carries it too) |
 | 9. Passphrase files refused for lack of memory | Email report, 2026-12-17 | RC1 | Green 2026-12-18 (build and device pass; Android only) |
 

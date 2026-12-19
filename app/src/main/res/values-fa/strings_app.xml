@@ -69,7 +69,7 @@
     <string name="sign_sk_pin_wrong">PIN نادرست است. دوباره تلاش کنید.</string>
     <string name="sign_failed">امضای فایل ممکن نشد.</string>
     <string name="sign_intro">یک امضای جدا می‌سازد که به‌صورت فایلی کوچک و مستقل کنار فایل اصلی ذخیره می‌شود. هر دو را بفرستید؛ خود فایل نه تغییر می‌کند و نه رمزگذاری می‌شود.</string>
-    <string name="sign_no_keys">هنوز هیچ کلید امضایی در گاوصندوق شما نیست. نخست در «هویت‌ها» یک کلید SSH، کلید سخت‌افزاری یا کلید امنیتی اضافه کنید.</string>
+    <string name="sign_no_keys">هنوز هیچ کلید امضایی در گاوصندوق شما نیست. نخست در «هویت‌ها» یک کلید SSH، کلید سخت‌افزاری، کلید امنیتی یا کلید Minisign اضافه کنید.</string>
     <string name="sign_with">امضا با</string>
     <string name="sign_sk_pin_label">PIN کلید امنیتی</string>
     <string name="sign_pick_file">انتخاب فایل برای امضا…</string>
@@ -105,7 +105,7 @@
     <string name="sign_signers_import">وارد کردن فایل امضاکنندگان…</string>
     <string name="sign_signers_promote">افزودن از گیرنده‌های ذخیره‌شده…</string>
     <string name="sign_signers_export">صادر کردن به‌صورت فایل امضاکنندگان…</string>
-    <string name="sign_signers_not_ssh_line">این شبیه یک خط کلید عمومی SSH نیست.</string>
+    <string name="sign_signers_not_ssh_line">این شبیه یک خط کلید عمومی SSH یا یک کلید عمومی Minisign نیست.</string>
     <!-- %1$s: the signer name -->
     <string name="sign_signers_added">«%1$s» اضافه شد.</string>
     <string name="sign_signers_already_listed">این کلید از قبل در فهرست است.</string>
@@ -123,7 +123,7 @@
     </plurals>
     <string name="sign_signers_import_action">وارد کردن</string>
     <string name="sign_signers_paste_title">جای‌گذاری کلید عمومی</string>
-    <string name="sign_signers_paste_body">یک خط کلید عمومی SSH، مانند محتوای فایل id_ed25519.pub.</string>
+    <string name="sign_signers_paste_body">یک خط کلید عمومی SSH، مانند محتوای فایل id_ed25519.pub، یا یک کلید عمومی Minisign از فایل minisign.pub.</string>
     <string name="sign_signers_name_label">نام</string>
     <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… یا ssh-rsa AAAA…</string>
     <string name="sign_signers_add">افزودن</string>
@@ -132,7 +132,7 @@
 
     <!-- Verify a signature -->
     <string name="sign_verify_not_ssh_signature">این شبیه یک امضای SSH نیست.</string>
-    <string name="sign_verify_intro">نخست فایل و سپس امضای آن را انتخاب کنید (فایل .sig که همراهش آمده است). فایل فقط خوانده می‌شود و هرگز تغییر نمی‌کند.</string>
+    <string name="sign_verify_intro">نخست فایل و سپس امضای آن را انتخاب کنید (فایل .sig، .minisig یا .minisig2 که همراهش آمده است). فایل فقط خوانده می‌شود و هرگز تغییر نمی‌کند.</string>
     <string name="sign_verify_pick_file">انتخاب فایل…</string>
     <string name="sign_verify_working">در حال بررسی امضا…</string>
     <!-- %1$s: the trusted signer name -->
@@ -304,8 +304,8 @@
     <string name="text_sign_result_footer">این را همراه با متن بفرستید. طرف مقابل آن را با «راستی‌آزمایی متن» بررسی می‌کند، یا در رایانه با ssh-keygen و یک فایل امضاکنندگان:</string>
     <string name="text_sign_another">امضای متنی دیگر</string>
     <string name="text_verify_input_label">متن امضاشده</string>
-    <string name="text_verify_input_footer">متن را دقیقاً به همان شکلی که امضا شده است جای‌گذاری کنید. تغییر حتی یک فاصله یا شکست خط باعث می‌شود راستی‌آزمایی امضا ناموفق شود.</string>
-    <string name="text_verify_signature_label">امضا (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_input_footer">متن را دقیقاً به همان شکلی که امضا شده است جای‌گذاری کنید، نه خود امضا را. تغییر حتی یک فاصله یا شکست خط باعث می‌شود راستی‌آزمایی امضا ناموفق شود.</string>
+    <string name="text_verify_signature_label">امضا (SSH یا Minisign)</string>
     <string name="text_verify_paste_signature">جای‌گذاری امضا</string>
     <string name="text_verify_action">راستی‌آزمایی</string>
     <string name="text_verify_mismatch">امضا با این متن مطابقت ندارد.</string>
@@ -318,7 +318,7 @@
     <string name="sign_working_security_key_touch">کلید امنیتی‌تان را لمس کنید…</string>
 
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
-    <string name="sign_verify_batch_intro">برای بررسی هم‌زمان چند فایل، فایل‌ها را همراه با فایل‌های .sig آن‌ها انتخاب کنید، یا یک پوشه انتخاب کنید. فایلی با نام X با X.sig در همان پوشه بررسی می‌شود.</string>
+    <string name="sign_verify_batch_intro">برای بررسی هم‌زمان چند فایل، فایل‌ها را همراه با فایل‌های امضای آن‌ها انتخاب کنید، یا یک پوشه انتخاب کنید. فایلی با نام X با X.sig و X.minisig در همان پوشه بررسی می‌شود.</string>
     <string name="sign_verify_pick_many">انتخاب چند فایل…</string>
     <string name="sign_verify_pick_folder">انتخاب پوشه…</string>
     <string name="sign_verify_batch_progress">در حال بررسی %1$d از %2$d…</string>
@@ -334,4 +334,53 @@
 
     <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
     <string name="sign_verify_namespace_label">فضای نام</string>
+    <!-- 5.4.0 -->
+    <string name="sign_verify_step_file">مرحلهٔ 1 از 2: فایل</string>
+    <string name="sign_verify_step_signature">مرحلهٔ 2 از 2: امضای آن</string>
+    <string name="sign_verify_signature_prompt">اکنون امضایی را که همراه %1$s آمده است انتخاب کنید: فایل .sig، .minisig یا .minisig2 آن. معمولاً در همان پوشه است، با همان نام و همین پسوند در انتها.</string>
+    <string name="sign_verify_pick_signature">انتخاب امضا…</string>
+    <string name="sign_verify_pick_other_file">انتخاب فایلی دیگر…</string>
+    <string name="text_verify_signature_in_text">این شبیه یک امضاست، نه متنی که امضا شده است. امضا در کادر پایین قرار می‌گیرد و متن امضاشده اینجا.</string>
+    <string name="text_verify_move_signature">انتقال آن به کادر امضا</string>
+    <string name="text_verify_minisign_header">امضای Minisign، کلید %1$s</string>
+    <string name="text_verify_minisign_matched">با کلید ذخیره‌شدهٔ شما، «%1$s»، بررسی می‌شود.</string>
+    <string name="text_verify_minisign_pick">هیچ‌یک از کلیدهای ذخیره‌شدهٔ شما این شناسهٔ کلید را ندارد. یکی را برای بررسی انتخاب کنید، یا روی «راستی‌آزمایی» بزنید تا کلید عمومی امضاکننده را وارد کنید.</string>
+    <string name="text_verify_minisign_no_keys">هیچ کلید Minisign ذخیره‌شده‌ای ندارید. روی «راستی‌آزمایی» بزنید تا کلید عمومی امضاکننده را وارد کنید.</string>
+    <string name="sign_minisign_comment_label">توضیح مورد اعتماد (اختیاری)</string>
+    <string name="sign_minisign_comment_hint">یک خط که امضا آن را هم در بر می‌گیرد، مثلاً شمارهٔ نسخه. اگر خالی بماند، زمان و نام فایل در آن قرار می‌گیرد.</string>
+    <string name="sign_minisign_done_body">فایل امضا را همراه با فایل اصلی بفرستید. هر کسی که کلید عمومی شما را داشته باشد می‌تواند آن را بررسی کند:</string>
+    <string name="sign_minisign_unknown_detail">امضا برای کلید عمومی‌ای که وارد کردید معتبر است، ولی این کلید نه از کلیدهای خودتان است و نه در فهرست امضاکنندگان مورد اعتماد شما. اگر می‌دانید کلید چه کسی است، آن را اضافه کنید تا امضاهای بعدی نام او را داشته باشند.</string>
+    <string name="sign_minisign_not_checked_title">بررسی نشد</string>
+    <string name="sign_minisign_not_checked_detail">این یک امضای Minisign 2 (SLH-DSA) است. AgePony هنوز نمی‌تواند این نوع امضا را بررسی کند، پس این نتیجه هیچ چیزی دربارهٔ این فایل نمی‌گوید.</string>
+    <string name="sign_minisign_need_key_title">کلید عمومی امضاکننده لازم است</string>
+    <string name="sign_minisign_need_key_detail">این امضا با کلید %1$s ساخته شده است و هیچ‌یک از کلیدهای Minisign یا امضاکنندگان مورد اعتماد شما این شناسه را ندارد. امضای Minisign کلید عمومی‌اش را همراه ندارد؛ پس یکی از کلیدهای خودتان را برای امتحان انتخاب کنید، یا کلید عمومی امضاکننده را وارد کنید.</string>
+    <string name="sign_minisign_legacy_title">امضای قدیمی</string>
+    <string name="sign_minisign_legacy_detail">این امضا از قالب قدیمی Minisign استفاده می‌کند که خود minisign آن را نمی‌پذیرد، مگر اینکه صریحاً خواسته شود. هنوز می‌توان آن را بررسی کرد.</string>
+    <string name="sign_minisign_check_legacy">با این حال بررسی شود</string>
+    <string name="sign_minisign_reason_mismatch">این فایل همان فایلی نیست که امضا شده است، یا پس از امضا تغییر کرده است.</string>
+    <string name="sign_minisign_reason_mismatch_slhdsa">این فایل همان فایلی نیست که امضا شده است، یا فایل یا توضیح مورد اعتماد پس از امضا تغییر کرده است.</string>
+    <string name="sign_minisign_reason_comment">فایل مطابقت دارد، ولی توضیح مورد اعتماد درون امضا تغییر کرده است.</string>
+    <string name="sign_minisign_reason_malformed">آن فایل امضا ناقص یا آسیب‌دیده است.</string>
+    <string name="sign_minisign_type_ed25519">Minisign (Ed25519)</string>
+    <string name="sign_minisign_type_ed25519_legacy">Minisign (Ed25519، قالب قدیمی)</string>
+    <string name="sign_minisign_type_slh_dsa">Minisign 2 (SLH-DSA)</string>
+    <string name="sign_minisign_key_id_label">شناسهٔ کلید</string>
+    <string name="sign_minisign_comment_shown_label">توضیح مورد اعتماد</string>
+    <string name="sign_minisign_paste_key_label">کلید عمومی امضاکننده (خط درون فایل minisign.pub او)</string>
+    <string name="sign_minisign_check_with_key">بررسی با این کلید</string>
+    <string name="sign_minisign_stored_keys">بررسی با یکی از کلیدهای خودتان</string>
+    <string name="sign_minisign_stored_own">کلید شما · %1$s</string>
+    <string name="sign_minisign_stored_signer">امضاکنندهٔ مورد اعتماد · %1$s</string>
+    <string name="sign_minisign_other_key">یا کلید عمومی امضاکننده را وارد کنید</string>
+    <string name="sign_minisign_choose_key_file">انتخاب فایل کلید عمومی…</string>
+    <string name="sign_minisign_picked_not_it">کلیدی که انتخاب کردید (%1$s) این امضا را نساخته است.</string>
+    <string name="sign_minisign_paste_not_key">این یک کلید عمومی Minisign نیست.</string>
+    <string name="sign_minisign_paste_other_key">این کلید دیگری است (%1$s). امضا با کلید دیگری ساخته شده است.</string>
+    <string name="text_sign_minisign_result_footer">این امضا را همراه با متن بفرستید. اگر متن و امضا بدون تغییر حتی یک بایت با نام‌های text.txt و %1$s ذخیره شوند، با این فرمان بررسی می‌شوند:</string>
+    <string name="batch_minisign_signed_by">امضاشده به‌دست %1$s (Minisign)</string>
+    <string name="batch_minisign_not_checked">امضای Minisign 2. AgePony هنوز نمی‌تواند این نوع امضا را بررسی کند.</string>
+    <string name="batch_minisign_no_key">امضای Minisign با کلید %1$s که در گاوصندوق شما نیست. این فایل را جداگانه راستی‌آزمایی کنید تا کلید عمومی امضاکننده را وارد کنید.</string>
+    <string name="batch_minisign_legacy">امضای Minisign با قالب قدیمی. برای بررسی آن، این فایل را جداگانه راستی‌آزمایی کنید.</string>
+    <string name="sign_working_security_key_plug">کلید امنیتی‌تان را وصل کنید، یا NFC را روشن کنید تا بتوانید آن را به پشت تلفن بچسبانید.</string>
+    <string name="sign_working_security_key_plug_only">کلید امنیتی‌تان را وصل کنید…</string>
 </resources>

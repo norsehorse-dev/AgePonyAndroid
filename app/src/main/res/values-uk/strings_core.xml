@@ -180,4 +180,9 @@
     <string name="core_password_only_biometric_password">Для блокування «Лише біометрія» потрібен пароль: це спосіб повернутися до сховища, якщо ваша біометрія зміниться. Перш ніж вилучати його, виберіть вище інше блокування.</string>
     <string name="core_yubikey_tap_read_usb">Щоб зчитати ключ age з YubiKey, прикладіть його до задньої панелі телефона й тримайте або підключіть до телефона.</string>
     <string name="core_yubikey_tap_decrypt_usb">Щоб розшифрувати, прикладіть YubiKey до задньої панелі телефона й тримайте його або підключіть і торкніться його, якщо він блимає.</string>
+    <!-- 5.4.0 -->
+    <string name="core_private_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519: приватний ключ залишає застосунок не як текст, а як файл ключа OpenSSH, захищений парольною фразою. Скористайтеся дією «Зберегти файл приватного ключа» нижче.</string>
+    <string name="core_private_minisign">Ключ Minisign: експортуйте його як файл minisign.key, щоб використовувати з minisign на компʼютері.</string>
+    <string name="core_yubikey_plug_nfc_off">Підключіть YubiKey і торкніться його, якщо він блимає, або ввімкніть NFC, щоб прикласти його до задньої панелі телефона.</string>
+    <string name="core_yubikey_plug_only">Підключіть YubiKey і торкніться його, якщо він блимає.</string>
 </resources>

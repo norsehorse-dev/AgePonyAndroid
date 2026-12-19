@@ -65,7 +65,7 @@
     <string name="sign_sk_pin_wrong">Неверный PIN-код. Повторите попытку.</string>
     <string name="sign_failed">Не удалось подписать файл.</string>
     <string name="sign_intro">Создаёт отдельную подпись, которая сохраняется в небольшой файл рядом с оригиналом. Отправляйте оба файла; сам файл не изменяется и не шифруется.</string>
-    <string name="sign_no_keys">В хранилище пока нет ключей для подписи. Сначала добавьте ключ SSH, аппаратный ключ или ключ безопасности на вкладке «Идентичности».</string>
+    <string name="sign_no_keys">В хранилище пока нет ключей для подписи. Сначала добавьте ключ SSH, аппаратный ключ, ключ безопасности или ключ Minisign на вкладке «Идентичности».</string>
     <string name="sign_with">Подписать ключом</string>
     <string name="sign_sk_pin_label">PIN-код ключа безопасности</string>
     <string name="sign_pick_file">Выбрать файл для подписи…</string>
@@ -105,7 +105,7 @@
     <string name="sign_signers_import">Импортировать файл подписантов…</string>
     <string name="sign_signers_promote">Добавить из сохранённых получателей…</string>
     <string name="sign_signers_export">Экспортировать в файл подписантов…</string>
-    <string name="sign_signers_not_ssh_line">Это не похоже на строку открытого ключа SSH.</string>
+    <string name="sign_signers_not_ssh_line">Это не похоже на строку открытого ключа SSH или открытый ключ Minisign.</string>
     <string name="sign_signers_added">Подписант «%1$s» добавлен.</string>
     <string name="sign_signers_already_listed">Этот ключ уже есть в списке.</string>
     <string name="sign_signers_recipient_unreadable">Не удалось прочитать ключ этого получателя.</string>
@@ -123,7 +123,7 @@
     </plurals>
     <string name="sign_signers_import_action">Импортировать</string>
     <string name="sign_signers_paste_title">Вставить открытый ключ</string>
-    <string name="sign_signers_paste_body">Строка открытого ключа SSH, например содержимое файла id_ed25519.pub.</string>
+    <string name="sign_signers_paste_body">Строка открытого ключа SSH, например содержимое файла id_ed25519.pub, или открытый ключ Minisign из файла minisign.pub.</string>
     <string name="sign_signers_name_label">Имя</string>
     <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… или ssh-rsa AAAA…</string>
     <string name="sign_signers_add">Добавить</string>
@@ -131,7 +131,7 @@
     <string name="sign_signers_promote_body">Получатель, сохранённый для шифрования, ещё не считается доверенным для подписей. Выберите получателя, чтобы добавить его ключ к доверенным подписантам.</string>
 
     <string name="sign_verify_not_ssh_signature">Это не похоже на подпись SSH.</string>
-    <string name="sign_verify_intro">Сначала выберите файл, затем его подпись (файл .sig, который пришёл вместе с ним). Файл только читается и никогда не изменяется.</string>
+    <string name="sign_verify_intro">Сначала выберите файл, затем его подпись (файл .sig, .minisig или .minisig2, который пришёл вместе с ним). Файл только читается и никогда не изменяется.</string>
     <string name="sign_verify_pick_file">Выбрать файл…</string>
     <string name="sign_verify_working">Проверка подписи…</string>
     <string name="sign_verify_signed_by">Подписано: %1$s</string>
@@ -283,8 +283,8 @@
     <string name="text_sign_result_footer">Отправьте подпись вместе с текстом. Адресат проверит её через «Проверить текст» или на компьютере с помощью ssh-keygen и файла подписантов:</string>
     <string name="text_sign_another">Подписать другой текст</string>
     <string name="text_verify_input_label">Подписанный текст</string>
-    <string name="text_verify_input_footer">Вставьте текст точно в том виде, в каком он был подписан. Если изменится хотя бы пробел или перенос строки, подпись не пройдёт проверку.</string>
-    <string name="text_verify_signature_label">Подпись (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_input_footer">Вставьте сам текст, а не подпись, точно в том виде, в каком он был подписан. Если изменится хотя бы пробел или перенос строки, подпись не пройдёт проверку.</string>
+    <string name="text_verify_signature_label">Подпись (SSH или Minisign)</string>
     <string name="text_verify_paste_signature">Вставить подпись</string>
     <string name="text_verify_action">Проверить</string>
     <string name="text_verify_mismatch">Подпись не соответствует этому тексту.</string>
@@ -297,7 +297,7 @@
     <string name="sign_working_security_key_touch">Коснитесь ключа безопасности…</string>
 
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
-    <string name="sign_verify_batch_intro">Чтобы проверить сразу много, выберите файлы вместе с их файлами .sig или выберите папку. Файл с именем X проверяется по X.sig из той же папки.</string>
+    <string name="sign_verify_batch_intro">Чтобы проверить сразу много, выберите файлы вместе с их файлами подписей или выберите папку. Файл с именем X проверяется по X.sig и X.minisig из той же папки.</string>
     <string name="sign_verify_pick_many">Выбрать несколько файлов…</string>
     <string name="sign_verify_pick_folder">Выбрать папку…</string>
     <string name="sign_verify_batch_progress">Проверка: %1$d из %2$d…</string>
@@ -313,4 +313,53 @@
 
     <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
     <string name="sign_verify_namespace_label">Пространство имён</string>
+    <!-- 5.4.0 -->
+    <string name="sign_verify_step_file">Шаг 1 из 2: файл</string>
+    <string name="sign_verify_step_signature">Шаг 2 из 2: его подпись</string>
+    <string name="sign_verify_signature_prompt">Теперь выберите подпись к файлу %1$s: файл .sig, .minisig или .minisig2, который пришёл вместе с ним. Обычно он лежит в той же папке и называется так же, только с этим окончанием.</string>
+    <string name="sign_verify_pick_signature">Выбрать подпись…</string>
+    <string name="sign_verify_pick_other_file">Выбрать другой файл…</string>
+    <string name="text_verify_signature_in_text">Похоже, это подпись, а не подписанный текст. Подпись вставляется в поле ниже, а сюда нужно вставить текст, который был подписан.</string>
+    <string name="text_verify_move_signature">Перенести в поле подписи</string>
+    <string name="text_verify_minisign_header">Подпись Minisign, ключ %1$s</string>
+    <string name="text_verify_minisign_matched">Она будет проверена вашим сохранённым ключом «%1$s».</string>
+    <string name="text_verify_minisign_pick">Ни у одного из ваших сохранённых ключей нет такого ID. Выберите ключ для проверки или нажмите «Проверить», чтобы указать открытый ключ подписанта.</string>
+    <string name="text_verify_minisign_no_keys">У вас нет сохранённых ключей Minisign. Нажмите «Проверить», чтобы указать открытый ключ подписанта.</string>
+    <string name="sign_minisign_comment_label">Доверенный комментарий (необязательно)</string>
+    <string name="sign_minisign_comment_hint">Одна строка, которую охватывает подпись, например номер версии. Если оставить поле пустым, в него попадут время и имя файла.</string>
+    <string name="sign_minisign_done_body">Отправьте файл подписи вместе с оригиналом. Любой, у кого есть ваш открытый ключ, может проверить её:</string>
+    <string name="sign_minisign_unknown_detail">Подпись верна для указанного вами открытого ключа, но это не ваш ключ и его нет в списке доверенных подписантов. Если вы знаете, чей он, добавьте его, чтобы следующие подписи показывались с именем владельца.</string>
+    <string name="sign_minisign_not_checked_title">Не проверено</string>
+    <string name="sign_minisign_not_checked_detail">Это подпись Minisign 2 (SLH-DSA). AgePony пока не умеет проверять такие подписи, поэтому о подлинности этого файла она ничего не говорит.</string>
+    <string name="sign_minisign_need_key_title">Нужен открытый ключ подписанта</string>
+    <string name="sign_minisign_need_key_detail">Эта подпись сделана ключом %1$s, а ни у одного из ваших ключей Minisign или доверенных подписантов нет такого ID. Подпись Minisign не содержит открытого ключа, поэтому выберите для проверки один из своих ключей или укажите ключ подписанта.</string>
+    <string name="sign_minisign_legacy_title">Подпись старого формата</string>
+    <string name="sign_minisign_legacy_detail">Эта подпись в устаревшем формате Minisign, который сам minisign отклоняет, если его об этом не попросить явно. Её всё равно можно проверить.</string>
+    <string name="sign_minisign_check_legacy">Всё равно проверить</string>
+    <string name="sign_minisign_reason_mismatch">Это не тот файл, который был подписан, или он был изменён после подписи.</string>
+    <string name="sign_minisign_reason_mismatch_slhdsa">Это не тот файл, который был подписан, или после подписи был изменён файл либо доверенный комментарий.</string>
+    <string name="sign_minisign_reason_comment">Файл совпадает, но доверенный комментарий в подписи был изменён.</string>
+    <string name="sign_minisign_reason_malformed">Файл подписи обрезан или повреждён.</string>
+    <string name="sign_minisign_type_ed25519">Minisign (Ed25519)</string>
+    <string name="sign_minisign_type_ed25519_legacy">Minisign (Ed25519, устаревший формат)</string>
+    <string name="sign_minisign_type_slh_dsa">Minisign 2 (SLH-DSA)</string>
+    <string name="sign_minisign_key_id_label">ID ключа</string>
+    <string name="sign_minisign_comment_shown_label">Доверенный комментарий</string>
+    <string name="sign_minisign_paste_key_label">Открытый ключ подписанта (строка из его файла minisign.pub)</string>
+    <string name="sign_minisign_check_with_key">Проверить этим ключом</string>
+    <string name="sign_minisign_stored_keys">Проверить одним из ваших ключей</string>
+    <string name="sign_minisign_stored_own">Ваш ключ · %1$s</string>
+    <string name="sign_minisign_stored_signer">Доверенный подписант · %1$s</string>
+    <string name="sign_minisign_other_key">Или укажите открытый ключ подписанта</string>
+    <string name="sign_minisign_choose_key_file">Выбрать файл открытого ключа…</string>
+    <string name="sign_minisign_picked_not_it">Эта подпись сделана не выбранным ключом (%1$s).</string>
+    <string name="sign_minisign_paste_not_key">Это не открытый ключ Minisign.</string>
+    <string name="sign_minisign_paste_other_key">Это другой ключ (%1$s): подпись сделана не им.</string>
+    <string name="text_sign_minisign_result_footer">Отправьте эту подпись вместе с текстом. Если сохранить их как text.txt и %1$s, не изменив ни байта, проверить их можно так:</string>
+    <string name="batch_minisign_signed_by">Подписано: %1$s (Minisign)</string>
+    <string name="batch_minisign_not_checked">Подпись Minisign 2. AgePony пока не может проверять такие подписи.</string>
+    <string name="batch_minisign_no_key">Подпись Minisign ключом %1$s, которого нет в вашем хранилище. Проверьте этот файл отдельно, чтобы указать открытый ключ подписанта.</string>
+    <string name="batch_minisign_legacy">Подпись Minisign старого формата. Чтобы проверить её, проверьте этот файл отдельно.</string>
+    <string name="sign_working_security_key_plug">Подключите ключ безопасности или включите NFC, чтобы приложить его к телефону.</string>
+    <string name="sign_working_security_key_plug_only">Подключите ключ безопасности…</string>
 </resources>
