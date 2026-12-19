@@ -160,6 +160,7 @@ object SSHSigVerifier {
             SSHSig.KEY_ECDSA_P256 -> verifyEcdsa(env, signedData)
             SSHSig.KEY_SK_ED25519 -> verifySkEd25519(env, signedData) { skFlags = it }
             SSHSig.KEY_SK_ECDSA_P256 -> verifySkEcdsa(env, signedData) { skFlags = it }
+            SSHSig.KEY_MLDSA44_ED25519 -> verifyMlDsa44Ed25519(env, signedData)
             else -> throw SSHSig.SSHSigFormatException("unsupported signer key type: '$keyType'")
         }
 
@@ -213,6 +214,28 @@ object SSHSigVerifier {
         val pub = parseEd25519Public(env.publicKeyBlob)
         val sig = parseEd25519Sig(env.signatureBlob)
         return ed25519Verify(pub, signedData, sig)
+    }
+
+    private fun verifyMlDsa44Ed25519(env: SSHSig.Decoded, signedData: ByteArray): Boolean {
+        val pub = SSHSig.reader(env.publicKeyBlob).let { buf ->
+            expectType(buf, SSHSig.KEY_MLDSA44_ED25519)
+            SSHSig.readString(buf, "mldsa44-ed25519 pubkey").also {
+                if (it.size != MlDsa44Ed25519.PUBLIC_KEY_BYTES) throw SSHSig.SSHSigFormatException(
+                    "mldsa44-ed25519 pubkey must be ${MlDsa44Ed25519.PUBLIC_KEY_BYTES} bytes, got ${it.size}"
+                )
+                requireEnd(buf, "mldsa44-ed25519 public blob")
+            }
+        }
+        val sig = SSHSig.reader(env.signatureBlob).let { buf ->
+            expectType(buf, SSHSig.KEY_MLDSA44_ED25519)
+            SSHSig.readString(buf, "mldsa44-ed25519 signature").also {
+                if (it.size != MlDsa44Ed25519.SIGNATURE_BYTES) throw SSHSig.SSHSigFormatException(
+                    "mldsa44-ed25519 signature must be ${MlDsa44Ed25519.SIGNATURE_BYTES} bytes, got ${it.size}"
+                )
+                requireEnd(buf, "mldsa44-ed25519 signature blob")
+            }
+        }
+        return MlDsa44Ed25519.verify(pub, signedData, sig)
     }
 
     private fun verifyRsa(env: SSHSig.Decoded, signedData: ByteArray): Boolean {

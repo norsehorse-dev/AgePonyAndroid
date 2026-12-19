@@ -78,6 +78,28 @@ sealed class OpenSSHPrivateKey {
             "OpenSSHPrivateKey.RSA(bits=${n.bitLength()}, e=$e, comment=$comment)"
     }
 
+    /**
+     * OpenSSH 10.6's `ssh-mldsa44-ed25519` key (5.4.0 RC3, #23). [publicKey] is the 1344-byte
+     * composite key, [privateKey] the 64 bytes of seeds (ML-DSA-44, then Ed25519).
+     */
+    class MlDsa44Ed25519(
+        val publicKey: ByteArray,
+        val privateKey: ByteArray,
+        override val comment: String?,
+    ) : OpenSSHPrivateKey() {
+        override val keyType: String = KEYTYPE_MLDSA44_ED25519
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (other !is MlDsa44Ed25519) return false
+            return publicKey.contentEquals(other.publicKey) && privateKey.contentEquals(other.privateKey) &&
+                comment == other.comment
+        }
+        override fun hashCode(): Int = 31 * publicKey.contentHashCode() + (comment?.hashCode() ?: 0)
+        override fun toString(): String =
+            "OpenSSHPrivateKey.MlDsa44Ed25519(publicKey=[${publicKey.size}B], privateKey=[${privateKey.size}B], comment=$comment)"
+    }
+
     companion object {
         class OpenSSHPrivateKeyException(message: String) : Exception(message)
 
@@ -86,6 +108,7 @@ sealed class OpenSSHPrivateKey {
         private val MAGIC = "openssh-key-v1\u0000".toByteArray(Charsets.US_ASCII)
         const val KEYTYPE_ED25519 = "ssh-ed25519"
         const val KEYTYPE_RSA = "ssh-rsa"
+        const val KEYTYPE_MLDSA44_ED25519 = "ssh-mldsa44-ed25519"
         const val CIPHER_NONE = "none"
         const val CIPHER_AES256_CTR = "aes256-ctr"
         const val KDF_NONE = "none"
@@ -199,9 +222,10 @@ sealed class OpenSSHPrivateKey {
             val key = when (privKeyType) {
                 KEYTYPE_ED25519 -> parseEd25519Body(pubBuf, privBuf)
                 KEYTYPE_RSA -> parseRSABody(pubBuf, privBuf)
+                KEYTYPE_MLDSA44_ED25519 -> parseMlDsa44Ed25519Body(pubBuf, privBuf)
                 else -> throw OpenSSHPrivateKeyException(
                     "unsupported key type: '$privKeyType' " +
-                    "(supported: ssh-ed25519, ssh-rsa)"
+                    "(supported: ssh-ed25519, ssh-rsa, ssh-mldsa44-ed25519)"
                 )
             }
             checkPadding(privBuf)
@@ -311,6 +335,32 @@ sealed class OpenSSHPrivateKey {
             )
             val comment = readWireString(privBuf, "comment")
             return Ed25519(outerPubKey, seed, comment.ifEmpty { null })
+        }
+
+        /** `string pub(1344)` outside; `string pub(1344) || string seeds(64) || string comment` inside. */
+        private fun parseMlDsa44Ed25519Body(
+            pubBuf: ByteBuffer,
+            privBuf: ByteBuffer,
+        ): MlDsa44Ed25519 {
+            val size = com.agepony.core.signing.MlDsa44Ed25519.PUBLIC_KEY_BYTES
+            val outerPubKey = readWireBytes(pubBuf, "outer publicKey")
+            if (outerPubKey.size != size) throw OpenSSHPrivateKeyException(
+                "mldsa44-ed25519 outer pubkey must be $size bytes, got ${outerPubKey.size}"
+            )
+            val innerPubKey = readWireBytes(privBuf, "inner publicKey")
+            if (!innerPubKey.contentEquals(outerPubKey)) throw OpenSSHPrivateKeyException(
+                "inner pubkey doesn't match outer pubkey"
+            )
+            val seeds = readWireBytes(privBuf, "privateKey")
+            if (seeds.size != com.agepony.core.signing.MlDsa44Ed25519.PRIVATE_KEY_BYTES) throw OpenSSHPrivateKeyException(
+                "mldsa44-ed25519 private key must be 64 bytes (two seeds), got ${seeds.size}"
+            )
+            // The seeds must give the stored public key, both halves of it.
+            if (!com.agepony.core.signing.MlDsa44Ed25519.publicKey(seeds).contentEquals(outerPubKey)) {
+                throw OpenSSHPrivateKeyException("mldsa44-ed25519 private seeds do not match the public key")
+            }
+            val comment = readWireString(privBuf, "comment")
+            return MlDsa44Ed25519(outerPubKey, seeds, comment.ifEmpty { null })
         }
 
         private fun parseRSABody(

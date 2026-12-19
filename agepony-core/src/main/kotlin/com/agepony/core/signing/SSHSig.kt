@@ -76,6 +76,8 @@ object SSHSig {
     const val KEY_ECDSA_P256: String = "ecdsa-sha2-nistp256"
     const val KEY_SK_ED25519: String = "sk-ssh-ed25519@openssh.com"
     const val KEY_SK_ECDSA_P256: String = "sk-ecdsa-sha2-nistp256@openssh.com"
+    /** OpenSSH 10.6's ML-DSA-44 + Ed25519 composite (5.4.0 RC3, #23); see [MlDsa44Ed25519]. */
+    const val KEY_MLDSA44_ED25519: String = MlDsa44Ed25519.KEY_TYPE
 
     const val SIG_ED25519: String = "ssh-ed25519"
     const val SIG_RSA_SHA512: String = "rsa-sha2-512"

@@ -51,6 +51,30 @@ object SSHSigner {
             signEd25519(privateKey.privateKey, privateKey.publicKey, message, namespace, hashAlg)
         is OpenSSHPrivateKey.RSA ->
             signRsaSha512(privateKey.n, privateKey.e, privateKey.d, message, namespace, hashAlg)
+        is OpenSSHPrivateKey.MlDsa44Ed25519 ->
+            signMlDsa44Ed25519Hashed(privateKey.privateKey, privateKey.publicKey, SSHSig.hashMessage(message, hashAlg), namespace, hashAlg)
+    }
+
+    /**
+     * Sign a message hash with an `ssh-mldsa44-ed25519` key (5.4.0 RC3, #23): [privateKey] is the
+     * 64 bytes of seeds, [publicKey] the 1344-byte composite key. The result is checked against
+     * the public key before it is returned.
+     */
+    fun signMlDsa44Ed25519Hashed(
+        privateKey: ByteArray,
+        publicKey: ByteArray,
+        messageHash: ByteArray,
+        namespace: String = SSHSig.NAMESPACE_AGEPONY,
+        hashAlg: String = SSHSig.HASH_SHA512,
+    ): String {
+        val toSign = SSHSig.signedData(namespace, hashAlg, messageHash)
+        val signature = MlDsa44Ed25519.sign(privateKey, toSign, rng)
+        if (!MlDsa44Ed25519.verify(publicKey, toSign, signature)) throw SSHSignerException(
+            "ssh-mldsa44-ed25519 signature failed self-verification; the stored public key doesn't match"
+        )
+        return SSHSig.armor(
+            SSHSig.encode(MlDsa44Ed25519.publicWire(publicKey), namespace, hashAlg, MlDsa44Ed25519.signatureWire(signature))
+        )
     }
 
     /** Sign with a raw 32-byte ed25519 seed; [publicKey32] is the matching public key. */

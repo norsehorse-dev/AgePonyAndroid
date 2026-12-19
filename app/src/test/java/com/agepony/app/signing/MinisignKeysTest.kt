@@ -7,6 +7,7 @@ import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.StoredIdentityType
 import com.agepony.app.vault.StoredSigner
 import com.agepony.app.vault.StoredSignerSource
+import com.agepony.app.vault.TestKeyNames
 import com.agepony.app.vault.isDeviceBound
 import com.agepony.app.vault.isSigningOnly
 import com.agepony.app.vault.publicDisplayString
@@ -40,7 +41,7 @@ class MinisignKeysTest {
         assertFalse(identity.type.isDeviceBound)
         assertTrue(KeyPortability.isTransferable(identity))
         assertTrue(KeyPortability.isConsistent(identity))
-        assertFalse(KeyPortability.isPaperBackable(identity))
+        assertTrue(KeyPortability.isPaperBackable(identity))
         assertNull(KeyPortability.identityLine(identity))
         // What the detail screen shows is the line `minisign -P` takes.
         assertEquals(MinisignKeys.publicKeyOf(identity).toBase64(), identity.publicDisplayString())
@@ -236,4 +237,95 @@ class MinisignKeysTest {
             MinisignKeys.verifyText("hello\n", byDefault, listOf(identity), emptyList()).trustedComment,
         )
     }
+
+    // region 5.4.0 RC3: Minisign 2 (SLH-DSA), transfer, backup and paper
+
+    @Test
+    fun aMinisign2KeySignsAndIsTrustedUnderItsName() {
+        val identity = MinisignKeys.generate("release key", Minisign.Algorithm.SLH_DSA)
+        assertEquals(StoredIdentityType.MINISIGN_SLHDSA, identity.type)
+        assertTrue(identity.type.isSigningOnly)
+        assertTrue(KeyPortability.isConsistent(identity))
+        assertEquals("fox.txt.minisig2", MinisignKeys.signatureName("fox.txt", identity))
+        val sig = MinisignKeys.signStream(identity, "fox.txt", "v2", nowSeconds = 1766113200) { ByteArrayInputStream(data) }
+        assertTrue(sig.startsWith("untrusted comment: signature from minisign2 secret key\n"))
+        val r = verify(sig, identities = listOf(identity))
+        assertEquals(MinisignKeys.Trust.TRUSTED, r.trust)
+        assertEquals("release key", r.signerName)
+        assertEquals("v2", r.trustedComment)
+        assertEquals(Minisign.Algorithm.SLH_DSA, r.algorithm)
+        // A changed file or a changed comment fails alike: the signature covers both.
+        assertEquals(MinisignKeys.Failure.FILE_MISMATCH, verify(sig, identities = listOf(identity), bytes = "other".toByteArray()).failure)
+        val edited = sig.replace("trusted comment: v2", "trusted comment: v3")
+        assertEquals(MinisignKeys.Failure.FILE_MISMATCH, verify(edited, identities = listOf(identity)).failure)
+    }
+
+    @Test
+    fun aMinisign2SignerIsTrustedAndAnUnknownKeyIsNeeded() {
+        val identity = MinisignKeys.generate("theirs", Minisign.Algorithm.SLH_DSA)
+        val key = MinisignKeys.publicKeyOf(identity)
+        val signer = MinisignKeys.signerOf("Upstream", key, StoredSignerSource.PASTE_KEY)
+        assertEquals(StoredSigner.KEY_TYPE_MINISIGN_SLH_DSA, signer.keyType)
+        val sig = MinisignKeys.signText(identity, "hello", null)
+        assertEquals(MinisignKeys.Trust.TRUSTED, MinisignKeys.verifyText("hello", sig, emptyList(), listOf(signer)).trust)
+        val unknown = MinisignKeys.verifyText("hello", sig, emptyList(), emptyList())
+        assertEquals(MinisignKeys.Failure.WRONG_KEY, unknown.failure)
+        assertEquals(MinisignKeys.Trust.VALID_UNKNOWN, MinisignKeys.verifyText("hello", sig, emptyList(), emptyList(), pastedKey = key).trust)
+    }
+
+    @Test
+    fun aMinisign2KeyFileImportsWithItsPassword() {
+        val identity = MinisignKeys.generate("release key", Minisign.Algorithm.SLH_DSA)
+        val text = MinisignKeys.exportSecretKey(identity, "pw".toByteArray(), 10, Minisign.heapKdf)
+        assertTrue(MinisignKeys.isSecretKeyText(text))
+        val back = MinisignKeys.importSecretKey("back", Minisign.parseSecretKey(text), "pw".toByteArray(), Minisign.heapKdf)
+        assertEquals(StoredIdentityType.MINISIGN_SLHDSA, back.type)
+        assertEquals(identity.publicKeyB64, back.publicKeyB64)
+        assertEquals(identity.privateKeyB64, back.privateKeyB64)
+    }
+
+    @Test
+    fun minisignKeysAndSignersTravelInATransfer() {
+        val ed = MinisignKeys.generate("Release")
+        val slh = MinisignKeys.generate("Release", Minisign.Algorithm.SLH_DSA)
+        val signer = MinisignKeys.signerOf("Upstream", MinisignKeys.publicKeyOf(slh), StoredSignerSource.PASTE_KEY)
+        val bundle = KeyPortability.buildBundle(listOf(ed, slh), emptyList(), listOf(signer))
+        // Two keys with one name get files of their own, each a key minisign reads as it is.
+        assertEquals(setOf("Release.key", "Release.pub", "Release-2.key", "Release-2.pub"), bundle.minisignFiles.keys)
+        assertTrue(MinisignKeys.isSecretKeyText(bundle.minisignFiles.getValue("Release.key")))
+        assertFalse(Minisign.parseSecretKey(bundle.minisignFiles.getValue("Release-2.key")).needsPassword)
+        assertTrue(bundle.identitiesTxt.isBlank())
+        val incoming = KeyPortability.readBundle(bundle, TestKeyNames)
+        assertEquals(setOf(ed.publicKeyB64, slh.publicKeyB64), incoming.identities.map { it.publicKeyB64 }.toSet())
+        assertEquals(listOf(signer.publicKeyWireB64), incoming.signers.map { it.publicKeyWireB64 })
+        // A hand-built bundle with only the minisign folder still gives the keys.
+        val bare = KeyPortability.readBundle(
+            com.agepony.core.portability.KeyTransfer.Bundle("", emptyMap(), "", bundle.minisignFiles), TestKeyNames,
+        )
+        assertEquals(setOf(ed.publicKeyB64, slh.publicKeyB64), bare.identities.map { it.publicKeyB64 }.toSet())
+    }
+
+    @Test
+    fun aSignerWhoseKeyDoesNotMatchItsTypeIsDropped() {
+        val slh = MinisignKeys.generate("theirs", Minisign.Algorithm.SLH_DSA)
+        val signer = MinisignKeys.signerOf("Upstream", MinisignKeys.publicKeyOf(slh), StoredSignerSource.PASTE_KEY)
+            .copy(keyType = StoredSigner.KEY_TYPE_MINISIGN_ED25519)
+        val bundle = KeyPortability.buildBundle(emptyList(), emptyList(), listOf(signer))
+        assertTrue(KeyPortability.readBundle(bundle, TestKeyNames).signers.isEmpty())
+    }
+
+    @Test
+    fun aPaperPageTypedBackInGroupsRestoresTheKey() {
+        for (algorithm in Minisign.Algorithm.entries) {
+            val identity = MinisignKeys.generate("paper", algorithm)
+            val text = MinisignKeys.exportSecretKey(identity, null, 18, Minisign.heapKdf).trim().lines()
+            val typed = text.first() + "\n" + com.agepony.core.portability.PaperBackup.transcriptionGroups(text.last(), 12).joinToString("\n")
+            val restored = KeyPortability.identitiesFromText(typed, TestKeyNames)
+            assertEquals(1, restored.size)
+            assertEquals(identity.privateKeyB64, restored.single().privateKeyB64)
+            assertEquals(MinisignKeys.typeOf(algorithm), restored.single().type)
+        }
+    }
+
+    // endregion
 }

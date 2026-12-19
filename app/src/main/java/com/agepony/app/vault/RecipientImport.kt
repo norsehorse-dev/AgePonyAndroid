@@ -1,5 +1,6 @@
 package com.agepony.app.vault
 
+import com.agepony.core.signing.MlDsa44Ed25519
 import android.content.Context
 import com.agepony.app.R
 import com.agepony.core.recipients.Fido2Hmac
@@ -41,6 +42,8 @@ class RecipientImportException(
         EMPTY, BAD_QUANTUM_SAFE, BAD_HARDWARE_TAG, BAD_YUBIKEY, BAD_AGE, BAD_SSH, BAD_SSH_ED25519,
         UNRECOGNIZED, INVALID_USERNAME, NO_KEYS, NO_USABLE_KEYS, HTTP_ERROR, EMPTY_RESPONSE,
         NETWORK, TOO_LARGE, BAD_FIDO2, OLD_FIDO2_FORMAT,
+        /** An SSH key type that only signs (5.4.0 RC3, #23: ssh-mldsa44-ed25519). */
+        SIGNING_ONLY_SSH,
     }
 }
 
@@ -152,6 +155,11 @@ object RecipientImport {
 
         if (t.startsWith("ssh-ed25519 ") || t.startsWith("ssh-rsa ")) {
             return sshCandidate(t, StoredRecipientSource.PASTE_SSH, null, names)
+        }
+
+        // A signing key: age has no recipient for it, so say where it does belong.
+        if (t.startsWith(MlDsa44Ed25519.KEY_TYPE + " ")) {
+            throw RecipientImportException(RecipientImportException.Reason.SIGNING_ONLY_SSH)
         }
 
         throw RecipientImportException(RecipientImportException.Reason.UNRECOGNIZED)

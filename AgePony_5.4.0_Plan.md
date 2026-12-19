@@ -19,11 +19,11 @@ came by email.
 | 1. Use a plugged-in security key when NFC is off | #10 | RC1 | Green 2026-12-18 (build and device pass) |
 | 2. Say which part of a key leaves the key | #10 | RC1 | Green 2026-12-18 (build and device pass) |
 | 3. Minisign format spike: pin Minisign 2's exact format | Needed by 4, 5 | RC2 | Done 2026-12-18: format written down, vectors made and checked |
-| 4. Minisign keys and signatures (Ed25519, `.minisig`) | Email request, 2026-12-14 | RC2 | Android green 2026-12-18 (build and device pass); iOS next |
-| 5. Minisign 2 keys and signatures (SLH-DSA, `.minisig2`) | Email request, 2026-12-14 | RC3 | Planned |
-| 6. Minisign keys in backups, paper and transfer | Needed by 4, 5 | RC3 | Planned |
+| 4. Minisign keys and signatures (Ed25519, `.minisig`) | Email request, 2026-12-14 | RC2 | Green 2026-12-18 on both (build and device pass) |
+| 5. Minisign 2 keys and signatures (SLH-DSA, `.minisig2`) | Email request, 2026-12-14 | RC3 | Android written 2026-12-18; unit tests next |
+| 6. Minisign keys in backups, paper and transfer | Needed by 4, 5 | RC3 | Android written 2026-12-18; unit tests next |
 | 7. New strings in all eleven languages | Every release | RC4 | Planned |
-| 8. `ssh-mldsa44-ed25519` keys: import, sign, verify | #23 | RC3 | Planned (placed 2026-12-18; iOS 5.4.0 carries it too) |
+| 8. `ssh-mldsa44-ed25519` keys: import, sign, verify | #23 | RC3 | Android written 2026-12-18 from ssh-keygen 10.6p2 fixtures; unit tests next (iOS 5.4.0 carries it too) |
 | 9. Passphrase files refused for lack of memory | Email report, 2026-12-17 | RC1 | Green 2026-12-18 (build and device pass; Android only) |
 
 RC1 also carries item 9, placed there on 2026-12-18, and the same wait-on-USB fix for YubiKey
@@ -383,6 +383,50 @@ Check: vectors from item 3 both ways with `minisign` 2.0.0 on the Mac.
   and `.pub` files in minisign's own format.
 - Paper backup: Ed25519 Minisign keys yes; SLH-DSA keys yes too (the seed form is small).
   Confirm the seed size in item 3.
+
+### RC3 as written so far (2026-12-18, Android)
+
+- Item 5: BouncyCastle 1.79 has what is needed: `SLHDSASigner` takes `ParametersWithContext`
+  (context `minisign`) around `ParametersWithRandom` (hedged), and `SLHDSAKeyPairGenerator` reads
+  SK.seed, SK.prf and PK.seed from its random in that order, so a 48-byte seed rebuilds a key.
+  No library bump. `Minisign.signSlhDsa`, `sha256`, `generateSlhDsa`, `slhDsaFromSeed`; `verify`
+  checks `SL` signatures (a changed trusted comment is a bad signature: it is inside what is
+  signed). Tests against minisign's `.minisig2` vectors.
+- New type `MINISIGN_SLHDSA` (`minisignSlhDsa`), signing only. Create a Minisign key offers
+  Minisign 2 first, then Ed25519, with the line about minisign 0.12. Import takes `minisign2.key`.
+  Export names the files by kind (`minisign2.pub`, `minisign2.key`). Text and file hints name
+  `.minisig2`.
+- Item 6: `KeyTransfer.Bundle.minisignFiles` writes `minisign/<name>.key` and `.pub` (no password,
+  inside the encrypted transfer or backup), in transfers and backups alike; a bundle with only that
+  folder still restores. Signers: `signerKeyReadable` now reads a Minisign signer's key, so
+  Minisign signers no longer drop out of a transfer (they did in RC2).
+- Paper: both kinds. The page holds the `minisign.key` text without a password rather than a seed
+  form: two short lines, and saved as a file it works with minisign as it is. Typed back in groups,
+  the lines are joined again.
+
+- Item 8 (#23): fixtures from `ssh-keygen` 10.6p2 in `agepony-core/src/test/resources/sshmldsa`.
+  The format is draft-ietf-sshm-composite-sigs-00 and was checked against them before any code
+  (Python, dilithium-py and cryptography): type `ssh-mldsa44-ed25519` (no `@openssh.com`);
+  public key ML-DSA-44 (1312) then Ed25519 (32); private key the two 32-byte seeds, ML-DSA first
+  (FIPS 204 KeyGen_internal); signature ML-DSA-44 (2420) then Ed25519 (64); both sign
+  M' = "CompositeAlgorithmSignatures2025" || "COMPSIG-MLDSA44-Ed25519-SHA512" || 0x00 || SHA-512(M),
+  ML-DSA with the label as its context. The private key file is the usual openssh-key-v1 with
+  `string pub(1344) || string seeds(64) || string comment`. BouncyCastle 1.79 does it:
+  `MLDSAPrivateKeyParameters(params, seed)` runs KeyGen_internal, and `MLDSASigner` takes
+  `ParametersWithContext`.
+- Core: `signing/MlDsa44Ed25519.kt`; SSHSig verify and sign; `OpenSSHPrivateKey.MlDsa44Ed25519`
+  (checks the seeds give the public key). App: `SSH_MLDSA44_ED25519` (`sshMlDsa44Ed25519`),
+  signing only, imported from its OpenSSH key file (with or without a passphrase), signs files
+  and text, verifies, travels in transfers and backups. Pasting its public key as a recipient
+  now says it only signs and where it belongs, instead of "unrecognized". A signer line already
+  saved fine through the allowed_signers parser; it now verifies.
+- Device pass 2026-12-18: checks 1 to 7 green. Found then: picking the file in Verify a file
+  opened the signature picker at once with nothing saying what it wanted. Now a step screen sits
+  between them ("Step 1 of 2: the file", "Step 2 of 2: its signature", the file's name, and
+  "Choose the signature…", which opens the picker only when tapped). A signature that fails to
+  read goes back to that step, not to the start. Android only: iOS already shows both rows.
+- iOS: CryptoKit's ML-DSA (iOS 26) has ML-DSA-65 and -87, not -44, as far as is known; iOS RC3
+  needs another ML-DSA-44. To check before iOS RC3 starts.
 
 ## RC4
 

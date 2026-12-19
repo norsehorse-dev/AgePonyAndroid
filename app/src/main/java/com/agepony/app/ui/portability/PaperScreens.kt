@@ -46,6 +46,7 @@ import com.agepony.app.ui.components.qrBitmap
 import com.agepony.app.ui.files.SafIo
 import com.agepony.app.ui.scan.QrScanner
 import com.agepony.app.ui.security.rememberSensitiveConfirm
+import com.agepony.app.signing.MinisignKeys
 import com.agepony.app.vault.KeyPortability
 import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.Vault
@@ -53,6 +54,7 @@ import com.agepony.app.vault.Wordlist
 import com.agepony.core.crypto.Diceware
 import com.agepony.core.portability.KeyTransfer
 import com.agepony.core.portability.PaperBackup
+import com.agepony.core.signing.Minisign
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -269,10 +271,22 @@ private fun safeFileName(name: String): String =
 
 /** Lay out the A4 page: what it is, which key, the QR, the text, how to restore. */
 private fun buildPaperPdf(context: Context, identity: StoredIdentity, passphrase: String?): ByteArray {
-    val line = KeyPortability.identityLine(identity)
-        ?: throw ShownMessageException(context.getString(R.string.identities_paper_error_not_age))
-    val identityFile = KeyTransfer.identityFile(listOf(line), includePublicKey = false)
-    val payload = if (passphrase != null) PaperBackup.seal(identityFile, passphrase) else line.secretKey
+    // 5.4.0 RC3: a Minisign key goes on paper as the minisign.key it would export without a
+    // password, two short lines; restored, or saved as a file, it works with minisign as it is.
+    val minisign = MinisignKeys.isMinisign(identity)
+    val line = if (minisign) {
+        val keyText = MinisignKeys.exportSecretKey(identity, null, 18, Minisign.heapKdf)
+        KeyTransfer.IdentityLine(identity.name, identity.publicKeyB64, keyText.trim(), null)
+    } else {
+        KeyPortability.identityLine(identity)
+            ?: throw ShownMessageException(context.getString(R.string.identities_paper_error_not_age))
+    }
+    val identityFile = if (minisign) line.secretKey + "\n" else KeyTransfer.identityFile(listOf(line), includePublicKey = false)
+    val payload = when {
+        passphrase != null -> PaperBackup.seal(identityFile, passphrase)
+        minisign -> identityFile
+        else -> line.secretKey
+    }
 
     val doc = PdfDocument()
     val page = doc.startPage(PdfDocument.PageInfo.Builder(595, 842, 1).create())
@@ -311,12 +325,18 @@ private fun buildPaperPdf(context: Context, identity: StoredIdentity, passphrase
         ),
         body,
     )
-    val textLines = if (passphrase != null) payload.lines() else PaperBackup.transcriptionGroups(payload, 12)
+    val textLines = when {
+        passphrase != null -> payload.lines()
+        // The comment line, then the key line in groups.
+        minisign -> payload.trim().lines().let { listOf(it.first()) + PaperBackup.transcriptionGroups(it.last(), 12) }
+        else -> PaperBackup.transcriptionGroups(payload, 12)
+    }
     textLines.forEach { text(it, mono, 10.5f) }
     y += 10f
     text(context.getString(R.string.identities_paper_pdf_restore), body)
     if (passphrase != null) {
-        text(context.getString(R.string.identities_paper_pdf_restore_cli, "backup.age", "age -d -o key.txt backup.age"), body)
+        val keyFile = if (minisign) (MinisignKeys.publicKeyOrNull(identity.publicKeyB64)?.algorithm?.secretKeyFile ?: "minisign.key") else "key.txt"
+        text(context.getString(R.string.identities_paper_pdf_restore_cli, "backup.age", "age -d -o $keyFile backup.age"), body)
     }
     doc.finishPage(page)
 

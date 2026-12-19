@@ -20,6 +20,10 @@ import java.security.MessageDigest
  *                    with `# created` / `# public key` comments). `age -d` on the transfer file,
  *                    then `tar x`, gives a file that works with `age -i` as it is.
  *   ssh/<name>       OpenSSH private keys, when any were sent.
+ *   minisign/<name>.key, .pub
+ *                    Minisign keys in minisign's own format, without a password (5.4.0 RC3):
+ *                    `minisign -s minisign/<name>.key` signs with one as it is. Readers before
+ *                    5.4.0 ignore the folder.
  *   agepony.json     AgePony's own metadata (names, types, recipients, trusted signers). The core
  *                    treats it as opaque bytes; the app owns its schema.
  *   FORMAT           the literal `agepony.com/transfer v1`.
@@ -34,6 +38,7 @@ object KeyTransfer {
     private const val IDENTITIES_FILE = "identities.txt"
     private const val METADATA_FILE = "agepony.json"
     private const val SSH_DIR = "ssh/"
+    private const val MINISIGN_DIR = "minisign/"
     internal const val MAX_ENTRIES = 512
 
     /** [reason] is what the app shows; the message stays internal (5.1.0, UI plan U5). */
@@ -52,6 +57,8 @@ object KeyTransfer {
         val sshKeys: Map<String, String>,
         /** App metadata JSON, opaque to the core. */
         val metadataJson: String,
+        /** Minisign key files, file name (`<name>.key`, `<name>.pub`) to text. The app keeps names unique. */
+        val minisignFiles: Map<String, String> = emptyMap(),
     )
 
     /** One entry of an age identity file. */
@@ -93,6 +100,9 @@ object KeyTransfer {
             while (!used.add(unique)) unique = "$base-${n++}"
             entries += TarArchive.Entry(SSH_DIR + unique, pem.toByteArray(Charsets.UTF_8))
         }
+        for ((name, text) in bundle.minisignFiles) {
+            entries += TarArchive.Entry(MINISIGN_DIR + safeName(name), text.toByteArray(Charsets.UTF_8))
+        }
         entries += TarArchive.Entry(METADATA_FILE, bundle.metadataJson.toByteArray(Charsets.UTF_8))
         return entries
     }
@@ -102,10 +112,13 @@ object KeyTransfer {
         val byName = entries.associateBy { it.name }
         val ssh = entries.filter { it.name.startsWith(SSH_DIR) && it.name.length > SSH_DIR.length }
             .associate { it.name.removePrefix(SSH_DIR) to it.data.toString(Charsets.UTF_8) }
+        val minisign = entries.filter { it.name.startsWith(MINISIGN_DIR) && it.name.length > MINISIGN_DIR.length }
+            .associate { it.name.removePrefix(MINISIGN_DIR) to it.data.toString(Charsets.UTF_8) }
         return Bundle(
             identitiesTxt = byName[IDENTITIES_FILE]?.data?.toString(Charsets.UTF_8).orEmpty(),
             sshKeys = ssh,
             metadataJson = byName[METADATA_FILE]?.data?.toString(Charsets.UTF_8).orEmpty(),
+            minisignFiles = minisign,
         )
     }
 

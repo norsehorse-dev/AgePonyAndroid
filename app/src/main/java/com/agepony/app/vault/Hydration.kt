@@ -1,5 +1,6 @@
 package com.agepony.app.vault
 
+import com.agepony.core.signing.MlDsa44Ed25519
 import android.content.Context
 import com.agepony.app.R
 import com.agepony.core.recipients.AgeIdentity
@@ -85,6 +86,7 @@ fun StoredIdentity.toAgeIdentity(): AgeIdentity = when (type) {
     StoredIdentityType.X25519 -> X25519Identity(b64d(privateKeyB64))
     StoredIdentityType.MLKEM768X25519 -> HybridIdentity(b64d(privateKeyB64))
     StoredIdentityType.SSH_ED25519 -> SSHEd25519Identity(b64d(privateKeyB64))
+    StoredIdentityType.SSH_MLDSA44_ED25519 -> throw SigningOnlyKeyException(type)
     StoredIdentityType.SSH_RSA ->
         SSHRSAIdentity.fromPEM(String(b64d(privateKeyB64), Charsets.UTF_8))
     StoredIdentityType.HARDWARE_KEY -> throw SigningOnlyKeyException(type)
@@ -110,7 +112,7 @@ fun StoredIdentity.toAgeIdentity(): AgeIdentity = when (type) {
     // says nothing about a key, so that is tried only when the user asks (DecryptFlow).
     StoredIdentityType.FIDO2_HMAC ->
         Fido2HmacIdentity(Fido2Hmac.identityFromBytes(b64d(privateKeyB64)), Fido2HmacBroker.key)
-    StoredIdentityType.MINISIGN_ED25519 -> throw SigningOnlyKeyException(type)
+    StoredIdentityType.MINISIGN_ED25519, StoredIdentityType.MINISIGN_SLHDSA -> throw SigningOnlyKeyException(type)
 }
 
 /**
@@ -128,6 +130,7 @@ fun StoredIdentity.toAgeRecipient(): AgeRecipient = when (type) {
     StoredIdentityType.X25519 -> X25519Recipient(b64d(publicKeyB64))
     StoredIdentityType.MLKEM768X25519 -> HybridRecipient(b64d(publicKeyB64))
     StoredIdentityType.SSH_ED25519 -> SSHEd25519Recipient(b64d(publicKeyB64))
+    StoredIdentityType.SSH_MLDSA44_ED25519 -> throw SigningOnlyKeyException(type)
     StoredIdentityType.SSH_RSA -> {
         val line = String(b64d(publicKeyB64), Charsets.UTF_8)
         when (val parsed = OpenSSHPublicKey.parse(line)) {
@@ -144,13 +147,18 @@ fun StoredIdentity.toAgeRecipient(): AgeRecipient = when (type) {
     // The native recipient, as the plugin's identity file gives it: files made for it don't
     // say a security key is involved.
     StoredIdentityType.FIDO2_HMAC -> Fido2Hmac.nativeRecipient(b64d(publicKeyB64))
-    StoredIdentityType.MINISIGN_ED25519 -> throw SigningOnlyKeyException(type)
+    StoredIdentityType.MINISIGN_ED25519, StoredIdentityType.MINISIGN_SLHDSA -> throw SigningOnlyKeyException(type)
 }
 
 fun StoredIdentity.publicDisplayString(): String = when (type) {
     StoredIdentityType.X25519 -> X25519Recipient(b64d(publicKeyB64)).toBech32()
     StoredIdentityType.MLKEM768X25519 -> HybridRecipient(b64d(publicKeyB64)).toBech32()
     StoredIdentityType.SSH_ED25519 -> sshEd25519Line(b64d(publicKeyB64), sshComment)
+    StoredIdentityType.SSH_MLDSA44_ED25519 -> {
+        val line = MlDsa44Ed25519.KEY_TYPE + " " + b64e(MlDsa44Ed25519.publicWire(b64d(publicKeyB64)))
+        val c = sshComment?.trim().orEmpty()
+        if (c.isEmpty()) line else "$line $c"
+    }
     StoredIdentityType.SSH_RSA -> String(b64d(publicKeyB64), Charsets.UTF_8)
     StoredIdentityType.HARDWARE_KEY -> {
         val c = sshComment?.trim().orEmpty()
@@ -164,13 +172,14 @@ fun StoredIdentity.publicDisplayString(): String = when (type) {
     StoredIdentityType.YUBIKEY_PIV -> yubiKeyRecipientString(b64d(publicKeyB64))
     StoredIdentityType.FIDO2_HMAC -> Fido2Hmac.nativeRecipientString(b64d(publicKeyB64))
     // The one-line form `minisign -P` takes, which is also the second line of a .pub file.
-    StoredIdentityType.MINISIGN_ED25519 -> publicKeyB64
+    StoredIdentityType.MINISIGN_ED25519, StoredIdentityType.MINISIGN_SLHDSA -> publicKeyB64
 }
 
 fun StoredIdentity.privateDisplayString(context: Context): String = when (type) {
     StoredIdentityType.X25519 -> X25519Identity(b64d(privateKeyB64)).toBech32()
     StoredIdentityType.MLKEM768X25519 -> HybridIdentity(b64d(privateKeyB64)).toBech32()
     StoredIdentityType.SSH_ED25519 -> context.getString(R.string.core_private_ssh_ed25519)
+    StoredIdentityType.SSH_MLDSA44_ED25519 -> context.getString(R.string.core_private_ssh_mldsa44_ed25519)
     // The stored decrypted PEM, same as iOS. The vault's encryption is what protects it.
     StoredIdentityType.SSH_RSA -> String(b64d(privateKeyB64), Charsets.UTF_8)
     StoredIdentityType.HARDWARE_KEY -> context.getString(R.string.core_private_hardware)
@@ -184,7 +193,7 @@ fun StoredIdentity.privateDisplayString(context: Context): String = when (type) 
     // needed to open files made for this key, so it is worth keeping a copy.
     StoredIdentityType.FIDO2_HMAC -> Fido2Hmac.encodeIdentity(Fido2Hmac.identityFromBytes(b64d(privateKeyB64)))
     // Leaves the app as a minisign.key file, with a password, not as text to copy.
-    StoredIdentityType.MINISIGN_ED25519 -> context.getString(R.string.core_private_minisign)
+    StoredIdentityType.MINISIGN_ED25519, StoredIdentityType.MINISIGN_SLHDSA -> context.getString(R.string.core_private_minisign)
 }
 
 /**

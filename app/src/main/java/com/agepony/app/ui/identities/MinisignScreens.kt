@@ -5,6 +5,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -18,6 +21,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,9 +31,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -44,6 +50,7 @@ import com.agepony.app.ui.files.SafIo
 import com.agepony.app.ui.theme.AgeStatus
 import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.Vault
+import com.agepony.core.signing.Minisign
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -57,7 +64,11 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun GenerateMinisign(vault: Vault, onDone: () -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
-    val defaultName = stringResource(R.string.identities_default_name_minisign)
+    // 5.4.0 RC3: Minisign 2 first, as the plan has it; Ed25519 for minisign 0.12 and older.
+    var slhDsa by rememberSaveable { mutableStateOf(true) }
+    val defaultName = stringResource(
+        if (slhDsa) R.string.identities_default_name_minisign2 else R.string.identities_default_name_minisign
+    )
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
@@ -70,6 +81,20 @@ internal fun GenerateMinisign(vault: Vault, onDone: () -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Column(Modifier.selectableGroup()) {
+            MinisignKindRow(
+                selected = slhDsa,
+                title = stringResource(R.string.identities_gen_minisign_kind_slhdsa),
+                hint = stringResource(R.string.identities_gen_minisign_kind_slhdsa_hint),
+                onSelect = { slhDsa = true },
+            )
+            MinisignKindRow(
+                selected = !slhDsa,
+                title = stringResource(R.string.identities_gen_minisign_kind_ed25519),
+                hint = stringResource(R.string.identities_gen_minisign_kind_ed25519_hint),
+                onSelect = { slhDsa = false },
+            )
+        }
         OutlinedTextField(
             value = name,
             onValueChange = { name = it },
@@ -82,8 +107,9 @@ internal fun GenerateMinisign(vault: Vault, onDone: () -> Unit) {
                 if (busy) return@Button
                 busy = true
                 scope.launch {
+                    val algorithm = if (slhDsa) Minisign.Algorithm.SLH_DSA else Minisign.Algorithm.ED25519
                     val stored = withContext(Dispatchers.Default) {
-                        MinisignKeys.generate(name.trim().ifBlank { defaultName })
+                        MinisignKeys.generate(name.trim().ifBlank { defaultName }, algorithm)
                     }
                     vault.addIdentity(stored)
                     busy = false
@@ -92,6 +118,24 @@ internal fun GenerateMinisign(vault: Vault, onDone: () -> Unit) {
             },
             modifier = Modifier.fillMaxWidth(),
         ) { Text(stringResource(if (busy) R.string.identities_generating else R.string.identities_generate)) }
+    }
+}
+
+/** One choice of Minisign key kind: a radio button, its name and a line on what it means. */
+@Composable
+private fun MinisignKindRow(selected: Boolean, title: String, hint: String, onSelect: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .selectable(selected = selected, onClick = onSelect, role = Role.RadioButton)
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        RadioButton(selected = selected, onClick = null)
+        Column(Modifier.padding(start = 12.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 
@@ -169,7 +213,7 @@ internal fun MinisignExportSection(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         SecondaryAction(
-            stringResource(R.string.identities_minisign_export_public),
+            stringResource(R.string.identities_minisign_export_public, algorithm?.publicKeyFile ?: "minisign.pub"),
             onClick = {
                 status = null
                 error = null
@@ -179,11 +223,17 @@ internal fun MinisignExportSection(
             modifier = Modifier.fillMaxWidth(),
         )
         SecondaryAction(
-            stringResource(if (busy) R.string.identities_minisign_exporting else R.string.identities_minisign_export_secret),
+            if (busy) {
+                stringResource(R.string.identities_minisign_exporting)
+            } else {
+                stringResource(R.string.identities_minisign_export_secret, algorithm?.secretKeyFile ?: "minisign.key")
+            },
             onClick = {
                 status = null
                 error = null
-                confirmOwner(context.getString(R.string.identities_minisign_export_secret)) { askPassword = true }
+                confirmOwner(
+                    context.getString(R.string.identities_minisign_export_secret, algorithm?.secretKeyFile ?: "minisign.key")
+                ) { askPassword = true }
             },
             enabled = !busy,
             modifier = Modifier.fillMaxWidth(),

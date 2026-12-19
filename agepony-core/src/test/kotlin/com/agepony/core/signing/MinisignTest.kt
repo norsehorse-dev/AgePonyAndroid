@@ -32,6 +32,7 @@ class MinisignTest {
             prehash = { Minisign.prehash(ByteArrayInputStream(data)) },
             wholeFile = { data },
             allowLegacy = allowLegacy,
+            sha256 = { Minisign.sha256(ByteArrayInputStream(data)) },
         )
     }
 
@@ -205,8 +206,58 @@ class MinisignTest {
             assertNull(sig.globalSignature)
             assertEquals(text(name), sig.toFileText())
         }
-        // Checking one comes with RC3.
-        assertEquals(Verdict.UNSUPPORTED, verify("slh-nopw.pub", "short.txt.minisig2", "short.txt"))
+    }
+
+    @Test
+    fun verifiesMinisign2SlhDsaSignatures() {
+        assertEquals(Verdict.VALID, verify("slh-nopw.pub", "empty.bin.minisig2", "empty.bin"))
+        assertEquals(Verdict.VALID, verify("slh-nopw.pub", "short.txt.minisig2", "short.txt"))
+        assertEquals(Verdict.VALID, verify("slh-nopw.pub", "random.bin.minisig2", "random.bin"))
+        assertEquals(Verdict.VALID, verify("slh-pw.pub", "short.txt.pw.minisig2", "short.txt"))
+        assertEquals(Verdict.BAD_SIGNATURE, verify("slh-nopw.pub", "short.txt.minisig2", "empty.bin"))
+        assertEquals(Verdict.WRONG_KEY, verify("slh-pw.pub", "short.txt.minisig2", "short.txt"))
+        // The comment is inside what is signed: a changed one is a bad signature.
+        val tampered = text("short.txt.minisig2").replace("trusted comment: vector short", "trusted comment: vector shorT")
+        val data = bytes("short.txt")
+        val verdict = Minisign.verify(
+            Minisign.parsePublicKey(text("slh-nopw.pub")), Minisign.parseSignature(tampered),
+            prehash = { error("not used") }, wholeFile = { error("not used") },
+            sha256 = { Minisign.sha256(ByteArrayInputStream(data)) },
+        )
+        assertEquals(Verdict.BAD_SIGNATURE, verdict)
+    }
+
+    @Test
+    fun slhDsaKeysFromMinisignSignAndAreRebuiltFromTheirSeed() {
+        val key = Minisign.parseSecretKey(text("slh-nopw.key")).open(null)
+        // The 48-byte seed gives back the whole 64-byte secret, root included.
+        val rebuilt = Minisign.slhDsaFromSeed(Minisign.seedOf(key), key.keyId)
+        assertArrayEquals(key.secret, rebuilt.secret)
+        // A signature made here verifies, and two of one file differ (hedged).
+        val data = bytes("short.txt")
+        val digest = Minisign.sha256(ByteArrayInputStream(data))
+        val a = Minisign.signSlhDsa(key, digest, "made here")
+        val b = Minisign.signSlhDsa(key, digest, "made here")
+        assertEquals(Minisign.SLH_DSA_SIGNATURE_BYTES, a.signature.size)
+        assertFalse(a.signature.contentEquals(b.signature))
+        assertTrue(a.toFileText().startsWith("untrusted comment: signature from minisign2 secret key\n"))
+        val parsed = Minisign.parseSignature(a.toFileText())
+        val verdict = Minisign.verify(
+            Minisign.parsePublicKey(text("slh-nopw.pub")), parsed,
+            prehash = { error("not used") }, wholeFile = { error("not used") },
+            sha256 = { Minisign.sha256(ByteArrayInputStream(data)) },
+        )
+        assertEquals(Verdict.VALID, verdict)
+    }
+
+    @Test
+    fun aNewSlhDsaKeyRoundTripsThroughAPasswordFile() {
+        val key = Minisign.generateSlhDsa()
+        assertEquals(Minisign.Algorithm.SLH_DSA, key.algorithm)
+        val written = Minisign.writeSecretKey(key, "pw".toByteArray(), workFactor = 10)
+        assertTrue(written.startsWith("untrusted comment: minisign2 encrypted secret key\n"))
+        assertArrayEquals(key.secret, Minisign.parseSecretKey(written).open("pw".toByteArray()).secret)
+        assertTrue(key.publicKey.toFileText().startsWith("untrusted comment: minisign2 public key "))
     }
 
     @Test

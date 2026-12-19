@@ -65,6 +65,7 @@ import androidx.compose.material.icons.filled.Warning
 import com.agepony.app.ui.components.AgeScreen
 import com.agepony.app.ui.components.DoneAction
 import com.agepony.app.ui.components.ListDivider
+import com.agepony.app.ui.components.SectionHeader
 import com.agepony.app.ui.components.OneLineValue
 import com.agepony.app.ui.components.PrimaryAction
 import com.agepony.app.ui.components.RowAction
@@ -93,7 +94,7 @@ import com.agepony.app.R
 // no file. An encrypted file's inner signature is checked on decrypt, never here.
 //
 
-private enum class VerifyStage { PICK, WORKING, RESULT, BATCH_WORKING, BATCH_RESULT }
+private enum class VerifyStage { PICK, PICK_SIGNATURE, WORKING, RESULT, BATCH_WORKING, BATCH_RESULT }
 
 /** One row of a batch verify: what was paired, and the verdict or why there is none. */
 private class VerifyItem(
@@ -148,7 +149,7 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
                 stage = VerifyStage.RESULT
             } catch (e: Exception) {
                 error = UserMessage.text(context, e, R.string.batch_verify_unreadable)
-                stage = VerifyStage.PICK
+                stage = VerifyStage.PICK_SIGNATURE
             }
         }
     }
@@ -252,7 +253,7 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
                 stage = VerifyStage.RESULT
             } catch (e: Exception) {
                 error = UserMessage.text(context, e, R.string.sign_verify_not_ssh_signature)
-                stage = VerifyStage.PICK
+                stage = VerifyStage.PICK_SIGNATURE
             }
         }
     }
@@ -264,8 +265,8 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
         error = null
         scope.launch {
             file = withContext(Dispatchers.IO) { SafIo.sourceRef(context, uri) }
-            vault.autoLockSuppressed = true
-            openSig.launch(arrayOf("*/*"))
+            // 5.4.0: a step of its own, so the second picker isn't a surprise. It opens on a tap.
+            stage = VerifyStage.PICK_SIGNATURE
         }
     }
 
@@ -330,6 +331,44 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
                     openFolder.launch(null)
                 },
                 enabled = !scanning,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            TextButton(onClick = onClose) { Text(stringResource(R.string.action_cancel)) }
+        }
+
+        VerifyStage.PICK_SIGNATURE -> Column(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            SectionHeader(stringResource(R.string.sign_verify_step_file))
+            OneLineValue(file?.name.orEmpty(), color = MaterialTheme.colorScheme.onSurface)
+            ListDivider()
+            SectionHeader(stringResource(R.string.sign_verify_step_signature))
+            Text(
+                stringResource(R.string.sign_verify_signature_prompt, file?.name.orEmpty()),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (error != null) ErrorText(error!!)
+            Button(
+                onClick = {
+                    error = null
+                    vault.autoLockSuppressed = true
+                    openSig.launch(arrayOf("*/*"))
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(stringResource(R.string.sign_verify_pick_signature)) }
+            SecondaryAction(
+                stringResource(R.string.sign_verify_pick_other_file),
+                onClick = {
+                    error = null
+                    vault.autoLockSuppressed = true
+                    openFile.launch(arrayOf("*/*"))
+                },
                 modifier = Modifier.fillMaxWidth(),
             )
             TextButton(onClick = onClose) { Text(stringResource(R.string.action_cancel)) }

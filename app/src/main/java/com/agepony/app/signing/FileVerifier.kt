@@ -1,5 +1,6 @@
 package com.agepony.app.signing
 
+import com.agepony.core.signing.MlDsa44Ed25519
 import com.agepony.app.R
 import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.StoredIdentityType
@@ -198,6 +199,7 @@ class FileVerifier {
     /** The SSHSIG public-key wire for an identity, used to match the envelope's signer. */
     private fun publicWireOf(identity: StoredIdentity): ByteArray? = when (identity.type) {
         StoredIdentityType.SSH_ED25519 -> SSHSig.ed25519PublicWire(b64d(identity.publicKeyB64))
+        StoredIdentityType.SSH_MLDSA44_ED25519 -> MlDsa44Ed25519.publicWire(b64d(identity.publicKeyB64))
         // The stored `ssh-rsa BASE64 [comment]` line's base64 field IS the wire blob.
         StoredIdentityType.SSH_RSA -> {
             val parts = String(b64d(identity.publicKeyB64), Charsets.UTF_8)
@@ -214,7 +216,7 @@ class FileVerifier {
         StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ, StoredIdentityType.YUBIKEY_PIV,
         StoredIdentityType.FIDO2_HMAC -> null
         // Not an SSH key: its signatures are .minisig files, checked by MinisignFiles.
-        StoredIdentityType.MINISIGN_ED25519 -> null
+        StoredIdentityType.MINISIGN_ED25519, StoredIdentityType.MINISIGN_SLHDSA -> null
     }
 
     private fun b64dOrNull(s: String): ByteArray? = try {

@@ -34,6 +34,7 @@ private class ResourceKeyNames(private val context: Context) : DefaultKeyNames {
             StoredIdentityType.X25519 -> R.string.identities_default_name_x25519
             StoredIdentityType.MLKEM768X25519 -> R.string.identities_default_name_quantum_safe
             StoredIdentityType.SSH_ED25519 -> R.string.identities_default_name_ssh
+            StoredIdentityType.SSH_MLDSA44_ED25519 -> R.string.identities_default_name_ssh_mldsa
             StoredIdentityType.SSH_RSA -> R.string.identities_default_name_ssh_rsa
             StoredIdentityType.HARDWARE_KEY -> R.string.identities_default_name_hardware
             StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ ->
@@ -42,6 +43,7 @@ private class ResourceKeyNames(private val context: Context) : DefaultKeyNames {
             StoredIdentityType.YUBIKEY_PIV -> R.string.identities_default_name_yubikey_plain
             StoredIdentityType.FIDO2_HMAC -> R.string.identities_default_name_fido2
             StoredIdentityType.MINISIGN_ED25519 -> R.string.identities_default_name_minisign
+            StoredIdentityType.MINISIGN_SLHDSA -> R.string.identities_default_name_minisign2
         }
     )
 

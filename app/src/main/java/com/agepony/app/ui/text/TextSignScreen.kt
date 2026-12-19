@@ -159,15 +159,20 @@ internal fun TextSign(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
             )
             val minisignKey = resultMinisignKey
+            // .minisig2 for a Minisign 2 key (5.4.0 RC3).
+            val textSigName = MinisignKeys.TEXT_FILE_NAME +
+                (minisignKey?.let { MinisignKeys.publicKeyOrNull(it)?.algorithm?.signatureSuffix } ?: ".minisig")
             SectionFooter(
-                stringResource(
-                    if (minisignKey != null) R.string.text_sign_minisign_result_footer else R.string.text_sign_result_footer,
-                ),
+                if (minisignKey != null) {
+                    stringResource(R.string.text_sign_minisign_result_footer, textSigName)
+                } else {
+                    stringResource(R.string.text_sign_result_footer)
+                },
             )
             Text(
                 if (minisignKey != null) {
                     "minisign -Vm ${MinisignKeys.TEXT_FILE_NAME} \\\n" +
-                        "  -x ${MinisignKeys.TEXT_FILE_NAME}.minisig \\\n" +
+                        "  -x $textSigName \\\n" +
                         "  -P $minisignKey"
                 } else {
                     "ssh-keygen -Y verify -n ${SSHSig.NAMESPACE_AGEPONY} \\\n" +

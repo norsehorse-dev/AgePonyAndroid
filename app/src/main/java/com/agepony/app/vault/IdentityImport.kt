@@ -333,6 +333,18 @@ object IdentityImport {
                 )
             }
 
+            // 5.4.0 RC3 (#23): OpenSSH 10.6's composite key. The parser has checked that the two
+            // seeds give the stored public key; the comment travels as the SSH comment.
+            is OpenSSHPrivateKey.MlDsa44Ed25519 -> StoredIdentity(
+                id = UUID.randomUUID().toString(),
+                name = name.trim().ifBlank { names.identity(StoredIdentityType.SSH_MLDSA44_ED25519) },
+                type = StoredIdentityType.SSH_MLDSA44_ED25519,
+                publicKeyB64 = b64e(parsed.publicKey),
+                privateKeyB64 = b64e(parsed.privateKey),
+                sshComment = parsed.comment,
+                createdAt = System.currentTimeMillis(),
+            )
+
             is OpenSSHPrivateKey.RSA -> {
                 // Stored form mirrors iOS: priv = UTF-8 bytes of the decrypted OpenSSH
                 // PEM (normalized to cipher=none by OpenSSHEncryptedKey, so the vault

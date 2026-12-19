@@ -13,36 +13,35 @@ import java.util.UUID
 /**
  * Minisign keys in the vault, and signing and checking files with them (5.4.0).
  *
- * A Minisign identity (`minisignEd25519`) stores the 42-byte Minisign public key and the 64-byte
- * secret key. A Minisign public key saved as a trusted signer is a [StoredSigner] whose
- * [StoredSigner.isMinisign] is true. Signatures are `.minisig` files; the formats and the
- * cryptography are in agepony-core's [Minisign].
- *
- * SLH-DSA (Minisign 2) keys and signatures are read here already, so a `.pub` can be saved as a
- * signer, but signing and checking with them comes with RC3: until then a secret key of that
- * kind is refused on import with [SlhDsaNotYetException], and a signature is reported as
- * [Trust.NOT_CHECKED].
+ * A Minisign identity stores the 42-byte Minisign public key and the 64-byte secret key: an
+ * Ed25519 key (`minisignEd25519`, `.minisig` files) or, from RC3, a Minisign 2 SLH-DSA key
+ * (`minisignSlhDsa`, `.minisig2` files). A Minisign public key saved as a trusted signer is a
+ * [StoredSigner] whose [StoredSigner.isMinisign] is true. The formats and the cryptography are in
+ * agepony-core's [Minisign].
  */
 object MinisignKeys {
-    /** A Minisign 2 (SLH-DSA) secret key, which this build can't use yet. */
-    class SlhDsaNotYetException : Exception("SLH-DSA Minisign keys are not supported yet")
-
     // region Identities
 
-    /** A vault record for [key]. Only Ed25519 keys can be stored so far. */
+    /** A vault record for [key], of either kind. */
     fun identityOf(name: String, key: Minisign.SecretKey, now: Long = System.currentTimeMillis()): StoredIdentity {
-        if (key.algorithm != Minisign.Algorithm.ED25519) throw SlhDsaNotYetException()
         return StoredIdentity(
             id = UUID.randomUUID().toString(),
             name = name,
-            type = StoredIdentityType.MINISIGN_ED25519,
+            type = typeOf(key.algorithm),
             publicKeyB64 = b64e(key.publicKey.toBytes()),
             privateKeyB64 = b64e(key.secret),
             createdAt = now,
         )
     }
 
-    fun isMinisign(identity: StoredIdentity): Boolean = identity.type == StoredIdentityType.MINISIGN_ED25519
+    fun isMinisign(identity: StoredIdentity): Boolean =
+        identity.type == StoredIdentityType.MINISIGN_ED25519 || identity.type == StoredIdentityType.MINISIGN_SLHDSA
+
+    /** The identity type for a key of [algorithm]. */
+    fun typeOf(algorithm: Minisign.Algorithm): StoredIdentityType = when (algorithm) {
+        Minisign.Algorithm.ED25519 -> StoredIdentityType.MINISIGN_ED25519
+        Minisign.Algorithm.SLH_DSA -> StoredIdentityType.MINISIGN_SLHDSA
+    }
 
     /** The identity's public key. Throws when the stored bytes don't read. */
     fun publicKeyOf(identity: StoredIdentity): Minisign.PublicKey {
@@ -63,22 +62,40 @@ object MinisignKeys {
     fun isConsistent(identity: StoredIdentity): Boolean = runCatching {
         val public = publicKeyOf(identity)
         val secret = b64d(identity.privateKeyB64)
-        public.algorithm == Minisign.Algorithm.ED25519 &&
+        public.algorithm == typeAlgorithm(identity.type) &&
             secret.size == Minisign.SECRET_KEY_BYTES &&
-            Minisign.ed25519FromSeed(secret.copyOfRange(0, 32), public.keyId).publicKey == public
+            Minisign.fromSeed(public.algorithm, seedOf(public.algorithm, secret), public.keyId).let {
+                it.publicKey == public && it.secret.contentEquals(secret)
+            }
     }.getOrDefault(false)
 
-    /** A new Ed25519 Minisign identity. */
-    fun generate(name: String): StoredIdentity = identityOf(name, Minisign.generateEd25519())
+    private fun typeAlgorithm(type: StoredIdentityType): Minisign.Algorithm? = when (type) {
+        StoredIdentityType.MINISIGN_ED25519 -> Minisign.Algorithm.ED25519
+        StoredIdentityType.MINISIGN_SLHDSA -> Minisign.Algorithm.SLH_DSA
+        else -> null
+    }
+
+    private fun seedOf(algorithm: Minisign.Algorithm, secret: ByteArray): ByteArray = when (algorithm) {
+        Minisign.Algorithm.ED25519 -> secret.copyOfRange(0, 32)
+        Minisign.Algorithm.SLH_DSA -> secret.copyOfRange(0, Minisign.SLH_DSA_SEED_BYTES)
+    }
+
+    /** A new Minisign identity: SLH-DSA (Minisign 2) or Ed25519. */
+    fun generate(name: String, algorithm: Minisign.Algorithm = Minisign.Algorithm.ED25519): StoredIdentity =
+        identityOf(
+            name,
+            when (algorithm) {
+                Minisign.Algorithm.ED25519 -> Minisign.generateEd25519()
+                Minisign.Algorithm.SLH_DSA -> Minisign.generateSlhDsa()
+            },
+        )
 
     /**
      * Import a `minisign.key`. [password] is needed when the file has one
      * ([Minisign.SecretKeyFile.needsPassword]); [kdf] is where its scrypt runs.
      */
-    fun importSecretKey(name: String, file: Minisign.SecretKeyFile, password: ByteArray?, kdf: Minisign.PasswordKdf): StoredIdentity {
-        if (file.algorithm != Minisign.Algorithm.ED25519) throw SlhDsaNotYetException()
-        return identityOf(name, file.open(password, kdf))
-    }
+    fun importSecretKey(name: String, file: Minisign.SecretKeyFile, password: ByteArray?, kdf: Minisign.PasswordKdf): StoredIdentity =
+        identityOf(name, file.open(password, kdf))
 
     /** The text of a `minisign.key` for [identity], locked with [password] at 2^[workFactor], or unlocked when null. */
     fun exportSecretKey(identity: StoredIdentity, password: ByteArray?, workFactor: Int, kdf: Minisign.PasswordKdf): String =
@@ -92,6 +109,20 @@ object MinisignKeys {
         val bytes = runCatching { b64d(line) }.getOrNull()
         bytes != null && bytes.size == 158 && (line.startsWith("RW") || line.startsWith("U0"))
     } ?: false
+
+    /**
+     * A Minisign secret key typed back from a paper page (5.4.0 RC3): the comment line, then the
+     * key in groups over several lines. The groups are joined into the one line minisign reads.
+     * Null unless the result is a secret key file.
+     */
+    fun rejoinedSecretKeyText(text: String): String? {
+        val lines = text.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
+        if (lines.isEmpty()) return null
+        val comment = lines.first().takeIf { it.startsWith(Minisign.COMMENT_PREFIX) }
+        val body = (if (comment != null) lines.drop(1) else lines).joinToString("").filterNot { it.isWhitespace() }
+        val rejoined = (comment ?: (Minisign.COMMENT_PREFIX + "minisign secret key")) + "\n" + body + "\n"
+        return rejoined.takeIf(::isSecretKeyText)
+    }
 
     /** A Minisign public key in pasted or picked text (a `.pub` file or the bare line), or null. */
     fun publicKeyOrNull(text: String): Minisign.PublicKey? = dataLine(text)?.let { line ->
@@ -159,8 +190,10 @@ object MinisignKeys {
             ?: Minisign.defaultTrustedComment(fileName, nowSeconds)
         // Refuse a bad comment before reading the file.
         Minisign.requireTrustedComment(comment)
-        val prehash = open().use { Minisign.prehash(it) }
-        return Minisign.signEd25519(key, prehash, comment).toFileText()
+        // One read of the file: BLAKE2b-512 for Ed25519, SHA-256 for SLH-DSA.
+        return open().use { input ->
+            Minisign.sign(key, comment, prehash = { Minisign.prehash(input) }, sha256 = { Minisign.sha256(input) })
+        }.toFileText()
     }
 
     /** The file name a text signature's default trusted comment carries, and the CLI hint uses. */
@@ -214,7 +247,7 @@ object MinisignKeys {
         VALID_UNKNOWN,
         /** The file or the trusted comment doesn't match the signature, or the signature doesn't read. */
         INVALID,
-        /** An SLH-DSA signature: read, but this build can't check it yet. */
+        /** A signature this build can't check. None since RC3, which checks SLH-DSA too. */
         NOT_CHECKED,
     }
 
@@ -302,9 +335,6 @@ object MinisignKeys {
         val named = stored.firstOrNull { it.key.algorithm == key.algorithm && it.key.key.contentEquals(key.key) }
             ?.let { it.name to it.key }
 
-        if (algorithm == Minisign.Algorithm.SLH_DSA) {
-            return Result(Trust.NOT_CHECKED, signature.keyIdHex, algorithm, named?.first, null, publicKey = key)
-        }
         if (legacy && (!allowLegacy || (fileSize != null && fileSize > LEGACY_MAX_BYTES))) {
             return Result(Trust.INVALID, signature.keyIdHex, algorithm, null, null, Failure.LEGACY, legacy = true)
         }
@@ -312,6 +342,7 @@ object MinisignKeys {
             Minisign.verify(
                 key, signature,
                 prehash = { Minisign.prehash(input) },
+                sha256 = { Minisign.sha256(input) },
                 wholeFile = { input.readBytes() },
                 allowLegacy = allowLegacy,
                 checkKeyId = !anyId,

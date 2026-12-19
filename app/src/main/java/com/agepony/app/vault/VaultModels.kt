@@ -47,7 +47,15 @@ enum class StoredIdentityType {
     // (`Ed`, the 8-byte key id, the 32-byte key), privateKeyB64 = the 64-byte secret key as
     // minisign keeps it (32-byte seed, then the public key). Signs files as `.minisig`; never
     // a recipient.
-    @SerialName("minisignEd25519") MINISIGN_ED25519
+    @SerialName("minisignEd25519") MINISIGN_ED25519,
+    // 5.4.0 RC3: a Minisign 2 (SLH-DSA-SHA2-128s) signing key. publicKeyB64 = the 42-byte Minisign
+    // public key (`SL`, the key id, PK.seed and PK.root), privateKeyB64 = the 64-byte secret
+    // (SK.seed, SK.prf, PK.seed, PK.root). Signs files as `.minisig2`; never a recipient.
+    @SerialName("minisignSlhDsa") MINISIGN_SLHDSA,
+    // 5.4.0 RC3 (#23): an OpenSSH `ssh-mldsa44-ed25519` key (ML-DSA-44 + Ed25519, OpenSSH 10.6).
+    // publicKeyB64 = the 1344-byte composite public key, privateKeyB64 = the 64 bytes of seeds.
+    // Signs SSHSIG; never a recipient (age has no stanza for it).
+    @SerialName("sshMlDsa44Ed25519") SSH_MLDSA44_ED25519
 }
 
 /**
@@ -61,6 +69,7 @@ val StoredIdentityType.isSigningOnly: Boolean
         StoredIdentityType.X25519 -> false
         StoredIdentityType.MLKEM768X25519 -> false
         StoredIdentityType.SSH_ED25519 -> false
+        StoredIdentityType.SSH_MLDSA44_ED25519 -> true
         StoredIdentityType.SSH_RSA -> false
         StoredIdentityType.HARDWARE_KEY -> true
         StoredIdentityType.SK_ED25519 -> true
@@ -68,7 +77,7 @@ val StoredIdentityType.isSigningOnly: Boolean
         StoredIdentityType.HARDWARE_TAG -> false
         StoredIdentityType.HARDWARE_TAG_PQ -> false
         StoredIdentityType.YUBIKEY_PIV -> false
-        StoredIdentityType.MINISIGN_ED25519 -> true
+        StoredIdentityType.MINISIGN_ED25519, StoredIdentityType.MINISIGN_SLHDSA -> true
         StoredIdentityType.FIDO2_HMAC -> false
     }
 

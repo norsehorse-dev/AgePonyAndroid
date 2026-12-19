@@ -50,6 +50,10 @@ class FileSigner(
         StoredIdentityType.SSH_ED25519 ->
             SSHSigner.signEd25519(b64d(identity.privateKeyB64), b64d(identity.publicKeyB64), message, namespace)
 
+        StoredIdentityType.SSH_MLDSA44_ED25519 -> SSHSigner.signMlDsa44Ed25519Hashed(
+            b64d(identity.privateKeyB64), b64d(identity.publicKeyB64), SSHSig.hashMessage(message, SSHSig.HASH_SHA512), namespace,
+        )
+
         StoredIdentityType.X25519 ->
             throw FileSignerException(FileSignerException.Reason.X25519_CANNOT_SIGN)
 
@@ -87,7 +91,7 @@ class FileSigner(
             throw FileSignerException(FileSignerException.Reason.DECRYPT_ONLY_KEY)
 
         // A Minisign key makes .minisig files (MinisignFiles), never an SSH signature.
-        StoredIdentityType.MINISIGN_ED25519 ->
+        StoredIdentityType.MINISIGN_ED25519, StoredIdentityType.MINISIGN_SLHDSA ->
             throw FileSignerException(FileSignerException.Reason.MINISIGN_KEY)
     }
 
@@ -109,6 +113,10 @@ class FileSigner(
         pin: String? = null,
     ): String = when (identity.type) {
         StoredIdentityType.SSH_ED25519 -> SSHSigner.signEd25519Hashed(
+            b64d(identity.privateKeyB64), b64d(identity.publicKeyB64), messageHash, namespace,
+        )
+
+        StoredIdentityType.SSH_MLDSA44_ED25519 -> SSHSigner.signMlDsa44Ed25519Hashed(
             b64d(identity.privateKeyB64), b64d(identity.publicKeyB64), messageHash, namespace,
         )
 
@@ -152,7 +160,7 @@ class FileSigner(
             throw FileSignerException(FileSignerException.Reason.DECRYPT_ONLY_KEY)
 
         // A Minisign key makes .minisig files (MinisignFiles), never an SSH signature.
-        StoredIdentityType.MINISIGN_ED25519 ->
+        StoredIdentityType.MINISIGN_ED25519, StoredIdentityType.MINISIGN_SLHDSA ->
             throw FileSignerException(FileSignerException.Reason.MINISIGN_KEY)
     }
 
@@ -214,6 +222,7 @@ class FileSigner(
         /** Identity types that can produce a signature, for pickers to filter on. */
         val SIGNING_TYPES: Set<StoredIdentityType> = setOf(
             StoredIdentityType.SSH_ED25519,
+            StoredIdentityType.SSH_MLDSA44_ED25519,
             StoredIdentityType.SSH_RSA,
             StoredIdentityType.HARDWARE_KEY,
             StoredIdentityType.SK_ED25519,

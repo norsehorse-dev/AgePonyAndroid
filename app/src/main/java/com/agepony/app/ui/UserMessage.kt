@@ -213,7 +213,6 @@ object UserMessage {
             Minisign.MinisignException.Reason.UNSUPPORTED -> res(R.string.error_minisign_unsupported)
             Minisign.MinisignException.Reason.COMMENT -> res(R.string.error_minisign_comment)
         }
-        is MinisignKeys.SlhDsaNotYetException -> res(R.string.error_minisign_slhdsa_later)
         is NativeScrypt.NotEnoughMemoryException ->
             res(R.string.error_minisign_key_memory, e.needed shr 20, e.available shr 20)
 
@@ -375,6 +374,7 @@ object UserMessage {
         RecipientImportException.Reason.BAD_SSH -> res(R.string.error_recipient_bad_ssh)
         RecipientImportException.Reason.BAD_SSH_ED25519 -> res(R.string.error_recipient_bad_ssh_ed25519)
         RecipientImportException.Reason.UNRECOGNIZED -> res(R.string.error_recipient_unrecognized)
+        RecipientImportException.Reason.SIGNING_ONLY_SSH -> res(R.string.error_recipient_signing_only_ssh)
         RecipientImportException.Reason.INVALID_USERNAME -> res(R.string.error_github_username)
         RecipientImportException.Reason.NO_KEYS -> res(R.string.error_github_no_keys, e.subject.orEmpty())
         RecipientImportException.Reason.NO_USABLE_KEYS -> res(R.string.error_github_no_usable_keys, e.subject.orEmpty())

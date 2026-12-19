@@ -4,7 +4,15 @@ import com.agepony.core.crypto.Scrypt
 import org.bouncycastle.crypto.digests.Blake2bDigest
 import org.bouncycastle.crypto.params.Ed25519PrivateKeyParameters
 import org.bouncycastle.crypto.params.Ed25519PublicKeyParameters
+import org.bouncycastle.crypto.params.ParametersWithContext
+import org.bouncycastle.crypto.params.ParametersWithRandom
 import org.bouncycastle.crypto.signers.Ed25519Signer
+import org.bouncycastle.pqc.crypto.slhdsa.SLHDSAKeyGenerationParameters
+import org.bouncycastle.pqc.crypto.slhdsa.SLHDSAKeyPairGenerator
+import org.bouncycastle.pqc.crypto.slhdsa.SLHDSAParameters
+import org.bouncycastle.pqc.crypto.slhdsa.SLHDSAPrivateKeyParameters
+import org.bouncycastle.pqc.crypto.slhdsa.SLHDSAPublicKeyParameters
+import org.bouncycastle.pqc.crypto.slhdsa.SLHDSASigner
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -32,9 +40,10 @@ import java.util.Base64
  * output; the checksum (BLAKE2b-256 over alg, key id and secret key) is how a wrong password
  * shows.
  *
- * This file does the formats and Ed25519. SLH-DSA keys and signatures are parsed and written
- * here too, so they survive a round trip, but making and checking an SLH-DSA signature is not
- * in yet (RC3): [verify] answers [Verdict.UNSUPPORTED] for one.
+ * Ed25519 and, from RC3, SLH-DSA-SHA2-128s (Minisign 2): pure SLH-DSA from BouncyCastle with the
+ * context string `minisign`, hedged, over SHA-256 of the file followed by the trusted comment.
+ * An SLH-DSA key's 64-byte secret is SK.seed, SK.prf, PK.seed, PK.root, and comes from a
+ * 48-byte seed (the first three).
  */
 object Minisign {
     const val COMMENT_PREFIX = "untrusted comment: "
@@ -357,6 +366,65 @@ object Minisign {
 
     // region Key generation
 
+    /** Bytes that make an SLH-DSA key: SK.seed, SK.prf and PK.seed, 16 each. */
+    const val SLH_DSA_SEED_BYTES = 48
+
+    private val slhDsaParameters: SLHDSAParameters = SLHDSAParameters.sha2_128s
+    private val slhDsaContext: ByteArray = "minisign".toByteArray(Charsets.US_ASCII)
+
+    /** A new SLH-DSA (Minisign 2) key with a random key id. */
+    fun generateSlhDsa(random: SecureRandom = SecureRandom()): SecretKey {
+        val seed = ByteArray(SLH_DSA_SEED_BYTES).also(random::nextBytes)
+        val keyId = ByteArray(KEY_ID_BYTES).also(random::nextBytes)
+        try {
+            return slhDsaFromSeed(seed, keyId)
+        } finally {
+            seed.fill(0)
+        }
+    }
+
+    /**
+     * The SLH-DSA key for a 48-byte seed (SK.seed, SK.prf, PK.seed): its root is worked out, which
+     * is most of a second. What a paper backup of a Minisign 2 key holds, with the key id.
+     */
+    fun slhDsaFromSeed(seed: ByteArray, keyId: ByteArray): SecretKey {
+        require(seed.size == SLH_DSA_SEED_BYTES) { "an SLH-DSA seed is 48 bytes" }
+        val generator = SLHDSAKeyPairGenerator()
+        generator.init(SLHDSAKeyGenerationParameters(SeedRandom(seed), slhDsaParameters))
+        val private = generator.generateKeyPair().private as SLHDSAPrivateKeyParameters
+        val secret = private.encoded
+        try {
+            return SecretKey(Algorithm.SLH_DSA, keyId, secret)
+        } finally {
+            secret.fill(0)
+        }
+    }
+
+    /** The seed a key was made from: 32 bytes for Ed25519, 48 for SLH-DSA. */
+    fun seedOf(key: SecretKey): ByteArray = when (key.algorithm) {
+        Algorithm.ED25519 -> key.secret.copyOfRange(0, 32)
+        Algorithm.SLH_DSA -> key.secret.copyOfRange(0, SLH_DSA_SEED_BYTES)
+    }
+
+    /** The key for [seed] of either kind, by its length. */
+    fun fromSeed(algorithm: Algorithm, seed: ByteArray, keyId: ByteArray): SecretKey = when (algorithm) {
+        Algorithm.ED25519 -> ed25519FromSeed(seed, keyId)
+        Algorithm.SLH_DSA -> slhDsaFromSeed(seed, keyId)
+    }
+
+    /** Hands the key generator the seed's three parts, in the order it asks for them. */
+    private class SeedRandom(seed: ByteArray) : SecureRandom() {
+        private val bytes = seed.copyOf()
+        private var at = 0
+
+        override fun nextBytes(out: ByteArray) {
+            check(at + out.size <= bytes.size) { "the seed is used up" }
+            System.arraycopy(bytes, at, out, 0, out.size)
+            at += out.size
+            if (at == bytes.size) bytes.fill(0)
+        }
+    }
+
     /** A new Ed25519 key with a random key id. */
     fun generateEd25519(random: SecureRandom = SecureRandom()): SecretKey {
         val seed = ByteArray(32).also(random::nextBytes)
@@ -450,6 +518,18 @@ object Minisign {
         return ByteArray(64).also { digest.doFinal(it, 0) }
     }
 
+    /** SHA-256 of a whole stream: what an SLH-DSA signature covers, before its trusted comment. */
+    fun sha256(input: InputStream): ByteArray {
+        val digest = MessageDigest.getInstance("SHA-256")
+        val buffer = ByteArray(64 * 1024)
+        while (true) {
+            val n = input.read(buffer)
+            if (n < 0) break
+            digest.update(buffer, 0, n)
+        }
+        return digest.digest()
+    }
+
     /** The trusted comment minisign writes by default: tab-separated, with `hashed` unless legacy. */
     fun defaultTrustedComment(fileName: String, unixSeconds: Long, legacy: Boolean = false): String {
         val name = fileName.filter { it != '\t' && it != '\n' && it != '\r' }
@@ -480,6 +560,50 @@ object Minisign {
         }
     }
 
+    /**
+     * Sign with an SLH-DSA key (Minisign 2): [fileSha256] is [sha256] of the file. The signature
+     * covers it and the trusted comment together, so there is no global signature. Hedged: each
+     * signature takes 16 bytes from [random], and two signatures of one file differ.
+     */
+    fun signSlhDsa(
+        key: SecretKey,
+        fileSha256: ByteArray,
+        trustedComment: String,
+        untrustedComment: String = "signature from minisign2 secret key",
+        random: SecureRandom = SecureRandom(),
+    ): Signature {
+        require(key.algorithm == Algorithm.SLH_DSA) { "not an SLH-DSA key" }
+        require(fileSha256.size == 32) { "the file hash is SHA-256, 32 bytes" }
+        requireTrustedComment(trustedComment)
+        val private = SLHDSAPrivateKeyParameters(slhDsaParameters, key.secret)
+        val signer = SLHDSASigner()
+        signer.init(true, ParametersWithContext(ParametersWithRandom(private, random), slhDsaContext))
+        val signature = signer.generateSignature(fileSha256 + trustedComment.toByteArray(Charsets.UTF_8))
+        return Signature(SignatureFormat.SLH_DSA, key.keyId, signature, trustedComment, null, untrustedComment)
+    }
+
+    /** Sign with a key of either kind, given both digests' makers; only the one needed is called. */
+    fun sign(
+        key: SecretKey,
+        trustedComment: String,
+        prehash: () -> ByteArray,
+        sha256: () -> ByteArray,
+    ): Signature = when (key.algorithm) {
+        Algorithm.ED25519 -> signEd25519(key, prehash(), trustedComment)
+        Algorithm.SLH_DSA -> signSlhDsa(key, sha256(), trustedComment)
+    }
+
+    private fun slhDsaVerify(publicKey: PublicKey, signature: Signature, fileSha256: ByteArray): Boolean {
+        if (fileSha256.size != 32) return false
+        return try {
+            val verifier = SLHDSASigner()
+            verifier.init(false, ParametersWithContext(SLHDSAPublicKeyParameters(slhDsaParameters, publicKey.key), slhDsaContext))
+            verifier.verifySignature(fileSha256 + signature.trustedComment.toByteArray(Charsets.UTF_8), signature.signature)
+        } catch (e: RuntimeException) {
+            false
+        }
+    }
+
     enum class Verdict {
         /** The signature and its trusted comment are both good for this key. */
         VALID,
@@ -491,14 +615,18 @@ object Minisign {
         BAD_COMMENT,
         /** A legacy signature, with [verify] told not to accept those. */
         LEGACY_REFUSED,
-        /** An SLH-DSA signature: not checked by this build yet. */
+        /** A signature this build can't check. None since RC3; kept so callers stay total. */
         UNSUPPORTED,
     }
 
     /**
      * Check [signature] against [publicKey]. [prehash] gives BLAKE2b-512 of the file and is
      * called for a pre-hashed signature; [wholeFile] gives the file's bytes and is called only
-     * for a legacy one, which minisign itself refuses unless asked ([allowLegacy]).
+     * for a legacy one, which minisign itself refuses unless asked ([allowLegacy]); [sha256] gives
+     * SHA-256 of the file and is called for an SLH-DSA one.
+     *
+     * An SLH-DSA signature covers the file and the trusted comment together, so a changed
+     * comment can't be told from a changed file: both give [Verdict.BAD_SIGNATURE].
      *
      * The key id is a label, not part of what is signed. minisign refuses a key whose id differs
      * from the signature's, and so does this by default; with [checkKeyId] false the id is not
@@ -511,11 +639,14 @@ object Minisign {
         wholeFile: () -> ByteArray,
         allowLegacy: Boolean = false,
         checkKeyId: Boolean = true,
+        sha256: () -> ByteArray = { throw IllegalStateException("an SLH-DSA signature needs the file's SHA-256") },
     ): Verdict {
         if (signature.format == SignatureFormat.ED25519_LEGACY && !allowLegacy) return Verdict.LEGACY_REFUSED
         if (signature.format.algorithm != publicKey.algorithm) return Verdict.WRONG_KEY
         if (checkKeyId && !signature.keyId.contentEquals(publicKey.keyId)) return Verdict.WRONG_KEY
-        if (signature.format == SignatureFormat.SLH_DSA) return Verdict.UNSUPPORTED
+        if (signature.format == SignatureFormat.SLH_DSA) {
+            return if (slhDsaVerify(publicKey, signature, sha256())) Verdict.VALID else Verdict.BAD_SIGNATURE
+        }
         val public = try {
             Ed25519PublicKeyParameters(publicKey.key, 0)
         } catch (e: IllegalArgumentException) {

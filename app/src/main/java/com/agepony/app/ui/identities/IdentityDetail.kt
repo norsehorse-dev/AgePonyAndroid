@@ -309,6 +309,7 @@ private fun typeLabel(t: StoredIdentityType): Int = when (t) {
     StoredIdentityType.X25519 -> R.string.identities_type_x25519
     StoredIdentityType.MLKEM768X25519 -> R.string.identities_type_mlkem
     StoredIdentityType.SSH_ED25519 -> R.string.identities_type_ssh_ed25519
+    StoredIdentityType.SSH_MLDSA44_ED25519 -> R.string.identities_type_ssh_mldsa44_ed25519
     StoredIdentityType.SSH_RSA -> R.string.identities_type_ssh_rsa
     StoredIdentityType.HARDWARE_KEY -> R.string.identities_type_hardware_key
     StoredIdentityType.SK_ED25519 -> R.string.identities_type_sk_ed25519
@@ -318,6 +319,7 @@ private fun typeLabel(t: StoredIdentityType): Int = when (t) {
     StoredIdentityType.YUBIKEY_PIV -> R.string.identities_type_yubikey
     StoredIdentityType.FIDO2_HMAC -> R.string.identities_type_fido2
     StoredIdentityType.MINISIGN_ED25519 -> R.string.identities_type_minisign_ed25519
+    StoredIdentityType.MINISIGN_SLHDSA -> R.string.identities_type_minisign_slhdsa
 }
 
 /**

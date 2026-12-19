@@ -1,5 +1,6 @@
 package com.agepony.app.vault
 
+import com.agepony.core.signing.MlDsa44Ed25519
 import com.agepony.app.signing.MinisignKeys
 import android.content.Context
 import com.agepony.app.R
@@ -12,6 +13,7 @@ import com.agepony.core.recipients.SSHEd25519Identity
 import com.agepony.core.recipients.YubiKeyStub
 import com.agepony.core.recipients.X25519Identity
 import com.agepony.core.recipients.X25519Recipient
+import com.agepony.core.signing.Minisign
 import com.agepony.core.signing.SSHSig
 import com.agepony.core.ssh.Ed25519Conversion
 import com.agepony.core.ssh.OpenSSHPrivateKey
@@ -50,7 +52,8 @@ object KeyPortability {
 
     /** Identity kinds a paper backup supports: the age keys, whose secret is a short Bech32 string. */
     fun isPaperBackable(identity: StoredIdentity): Boolean =
-        identity.type == StoredIdentityType.X25519 || identity.type == StoredIdentityType.MLKEM768X25519
+        identity.type == StoredIdentityType.X25519 || identity.type == StoredIdentityType.MLKEM768X25519 ||
+            MinisignKeys.isMinisign(identity)
 
     /** The age identity-file line for an age identity, or null for other kinds. */
     fun identityLine(identity: StoredIdentity): KeyTransfer.IdentityLine? = when (identity.type) {
@@ -92,7 +95,30 @@ object KeyPortability {
         val ssh = movable.filter { it.type == StoredIdentityType.SSH_RSA }
             .associate { it.name to String(b64d(it.privateKeyB64), Charsets.UTF_8) }
         val meta = TransferMetadata(identities = movable.map(::wirePinPolicy), recipients = recipients, signers = signers)
-        return KeyTransfer.Bundle(identitiesTxt, ssh, metadataJson(meta))
+        return KeyTransfer.Bundle(identitiesTxt, ssh, metadataJson(meta), minisignFiles(movable))
+    }
+
+    /**
+     * `minisign/<name>.key` and `.pub` for each Minisign key (5.4.0 RC3), in minisign's own
+     * format and without a password: the transfer or backup around them is encrypted already.
+     * Two keys with one name get `-2`, `-3` and so on.
+     */
+    internal fun minisignFiles(identities: List<StoredIdentity>): Map<String, String> {
+        val out = LinkedHashMap<String, String>()
+        val used = HashSet<String>()
+        for (identity in identities.filter(MinisignKeys::isMinisign)) {
+            val files = runCatching {
+                MinisignKeys.exportSecretKey(identity, null, 18, Minisign.heapKdf) to
+                    MinisignKeys.exportPublicKey(identity)
+            }.getOrNull() ?: continue
+            val base = identity.name.replace(Regex("[^A-Za-z0-9._-]"), "_").trim('.', '_').take(50).ifEmpty { "minisign" }
+            var stem = base
+            var n = 2
+            while (!used.add(stem.lowercase())) stem = "$base-${n++}"
+            out["$stem.key"] = files.first
+            out["$stem.pub"] = files.second
+        }
+        return out
     }
 
     /**
@@ -144,7 +170,8 @@ object KeyPortability {
         val ssh = bundle.sshKeys.mapNotNull { (name, pem) ->
             runCatching { IdentityImport.fromOpenSSHPem(pem, null, name, names) }.getOrNull()
         }
-        return Incoming(identitiesFromText(bundle.identitiesTxt, names) + ssh, emptyList(), emptyList())
+        val minisign = bundle.minisignFiles.filterKeys { it.endsWith(".key") }.values.flatMap { identitiesFromText(it, names) }
+        return Incoming(identitiesFromText(bundle.identitiesTxt, names) + ssh + minisign, emptyList(), emptyList())
     }
 
     /**
@@ -161,6 +188,9 @@ object KeyPortability {
             // The 32-byte seed derives the public key; stored is the raw 32-byte point.
             StoredIdentityType.SSH_ED25519 ->
                 SSHEd25519Identity(b64d(identity.privateKeyB64)).edPublicKey.contentEquals(b64d(identity.publicKeyB64))
+            // The two seeds give both halves of the composite public key.
+            StoredIdentityType.SSH_MLDSA44_ED25519 ->
+                MlDsa44Ed25519.publicKey(b64d(identity.privateKeyB64)).contentEquals(b64d(identity.publicKeyB64))
             // The PEM parser checks the key itself (p*q = n, e*d = 1 mod lambda, inner and outer
             // public halves agree); this ties it to the stored `ssh-rsa` line.
             StoredIdentityType.SSH_RSA -> {
@@ -192,7 +222,7 @@ object KeyPortability {
                 true
             }
             // The 64-byte secret is the seed followed by the public key, and the seed derives it.
-            StoredIdentityType.MINISIGN_ED25519 -> MinisignKeys.isConsistent(identity)
+            StoredIdentityType.MINISIGN_ED25519, StoredIdentityType.MINISIGN_SLHDSA -> MinisignKeys.isConsistent(identity)
             // Device-bound keys never travel (isTransferable filters them first).
             StoredIdentityType.HARDWARE_KEY, StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ -> false
         }
@@ -225,14 +255,31 @@ object KeyPortability {
         }
     }
 
-    /** A signer's stored wire decodes and starts with its stated key type. */
+    /**
+     * A signer's stored wire decodes and starts with its stated key type. A Minisign signer
+     * (5.4.0) holds a 42-byte Minisign public key of its stated kind instead.
+     */
     private fun signerKeyReadable(signer: StoredSigner): Boolean = runCatching {
+        if (signer.isMinisign) {
+            val key = Minisign.parsePublicKey(signer.publicKeyWireB64)
+            return@runCatching MinisignKeys.signerOf(signer.name, key, signer.source).keyType == signer.keyType
+        }
         val wireType = String(SSHSig.readString(SSHSig.reader(b64d(signer.publicKeyWireB64)), "type"), Charsets.US_ASCII)
         wireType == signer.keyType || (wireType == SSHSig.KEY_RSA && signer.keyType.startsWith("rsa-sha2-"))
     }.getOrDefault(false)
 
     /** Parse the age secret keys in an identity file into vault records, keeping `# name:` labels. */
     fun identitiesFromText(identityFile: String, defaultNames: DefaultKeyNames): List<StoredIdentity> {
+        // A Minisign paper backup holds a minisign.key without a password (5.4.0 RC3).
+        val minisignText = MinisignKeys.rejoinedSecretKeyText(identityFile)
+        if (minisignText != null) {
+            return listOfNotNull(
+                runCatching {
+                    val key = Minisign.parseSecretKey(minisignText).open(null)
+                    MinisignKeys.identityOf(defaultNames.identity(MinisignKeys.typeOf(key.algorithm)), key)
+                }.getOrNull()
+            )
+        }
         val names = PaperBackup.namesByKey(identityFile)
         return PaperBackup.secretKeys(identityFile).mapIndexedNotNull { i, secret ->
             runCatching {
@@ -317,6 +364,8 @@ object KeyPortability {
         when (identity.type) {
             StoredIdentityType.SSH_ED25519 ->
                 StoredSigner.sshFingerprint(SSHSig.ed25519PublicWire(b64d(identity.publicKeyB64)))
+            StoredIdentityType.SSH_MLDSA44_ED25519 ->
+                StoredSigner.sshFingerprint(MlDsa44Ed25519.publicWire(b64d(identity.publicKeyB64)))
             StoredIdentityType.SSH_RSA -> sshLineFingerprint(String(b64d(identity.publicKeyB64), Charsets.UTF_8))
             StoredIdentityType.SK_ED25519, StoredIdentityType.SK_ECDSA_P256 ->
                 StoredSigner.sshFingerprint(b64d(identity.publicKeyB64))
@@ -346,6 +395,7 @@ object KeyPortability {
             StoredIdentityType.X25519 -> R.string.identities_type_x25519
             StoredIdentityType.MLKEM768X25519 -> R.string.identities_type_mlkem
             StoredIdentityType.SSH_ED25519 -> R.string.identities_type_ssh_ed25519
+            StoredIdentityType.SSH_MLDSA44_ED25519 -> R.string.identities_type_ssh_mldsa44_ed25519
             StoredIdentityType.SSH_RSA -> R.string.identities_type_ssh_rsa
             StoredIdentityType.HARDWARE_KEY -> R.string.identities_type_hardware_key
             StoredIdentityType.SK_ED25519 -> R.string.identities_type_sk_ed25519
@@ -355,6 +405,7 @@ object KeyPortability {
             StoredIdentityType.YUBIKEY_PIV -> R.string.identities_type_yubikey
             StoredIdentityType.FIDO2_HMAC -> R.string.identities_type_fido2
             StoredIdentityType.MINISIGN_ED25519 -> R.string.identities_type_minisign_ed25519
+            StoredIdentityType.MINISIGN_SLHDSA -> R.string.identities_type_minisign_slhdsa
         }
     )
 

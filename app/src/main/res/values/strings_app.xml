@@ -132,8 +132,13 @@
 
     <!-- Verify a signature -->
     <string name="sign_verify_not_ssh_signature">That doesn\'t look like an SSH signature.</string>
-    <string name="sign_verify_intro">Pick the file first, then its signature (the .sig or .minisig that came with it). The file is only read, never changed.</string>
+    <string name="sign_verify_intro">Pick the file first, then its signature (the .sig, .minisig or .minisig2 that came with it). The file is only read, never changed.</string>
     <string name="sign_verify_pick_file">Pick the file…</string>
+    <string name="sign_verify_step_file">Step 1 of 2: the file</string>
+    <string name="sign_verify_step_signature">Step 2 of 2: its signature</string>
+    <string name="sign_verify_signature_prompt">Now choose the signature that came with %1$s: its .sig, .minisig or .minisig2 file. It is usually in the same folder, with the same name plus that ending.</string>
+    <string name="sign_verify_pick_signature">Choose the signature…</string>
+    <string name="sign_verify_pick_other_file">Choose a different file…</string>
     <string name="sign_verify_working">Checking the signature…</string>
     <!-- %1$s: the trusted signer name -->
     <string name="sign_verify_signed_by">Signed by %1$s</string>
@@ -327,7 +332,7 @@
     <!-- 5.4.0: signing and checking with Minisign -->
     <string name="sign_minisign_comment_label">Trusted comment (optional)</string>
     <string name="sign_minisign_comment_hint">One line the signature covers, such as a version. Left empty, it holds the time and the file name.</string>
-    <string name="sign_minisign_done_body">Send the .minisig file along with the original. Anyone with your public key can check it:</string>
+    <string name="sign_minisign_done_body">Send the signature file along with the original. Anyone with your public key can check it:</string>
     <string name="sign_minisign_unknown_detail">The signature is good for the public key you gave, but that key isn\'t one of yours and isn\'t on your trusted signers list. If you know whose it is, add it so future signatures carry their name.</string>
     <string name="sign_minisign_not_checked_title">Not checked</string>
     <string name="sign_minisign_not_checked_detail">This is a Minisign 2 (SLH-DSA) signature. AgePony can\'t check those yet, so it says nothing about this file.</string>
@@ -337,6 +342,7 @@
     <string name="sign_minisign_legacy_detail">This signature uses Minisign\'s legacy format, which minisign itself refuses unless asked. It can still be checked.</string>
     <string name="sign_minisign_check_legacy">Check it anyway</string>
     <string name="sign_minisign_reason_mismatch">This file isn\'t the one that was signed, or it was changed afterwards.</string>
+    <string name="sign_minisign_reason_mismatch_slhdsa">The file isn\'t the one that was signed, or the file or the trusted comment was changed afterwards.</string>
     <string name="sign_minisign_reason_comment">The file matches, but the trusted comment in the signature was changed.</string>
     <string name="sign_minisign_reason_malformed">That signature file is cut short or damaged.</string>
     <string name="sign_minisign_type_ed25519">Minisign (Ed25519)</string>
@@ -357,7 +363,7 @@
     <string name="sign_minisign_paste_not_key">That isn\'t a Minisign public key.</string>
     <!-- %1$s: a key ID -->
     <string name="sign_minisign_paste_other_key">That is a different key (%1$s). The signature was made with another one.</string>
-    <string name="text_sign_minisign_result_footer">Send this signature along with the text. Saved as text.txt and text.txt.minisig without changing a byte, they check with:</string>
+    <string name="text_sign_minisign_result_footer">Send this signature along with the text. Saved as text.txt and %1$s without changing a byte, they check with:</string>
     <!-- %1$s: the signer's name, or a key ID -->
     <string name="batch_minisign_signed_by">Signed by %1$s (Minisign)</string>
     <string name="batch_minisign_not_checked">Minisign 2 signature. AgePony can\'t check those yet.</string>

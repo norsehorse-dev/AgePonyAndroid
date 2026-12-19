@@ -82,6 +82,7 @@
     <string name="error_recipient_bad_age">That isn\'t a valid age recipient. Check it for typos or a missing part.</string>
     <string name="error_recipient_bad_ssh">That isn\'t an SSH public key AgePony can use.</string>
     <string name="error_recipient_bad_ssh_ed25519">That ssh-ed25519 key isn\'t a valid public key.</string>
+    <string name="error_recipient_signing_only_ssh">That is an ssh-mldsa44-ed25519 key, which only signs: age can\'t encrypt to it. Add it under Trusted signers to check its signatures, or import its private key under Identities to sign with it.</string>
     <string name="error_recipient_unrecognized">That isn\'t a recipient AgePony recognizes. Paste an age1 recipient or an ssh-ed25519 or ssh-rsa line.</string>
     <string name="error_github_username">GitHub usernames are 1 to 39 letters (A to Z), digits and hyphens, and don\'t start with a hyphen.</string>
     <!-- %1$s: GitHub username. Shown when the account has no public keys at all. -->
@@ -103,14 +104,13 @@
     <string name="error_sign_security_key_here">A security key can\'t sign here. Sign the file from Sign a file instead.</string>
     <string name="error_sign_key_damaged">This identity\'s stored key is damaged.</string>
     <!-- 5.4.0: Minisign -->
-    <string name="error_sign_minisign_key">This is a Minisign key. It signs files as .minisig and can\'t make an SSH signature.</string>
+    <string name="error_sign_minisign_key">This is a Minisign key. It signs files as .minisig or .minisig2 and can\'t make an SSH signature.</string>
     <string name="error_minisign_format">That isn\'t a Minisign file AgePony can read. It may be cut short or damaged.</string>
     <string name="error_minisign_wrong_password">That password doesn\'t open this key.</string>
     <string name="error_minisign_damaged_key">This secret key is damaged.</string>
     <string name="error_minisign_password_needed">This secret key has a password. Enter it to import the key.</string>
     <string name="error_minisign_unsupported">This Minisign file uses a format AgePony doesn\'t support.</string>
     <string name="error_minisign_comment">The trusted comment has to be one line of ordinary text, without line breaks.</string>
-    <string name="error_minisign_slhdsa_later">This is a Minisign 2 (SLH-DSA) key or signature. AgePony can\'t use those yet.</string>
     <!-- %1$d: megabytes needed; %2$d: megabytes the phone has free -->
     <string name="error_minisign_key_memory">Checking this key\'s password needs about %1$d MB of memory, and this phone has about %2$d MB free right now. Close other apps and try again. If it still doesn\'t fit, remove the key\'s password on the computer with minisign -C -W, then import it again.</string>
 

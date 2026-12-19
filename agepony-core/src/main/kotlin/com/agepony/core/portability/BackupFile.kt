@@ -12,6 +12,8 @@ import com.agepony.core.archive.TarArchive
  *   FORMAT           the literal `agepony.com/backup v1`.
  *   identities.txt   as in a key transfer: works with `age -i` as it is.
  *   ssh/<name>       OpenSSH private keys, when there are any.
+ *   minisign/<name>.key, .pub
+ *                    Minisign keys in minisign's own format, without a password (5.4.0).
  *   agepony.json     as in a key transfer: identities, recipients and trusted signers.
  *   notes.json       the notes, each still an age file under its own passphrase.
  *   settings.json    the settings that are safe to carry.

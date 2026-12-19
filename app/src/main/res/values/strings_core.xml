@@ -93,6 +93,7 @@
     <string name="core_yubikey_tap_decrypt">Hold your YubiKey to the back of the phone to decrypt.</string>
 
     <!-- Private key field for keys that have no exportable private key (IdentityDetail) -->
+    <string name="core_private_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519: the private key is stored in the vault and can\'t be exported as text. Keep the OpenSSH key file you imported it from.</string>
     <string name="core_private_ssh_ed25519">SSH Ed25519: the private key is stored in the vault and can\'t be exported as text.</string>
     <string name="core_private_hardware">Hardware key: the private key stays in the device keystore and can\'t be exported.</string>
     <string name="core_private_minisign">Minisign key: export it as a minisign.key file to use it with minisign on a computer.</string>

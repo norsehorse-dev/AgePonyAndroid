@@ -107,7 +107,12 @@ internal fun MinisignResultDetails(
                 when (r.failure) {
                     MinisignKeys.Failure.COMMENT_MISMATCH -> R.string.sign_minisign_reason_comment
                     MinisignKeys.Failure.MALFORMED -> R.string.sign_minisign_reason_malformed
-                    else -> if (forText) R.string.text_verify_mismatch else R.string.sign_minisign_reason_mismatch
+                    // An SLH-DSA signature covers the comment too: a changed one can't be told apart.
+                    else -> when {
+                        forText -> R.string.text_verify_mismatch
+                        r.algorithm == Minisign.Algorithm.SLH_DSA -> R.string.sign_minisign_reason_mismatch_slhdsa
+                        else -> R.string.sign_minisign_reason_mismatch
+                    }
                 }
             ),
             color = AgeStatus.colors.failure,

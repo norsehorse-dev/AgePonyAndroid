@@ -19,11 +19,15 @@
     <string name="identities_gen_title_ssh">SSH signing key</string>
     <!-- 5.4.0: Minisign. "Minisign" is the format's name and stays as it is in every language. -->
     <string name="identities_gen_title_minisign">Minisign signing key</string>
-    <string name="identities_gen_option_minisign">Minisign signing key (Ed25519)</string>
-    <string name="identities_gen_minisign_body">Creates a Minisign Ed25519 key, stored in your vault. It signs files as .minisig, which anyone can check with minisign and your public key. It only signs: it can\'t receive encrypted files. You can export it as minisign.pub and minisign.key to use the same key on a computer.</string>
+    <string name="identities_gen_option_minisign">Minisign signing key</string>
+    <string name="identities_gen_minisign_body">Creates a Minisign key, stored in your vault. It signs files, and anyone can check them with minisign and your public key. It only signs: it can\'t receive encrypted files. You can export it as minisign\'s own two files to use the same key on a computer.</string>
+    <string name="identities_gen_minisign_kind_slhdsa">Minisign 2 (SLH-DSA)</string>
+    <string name="identities_gen_minisign_kind_slhdsa_hint">Quantum-safe. Signs as .minisig2 files of about 10 KB. minisign 0.12 and older can only check Ed25519 signatures, so the people checking need minisign 2.</string>
+    <string name="identities_gen_minisign_kind_ed25519">Ed25519</string>
+    <string name="identities_gen_minisign_kind_ed25519_hint">Signs as short .minisig files that every version of minisign checks.</string>
     <string name="identities_minisign_export_hint">These are the two files minisign uses. The public key is for anyone who checks your signatures. The secret key file is locked with a password you choose.</string>
-    <string name="identities_minisign_export_public">Save the public key (minisign.pub)…</string>
-    <string name="identities_minisign_export_secret">Save the secret key (minisign.key)…</string>
+    <string name="identities_minisign_export_public">Save the public key (%1$s)…</string>
+    <string name="identities_minisign_export_secret">Save the secret key (%1$s)…</string>
     <string name="identities_minisign_exporting">Saving the secret key…</string>
     <string name="identities_minisign_public_saved">Public key saved.</string>
     <string name="identities_minisign_secret_saved">Secret key saved. Keep that file and its password safe.</string>
@@ -58,9 +62,11 @@
     <string name="identities_default_name_security">security key</string>
     <string name="identities_default_name_fido2">security key (decryption)</string>
     <string name="identities_default_name_minisign">Minisign key</string>
+    <string name="identities_default_name_minisign2">Minisign 2 key</string>
     <string name="identities_default_name_yubikey">YubiKey %1$s</string>
     <string name="identities_default_name_yubikey_plain">YubiKey</string>
     <string name="identities_default_name_ssh_rsa">SSH RSA</string>
+    <string name="identities_default_name_ssh_mldsa">SSH ML-DSA-44</string>
     <string name="identities_default_name_github_key">%1$s (key %2$d)</string>
     <string name="identities_default_name_restored">Restored key %1$d</string>
     <string name="identities_gen_x25519_body">Creates a fresh age X25519 key pair, stored in your vault.</string>
@@ -146,6 +152,7 @@
     <string name="identities_type_x25519">age X25519</string>
     <string name="identities_type_mlkem">Quantum-safe (ML-KEM-768 + X25519)</string>
     <string name="identities_type_ssh_ed25519">SSH Ed25519</string>
+    <string name="identities_type_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519 (signing only)</string>
     <string name="identities_type_ssh_rsa">SSH RSA</string>
     <string name="identities_type_hardware_key">Hardware key (P-256)</string>
     <string name="identities_type_sk_ed25519">Security key (Ed25519)</string>
@@ -155,6 +162,7 @@
     <string name="identities_type_yubikey">YubiKey (PIV P-256)</string>
     <string name="identities_type_fido2">Security key (age, FIDO2)</string>
     <string name="identities_type_minisign_ed25519">Minisign signing key (Ed25519)</string>
+    <string name="identities_type_minisign_slhdsa">Minisign 2 signing key (SLH-DSA)</string>
 
     <!-- Recipients -->
     <string name="identities_recipients_empty_title">No recipients yet</string>
