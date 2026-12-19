@@ -24,6 +24,10 @@ import kotlinx.coroutines.withContext
  *
  * USB is looked at only while this is waiting. A plugged-in device that turns out not to be a
  * FIDO key is skipped and the wait goes on, so a key can still be tapped.
+ *
+ * 5.4.0 (#10): with NFC switched off the wait still runs on USB, whether or not a key is
+ * plugged in yet, and it picks NFC up if it is switched on meanwhile. Only a phone that can't
+ * host USB is told to turn NFC on.
  */
 class SecurityKeyLink(private val activity: FragmentActivity) {
     private sealed class Key {
@@ -34,11 +38,8 @@ class SecurityKeyLink(private val activity: FragmentActivity) {
     suspend fun <T> withSecurityKey(block: suspend (CtapSession) -> T): T {
         val nfc = SecurityKeyTransport(activity)
         val usb = UsbKeys.manager(activity)
-        // No USB host, or NFC is off or missing and nothing is plugged in: the NFC path, which
-        // also says what is wrong with NFC.
-        if (usb == null || (!nfc.isAvailable() && UsbKeys.fidoCandidates(usb).isEmpty())) {
-            return nfc.withSecurityKey { block(it) }
-        }
+        // No USB host: the NFC path, which also says what is wrong with NFC.
+        if (usb == null) return nfc.withSecurityKey { block(it) }
         return when (val key = awaitKey(nfc, usb)) {
             is Key.Nfc -> nfc.withTag(key.tag) { block(it) }
             // Off the main thread: over USB the key can wait many seconds for a touch.
@@ -54,9 +55,12 @@ class SecurityKeyLink(private val activity: FragmentActivity) {
 
     private suspend fun awaitKey(nfc: SecurityKeyTransport, usb: UsbManager): Key = coroutineScope {
         val found = CompletableDeferred<Key>()
-        val nfcJob = if (nfc.isAvailable()) {
+        // A phone with NFC switched off waits for it to come on, so the key can be tapped after
+        // all; reader mode starts once it is.
+        val nfcJob = if (nfc.isPresent()) {
             launch {
                 try {
+                    while (!nfc.isAvailable()) delay(NFC_POLL_MS)
                     found.complete(Key.Nfc(nfc.awaitKeyTag()))
                 } catch (e: CancellationException) {
                     throw e
@@ -107,5 +111,6 @@ class SecurityKeyLink(private val activity: FragmentActivity) {
 
     private companion object {
         const val USB_POLL_MS = 300L
+        const val NFC_POLL_MS = 500L
     }
 }

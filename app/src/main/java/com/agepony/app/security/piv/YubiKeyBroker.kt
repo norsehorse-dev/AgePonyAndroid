@@ -30,6 +30,7 @@ import java.io.IOException
 import java.lang.ref.WeakReference
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * YubiKey PIV for age-plugin-yubikey keys: over NFC (5.0.0), or with the key plugged into the
@@ -217,10 +218,10 @@ object YubiKeyBroker {
         val activity = current?.get() ?: throw Piv.PivException("no foreground activity", reason = Piv.PivException.Reason.APP_NOT_OPEN)
         val usb = UsbKeys.manager(activity)
         val adapter = NfcAdapter.getDefaultAdapter(activity)
-        val nfc = adapter?.takeIf { it.isEnabled }
-        // With no NFC to wait on, the key has to be plugged in already. Otherwise say what is
-        // wrong with NFC, as before.
-        if (nfc == null && (usb == null || UsbKeys.firstSmartCard(usb) == null)) {
+        val nfcOnAtStart = adapter?.isEnabled == true
+        // With no NFC to wait on and no USB port to plug into, say what is wrong with NFC. On a
+        // phone that hosts USB the wait runs on USB instead, key plugged in yet or not (5.4.0).
+        if (!nfcOnAtStart && usb == null) {
             throw if (adapter == null) Piv.PivException("no NFC", reason = Piv.PivException.Reason.NO_NFC)
             else Piv.PivException("NFC is off", reason = Piv.PivException.Reason.NFC_OFF)
         }
@@ -230,25 +231,40 @@ object YubiKeyBroker {
         var plugged: UsbDevice? = null
         var cancelled = false
         cancelTap = { cancelled = true; latch.countDown() }
-        _prompt.value = Prompt.Tap(activity.getString(if (usb != null) messageWithUsb else message))
+        _prompt.value = Prompt.Tap(
+            activity.getString(
+                when {
+                    usb == null -> message
+                    adapter == null -> R.string.core_yubikey_plug_only
+                    !nfcOnAtStart -> R.string.core_yubikey_plug_nfc_off
+                    else -> messageWithUsb
+                }
+            )
+        )
         val main = Handler(Looper.getMainLooper())
-        if (nfc != null) {
-            main.post {
-                runCatching {
-                    nfc.enableReaderMode(
-                        activity,
-                        { t -> tag = t; latch.countDown() },
-                        NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK,
-                        Bundle().apply { putInt(NfcAdapter.EXTRA_READER_PRESENCE_CHECK_DELAY, 250) },
-                    )
-                }.onFailure { if (usb == null) latch.countDown() }
+        val readerStarted = AtomicBoolean(false)
+        val startReader = {
+            if (adapter != null && readerStarted.compareAndSet(false, true)) {
+                main.post {
+                    runCatching {
+                        adapter.enableReaderMode(
+                            activity,
+                            { t -> tag = t; latch.countDown() },
+                            NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK,
+                            Bundle().apply { putInt(NfcAdapter.EXTRA_READER_PRESENCE_CHECK_DELAY, 250) },
+                        )
+                    }.onFailure { if (usb == null) latch.countDown() }
+                }
             }
         }
+        if (nfcOnAtStart) startReader()
         // USB is looked at only while this prompt is up.
         val watcher = usb?.let { manager ->
             Thread {
                 try {
                     while (latch.count > 0) {
+                        // NFC switched on while waiting: the key can be held to the phone after all.
+                        if (!readerStarted.get() && adapter?.isEnabled == true) startReader()
                         val device = UsbKeys.firstSmartCard(manager)
                         if (device != null) {
                             plugged = device
@@ -282,7 +298,7 @@ object YubiKeyBroker {
             watcher?.interrupt()
             cancelTap = null
             _prompt.value = null
-            if (nfc != null) main.post { runCatching { nfc.disableReaderMode(activity) } }
+            if (adapter != null && readerStarted.get()) main.post { runCatching { adapter.disableReaderMode(activity) } }
         }
     }
 

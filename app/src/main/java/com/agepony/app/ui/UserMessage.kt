@@ -164,7 +164,9 @@ object UserMessage {
         is NoMatchingVaultIdentityException -> res(R.string.error_no_matching_identity)
         is WrongPassphraseException -> res(R.string.error_wrong_passphrase)
         is ScryptMemoryException ->
-            if (e.whileDecrypting) {
+            if (e.whileDecrypting && e.exceedsHeapLimit) {
+                res(R.string.error_scrypt_memory_decrypt_limit, e.needed shr 20, e.heapLimit shr 20)
+            } else if (e.whileDecrypting) {
                 res(R.string.error_scrypt_memory_decrypt, e.needed shr 20, e.available shr 20)
             } else {
                 res(R.string.error_scrypt_memory_encrypt, e.workFactor, e.needed shr 20, e.available shr 20)

@@ -159,5 +159,8 @@
     <string name="core_password_only_biometric_pin">Biometrics only needs your PIN as the way back in if your biometrics change. Choose another lock above before removing it.</string>
     <string name="core_password_only_biometric_password">Biometrics only needs your password as the way back in if your biometrics change. Choose another lock above before removing it.</string>
     <string name="core_yubikey_tap_read_usb">Hold your YubiKey to the back of the phone, or plug it in, to read its age key.</string>
+    <!-- 5.4.0: NFC is off, or the phone has none, and the YubiKey can still be plugged in -->
+    <string name="core_yubikey_plug_nfc_off">Plug in your YubiKey and touch it if it blinks, or turn on NFC to hold it to the back of the phone.</string>
+    <string name="core_yubikey_plug_only">Plug in your YubiKey and touch it if it blinks.</string>
     <string name="core_yubikey_tap_decrypt_usb">Hold your YubiKey to the back of the phone to decrypt, or plug it in and touch it if it blinks.</string>
 </resources>

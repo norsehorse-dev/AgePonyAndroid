@@ -56,6 +56,9 @@ class SecurityKeyTransport(private val activity: FragmentActivity) {
 
     fun isAvailable(): Boolean = adapter?.isEnabled == true
 
+    /** True when this phone has NFC, switched on or not (5.4.0). */
+    fun isPresent(): Boolean = adapter != null
+
     /**
      * Wait for a security key tap, select the applet, and run [block] against the live
      * session. Reader mode is torn down when [block] returns or throws.

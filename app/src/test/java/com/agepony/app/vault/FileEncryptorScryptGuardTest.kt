@@ -52,4 +52,38 @@ class FileEncryptorScryptGuardTest {
         // Even 2^16 is refused when almost nothing is free.
         assertFalse(FileEncryptor.scryptFitsIn(16, 50L * 1024 * 1024))
     }
+
+    @Test
+    fun aFirstNoIsCheckedAgainAfterCollecting() {
+        // The reported case: 2^18 needs 256 MiB plus headroom, and an earlier scrypt block that
+        // nothing uses any more was still counted, leaving about 258 MiB "free".
+        var free = 258L shl 20
+        var collected = 0
+        assertTrue(FileEncryptor.scryptFitsAfterCollecting(18, { free }, { collected++; free = 500L shl 20 }))
+        assertEquals(1, collected)
+    }
+
+    @Test
+    fun nothingIsCollectedWhenItFitsAtOnce() {
+        var collected = 0
+        assertTrue(FileEncryptor.scryptFitsAfterCollecting(18, { 500L shl 20 }, { collected++ }))
+        assertEquals(0, collected)
+    }
+
+    @Test
+    fun stillRefusedWhenCollectingFreesTooLittle() {
+        var collected = 0
+        assertFalse(FileEncryptor.scryptFitsAfterCollecting(18, { 258L shl 20 }, { collected++ }))
+        assertEquals(2, collected)
+    }
+
+    @Test
+    fun tellsAFileThisPhoneCanNeverOpenFromOneThatDidNotFitJustNow() {
+        // 2^18 in a 512 MiB heap fits when the heap is empty; in a 256 MiB heap it never does.
+        assertFalse(FileEncryptor.scryptExceedsLimit(18, 512L shl 20))
+        assertTrue(FileEncryptor.scryptExceedsLimit(18, 256L shl 20))
+        assertTrue(FileEncryptor.scryptExceedsLimit(20, 512L shl 20))
+        val e = ScryptMemoryException(18, FileEncryptor.scryptMemoryBytes(18), 100L shl 20, whileDecrypting = true, heapLimit = 256L shl 20)
+        assertTrue(e.exceedsHeapLimit)
+    }
 }

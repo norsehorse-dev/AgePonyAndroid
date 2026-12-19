@@ -52,25 +52,33 @@ class WrongPassphraseException : Exception("Wrong passphrase, or this file isn't
 /**
  * scrypt would need more memory than this device has free. Raised before any work starts, so the
  * user gets an accurate explanation instead of an OutOfMemoryError halfway through a file.
+ *
+ * The memory is the app's own working memory (its Java heap), not the phone's RAM or storage.
+ * [heapLimit] is the most that heap can ever hold, so [exceedsHeapLimit] tells a file this phone
+ * can never open from one that didn't fit at this moment (5.4.0).
  */
 class ScryptMemoryException(
     val workFactor: Int,
     val needed: Long,
     val available: Long,
     val whileDecrypting: Boolean = false,
-) : Exception(scryptMemoryMessage(needed, available, workFactor, whileDecrypting))
+    val heapLimit: Long = Runtime.getRuntime().maxMemory(),
+) : Exception(scryptMemoryMessage(needed, available, workFactor, whileDecrypting)) {
+    /** True when scrypt at this work factor can't fit in the app's memory even when it is empty. */
+    val exceedsHeapLimit: Boolean get() = FileEncryptor.scryptExceedsLimit(workFactor, heapLimit)
+}
 
 private fun scryptMemoryMessage(needed: Long, available: Long, workFactor: Int, whileDecrypting: Boolean): String {
     val needMb = needed shr 20
     val freeMb = available shr 20
     return if (whileDecrypting) {
-        "Opening this file needs about " + needMb + " MB to derive its passphrase key, and only " +
-            "about " + freeMb + " MB is free on this device. The work factor was set when the file " +
+        "Opening this file needs about " + needMb + " MB of working memory to derive its passphrase " +
+            "key, and the app has only about " + freeMb + " MB free. The work factor was set when the file " +
             "was made (some tools raise it on fast machines), so if you control the original, " +
             "re-encrypt it at a lower work factor."
     } else {
         "Deriving a key at work factor 2^" + workFactor + " needs about " + needMb +
-            " MB, and only about " + freeMb + " MB is free on this device. Lower the " +
+            " MB of working memory, and the app has only about " + freeMb + " MB free. Lower the " +
             "passphrase work factor in Settings, or encrypt to a recipient key instead."
     }
 }
@@ -104,9 +112,39 @@ object FileEncryptor {
         return runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory())
     }
 
-    /** Whether scrypt at [workFactor] should fit in what is left, with headroom to spare. */
+    /**
+     * Whether scrypt at [workFactor] should fit in what is left, with headroom to spare.
+     *
+     * 5.4.0: a first "no" is checked again after collecting garbage. Free heap as the runtime
+     * reports it still counts blocks nothing uses any more, and the usual one is scrypt's own
+     * 256 MiB block from a moment ago (checking which key opens a file derives the key once, and
+     * the decrypt derives it again), so a file that fits was being refused by a few MB. The
+     * runtime would collect before failing an allocation; this check has to do the same.
+     */
     fun scryptFitsInMemory(workFactor: Int): Boolean =
-        scryptFitsIn(workFactor, freeHeapBytes())
+        scryptFitsAfterCollecting(workFactor, ::freeHeapBytes, ::collectGarbage)
+
+    /** Pure form of the retry in [scryptFitsInMemory]: [collect] runs only after a first "no". */
+    internal fun scryptFitsAfterCollecting(workFactor: Int, freeBytes: () -> Long, collect: () -> Unit): Boolean {
+        if (scryptFitsIn(workFactor, freeBytes())) return true
+        repeat(COLLECT_ATTEMPTS) {
+            collect()
+            if (scryptFitsIn(workFactor, freeBytes())) return true
+        }
+        return false
+    }
+
+    private const val COLLECT_ATTEMPTS = 2
+
+    private fun collectGarbage() {
+        // Runtime.gc() and not System.gc(): Android may skip the second.
+        Runtime.getRuntime().gc()
+        System.runFinalization()
+    }
+
+    /** Whether scrypt at [workFactor] can't fit in a heap of [heapLimit] bytes even when empty. */
+    fun scryptExceedsLimit(workFactor: Int, heapLimit: Long): Boolean =
+        !scryptFitsIn(workFactor, heapLimit)
 
     /** Pure form of [scryptFitsInMemory], taking the free-byte figure so it can be tested. */
     fun scryptFitsIn(workFactor: Int, freeBytes: Long): Boolean =

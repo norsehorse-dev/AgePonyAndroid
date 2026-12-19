@@ -34,7 +34,10 @@ import com.agepony.app.vault.isDeviceBound
 import com.agepony.app.ui.components.KeyBlock
 import com.agepony.app.ui.components.QrImage
 import com.agepony.app.ui.components.PostQuantumBadge
+import com.agepony.app.vault.StoredIdentity
 import com.agepony.app.vault.StoredIdentityType
+import com.agepony.app.vault.b64d
+import com.agepony.core.recipients.YubiKeyStub
 import com.agepony.app.vault.Vault
 import com.agepony.app.vault.isPostQuantum
 import com.agepony.app.vault.isPrivateKeyExportable
@@ -209,9 +212,9 @@ fun IdentityDetail(
                     Text(stringResource(R.string.identities_paper_backup_button))
                 }
             }
-            if (identity.type.isDeviceBound) {
+            keyCustodyNote(identity)?.let { note ->
                 Text(
-                    stringResource(R.string.identities_device_bound_note),
+                    stringResource(note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp),
@@ -308,6 +311,22 @@ private fun typeLabel(t: StoredIdentityType): Int = when (t) {
     StoredIdentityType.HARDWARE_TAG_PQ -> R.string.identities_type_hardware_tag_pq
     StoredIdentityType.YUBIKEY_PIV -> R.string.identities_type_yubikey
     StoredIdentityType.FIDO2_HMAC -> R.string.identities_type_fido2
+}
+
+/**
+ * For a key that isn't simply in the vault, the line saying where each part of it is kept and
+ * what the phone gets to see (5.4.0, #10). The quantum-safe hardware key has its own line: only
+ * its P-256 half is in secure hardware.
+ */
+@StringRes
+private fun keyCustodyNote(identity: StoredIdentity): Int? = when (identity.type) {
+    StoredIdentityType.HARDWARE_TAG_PQ -> R.string.identities_note_hardware_pq
+    StoredIdentityType.FIDO2_HMAC -> R.string.identities_note_fido2
+    StoredIdentityType.YUBIKEY_PIV -> {
+        val hybrid = runCatching { YubiKeyStub.fromBytes(b64d(identity.privateKeyB64)).hybrid }.getOrDefault(false)
+        if (hybrid) R.string.identities_note_yubikey_hybrid else null
+    }
+    else -> if (identity.type.isDeviceBound) R.string.identities_device_bound_note else null
 }
 
 /**

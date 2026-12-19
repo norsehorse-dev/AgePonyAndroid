@@ -30,9 +30,11 @@
     <string name="error_wrong_passphrase">Wrong passphrase, or this file isn\'t encrypted with a passphrase.</string>
     <string name="error_mismatched_labels">Some of these recipients can\'t share a file with the others, such as quantum-safe and classic keys.</string>
     <!-- %1$d: megabytes needed; %2$d: megabytes free -->
-    <string name="error_scrypt_memory_decrypt">Opening this file needs about %1$d MB to derive its passphrase key, and only about %2$d MB is free on this phone. The work factor was set when the file was made, so if you control the original, encrypt it again at a lower work factor.</string>
+    <string name="error_scrypt_memory_decrypt">Opening this file needs about %1$d MB of working memory to derive its passphrase key, and AgePony has only about %2$d MB free right now. This is the app\'s memory, not storage space. Close AgePony completely, open it again and decrypt the file first.</string>
+    <!-- 5.4.0. %1$d: megabytes needed; %2$d: the most megabytes the app can ever use -->
+    <string name="error_scrypt_memory_decrypt_limit">Opening this file needs about %1$d MB of working memory to derive its passphrase key, and an app on this phone can use about %2$d MB at most. This is the app\'s memory, not storage space. The work factor was set when the file was made, so if you control the original, encrypt it again at a lower work factor.</string>
     <!-- %1$d: work factor exponent; %2$d: megabytes needed; %3$d: megabytes free -->
-    <string name="error_scrypt_memory_encrypt">A passphrase at work factor 2^%1$d needs about %2$d MB, and only about %3$d MB is free on this phone. Lower the passphrase work factor in Settings, or encrypt to a recipient instead.</string>
+    <string name="error_scrypt_memory_encrypt">A passphrase at work factor 2^%1$d needs about %2$d MB of working memory, and AgePony has only about %3$d MB free right now. This is the app\'s memory, not storage space. Lower the passphrase work factor in Settings, or encrypt to a recipient instead.</string>
 
     <!-- age format -->
     <string name="error_not_age_file">That isn\'t an age-encrypted file.</string>

@@ -11,14 +11,36 @@ data class UsbInterfaceKind(val usbClass: Int, val subclass: Int, val protocol: 
  * read without permission. So this first pass keeps the permission dialog away from devices that
  * plainly aren't keys: anything with an audio, storage, network or other ordinary interface is
  * out, and so is a device whose only HID interfaces are boot keyboards or mice.
+ *
+ * 5.4.0 (#10): a serial port next to the HID interface no longer rules a device out. Security
+ * keys built on a microcontroller board show up as a composite device with a CDC serial port for
+ * their console, and they were being passed over.
  */
 object UsbKeyFilter {
     const val CLASS_HID = 0x03
     const val CLASS_SMART_CARD = 0x0B
     const val CLASS_VENDOR = 0xFF
+    const val CLASS_CDC = 0x02
+    const val CLASS_CDC_DATA = 0x0A
+    const val CLASS_APPLICATION = 0xFE
     private const val HID_SUBCLASS_BOOT = 0x01
+    private const val CDC_SUBCLASS_ACM = 0x02
+    private const val APPLICATION_SUBCLASS_DFU = 0x01
 
     private val keyClasses = setOf(CLASS_HID, CLASS_SMART_CARD, CLASS_VENDOR)
+
+    /**
+     * An interface a security key may carry next to its HID one. A CDC control interface counts
+     * only as a serial port (ACM): the same class with another subclass is a network adapter or
+     * a modem. Firmware update (DFU) comes with the same boards.
+     */
+    private fun mayAccompanyKey(kind: UsbInterfaceKind): Boolean = when (kind.usbClass) {
+        in keyClasses -> true
+        CLASS_CDC -> kind.subclass == CDC_SUBCLASS_ACM
+        CLASS_CDC_DATA -> true
+        CLASS_APPLICATION -> kind.subclass == APPLICATION_SUBCLASS_DFU
+        else -> false
+    }
 
     /** A smart card (CCID) interface: what PIV on a YubiKey is reached through. */
     fun hasSmartCard(interfaces: List<UsbInterfaceKind>): Boolean =
@@ -31,6 +53,6 @@ object UsbKeyFilter {
     /** True when the device could be a FIDO security key. */
     fun mayBeSecurityKey(interfaces: List<UsbInterfaceKind>): Boolean =
         interfaces.isNotEmpty() &&
-            interfaces.all { it.usbClass in keyClasses } &&
+            interfaces.all(::mayAccompanyKey) &&
             interfaces.any(::isFidoCandidate)
 }

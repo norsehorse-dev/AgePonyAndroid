@@ -16,13 +16,18 @@ came by email.
 
 | Item | Source | RC | State |
 | --- | --- | --- | --- |
-| 1. Use a plugged-in security key when NFC is off | #10 | RC1 | Planned |
-| 2. Say which part of a key leaves the key | #10 | RC1 | Planned |
+| 1. Use a plugged-in security key when NFC is off | #10 | RC1 | Green 2026-12-18 (build and device pass) |
+| 2. Say which part of a key leaves the key | #10 | RC1 | Green 2026-12-18 (build and device pass) |
 | 3. Minisign format spike: pin Minisign 2's exact format | Needed by 4, 5 | RC2 | Planned |
 | 4. Minisign keys and signatures (Ed25519, `.minisig`) | Email request, 2026-12-14 | RC2 | Planned |
 | 5. Minisign 2 keys and signatures (SLH-DSA, `.minisig2`) | Email request, 2026-12-14 | RC3 | Planned |
 | 6. Minisign keys in backups, paper and transfer | Needed by 4, 5 | RC3 | Planned |
 | 7. New strings in all eleven languages | Every release | RC4 | Planned |
+| 8. `ssh-mldsa44-ed25519` keys: import, sign, verify | #23 | RC3 | Planned (placed 2026-12-18; iOS 5.4.0 carries it too) |
+| 9. Passphrase files refused for lack of memory | Email report, 2026-12-17 | RC1 | Green 2026-12-18 (build and device pass; Android only) |
+
+RC1 also carries item 9, placed there on 2026-12-18, and the same wait-on-USB fix for YubiKey
+PIV. Item 8 goes in RC3 with SLH-DSA, on both platforms.
 
 RC1 is small and fixes what #10 found, so it can go out on its own as a GitHub RC for the
 reporter. RC2 is classic Minisign, which can be checked against `minisign` on the Mac before
@@ -71,6 +76,69 @@ Changes: `identities_gen_fido2_body` loses "Nothing secret is kept on this phone
 first fact; one line each on the identity detail screen for the three types (new strings);
 `identities_device_bound_note` is not used for the PQ type any more, since its ML-KEM half isn't
 in secure hardware.
+
+### RC1 as written (2026-12-18)
+
+Reported green 2026-12-18. versionCode 24 and versionName 5.4.0 were set after the pass.
+
+Item 1:
+
+- `UsbKeyFilter.mayBeSecurityKey` keeps its allow-list instead of becoming a block-list: next to
+  HID, smart card and vendor interfaces it now accepts a CDC serial port (class 0x02 with the ACM
+  subclass only, and CDC data 0x0A) and firmware update (0xFE, DFU). CDC with any other subclass
+  is a network adapter or modem and stays out, as do audio, storage and wireless. Stricter than
+  "no audio, storage or network", so a webcam or printer with a HID interface still gets no
+  permission dialog. New cases in `UsbKeyFilterTest`.
+- `SecurityKeyLink.withSecurityKey`: the NFC-only path is now only for phones with no USB host.
+  With NFC off the wait runs on USB whether or not a key is plugged in yet, and it starts NFC
+  reader mode if NFC is switched on during the wait. A phone with USB host and no NFC hardware
+  waits on USB too, where it used to say the phone has no NFC.
+- `securityKeyWorkingText` shows `sign_working_security_key_plug` ("Plug in your security key, or
+  turn on NFC to tap it.") while NFC is off, and `sign_working_security_key_plug_only` on a phone
+  with no NFC. Both follow NFC being switched on while the line shows.
+- YubiKey PIV had the same gap and is fixed the same way (decided 2026-12-18):
+  `YubiKeyBroker.withCard` refuses for NFC only on a phone with no USB host; otherwise it waits
+  on USB, starts reader mode if NFC comes on during the wait, and shows
+  `core_yubikey_plug_nfc_off` or, with no NFC hardware, `core_yubikey_plug_only`.
+
+Item 2:
+
+- `identities_gen_fido2_body` reworded (English). Its ten translations still carry the old last
+  sentence until RC4, so RC4 has to redo this key, not only add the new ones.
+- New `identities_note_fido2`, `identities_note_yubikey_hybrid`, `identities_note_hardware_pq`,
+  shown on the identity detail screen through `keyCustodyNote` in `IdentityDetail.kt`. The
+  hybrid YubiKey line shows only for a hybrid stub; a classic PIV key gets no line.
+  `identities_device_bound_note` is now only for `HARDWARE_KEY` and `HARDWARE_TAG`.
+
+Item 9:
+
+- Likely cause, read from the code and not reproduced: checking which key opens a file
+  (`DecryptFlow.headerOpensWith`) runs scrypt once, and the decrypt runs it again. The first
+  256 MiB block is garbage by then but not collected, and the free-heap figure counts it as
+  used, so in a 512 MiB heap the check comes up about 30 MB short. That matches the report.
+- `FileEncryptor.scryptFitsInMemory` now collects garbage and measures again (twice at most)
+  before it refuses. Pure form `scryptFitsAfterCollecting`, tested in
+  `FileEncryptorScryptGuardTest`.
+- `ScryptMemoryException` carries the heap's limit. A work factor that can't fit even in an
+  empty heap gets `error_scrypt_memory_decrypt_limit` (encrypt it again lower); one that didn't
+  fit at that moment gets the reworded `error_scrypt_memory_decrypt` (close the app, open it,
+  decrypt first). Both, and `error_scrypt_memory_encrypt`, now say this is the app's working
+  memory and not storage. The two reworded keys keep their arguments; their translations are
+  stale until RC4.
+- Still open: a phone whose large heap is under 288 MiB can't open a work factor 18 file while
+  scrypt is on the Java heap. It now gets the "at most" message.
+
+Device pass for RC1:
+
+- FIDO2 over USB-C with NFC off: import an age-plugin-fido2-hmac identity and decrypt, key
+  plugged in before and after starting; then with NFC on and the key tapped; then NFC switched
+  on during the wait.
+- A USB keyboard plugged in during the wait brings up no permission dialog.
+- YubiKey PIV decrypt with NFC off, key plugged in after starting.
+- Identity detail lines for a FIDO2 key, a hybrid YubiKey key, a quantum-safe hardware key, and
+  none on a classic YubiKey key.
+- Passphrase file at work factor 18: encrypt, then decrypt, several times in a row without
+  closing the app.
 
 ## RC2
 
@@ -145,6 +213,63 @@ Check: vectors from item 3 both ways with `minisign` 2.0.0 on the Mac.
 All new strings from RC1 to RC3 into de, es, fr, it, pt-BR, ru, zh-Hans, uk, fa, ar,
 multi-agent, same wording as iOS for the same screens, `tools/check_strings.py` at 0 problems on
 the new keys. "Minisign" stays untranslated.
+
+## Added 2026-12-17 (item 8 is in RC3, item 9 in RC1, both placed 2026-12-18)
+
+### 8. OpenSSH `ssh-mldsa44-ed25519` keys (#23)
+
+The issue says OpenSSH 10.6 turns on the hybrid post-quantum key type `ssh-mldsa44-ed25519`, and
+that AgePony shows such a key as "line could not be read". A second user confirmed the same on
+the issue the same day.
+
+Decided 2026-12-17: signing only, in 5.4.0. AgePony imports these keys, signs with them and
+verifies signatures made with OpenSSH. It does not encrypt to them: this is a signature
+algorithm, and age's SSH recipients exist only for Ed25519 and RSA. The reply on the issue says
+so.
+
+Not looked at yet:
+
+- Which library does ML-DSA-44 here, and the exact key and signature encoding OpenSSH uses.
+- Fixtures made with a current `ssh-keygen`, so signatures are checked both ways as the
+  Ed25519 and RSA ones are.
+- Whether iOS 5.4.0 carries it too (this plan calls 5.4.0 the same release on both).
+- Which RC it goes in.
+
+AgePony Desktop has the same request as its #6, where it waits on the `ssh-key` crate.
+
+### 9. Passphrase files refused for lack of memory (email report)
+
+A user encrypted an 800 KB file with a passphrase and could not decrypt it: AgePony said about
+30 MB of memory was missing, on a phone with 400 GB of storage free. The user took the message
+to be about storage.
+
+Read in the code at `5ece5ac`: before scrypt runs, `FileEncryptor` checks that the memory scrypt
+needs at the file's work factor, plus `SCRYPT_HEADROOM` (32 MiB), fits in the free Java heap
+(`maxMemory - (totalMemory - freeMemory)`). At work factor 18 that is 256 MiB plus the headroom,
+whatever the file's size. `largeHeap` is on. So the check depends on how much of the app's heap
+is in use at that moment, and the message does not say that it means the app's memory.
+
+Decided 2026-12-17: fixed in the next Android update, whichever version that is. Both the check
+and the wording change. How the check changes is open:
+
+- Whether collecting garbage before measuring is enough.
+- Whether a phone whose large heap is under 288 MiB can open a work factor 18 file at all with
+  scrypt on the Java heap.
+- The message has to say this is the app's working memory, not storage, and what to do.
+
+Not reproduced on a device. The user was told to close AgePony fully, open it again and decrypt
+first, and was asked for the version, the phone model and the exact message. No answer yet.
+
+### Follow-ups, 2026-12-18
+
+- Item 8: the reporter asked on the issue for encrypt-only with age and sign-only with SSH. That is how the app
+  already works; answered there. No change to the item.
+- Item 9: the user wrote back without the version, phone model or message text. He says the phone has 12 GB of
+  RAM with 60 percent in use and asks what the peak is. Answered: the limit is the app's own heap, and the peak
+  is the one 256 MiB block. Asked again for the three details.
+- The same email has two sentences that may say an encrypted file becomes readable when its extension is
+  changed back, tried on a .txt. It may only mean the decrypted file needed its extension restored. He was asked
+  for exact steps and a test file. Nothing is known until he answers.
 
 ## Out of scope
 

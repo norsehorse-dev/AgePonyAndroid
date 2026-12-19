@@ -68,7 +68,7 @@
     <string name="identities_error_enroll_failed">Enrollment failed. Make sure NFC is on and hold the key steady.</string>
     <string name="identities_enroll">Enroll</string>
     <string name="identities_enroll_busy">Tap your key…</string>
-    <string name="identities_gen_fido2_body">Makes an age key on a FIDO2 security key (YubiKey, Token2), the same way age-plugin-fido2-hmac does, so the key also works with that plugin on a computer. It works over NFC or USB-C. Nothing secret is kept on this phone.</string>
+    <string name="identities_gen_fido2_body">Makes an age key on a FIDO2 security key (YubiKey, Token2), the same way age-plugin-fido2-hmac does, so the key also works with that plugin on a computer. It works over NFC or USB-C. For each decrypt the security key gives this phone the age key, which AgePony holds in memory for that decrypt and then wipes. Nothing secret is stored on the phone.</string>
     <string name="identities_fido2_pq_hint">On a computer, a quantum-safe key needs age-plugin-fido2-hmac 0.6.0 or later.</string>
     <string name="identities_fido2_pin_switch">Ask for the key\'s PIN to decrypt</string>
     <string name="identities_fido2_pin_hint">This can\'t be changed later. Without it, anyone holding the security key can decrypt.</string>
@@ -103,6 +103,10 @@
     <string name="identities_reveal_no_lock">Your vault has no lock set, so the private key can be revealed directly.</string>
     <string name="identities_paper_backup_button">Paper backup…</string>
     <string name="identities_device_bound_note">This key lives in this device\'s secure hardware. It can\'t be exported, moved, or backed up.</string>
+    <!-- 5.4.0 (#10): which part of a key leaves the key -->
+    <string name="identities_note_fido2">For each decrypt this security key gives the phone the age key. AgePony holds it in memory for that decrypt and then wipes it. Nothing secret is stored on the phone.</string>
+    <string name="identities_note_yubikey_hybrid">The P-256 half of this key never leaves the YubiKey. The ML-KEM half is stored on the YubiKey behind its PIN, and the phone reads it for each decrypt.</string>
+    <string name="identities_note_hardware_pq">The P-256 half of this key is in this device\'s secure hardware. The ML-KEM half is in AgePony\'s vault on this device, not in secure hardware. The key can\'t be exported, moved, or backed up.</string>
     <string name="identities_set_active">Set as active identity</string>
     <string name="identities_is_active_note">This is your active identity (the default recipient when you encrypt to yourself).</string>
     <string name="identities_delete_button">Delete identity</string>
