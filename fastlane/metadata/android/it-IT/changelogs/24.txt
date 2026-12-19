@@ -1,0 +1,9 @@
+AgePony 5.4.0
+
+- Firma file e testo con chiavi Minisign, anche Minisign 2 post-quantistica
+- Verifica le firme Minisign e salva i firmatari come attendibili
+- Chiavi SSH post-quantistiche (ML-DSA-44 + Ed25519): crea, importa e firma
+- Chiavi Minisign incluse nei trasferimenti di chiavi e nei backup
+- Le chiavi di sicurezza via USB funzionano con NFC disattivato
+- Le chiavi hardware indicano quale parte lascia la chiave
+- La verifica di un file chiede la firma in un secondo passaggio

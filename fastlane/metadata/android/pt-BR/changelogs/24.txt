@@ -1,0 +1,9 @@
+AgePony 5.4.0
+
+- Assine arquivos e textos com chaves Minisign, inclusive Minisign 2 pós-quântica
+- Verifique assinaturas Minisign e salve signatários como confiáveis
+- Chaves SSH pós-quânticas (ML-DSA-44 + Ed25519): crie, importe e assine
+- Chaves Minisign entram nas transferências de chaves e nos backups
+- Chaves de segurança conectadas via USB funcionam com NFC desligado
+- Chaves de hardware mostram qual parte sai da chave
+- Verificar um arquivo pede a assinatura numa segunda etapa

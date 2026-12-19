@@ -1,0 +1,9 @@
+AgePony 5.4.0
+
+- Sign files and text with Minisign keys, including quantum-safe Minisign 2
+- Verify Minisign signatures and save their signers as trusted
+- Quantum-safe SSH keys (ML-DSA-44 + Ed25519): make, import and sign
+- Minisign keys go along in key transfers and backups
+- Security keys plugged in over USB work with NFC off
+- Hardware keys show which part leaves the key
+- Verifying a file asks for its signature as a second step

@@ -1,0 +1,9 @@
+AgePony 5.4.0
+
+- Firma archivos y texto con claves Minisign, incluida Minisign 2 poscuántica
+- Verifica firmas Minisign y guarda sus firmantes como de confianza
+- Claves SSH poscuánticas (ML-DSA-44 + Ed25519): crear, importar y firmar
+- Las claves Minisign van en transferencias de claves y copias de seguridad
+- Las llaves de seguridad por USB funcionan con NFC desactivado
+- Las claves de hardware indican qué parte sale de la clave
+- Verificar un archivo pide su firma como segundo paso

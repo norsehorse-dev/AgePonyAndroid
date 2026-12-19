@@ -1,0 +1,9 @@
+AgePony 5.4.0
+
+- Signez fichiers et texte avec des clés Minisign, dont Minisign 2 post-quantique
+- Vérifiez les signatures Minisign et ajoutez les signataires de confiance
+- Clés SSH post-quantiques (ML-DSA-44 + Ed25519) : création, import, signature
+- Clés Minisign incluses dans les transferts de clés et sauvegardes
+- Clés de sécurité en USB utilisables sans activer le NFC
+- Les clés matérielles indiquent quelle partie quitte la clé
+- Vérifier un fichier demande ensuite sa signature

@@ -1,0 +1,9 @@
+AgePony 5.4.0
+
+- Dateien und Text mit Minisign signieren, auch quantensicher mit Minisign 2
+- Minisign-Signaturen prüfen, Signierer als vertrauenswürdig speichern
+- Quantensichere SSH-Schlüssel (ML-DSA-44 + Ed25519): erzeugen, importieren, signieren
+- Minisign-Schlüssel auch in Schlüsselübertragungen und Backups
+- USB-Sicherheitsschlüssel gehen auch bei ausgeschaltetem NFC
+- Hardwareschlüssel zeigen, welcher Teil den Schlüssel verlässt
+- Datei prüfen: Signatur folgt im zweiten Schritt
