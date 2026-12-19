@@ -46,6 +46,18 @@
     <string name="identities_gen_option_quantum_safe">Quantum-safe (ML-KEM-768)</string>
     <string name="identities_gen_option_hardware_decrypt">Hardware decryption key (this device)</string>
     <string name="identities_gen_option_ssh">SSH signing key (Ed25519)</string>
+    <string name="identities_gen_option_ssh_mldsa">SSH signing key, quantum-safe (ML-DSA-44 + Ed25519)</string>
+    <string name="identities_gen_title_ssh_mldsa">Quantum-safe SSH signing key</string>
+    <string name="identities_gen_ssh_mldsa_body">Creates an ssh-mldsa44-ed25519 key, stored in your vault: OpenSSH 10.6\'s quantum-safe key type, made of an ML-DSA-44 key and an Ed25519 key that both sign. Use it to sign files and text here, and save it as an OpenSSH key file to use it with ssh. It only signs: it can\'t receive encrypted files. Checking its signatures needs OpenSSH 10.6 or newer.</string>
+    <string name="identities_ssh_export_hint">These are the two files ssh uses. The public key line is for anyone who checks your signatures or lets you log in. The private key file is locked with a passphrase you choose.</string>
+    <string name="identities_ssh_export_public">Save the public key (%1$s)…</string>
+    <string name="identities_ssh_export_private">Save the private key file (%1$s)…</string>
+    <string name="identities_ssh_exporting">Saving the private key…</string>
+    <string name="identities_ssh_export_public_saved">Public key saved.</string>
+    <string name="identities_ssh_export_private_saved">Private key file saved. Keep that file and its passphrase safe.</string>
+    <string name="identities_ssh_export_failed">Couldn\'t save the key file.</string>
+    <string name="identities_ssh_passphrase_title">Passphrase for the key file</string>
+    <string name="identities_ssh_passphrase_body">The private key file is locked with this passphrase, the way ssh-keygen locks its own. ssh asks for it when the key is used.</string>
     <string name="identities_gen_option_hardware">Hardware signing key (this device)</string>
     <string name="identities_gen_option_security">Security key for signing (FIDO)</string>
     <string name="identities_gen_option_fido2">Security key for decryption (FIDO2)</string>
@@ -152,7 +164,7 @@
     <string name="identities_type_x25519">age X25519</string>
     <string name="identities_type_mlkem">Quantum-safe (ML-KEM-768 + X25519)</string>
     <string name="identities_type_ssh_ed25519">SSH Ed25519</string>
-    <string name="identities_type_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519 (signing only)</string>
+    <string name="identities_type_ssh_mldsa44_ed25519">SSH signing key, quantum-safe (ML-DSA-44 + Ed25519)</string>
     <string name="identities_type_ssh_rsa">SSH RSA</string>
     <string name="identities_type_hardware_key">Hardware key (P-256)</string>
     <string name="identities_type_sk_ed25519">Security key (Ed25519)</string>

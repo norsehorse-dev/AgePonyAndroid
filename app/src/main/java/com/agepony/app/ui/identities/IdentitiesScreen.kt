@@ -375,6 +375,7 @@ private enum class GenKeyType(@param:StringRes val title: Int) {
     SECURITY(R.string.identities_gen_title_security),
     SECURITY_DECRYPT(R.string.identities_gen_title_fido2),
     MINISIGN(R.string.identities_gen_title_minisign),
+    SSH_MLDSA(R.string.identities_gen_title_ssh_mldsa),
 }
 
 @Composable
@@ -396,6 +397,7 @@ private fun GenerateIdentity(
         GenKeyType.SECURITY -> GenerateSecurityKey(vault, onDone)
         GenKeyType.SECURITY_DECRYPT -> GenerateFido2HmacKey(vault, onDone)
         GenKeyType.MINISIGN -> GenerateMinisign(vault, onDone)
+        GenKeyType.SSH_MLDSA -> GenerateSshMlDsa(vault, onDone)
     }
 }
 
@@ -419,6 +421,8 @@ private fun GenerateTypeChooser(onPick: (GenKeyType) -> Unit, @Suppress("UNUSED_
             // A FIDO2 security key as a decryption key (5.3.0, age-plugin-fido2-hmac).
             add(GenKeyType.SECURITY_DECRYPT to R.string.identities_gen_option_fido2)
             add(GenKeyType.SSH_ED25519 to R.string.identities_gen_option_ssh)
+            // 5.4.0 RC3 (#23): OpenSSH's quantum-safe signing key.
+            add(GenKeyType.SSH_MLDSA to R.string.identities_gen_option_ssh_mldsa)
             add(GenKeyType.HARDWARE to R.string.identities_gen_option_hardware)
             add(GenKeyType.SECURITY to R.string.identities_gen_option_security)
             // A Minisign signing key (5.4.0): signs files as .minisig.

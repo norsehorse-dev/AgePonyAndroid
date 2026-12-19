@@ -425,8 +425,18 @@ Check: vectors from item 3 both ways with `minisign` 2.0.0 on the Mac.
   between them ("Step 1 of 2: the file", "Step 2 of 2: its signature", the file's name, and
   "Choose the signature…", which opens the picker only when tapped). A signature that fails to
   read goes back to that step, not to the start. Android only: iOS already shows both rows.
-- iOS: CryptoKit's ML-DSA (iOS 26) has ML-DSA-65 and -87, not -44, as far as is known; iOS RC3
-  needs another ML-DSA-44. To check before iOS RC3 starts.
+- Added 2026-12-18 after RC3 was committed: making `ssh-mldsa44-ed25519` keys in the app, on
+  both platforms, and saving them as ssh's two files: `id_mldsa44_ed25519.pub` and the private key
+  file, always locked with a passphrase after the in-app prompt (bcrypt_pbkdf, 16 rounds,
+  AES-256-CTR, as ssh-keygen writes it; `OpenSSHKeyWriter`). Android goes in as an RC3 follow-up,
+  tested with the iOS RC3 pass.
+- iOS: CryptoKit (iOS 26) has ML-DSA-65 and -87 only, and no SLH-DSA (Apple's platform security
+  guide). Decided 2026-12-18: vendor PQClean's `clean` ML-DSA-44 and SPHINCS+-SHA2-128s (CC0) as a
+  C target in AgePonyCore. Checked in C before use: ML-DSA-44 from the seed gives ssh-keygen's
+  public key and verifies its signature with the label as context; SPHINCS+ needs one change to be
+  SLH-DSA here (FIPS 205 reads the FORS indices from the digest most significant bit first;
+  SPHINCS+ 3.1 read them least significant first), after which minisign's `.minisig2` vectors
+  verify. The 48-byte seed gives minisign's key, `PK.seed || PK.root`.
 
 ## RC4
 

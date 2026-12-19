@@ -161,6 +161,10 @@ fun IdentityDetail(
             if (MinisignKeys.isMinisign(identity)) {
                 MinisignExportSection(vault = vault, identity = identity, confirmOwner = confirmOwner)
             }
+            // 5.4.0 RC3 (#23): an ssh-mldsa44-ed25519 key leaves as ssh's own two files.
+            if (identity.type == StoredIdentityType.SSH_MLDSA44_ED25519) {
+                SshMlDsaExportSection(vault = vault, identity = identity, confirmOwner = confirmOwner)
+            }
 
             val exportable = identity.isPrivateKeyExportable()
             // A revealed private key forces FLAG_SECURE even when screenshots are allowed. On

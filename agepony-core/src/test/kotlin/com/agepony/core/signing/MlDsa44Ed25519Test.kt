@@ -82,4 +82,33 @@ class MlDsa44Ed25519Test {
         val mixed = pub.copyOfRange(0, 1312) + other.copyOfRange(1312, 1344)
         assertFalse(MlDsa44Ed25519.verify(mixed, message, sig))
     }
+
+    @Test
+    fun aKeyAgePonyWritesReadsBackWithAndWithoutAPassphrase() {
+        val seeds = MlDsa44Ed25519.generate()
+        val pub = MlDsa44Ed25519.publicKey(seeds)
+        for (passphrase in listOf<String?>(null, "correct horse")) {
+            val pem = com.agepony.core.ssh.OpenSSHKeyWriter.mlDsa44Ed25519(pub, seeds, "made here", passphrase, rounds = 4)
+            if (passphrase != null) {
+                assertTrue(pem.lines().drop(1).first().isNotEmpty())
+                assertThrows(Exception::class.java) { OpenSSHPrivateKey.parse(pem) }
+            }
+            val back = OpenSSHPrivateKey.parse(pem, passphrase) as OpenSSHPrivateKey.MlDsa44Ed25519
+            assertArrayEquals(pub, back.publicKey)
+            assertArrayEquals(seeds, back.privateKey)
+            assertEquals("made here", back.comment)
+        }
+        val line = com.agepony.core.ssh.OpenSSHKeyWriter.mlDsa44Ed25519PublicLine(pub, "made here")
+        assertTrue(line.startsWith("ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTk"))
+        assertTrue(line.endsWith(" made here"))
+    }
+
+    @Test
+    fun sshKeygensKeyWrittenAgainKeepsItsPublicLine() {
+        val key = OpenSSHPrivateKey.parse(text("id_mldsa44_ed25519")) as OpenSSHPrivateKey.MlDsa44Ed25519
+        assertEquals(
+            text("id_mldsa44_ed25519.pub").trim(),
+            com.agepony.core.ssh.OpenSSHKeyWriter.mlDsa44Ed25519PublicLine(key.publicKey, key.comment),
+        )
+    }
 }
