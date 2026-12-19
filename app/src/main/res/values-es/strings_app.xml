@@ -319,7 +319,7 @@
     <string name="text_verify_minisign_pick">Ninguna de tus claves guardadas tiene este ID de clave. Elige una para comprobarla o toca Verificar para indicar la clave pública del firmante.</string>
     <string name="text_verify_minisign_no_keys">No tienes claves Minisign guardadas. Toca Verificar para indicar la clave pública del firmante.</string>
     <string name="sign_minisign_comment_label">Comentario de confianza (opcional)</string>
-    <string name="sign_minisign_comment_hint">Una línea que cubre la firma, como una versión. Si lo dejas vacío, contiene la hora y el nombre del archivo.</string>
+    <string name="sign_minisign_comment_hint">Una línea que la firma cubre, como una versión. Si la dejas vacía, contiene la hora y el nombre del archivo.</string>
     <string name="sign_minisign_done_body">Envía el archivo de firma junto con el original. Cualquiera que tenga tu clave pública puede comprobarlo:</string>
     <string name="sign_minisign_unknown_detail">La firma es válida para la clave pública que indicaste, pero esa clave no es tuya y no está en tu lista de firmantes de confianza. Si sabes de quién es, añádela para que las próximas firmas muestren su nombre.</string>
     <string name="sign_minisign_not_checked_title">Sin comprobar</string>

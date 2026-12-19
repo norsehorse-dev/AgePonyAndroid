@@ -22,6 +22,10 @@ android {
         }
     }
 
+    // Pinned so F-Droid's build server, which installs the NDK the recipe names (ndk: r28c),
+    // and the Mac build use the same one; r28c is 28.2.13676358.
+    ndkVersion = "28.2.13676358"
+
     defaultConfig {
         applicationId = "com.agepony.app"
         minSdk = 26
