@@ -41,6 +41,7 @@ private class ResourceKeyNames(private val context: Context) : DefaultKeyNames {
             StoredIdentityType.SK_ED25519, StoredIdentityType.SK_ECDSA_P256 -> R.string.identities_default_name_security
             StoredIdentityType.YUBIKEY_PIV -> R.string.identities_default_name_yubikey_plain
             StoredIdentityType.FIDO2_HMAC -> R.string.identities_default_name_fido2
+            StoredIdentityType.MINISIGN_ED25519 -> R.string.identities_default_name_minisign
         }
     )
 

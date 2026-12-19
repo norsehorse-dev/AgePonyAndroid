@@ -1,5 +1,7 @@
 package com.agepony.app.ui.sign
 
+import com.agepony.app.signing.MinisignKeys
+import com.agepony.core.signing.Minisign
 import com.agepony.app.ui.components.EmptyState
 import com.agepony.app.ui.UserMessage
 import android.net.Uri
@@ -79,6 +81,8 @@ fun SignersScreen(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Un
     var confirmDelete by remember { mutableStateOf<StoredSigner?>(null) }
     // Audit L-6: an allowed_signers file is reviewed entry by entry before anything is trusted.
     var review by remember { mutableStateOf<ImportReview?>(null) }
+    // A Minisign public key read from a file, waiting for its name (5.4.0).
+    var pendingMinisign by remember { mutableStateOf<Minisign.PublicKey?>(null) }
 
     val importFile = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
@@ -88,6 +92,12 @@ fun SignersScreen(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Un
             try {
                 val text = withContext(Dispatchers.IO) {
                     SafIo.openInput(context, uri).use { String(it.readBytes(), Charsets.UTF_8) }
+                }
+                // 5.4.0: a minisign.pub. One key, so it only needs a name.
+                val minisignKey = MinisignKeys.publicKeyOrNull(text)
+                if (minisignKey != null) {
+                    pendingMinisign = minisignKey
+                    return@launch
                 }
                 val entries = AllowedSigners.parse(text)
                 if (entries.isEmpty()) {
@@ -107,15 +117,15 @@ fun SignersScreen(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Un
         ActivityResultContracts.CreateDocument("text/plain")
     ) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
-        val text = AllowedSigners.serialize(vault.signers.map { it.toAllowedSigner() })
+        val text = AllowedSigners.serialize(vault.signers.filterNot { it.isMinisign }.map { it.toAllowedSigner() })
         scope.launch {
             try {
                 withContext(Dispatchers.IO) {
                     SafIo.openOutput(context, uri).use { it.write(text.toByteArray(Charsets.UTF_8)) }
                 }
-                status = context.resources.getQuantityString(
-                    R.plurals.signers_exported, vault.signers.size, vault.signers.size,
-                )
+                // The signers file is an SSH format; Minisign keys aren't in it.
+                val written = vault.signers.count { !it.isMinisign }
+                status = context.resources.getQuantityString(R.plurals.signers_exported, written, written)
             } catch (e: Exception) {
                 status = UserMessage.text(context, e, R.string.sign_signers_export_failed)
             }
@@ -220,7 +230,7 @@ fun SignersScreen(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Un
                 vault.autoLockSuppressed = true
                 exportFile.launch("allowed_signers")
             },
-            enabled = vault.signers.isNotEmpty(),
+            enabled = vault.signers.any { !it.isMinisign },
             modifier = Modifier.fillMaxWidth(),
         ) { Text(stringResource(R.string.sign_signers_export)) }
     }
@@ -229,8 +239,11 @@ fun SignersScreen(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Un
     if (showPaste) {
         PasteSignerDialog(
             onConfirm = { name, line ->
-                val entry = AllowedSigners.makeSigner(listOf(name), line)
-                val signer = entry?.let { StoredSigner.fromAllowedSigner(it, StoredSignerSource.PASTE_KEY) }
+                // A Minisign public key (the line from a .pub, or the whole file) or an SSH line.
+                val minisignKey = MinisignKeys.publicKeyOrNull(line)
+                val entry = if (minisignKey == null) AllowedSigners.makeSigner(listOf(name), line) else null
+                val signer = minisignKey?.let { MinisignKeys.signerOf(name, it, StoredSignerSource.PASTE_KEY) }
+                    ?: entry?.let { StoredSigner.fromAllowedSigner(it, StoredSignerSource.PASTE_KEY) }
                 status = when {
                     signer == null -> context.getString(R.string.sign_signers_not_ssh_line)
                     vault.addSigner(signer) -> context.getString(R.string.sign_signers_added, name)
@@ -239,6 +252,21 @@ fun SignersScreen(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Un
                 showPaste = false
             },
             onDismiss = { showPaste = false },
+        )
+    }
+
+    pendingMinisign?.let { key ->
+        AddSignerNameDialog(
+            fingerprint = key.keyIdHex,
+            onConfirm = { name ->
+                status = if (vault.addSigner(MinisignKeys.signerOf(name, key, StoredSignerSource.IMPORT_ALLOWED_SIGNERS))) {
+                    context.getString(R.string.sign_signers_added, name)
+                } else {
+                    context.getString(R.string.sign_signers_already_listed)
+                }
+                pendingMinisign = null
+            },
+            onDismiss = { pendingMinisign = null },
         )
     }
 

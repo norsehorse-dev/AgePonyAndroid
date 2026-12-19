@@ -102,6 +102,15 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // 5.4.0: scrypt's memory-hard part in C (src/main/cpp), so a secret key written by minisign,
+    // which needs a 1 GiB block, can be opened outside the Java heap.
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
 }
 
 kotlin {

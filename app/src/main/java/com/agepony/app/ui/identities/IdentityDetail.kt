@@ -1,5 +1,6 @@
 package com.agepony.app.ui.identities
 
+import com.agepony.app.signing.MinisignKeys
 import com.agepony.app.vault.LockMode
 import com.agepony.app.ui.security.rememberSensitiveConfirm
 import android.view.WindowManager
@@ -154,6 +155,11 @@ fun IdentityDetail(
                         .align(Alignment.CenterHorizontally)
                         .padding(top = 4.dp, bottom = 4.dp),
                 )
+            }
+
+            // 5.4.0: a Minisign key leaves as minisign's own two files.
+            if (MinisignKeys.isMinisign(identity)) {
+                MinisignExportSection(vault = vault, identity = identity, confirmOwner = confirmOwner)
             }
 
             val exportable = identity.isPrivateKeyExportable()
@@ -311,6 +317,7 @@ private fun typeLabel(t: StoredIdentityType): Int = when (t) {
     StoredIdentityType.HARDWARE_TAG_PQ -> R.string.identities_type_hardware_tag_pq
     StoredIdentityType.YUBIKEY_PIV -> R.string.identities_type_yubikey
     StoredIdentityType.FIDO2_HMAC -> R.string.identities_type_fido2
+    StoredIdentityType.MINISIGN_ED25519 -> R.string.identities_type_minisign_ed25519
 }
 
 /**

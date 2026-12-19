@@ -95,6 +95,7 @@
     <!-- Private key field for keys that have no exportable private key (IdentityDetail) -->
     <string name="core_private_ssh_ed25519">SSH Ed25519: the private key is stored in the vault and can\'t be exported as text.</string>
     <string name="core_private_hardware">Hardware key: the private key stays in the device keystore and can\'t be exported.</string>
+    <string name="core_private_minisign">Minisign key: export it as a minisign.key file to use it with minisign on a computer.</string>
     <string name="core_private_security_key">Security key: signing happens on the FIDO device over NFC. There is no private key to export.</string>
     <string name="core_private_hardware_tag">Hardware key: decryption happens inside this device\'s secure hardware. The key can\'t be exported.</string>
 

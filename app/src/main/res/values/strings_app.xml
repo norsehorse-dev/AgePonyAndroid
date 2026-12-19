@@ -69,7 +69,7 @@
     <string name="sign_sk_pin_wrong">Incorrect PIN. Try again.</string>
     <string name="sign_failed">Couldn\'t sign the file.</string>
     <string name="sign_intro">Produces a detached signature saved as its own small file next to the original. Send both; the file itself is not changed or encrypted.</string>
-    <string name="sign_no_keys">No signing keys in your vault yet. Add an SSH key, a hardware key, or a security key under Identities first.</string>
+    <string name="sign_no_keys">No signing keys in your vault yet. Add an SSH key, a hardware key, a security key or a Minisign key under Identities first.</string>
     <string name="sign_with">Sign with</string>
     <string name="sign_sk_pin_label">Security key PIN</string>
     <string name="sign_pick_file">Pick a file to sign…</string>
@@ -105,7 +105,7 @@
     <string name="sign_signers_import">Import a signers file…</string>
     <string name="sign_signers_promote">Promote a saved recipient…</string>
     <string name="sign_signers_export">Export as a signers file…</string>
-    <string name="sign_signers_not_ssh_line">That doesn\'t look like an SSH public key line.</string>
+    <string name="sign_signers_not_ssh_line">That doesn\'t look like an SSH public key line or a Minisign public key.</string>
     <!-- %1$s: the signer name -->
     <string name="sign_signers_added">Added \"%1$s\".</string>
     <string name="sign_signers_already_listed">That key is already on the list.</string>
@@ -123,7 +123,7 @@
     </plurals>
     <string name="sign_signers_import_action">Import</string>
     <string name="sign_signers_paste_title">Paste a public key</string>
-    <string name="sign_signers_paste_body">An SSH public key line, like the contents of an id_ed25519.pub.</string>
+    <string name="sign_signers_paste_body">An SSH public key line, like the contents of an id_ed25519.pub, or a Minisign public key from a minisign.pub.</string>
     <string name="sign_signers_name_label">Name</string>
     <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… or ssh-rsa AAAA…</string>
     <string name="sign_signers_add">Add</string>
@@ -132,7 +132,7 @@
 
     <!-- Verify a signature -->
     <string name="sign_verify_not_ssh_signature">That doesn\'t look like an SSH signature.</string>
-    <string name="sign_verify_intro">Pick the file first, then its signature (the .sig that came with it). The file is only read, never changed.</string>
+    <string name="sign_verify_intro">Pick the file first, then its signature (the .sig or .minisig that came with it). The file is only read, never changed.</string>
     <string name="sign_verify_pick_file">Pick the file…</string>
     <string name="sign_verify_working">Checking the signature…</string>
     <!-- %1$s: the trusted signer name -->
@@ -304,8 +304,17 @@
     <string name="text_sign_result_footer">Send this with the text. The other person checks it with Verify text, or on a computer with ssh-keygen and a signers file:</string>
     <string name="text_sign_another">Sign other text</string>
     <string name="text_verify_input_label">Signed text</string>
-    <string name="text_verify_input_footer">Paste the text exactly as it was signed. A changed space or line break makes the signature fail.</string>
-    <string name="text_verify_signature_label">Signature (-----BEGIN SSH SIGNATURE-----)</string>
+    <string name="text_verify_input_footer">Paste the text exactly as it was signed, not the signature. A changed space or line break makes the signature fail.</string>
+    <string name="text_verify_signature_label">Signature (SSH or Minisign)</string>
+    <!-- 5.4.0 -->
+    <string name="text_verify_signature_in_text">That looks like a signature, not the text it signs. The signature goes in the field below, and the text that was signed goes here.</string>
+    <string name="text_verify_move_signature">Move it to the signature field</string>
+    <!-- %1$s: a key ID -->
+    <string name="text_verify_minisign_header">Minisign signature, key %1$s</string>
+    <!-- %1$s: the name of a stored key -->
+    <string name="text_verify_minisign_matched">It will be checked with your stored key \"%1$s\".</string>
+    <string name="text_verify_minisign_pick">None of your stored keys has this key ID. Pick one to check with, or tap Verify to give the signer\'s public key.</string>
+    <string name="text_verify_minisign_no_keys">You have no stored Minisign keys. Tap Verify to give the signer\'s public key.</string>
     <string name="text_verify_paste_signature">Paste signature</string>
     <string name="text_verify_action">Verify</string>
     <string name="text_verify_mismatch">The signature doesn\'t match this text.</string>
@@ -315,13 +324,53 @@
     <string name="sign_sk_pin_in_flow">This security key needs its PIN. Enter it, then hold the key to the phone again.</string>
     <string name="sign_sk_pin_continue">Continue</string>
     <string name="sign_working_security_key_usb">Hold your security key against the back of the phone, or plug it in…</string>
+    <!-- 5.4.0: signing and checking with Minisign -->
+    <string name="sign_minisign_comment_label">Trusted comment (optional)</string>
+    <string name="sign_minisign_comment_hint">One line the signature covers, such as a version. Left empty, it holds the time and the file name.</string>
+    <string name="sign_minisign_done_body">Send the .minisig file along with the original. Anyone with your public key can check it:</string>
+    <string name="sign_minisign_unknown_detail">The signature is good for the public key you gave, but that key isn\'t one of yours and isn\'t on your trusted signers list. If you know whose it is, add it so future signatures carry their name.</string>
+    <string name="sign_minisign_not_checked_title">Not checked</string>
+    <string name="sign_minisign_not_checked_detail">This is a Minisign 2 (SLH-DSA) signature. AgePony can\'t check those yet, so it says nothing about this file.</string>
+    <string name="sign_minisign_need_key_title">The signer\'s public key is needed</string>
+    <string name="sign_minisign_need_key_detail">This signature was made with key %1$s, and none of your Minisign keys or trusted signers has that ID. A Minisign signature doesn\'t carry its public key, so pick one of your keys to try, or give the signer\'s.</string>
+    <string name="sign_minisign_legacy_title">Old-style signature</string>
+    <string name="sign_minisign_legacy_detail">This signature uses Minisign\'s legacy format, which minisign itself refuses unless asked. It can still be checked.</string>
+    <string name="sign_minisign_check_legacy">Check it anyway</string>
+    <string name="sign_minisign_reason_mismatch">This file isn\'t the one that was signed, or it was changed afterwards.</string>
+    <string name="sign_minisign_reason_comment">The file matches, but the trusted comment in the signature was changed.</string>
+    <string name="sign_minisign_reason_malformed">That signature file is cut short or damaged.</string>
+    <string name="sign_minisign_type_ed25519">Minisign (Ed25519)</string>
+    <string name="sign_minisign_type_ed25519_legacy">Minisign (Ed25519, legacy format)</string>
+    <string name="sign_minisign_type_slh_dsa">Minisign 2 (SLH-DSA)</string>
+    <string name="sign_minisign_key_id_label">Key ID</string>
+    <string name="sign_minisign_comment_shown_label">Trusted comment</string>
+    <string name="sign_minisign_paste_key_label">Signer\'s public key (the line from their minisign.pub)</string>
+    <string name="sign_minisign_check_with_key">Check with this key</string>
+    <string name="sign_minisign_stored_keys">Check with one of your keys</string>
+    <!-- %1$s: a key ID -->
+    <string name="sign_minisign_stored_own">Your key · %1$s</string>
+    <string name="sign_minisign_stored_signer">Trusted signer · %1$s</string>
+    <string name="sign_minisign_other_key">Or give the signer\'s public key</string>
+    <string name="sign_minisign_choose_key_file">Choose a public key file…</string>
+    <!-- %1$s: a key ID -->
+    <string name="sign_minisign_picked_not_it">The key you picked (%1$s) didn\'t make this signature.</string>
+    <string name="sign_minisign_paste_not_key">That isn\'t a Minisign public key.</string>
+    <!-- %1$s: a key ID -->
+    <string name="sign_minisign_paste_other_key">That is a different key (%1$s). The signature was made with another one.</string>
+    <string name="text_sign_minisign_result_footer">Send this signature along with the text. Saved as text.txt and text.txt.minisig without changing a byte, they check with:</string>
+    <!-- %1$s: the signer's name, or a key ID -->
+    <string name="batch_minisign_signed_by">Signed by %1$s (Minisign)</string>
+    <string name="batch_minisign_not_checked">Minisign 2 signature. AgePony can\'t check those yet.</string>
+    <!-- %1$s: a key ID -->
+    <string name="batch_minisign_no_key">Minisign signature from key %1$s, which isn\'t in your vault. Verify this file on its own to give the signer\'s public key.</string>
+    <string name="batch_minisign_legacy">Old-style Minisign signature. Verify this file on its own to check it.</string>
     <string name="sign_working_security_key_touch">Touch your security key…</string>
     <!-- 5.4.0 (#10): NFC is off, or the phone has none, and the key can still be plugged in -->
     <string name="sign_working_security_key_plug">Plug in your security key, or turn on NFC to tap it.</string>
     <string name="sign_working_security_key_plug_only">Plug in your security key…</string>
 
     <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
-    <string name="sign_verify_batch_intro">To check many at once, choose the files together with their .sig files, or choose a folder. A file named X is checked against X.sig in the same folder.</string>
+    <string name="sign_verify_batch_intro">To check many at once, choose the files together with their signature files, or choose a folder. A file named X is checked against X.sig and X.minisig in the same folder.</string>
     <string name="sign_verify_pick_many">Choose several files…</string>
     <string name="sign_verify_pick_folder">Choose a folder…</string>
     <string name="sign_verify_batch_progress">Checking %1$d of %2$d…</string>

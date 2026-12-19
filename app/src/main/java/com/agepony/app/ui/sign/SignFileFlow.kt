@@ -1,5 +1,6 @@
 package com.agepony.app.ui.sign
 
+import com.agepony.app.signing.MinisignKeys
 import com.agepony.app.ui.UserMessage
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -87,9 +88,14 @@ fun SignFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Uni
     var selectedId by remember { mutableStateOf<String?>(null) }
     var source by remember { mutableStateOf<SourceRef?>(null) }
     var doneSigName by remember { mutableStateOf("") }
+    // 5.4.0: a Minisign key signs the same way from here, into a .minisig, with a trusted
+    // comment the signature covers. Blank means minisign's own default.
+    var trustedComment by remember { mutableStateOf("") }
+    var doneMinisignKey by remember { mutableStateOf<String?>(null) }
 
-    val signingIdentities = vault.identities.filter { it.type in FileSigner.SIGNING_TYPES }
+    val signingIdentities = vault.identities.filter { it.type in FileSigner.SIGNING_TYPES || MinisignKeys.isMinisign(it) }
     val selected = signingIdentities.firstOrNull { it.id == selectedId }
+    val minisign = selected != null && MinisignKeys.isMinisign(selected)
 
     val createOutput = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument(SafIo.MIME_OCTET)
@@ -101,6 +107,20 @@ fun SignFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Uni
         stage = SignStage.WORKING
         scope.launch {
             try {
+                if (MinisignKeys.isMinisign(identity)) {
+                    val comment = trustedComment.trim()
+                    withContext(Dispatchers.IO) {
+                        val text = MinisignKeys.signStream(identity, src.name, comment) { SafIo.openInput(context, src.uri) }
+                        SafIo.openOutput(context, uri).use { out ->
+                            out.write(text.toByteArray(Charsets.UTF_8))
+                            out.flush()
+                        }
+                    }
+                    doneSigName = MinisignKeys.signatureName(src.name, identity)
+                    doneMinisignKey = MinisignKeys.publicKeyOf(identity).toBase64()
+                    stage = SignStage.DONE
+                    return@launch
+                }
                 val armored = FileSigner(activity)
                     .signStream(identity, pin = skPin.ifBlank { null }) { SafIo.openInput(context, src.uri) }
                 withContext(Dispatchers.IO) {
@@ -110,6 +130,7 @@ fun SignFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Uni
                     }
                 }
                 doneSigName = FileSigner(activity).signedName(src.name)
+                doneMinisignKey = null
                 stage = SignStage.DONE
             } catch (e: SecurityKeyService.PinRequiredException) {
                 needsPin = true
@@ -134,7 +155,11 @@ fun SignFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Uni
             val ref = withContext(Dispatchers.IO) { SafIo.sourceRef(context, uri) }
             source = ref
             vault.autoLockSuppressed = true
-            createOutput.launch("${ref.name}.sig")
+            val picked = selected
+            createOutput.launch(
+                if (picked != null && MinisignKeys.isMinisign(picked)) MinisignKeys.signatureName(ref.name, picked)
+                else "${ref.name}.sig",
+            )
         }
     }
 
@@ -180,6 +205,17 @@ fun SignFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Uni
                     )
                     ListDivider()
                 }
+            }
+
+            if (minisign) {
+                OutlinedTextField(
+                    value = trustedComment,
+                    onValueChange = { trustedComment = it.replace("\n", " ").replace("\r", " "); error = null },
+                    singleLine = true,
+                    label = { Text(stringResource(R.string.sign_minisign_comment_label)) },
+                    supportingText = { Text(stringResource(R.string.sign_minisign_comment_hint)) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
 
             if (needsPin) {
@@ -244,15 +280,22 @@ fun SignFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> Uni
                 icon = Icons.Filled.CheckCircle,
             )
             OneLineValue(doneSigName, color = MaterialTheme.colorScheme.onSurface)
+            val minisignKey = doneMinisignKey
             Text(
-                stringResource(R.string.sign_done_body),
+                stringResource(if (minisignKey != null) R.string.sign_minisign_done_body else R.string.sign_done_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                "ssh-keygen -Y verify -n ${SSHSig.NAMESPACE_AGEPONY} \\\n" +
-                    "  -f allowed_signers -I signer-name \\\n" +
-                    "  -s $doneSigName < original-file",
+                if (minisignKey != null) {
+                    "minisign -Vm original-file \\\n" +
+                        "  -x $doneSigName \\\n" +
+                        "  -P $minisignKey"
+                } else {
+                    "ssh-keygen -Y verify -n ${SSHSig.NAMESPACE_AGEPONY} \\\n" +
+                        "  -f allowed_signers -I signer-name \\\n" +
+                        "  -s $doneSigName < original-file"
+                },
                 style = MaterialTheme.typography.bodySmall,
                 fontFamily = FontFamily.Monospace,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

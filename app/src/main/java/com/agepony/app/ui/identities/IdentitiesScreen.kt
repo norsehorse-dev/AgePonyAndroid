@@ -1,5 +1,8 @@
 package com.agepony.app.ui.identities
 
+import com.agepony.app.security.NativeScrypt
+import com.agepony.app.signing.MinisignKeys
+import com.agepony.core.signing.Minisign
 import com.agepony.app.vault.DefaultKeyNames
 import com.agepony.app.ui.UserMessage
 import androidx.compose.foundation.clickable
@@ -371,6 +374,7 @@ private enum class GenKeyType(@param:StringRes val title: Int) {
     HARDWARE(R.string.identities_gen_title_hardware),
     SECURITY(R.string.identities_gen_title_security),
     SECURITY_DECRYPT(R.string.identities_gen_title_fido2),
+    MINISIGN(R.string.identities_gen_title_minisign),
 }
 
 @Composable
@@ -391,6 +395,7 @@ private fun GenerateIdentity(
         GenKeyType.HARDWARE -> GenerateHardwareKey(vault, onDone)
         GenKeyType.SECURITY -> GenerateSecurityKey(vault, onDone)
         GenKeyType.SECURITY_DECRYPT -> GenerateFido2HmacKey(vault, onDone)
+        GenKeyType.MINISIGN -> GenerateMinisign(vault, onDone)
     }
 }
 
@@ -416,6 +421,8 @@ private fun GenerateTypeChooser(onPick: (GenKeyType) -> Unit, @Suppress("UNUSED_
             add(GenKeyType.SSH_ED25519 to R.string.identities_gen_option_ssh)
             add(GenKeyType.HARDWARE to R.string.identities_gen_option_hardware)
             add(GenKeyType.SECURITY to R.string.identities_gen_option_security)
+            // A Minisign signing key (5.4.0): signs files as .minisig.
+            add(GenKeyType.MINISIGN to R.string.identities_gen_option_minisign)
         }
         options.forEachIndexed { index, (type, label) ->
             if (index > 0) ListDivider(Modifier.padding(start = ScreenPadding))
@@ -1021,6 +1028,18 @@ private fun ImportIdentity(vault: Vault, onDone: () -> Unit, onCancel: () -> Uni
                 IdentityImport.fromYubiKey(text, name, defaultName = { serial ->
                     context.getString(R.string.identities_default_name_yubikey, serial.toString())
                 }),
+            )
+        } else if (MinisignKeys.isSecretKeyText(text)) {
+            // A minisign.key (5.4.0). The passphrase field is its password; a key minisign
+            // locked needs 1 GiB to check it, which runs outside the Java heap.
+            val file = Minisign.parseSecretKey(text)
+            listOf(
+                MinisignKeys.importSecretKey(
+                    name.trim().ifBlank { context.getString(R.string.identities_default_name_minisign) },
+                    file,
+                    if (file.needsPassword) pemPassphrase?.takeIf { it.isNotEmpty() }?.toByteArray(Charsets.UTF_8) else null,
+                    NativeScrypt.kdf(context),
+                ),
             )
         } else if (IdentityImport.isFido2HmacIdentity(text)) {
             // An age-plugin-fido2-hmac identity, bare or as the plugin's file (5.3.0). One tap

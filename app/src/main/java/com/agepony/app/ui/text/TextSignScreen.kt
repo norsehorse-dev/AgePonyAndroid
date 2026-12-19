@@ -1,5 +1,8 @@
 package com.agepony.app.ui.text
 
+import com.agepony.app.signing.MinisignKeys
+import com.agepony.core.signing.Minisign
+import com.agepony.app.ui.sign.MinisignResultDetails
 import android.content.ClipboardManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -94,9 +97,14 @@ internal fun TextSign(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
     var skPin by remember { mutableStateOf("") }
     var needsPin by remember { mutableStateOf(false) }
 
-    val signingIdentities = vault.identities.filter { it.type in FileSigner.SIGNING_TYPES }
+    // 5.4.0: Minisign keys sign text too, as a .minisig to copy, with a trusted comment.
+    val signingIdentities = vault.identities.filter { it.type in FileSigner.SIGNING_TYPES || MinisignKeys.isMinisign(it) }
     var selectedId by remember { mutableStateOf(defaultSigningIdentity(vault, signingIdentities)?.id) }
     val selected = signingIdentities.firstOrNull { it.id == selectedId }
+    val minisign = selected != null && MinisignKeys.isMinisign(selected)
+    var trustedComment by remember { mutableStateOf("") }
+    // The public key line for the result's command, set when the signature is a Minisign one.
+    var resultMinisignKey by remember { mutableStateOf<String?>(null) }
 
     fun startSign() {
         val identity = selected ?: return
@@ -105,7 +113,14 @@ internal fun TextSign(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
         stage = SignTextStage.WORKING
         scope.launch {
             try {
-                result = FileSigner(activity).signText(identity, text, pin = skPin.ifBlank { null })
+                if (MinisignKeys.isMinisign(identity)) {
+                    val comment = trustedComment.trim()
+                    result = withContext(Dispatchers.Default) { MinisignKeys.signText(identity, text, comment) }
+                    resultMinisignKey = MinisignKeys.publicKeyOf(identity).toBase64()
+                } else {
+                    result = FileSigner(activity).signText(identity, text, pin = skPin.ifBlank { null })
+                    resultMinisignKey = null
+                }
                 stage = SignTextStage.RESULT
             } catch (e: SecurityKeyService.PinRequiredException) {
                 needsPin = true
@@ -143,11 +158,22 @@ internal fun TextSign(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
                 onClick = { ShareOut.text(context, signature, shareTitle) },
                 modifier = Modifier.fillMaxWidth(),
             )
-            SectionFooter(stringResource(R.string.text_sign_result_footer))
+            val minisignKey = resultMinisignKey
+            SectionFooter(
+                stringResource(
+                    if (minisignKey != null) R.string.text_sign_minisign_result_footer else R.string.text_sign_result_footer,
+                ),
+            )
             Text(
-                "ssh-keygen -Y verify -n ${SSHSig.NAMESPACE_AGEPONY} \\\n" +
-                    "  -f allowed_signers -I signer-name \\\n" +
-                    "  -s text.sig < text.txt",
+                if (minisignKey != null) {
+                    "minisign -Vm ${MinisignKeys.TEXT_FILE_NAME} \\\n" +
+                        "  -x ${MinisignKeys.TEXT_FILE_NAME}.minisig \\\n" +
+                        "  -P $minisignKey"
+                } else {
+                    "ssh-keygen -Y verify -n ${SSHSig.NAMESPACE_AGEPONY} \\\n" +
+                        "  -f allowed_signers -I signer-name \\\n" +
+                        "  -s text.sig < text.txt"
+                },
                 style = MaterialTheme.typography.bodySmall,
                 fontFamily = FontFamily.Monospace,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -156,7 +182,7 @@ internal fun TextSign(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
             ListDivider()
             RowAction(
                 stringResource(R.string.text_sign_another),
-                onClick = { result = null; input = ""; error = null; stage = SignTextStage.FORM },
+                onClick = { result = null; resultMinisignKey = null; input = ""; error = null; stage = SignTextStage.FORM },
             )
             return@Column
         }
@@ -194,7 +220,19 @@ internal fun TextSign(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
                 ListDivider()
             }
         }
-        SectionFooter(stringResource(R.string.text_sign_cli_footer, SSHSig.NAMESPACE_AGEPONY))
+        if (minisign) {
+            OutlinedTextField(
+                value = trustedComment,
+                onValueChange = { trustedComment = it.replace("\n", " ").replace("\r", " "); error = null },
+                singleLine = true,
+                label = { Text(stringResource(R.string.sign_minisign_comment_label)) },
+                supportingText = { Text(stringResource(R.string.sign_minisign_comment_hint)) },
+                enabled = stage == SignTextStage.FORM,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
+            SectionFooter(stringResource(R.string.text_sign_cli_footer, SSHSig.NAMESPACE_AGEPONY))
+        }
 
         if (needsPin) {
             OutlinedTextField(
@@ -250,18 +288,44 @@ internal fun TextVerify(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
     var input by remember { mutableStateOf("") }
     var signatureText by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<FileVerifier.Result?>(null) }
+    // 5.4.0: the verdict when the pasted signature is a Minisign one, and what the user has
+    // added to the check since: a pasted public key, or leave to accept a legacy signature.
+    var minisignResult by remember { mutableStateOf<MinisignKeys.Result?>(null) }
+    var minisignPasted by remember { mutableStateOf<Minisign.PublicKey?>(null) }
+    var minisignAllowLegacy by remember { mutableStateOf(false) }
+    var minisignAnyId by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+
+    fun clearVerdict() {
+        result = null
+        minisignResult = null
+        minisignPasted = null
+        minisignAllowLegacy = false
+        minisignAnyId = false
+        error = null
+    }
 
     fun startVerify() {
         val text = input
         val sig = signatureText
         val identities = vault.identities.toList()
         val signers = vault.signers.toList()
+        val pastedKey = minisignPasted
+        val allowLegacy = minisignAllowLegacy
+        val anyId = minisignAnyId
         error = null
         working = true
         scope.launch {
             try {
+                if (MinisignKeys.looksLikeSignature(sig)) {
+                    minisignResult = withContext(Dispatchers.Default) {
+                        MinisignKeys.verifyText(text, sig, identities, signers, pastedKey, allowLegacy, anyId)
+                    }
+                    result = null
+                    return@launch
+                }
+                minisignResult = null
                 result = withContext(Dispatchers.Default) {
                     TextSignature.verify(text, sig, identities, signers)
                 }
@@ -277,7 +341,7 @@ internal fun TextVerify(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
         title = stringResource(R.string.text_verify),
         modifier = modifier,
         onBack = onClose,
-        actions = { if (result != null) DoneAction(onClose) },
+        actions = { if (result != null || minisignResult != null) DoneAction(onClose) },
     ) { padding ->
     Column(
         Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -285,8 +349,8 @@ internal fun TextVerify(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
     ) {
         OutlinedTextField(
             value = input,
-            // Any change makes the verdict stale, so it goes.
-            onValueChange = { input = it; result = null; error = null },
+            // Any change makes the verdict stale, so it goes. A key picked for the check stays.
+            onValueChange = { input = it; result = null; minisignResult = null; error = null },
             label = { Text(stringResource(R.string.text_verify_input_label)) },
             minLines = 5,
             enabled = !working,
@@ -294,9 +358,28 @@ internal fun TextVerify(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
         )
         SectionFooter(stringResource(R.string.text_verify_input_footer))
 
+        // A signature pasted into the text field (5.4.0): say so and offer to move it, since
+        // the Verify button stays off until the signature field has something in it.
+        if (signatureText.isBlank() && TextSignature.looksLikeAnySignature(input)) {
+            Text(
+                stringResource(R.string.text_verify_signature_in_text),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            SecondaryAction(
+                text = stringResource(R.string.text_verify_move_signature),
+                enabled = !working,
+                onClick = {
+                    signatureText = input.trim()
+                    input = ""
+                    clearVerdict()
+                },
+            )
+        }
+
         OutlinedTextField(
             value = signatureText,
-            onValueChange = { signatureText = it; result = null; error = null },
+            onValueChange = { signatureText = it; clearVerdict() },
             label = { Text(stringResource(R.string.text_verify_signature_label)) },
             textStyle = MaterialTheme.typography.mono,
             minLines = 4,
@@ -313,21 +396,85 @@ internal fun TextVerify(vault: Vault, modifier: Modifier, onClose: () -> Unit) {
                 val pasted = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()
                 if (!pasted.isNullOrEmpty()) {
                     signatureText = TextSignature.extractSignatureBlock(pasted)
-                    result = null
-                    error = null
+                    clearVerdict()
                 }
             },
         )
 
+        // 5.4.0: a Minisign signature names its key only by an id, so say here, before Verify,
+        // which stored key it will be checked with, or let one be picked.
+        val minisignSig = remember(signatureText) {
+            if (MinisignKeys.looksLikeSignature(signatureText)) {
+                runCatching { Minisign.parseSignature(MinisignKeys.normalizeSignatureText(signatureText)) }.getOrNull()
+            } else {
+                null
+            }
+        }
+        if (minisignSig != null && minisignResult == null) {
+            val stored = remember(vault.identities.size, vault.signers.size, minisignSig) {
+                MinisignKeys.storedKeys(vault.identities.toList(), vault.signers.toList())
+                    .filter { it.key.algorithm == minisignSig.format.algorithm }
+            }
+            val byId = stored.firstOrNull { it.key.keyId.contentEquals(minisignSig.keyId) }
+            SectionHeader(stringResource(R.string.text_verify_minisign_header, minisignSig.keyIdHex))
+            if (byId != null) {
+                SectionFooter(stringResource(R.string.text_verify_minisign_matched, byId.name))
+            } else if (stored.isEmpty()) {
+                SectionFooter(stringResource(R.string.text_verify_minisign_no_keys))
+            } else {
+                SectionFooter(stringResource(R.string.text_verify_minisign_pick))
+                Column(Modifier.fillMaxWidth()) {
+                    stored.forEach { entry ->
+                        RadioRow(
+                            title = entry.name,
+                            subtitle = stringResource(
+                                if (entry.isOwn) R.string.sign_minisign_stored_own else R.string.sign_minisign_stored_signer,
+                                entry.key.keyIdHex,
+                            ),
+                            selected = minisignAnyId && minisignPasted == entry.key,
+                            enabled = !working,
+                            onClick = {
+                                minisignPasted = entry.key
+                                minisignAnyId = true
+                                error = null
+                            },
+                        )
+                        ListDivider()
+                    }
+                }
+            }
+        }
+
         if (error != null) ErrorText(error!!)
 
         val r = result
-        if (r != null) {
+        val m = minisignResult
+        if (m != null && !working) {
+            ListDivider()
+            MinisignResultDetails(
+                vault = vault,
+                r = m,
+                onCheckWithKey = { key, anyKeyId ->
+                    minisignPasted = key
+                    minisignAnyId = anyKeyId
+                    startVerify()
+                },
+                onAllowLegacy = {
+                    minisignAllowLegacy = true
+                    startVerify()
+                },
+                forText = true,
+            )
+            RowAction(
+                stringResource(R.string.text_verify_another),
+                onClick = { clearVerdict(); input = ""; signatureText = "" },
+            )
+        } else if (r != null) {
             ListDivider()
             VerifyResultDetails(vault = vault, r = r, forText = true)
             RowAction(
                 stringResource(R.string.text_verify_another),
-                onClick = { result = null; input = ""; signatureText = ""; error = null },
+                onClick = { clearVerdict(); input = ""; signatureText = "" },
             )
         } else {
             Button(

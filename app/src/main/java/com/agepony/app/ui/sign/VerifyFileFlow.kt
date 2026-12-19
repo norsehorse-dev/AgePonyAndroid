@@ -1,5 +1,8 @@
 package com.agepony.app.ui.sign
 
+import com.agepony.app.ui.files.minisignVerdictFor
+import com.agepony.app.signing.MinisignKeys
+import com.agepony.core.signing.Minisign
 import com.agepony.app.ui.UserMessage
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -97,6 +100,8 @@ private class VerifyItem(
     val pair: VerifyPair<Uri>,
     val result: FileVerifier.Result? = null,
     val error: String? = null,
+    /** The verdict when the signature is a Minisign one (5.4.0); [result] is then null. */
+    val minisign: MinisignKeys.Result? = null,
 )
 
 /** A signature file is a few hundred bytes. Anything this large isn't one, and isn't read. */
@@ -111,6 +116,42 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
     var error by remember { mutableStateOf<String?>(null) }
     var file by remember { mutableStateOf<SourceRef?>(null) }
     var result by remember { mutableStateOf<FileVerifier.Result?>(null) }
+    // 5.4.0: a .minisig picked as the signature. Its text is kept so the check can run again
+    // with a public key the user pastes, or with legacy signatures allowed.
+    var minisignResult by remember { mutableStateOf<MinisignKeys.Result?>(null) }
+    var minisignText by remember { mutableStateOf<String?>(null) }
+    var minisignPasted by remember { mutableStateOf<Minisign.PublicKey?>(null) }
+    var minisignAllowLegacy by remember { mutableStateOf(false) }
+    // True when the key was picked from the vault's list: its key id is then not compared.
+    var minisignAnyId by remember { mutableStateOf(false) }
+
+    fun checkMinisign() {
+        val src = file ?: return
+        val text = minisignText ?: return
+        val pastedKey = minisignPasted
+        val allowLegacy = minisignAllowLegacy
+        val anyId = minisignAnyId
+        error = null
+        stage = VerifyStage.WORKING
+        val identities = vault.identities.toList()
+        val signers = vault.signers.toList()
+        scope.launch {
+            try {
+                minisignResult = withContext(Dispatchers.IO) {
+                    MinisignKeys.verify(
+                        text, identities, signers,
+                        pastedKey = pastedKey, allowLegacy = allowLegacy, fileSize = src.size,
+                        pastedKeyAnyId = anyId,
+                    ) { SafIo.openInput(context, src.uri) }
+                }
+                result = null
+                stage = VerifyStage.RESULT
+            } catch (e: Exception) {
+                error = UserMessage.text(context, e, R.string.batch_verify_unreadable)
+                stage = VerifyStage.PICK
+            }
+        }
+    }
 
     var scanning by remember { mutableStateOf(false) }
     var batchTruncated by remember { mutableStateOf(false) }
@@ -191,8 +232,19 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
         val signers = vault.signers.toList()
         scope.launch {
             try {
+                val sigBytes = withContext(Dispatchers.IO) { SafIo.openInput(context, uri).use { it.readBytes() } }
+                val sigText = String(sigBytes, Charsets.UTF_8)
+                if (MinisignKeys.looksLikeSignature(sigText)) {
+                    minisignText = sigText
+                    minisignPasted = null
+                    minisignAllowLegacy = false
+                    minisignAnyId = false
+                    checkMinisign()
+                    return@launch
+                }
+                minisignText = null
+                minisignResult = null
                 result = withContext(Dispatchers.IO) {
-                    val sigBytes = SafIo.openInput(context, uri).use { it.readBytes() }
                     FileVerifier().verifyHashed(sigBytes, identities, signers, namespace = null) { alg ->
                         SafIo.openInput(context, src.uri).use { SSHSig.hashStream(it, alg) }
                     }
@@ -307,7 +359,9 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
         }
 
         VerifyStage.BATCH_RESULT -> {
-            val verdicts = batchItems.map { item -> item.result?.let { verdictFor(context, it) } }
+            val verdicts = batchItems.map { item ->
+                item.result?.let { verdictFor(context, it) } ?: item.minisign?.let { minisignVerdictFor(context, it) }
+            }
             val verified = verdicts.count { it?.kind == VerdictKind.TRUSTED }
             val notTrusted = verdicts.count {
                 it?.kind == VerdictKind.UNKNOWN_SIGNER || it?.kind == VerdictKind.NOT_TRUSTED
@@ -399,7 +453,45 @@ fun VerifyFileFlow(vault: Vault, modifier: Modifier = Modifier, onClose: () -> U
 
         VerifyStage.RESULT -> {
             val r = result
-            if (r == null) {
+            val m = minisignResult
+            if (m != null) {
+                Column(
+                    Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .verticalScroll(rememberScrollState())
+                        .padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    OneLineValue(file?.name ?: "", color = MaterialTheme.colorScheme.onSurface)
+
+                    MinisignResultDetails(
+                        vault = vault,
+                        r = m,
+                        onCheckWithKey = { key, anyKeyId ->
+                            minisignPasted = key
+                            minisignAnyId = anyKeyId
+                            checkMinisign()
+                        },
+                        onAllowLegacy = {
+                            minisignAllowLegacy = true
+                            checkMinisign()
+                        },
+                    )
+
+                    RowAction(
+                        stringResource(R.string.sign_verify_another),
+                        onClick = {
+                            minisignResult = null
+                            minisignText = null
+                            result = null
+                            file = null
+                            error = null
+                            stage = VerifyStage.PICK
+                        },
+                    )
+                }
+            } else if (r == null) {
                 stage = VerifyStage.PICK
             } else {
                 Column(
@@ -485,6 +577,14 @@ private fun verifyPair(
             return VerifyItem(pair, error = context.getString(R.string.sign_verify_not_ssh_signature))
         }
         val sigBytes = SafIo.openInput(context, pair.signature.handle).use { it.readBytes() }
+        // 5.4.0: a .minisig or .minisig2, by name or by what it holds.
+        val sigText = String(sigBytes, Charsets.UTF_8)
+        if (MinisignKeys.isSignatureName(pair.signature.name) || MinisignKeys.looksLikeSignature(sigText)) {
+            val minisign = MinisignKeys.verify(sigText, identities, signers, fileSize = pair.entry.size) {
+                SafIo.openInput(context, pair.entry.handle)
+            }
+            return VerifyItem(pair, minisign = minisign)
+        }
         val result = FileVerifier().verifyHashed(sigBytes, identities, signers, namespace = null) { alg ->
             SafIo.openInput(context, pair.entry.handle).use { SSHSig.hashStream(it, alg) }
         }
@@ -617,7 +717,7 @@ internal fun VerifyResultDetails(vault: Vault, r: FileVerifier.Result, forText: 
 }
 
 @Composable
-private fun AddSignerNameDialog(
+internal fun AddSignerNameDialog(
     fingerprint: String,
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit,

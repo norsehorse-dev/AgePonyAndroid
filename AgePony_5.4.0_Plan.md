@@ -18,8 +18,8 @@ came by email.
 | --- | --- | --- | --- |
 | 1. Use a plugged-in security key when NFC is off | #10 | RC1 | Green 2026-12-18 (build and device pass) |
 | 2. Say which part of a key leaves the key | #10 | RC1 | Green 2026-12-18 (build and device pass) |
-| 3. Minisign format spike: pin Minisign 2's exact format | Needed by 4, 5 | RC2 | Planned |
-| 4. Minisign keys and signatures (Ed25519, `.minisig`) | Email request, 2026-12-14 | RC2 | Planned |
+| 3. Minisign format spike: pin Minisign 2's exact format | Needed by 4, 5 | RC2 | Done 2026-12-18: format written down, vectors made and checked |
+| 4. Minisign keys and signatures (Ed25519, `.minisig`) | Email request, 2026-12-14 | RC2 | Android green 2026-12-18 (build and device pass); iOS next |
 | 5. Minisign 2 keys and signatures (SLH-DSA, `.minisig2`) | Email request, 2026-12-14 | RC3 | Planned |
 | 6. Minisign keys in backups, paper and transfer | Needed by 4, 5 | RC3 | Planned |
 | 7. New strings in all eleven languages | Every release | RC4 | Planned |
@@ -160,6 +160,160 @@ key id, secret key and BLAKE2b checksum XORed with the scrypt output. Signature 
 pre-hash, the default) or `Ed` (legacy, whole file), key id, 64-byte signature, then the trusted
 comment and a global signature over signature + comment. Verify the spike against this too.
 
+### 3. Minisign format spike: answers (2026-12-18)
+
+Read from the C source of jedisct1/minisign at tag 2.0.1 (commit b9f8a10, 2026-12-08):
+`src/minisign.c`, `src/minisign.h`, `src/slh-dsa.h`. 2.0.0 came out on 2026-12-04. go-minisign
+was not read; it stays a cross-check for the vectors.
+
+Algorithm:
+
+- SLH-DSA-SHA2-128s (FIPS 205, category 1). Public key 32 bytes (PK.seed, PK.root), secret key
+  64 bytes (SK.seed, SK.prf, PK.seed, PK.root), signature 7856 bytes. The same sizes as
+  Ed25519's 32 and 64, and minisign stores both kinds in the same structures.
+- Pure SLH-DSA, not the pre-hash variant, with the context string `minisign` (8 bytes).
+- Hedged: 16 random bytes go in with each signature, so two signatures of one file differ.
+  Vectors can be verified, not reproduced byte for byte.
+- A key pair comes from a 48-byte seed (SK.seed, SK.prf, PK.seed); the root is computed.
+
+What is signed:
+
+- SLH-DSA (`SL`): SHA-256 of the file (32 bytes) followed by the trusted comment's bytes, no
+  separator. One signature covers both. There is no global signature line.
+- Ed25519 pre-hashed (`ED`, the default): Ed25519 over BLAKE2b-512 of the file. Then a global
+  signature: Ed25519 over the 64-byte signature followed by the trusted comment's bytes.
+- Ed25519 legacy (`Ed`): Ed25519 over the whole file, same global signature. `minisign -V`
+  refuses these unless it is told to allow them; `-l` makes one.
+
+Bytes, all base64 on one line under an `untrusted comment: ` line:
+
+- Public key, 42 bytes: algorithm (2) + key id (8) + key (32). Algorithm is `Ed` or `SL`. The
+  comment minisign writes is `minisign public key <ID>` or `minisign2 public key <ID>`, the id
+  as 16 upper-case hex digits of the little-endian number.
+- Secret key, 158 bytes: algorithm `Ed` or `SL` (2) + KDF `Sc`, or two zero bytes for no
+  password (2) + checksum `B2` (2) + scrypt salt (32) + opslimit (8, LE) + memlimit (8, LE) +
+  key id (8) + secret key (64) + checksum (32). The checksum is BLAKE2b-256 over algorithm, key
+  id and secret key. With a password, the last 104 bytes (key id, secret key, checksum) are
+  XORed with 104 bytes of scrypt output; a wrong password shows as a checksum mismatch. Without
+  one, an SLH-DSA key's checksum is checked and an Ed25519 key's is not (old unencrypted
+  Ed25519 keys have none). Default comments: `minisign encrypted secret key`,
+  `minisign2 encrypted secret key`.
+- Signature: algorithm (2) + key id (8) + signature. 74 bytes for Ed25519 (`ED` or `Ed`),
+  7866 for SLH-DSA (`SL`). Next line `trusted comment: <text>`. For Ed25519 a last line with
+  the base64 global signature (64 bytes); for SLH-DSA nothing more.
+- The signature's algorithm has to match the key's kind and its key id the key's, or
+  verification stops before any cryptography.
+- Trusted comment: printable text on one line, at most about 8170 bytes. Default
+  `timestamp:<unix>` TAB `file:<basename>` TAB `hashed`; the legacy format leaves `hashed` off.
+  The separators are tabs, not spaces (the plan above wrote spaces).
+- Default untrusted comment on a signature: `signature from minisign secret key`, or
+  `signature from minisign2 secret key`.
+- File names: `minisign.pub`, `minisign.key`, `<file>.minisig`; `minisign2.pub`,
+  `minisign2.key`, `<file>.minisig2`.
+
+The password KDF is the problem:
+
+- minisign encrypts a secret key with libsodium's scrypt at the SENSITIVE limits (opslimit
+  33554432, memlimit 1073741824), which works out to N = 2^20, r = 8, p = 1: one 1 GiB block. It
+  only goes lower when the computer making the key can't allocate that.
+- Android runs scrypt on the Java heap (512 MiB at most with largeHeap), so a `minisign.key`
+  made on a computer with its password can't be opened on Android as things stand. The limits
+  are stored in the key file, so a key AgePony writes at a lower setting opens in minisign.
+  iOS allocates outside a managed heap, but 1 GiB is still a large ask on older iPhones.
+- A key made with `minisign -G -W`, or stripped with `minisign -C -W`, has no KDF and imports
+  anywhere.
+- Decided 2026-12-18: Android gets a small native (C) scrypt so these keys open on phones with
+  enough memory, refusing cleanly when the allocation fails. Android releases stay on the plain
+  build path: the Android build isn't reproducible, so no Docker harness comes with it.
+- Decided 2026-12-18: a password-protected `minisign.key` that AgePony exports uses the
+  passphrase work factor from Settings (default 2^18), written into the file as libsodium
+  limits so minisign opens it.
+
+Sizes for item 6: the paper backup of an SLH-DSA key needs the 48-byte seed and the 8-byte key
+id (56 bytes); an Ed25519 key needs its 32-byte seed and the key id (40 bytes).
+
+Not checked yet: that BouncyCastle 1.79's `slhdsa` package takes a context and a caller-given
+16 random bytes (RC3); CryptoKit's SLH-DSA on iOS 26 (RC3).
+
+Vectors: made with `minisign` 2.0.x on the Mac into `agepony-core/src/test/resources/minisign/`
+(commands given 2026-12-18). Per algorithm: a password-protected key, a key without a password,
+three messages (empty, short text, 1 MiB of bytes) signed with fixed trusted comments, and for
+Ed25519 one legacy signature.
+
+Vectors, state on 2026-12-18: made with minisign 2.0.1 and checked against the notes above
+with an independent script: both key layouts, the unencrypted keys' checksums, and all five
+Ed25519 signatures with their comment signatures. The two password keys were made with a
+password other than the test one and are being remade with `agepony-test`; their scrypt output
+then goes in `*.kdf-stream.hex` so unit tests don't run 1 GiB of scrypt. SLH-DSA signatures are
+only parsed so far.
+
+RC2 on Android, written so far (uncommitted, not built):
+
+- `agepony-core/.../signing/Minisign.kt`: public keys, secret keys with and without a password,
+  signatures in all three formats, Ed25519 signing and verification with the global signature,
+  libsodium's choice of scrypt parameters, and the password KDF behind an interface so the app
+  can run it natively. `MinisignTest` covers it against the vectors, including signing that
+  matches minisign's files byte for byte.
+- Core tests green on the Mac 2026-12-18 (`MinisignTest`, 19 tests).
+- Second part, written 2026-12-18, not built: native scrypt (`app/src/main/cpp`, ROMix only,
+  checked here against OpenSSL's scrypt up to 2^20 and the RFC 7914 vector; PBKDF2 stays in
+  Kotlin through `Scrypt.deriveWith`), wired with CMake in `app/build.gradle.kts`;
+  `NativeScrypt` checks the phone's free memory first and refuses with a message; the
+  `MINISIGN_ED25519` identity type through every `when`; Minisign trusted signers as
+  `StoredSigner` records with key type `minisign-ed25519` (and `minisign-slh-dsa`, saved now,
+  checked in RC3); `MinisignKeys` for identities, export, signing and verifying with trust.
+  `ScryptDeriveWithTest` and `MinisignKeysTest` cover it.
+- A Minisign identity already travels in `agepony.json` (transfer, full backup) because the
+  record is transferable and its consistency check is in; item 6's minisign files in the backup
+  tar and the paper backup are still RC3.
+- The build now needs the NDK and CMake 3.22.1. F-Droid's recipe has to name an NDK (`ndk:`)
+  before a 5.4.0 tag, or its build of the tag fails.
+- Second part built and its tests green on the Mac 2026-12-18 (NDK 28.2.13676358 installed by
+  the build).
+- Third part, the screens, written 2026-12-18, not built:
+  - Identities, New: "Minisign signing key (Ed25519)" (`GenerateMinisign`).
+  - Identities, Import: a pasted or picked `minisign.key` is recognised; the passphrase field
+    is its password. A Minisign 2 key is refused with "can't use those yet".
+  - Identity detail: save `minisign.pub`, and save `minisign.key` after the owner check and a
+    password typed twice (`MinisignExportSection`). No export without a password.
+  - Trusted signers: a Minisign public key pasted, or picked as a `.pub` file, is saved under a
+    name. It is left out of the allowed_signers export.
+  - Sign a file: Minisign keys are in the list; with one picked there is an optional trusted
+    comment, the output is `<name>.minisig`, and Done shows the `minisign -Vm` line.
+  - Verify a file: a `.minisig` picked as the signature is checked against your Minisign keys
+    and signers. With no key of that id the screen asks for the signer's public key; a good
+    signature from a pasted key offers "Add this signer". A legacy signature is held until
+    "Check it anyway". A `.minisig2` reads as not checked.
+- Screens built and device pass green 2026-12-18, except importing the 1 GiB password key,
+  which the memory check refused on the test phone (4 GB plus 4 GB extended RAM: 1024 MB
+  needed, 895 MB reported free).
+- Fourth part, written 2026-12-18 after that pass, not built:
+  - The memory rule (`NativeScrypt.fits`): Android's "free" figure leaves out what it can take
+    back from background apps, so the block no longer has to be wholly free. It may be at most
+    two fifths of the phone's memory and half of it has to be free. Unproven on a device until
+    the 1 GiB import is tried again; if Android closes the app instead, the rule is too loose.
+  - Added to RC2 on request: signing text with a Minisign key (Sign text, with the trusted
+    comment field; Verify text takes a pasted `.minisig`), and `.minisig` / `.minisig2` in batch
+    verify. `BatchPairing` now pairs X with X.sig, X.minisig and X.minisig2, one row per
+    signature. In a batch a signature from a key that isn't in the vault, a legacy one and a
+    Minisign 2 one are notes that say to verify the file on its own, not failures.
+
+Device pass for RC2 (Android):
+
+- Make a Minisign key; sign a file with the default comment and with a typed one; check both on
+  the Mac with the `minisign -Vm` line the Done screen shows.
+- Save `minisign.pub` and `minisign.key`; on the Mac sign with that `.key` (`minisign -S -s`),
+  then verify that signature in AgePony: "Signed by" with the key's name.
+- Import `ed-pw.key` from the vectors with `agepony-test` (the 1 GiB key), then with a wrong
+  password; import `ed-nopw.key`; try `slh-nopw.key` (refused, "can't use those yet").
+- Verify `short.txt` with `short.txt.minisig` before adding any signer: asked for the key; paste
+  the line from `ed-nopw.pub`; valid, unknown signer; add the signer; verify again: named.
+- Verify with `short.txt.legacy.minisig` (held, then "Check it anyway"), with the wrong file
+  (invalid), and with `short.txt.minisig2` after adding `slh-nopw.pub` as a signer (not checked).
+- Trusted signers: add `ed-nopw.pub` from a file and by pasting; export allowed_signers and see
+  no Minisign line in it.
+- An SSH `.sig` still verifies as before.
+
 ### 4. Minisign keys and signatures (Ed25519)
 
 - Core: `agepony-core/.../signing/Minisign.kt` parses and writes public keys, secret keys and
@@ -180,6 +334,30 @@ comment and a global signature over signature + comment. Verify the spike agains
 
 Check: every vector from item 3; a file signed in AgePony verifies with `minisign -V` on the Mac
 and the reverse; a wrong password on import; a tampered trusted comment fails.
+
+- Fifth part, written 2026-12-18 after the text-signing pass, not built. Reported from the
+  device: Verify text asked for a pasted public key when the key was already stored, and the
+  screen should offer stored keys.
+  - When no stored key has the signature's key id, the verify screens (file and text) now list
+    the vault's Minisign keys, own keys first, each with its key id. Picking one tries it
+    whatever its id (`checkKeyId = false` in core; the key id is a label, not signed), and
+    the name comes from whichever stored key holds the same key bytes. A picked key that
+    didn't sign gives "The key you picked didn't make this signature", not a failed verdict.
+  - A public key can also be chosen from a `.pub` file there, as well as pasted.
+  - A pasted key that the vault already holds now reads as trusted under its name.
+  - The stored key was never mismatched: see the sixth part.
+
+- The 1 GiB password key imports on the 4 GB test phone with the looser memory rule (device
+  pass 2026-12-18).
+- Sixth part, written 2026-12-18 from a screenshot of Verify text, not built. The "stored key
+  not used" report was the form, not the matching: the signature had been pasted into the
+  Signed text field, the signature field's label only named SSH, and Verify stays off while
+  the signature field is empty, so the check never ran. Changes to Verify text:
+  - The signature field is labelled "Signature (SSH or Minisign)".
+  - A signature pasted into the text field is recognised, with a line saying where it goes and
+    a button that moves it.
+  - With a Minisign signature in the signature field the form says, before Verify, which
+    stored key it will be checked with, or lists the stored Minisign keys to pick from.
 
 ## RC3
 
@@ -279,7 +457,10 @@ first, and was asked for the version, the phone model and the exact message. No 
 
 ## Open questions
 
-- Item 3 answers decide the details of 5 and 6; nothing in RC3 is fixed until then.
+- Item 3 is answered above; the 1 GiB key question is decided there (native scrypt on Android).
+- Native scrypt: the NDK and CMake wiring in `agepony-core` or `app`, which ABIs ship, and
+  whether passphrase files move to it too (that would also settle item 9's small-heap case).
+  To settle when item 4 starts.
 
 ## Release
 

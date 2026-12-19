@@ -34,7 +34,11 @@ class FileSigner(
         val reason: FileSignerException.Reason,
         cause: Throwable? = null,
     ) : Exception(reason.name, cause) {
-        enum class Reason { X25519_CANNOT_SIGN, QUANTUM_SAFE_CANNOT_SIGN, DECRYPT_ONLY_KEY, SECURITY_KEY_NOT_HERE, KEY_DAMAGED }
+        enum class Reason {
+            X25519_CANNOT_SIGN, QUANTUM_SAFE_CANNOT_SIGN, DECRYPT_ONLY_KEY, SECURITY_KEY_NOT_HERE, KEY_DAMAGED,
+            /** 5.4.0: a Minisign key asked for an SSH signature. */
+            MINISIGN_KEY,
+        }
     }
 
     suspend fun sign(
@@ -81,6 +85,10 @@ class FileSigner(
         StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ, StoredIdentityType.YUBIKEY_PIV,
         StoredIdentityType.FIDO2_HMAC ->
             throw FileSignerException(FileSignerException.Reason.DECRYPT_ONLY_KEY)
+
+        // A Minisign key makes .minisig files (MinisignFiles), never an SSH signature.
+        StoredIdentityType.MINISIGN_ED25519 ->
+            throw FileSignerException(FileSignerException.Reason.MINISIGN_KEY)
     }
 
     /**
@@ -142,6 +150,10 @@ class FileSigner(
         StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ, StoredIdentityType.YUBIKEY_PIV,
         StoredIdentityType.FIDO2_HMAC ->
             throw FileSignerException(FileSignerException.Reason.DECRYPT_ONLY_KEY)
+
+        // A Minisign key makes .minisig files (MinisignFiles), never an SSH signature.
+        StoredIdentityType.MINISIGN_ED25519 ->
+            throw FileSignerException(FileSignerException.Reason.MINISIGN_KEY)
     }
 
     /**

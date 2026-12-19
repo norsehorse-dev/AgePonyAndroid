@@ -45,6 +45,13 @@ object TextSignature {
         return if (end < 0) pasted.substring(start) else pasted.substring(start, end + SIG_END.length)
     }
 
+    /**
+     * Whether [text] is itself a detached signature, SSH or Minisign (5.4.0): what Verify text
+     * looks for in the text field, where a signature is easily pasted by mistake.
+     */
+    fun looksLikeAnySignature(text: String): Boolean =
+        text.trimStart().startsWith(SIG_BEGIN) || MinisignKeys.looksLikeSignature(text)
+
     /** Check [signatureArmored] over [text] the way Verify a file checks a file: any namespace (#20). */
     fun verify(
         text: String,

@@ -1,5 +1,8 @@
 package com.agepony.app.ui
 
+import com.agepony.app.security.NativeScrypt
+import com.agepony.app.signing.MinisignKeys
+import com.agepony.core.signing.Minisign
 import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -198,7 +201,21 @@ object UserMessage {
             FileSigner.FileSignerException.Reason.DECRYPT_ONLY_KEY -> res(R.string.error_sign_decrypt_only)
             FileSigner.FileSignerException.Reason.SECURITY_KEY_NOT_HERE -> res(R.string.error_sign_security_key_here)
             FileSigner.FileSignerException.Reason.KEY_DAMAGED -> res(R.string.error_sign_key_damaged)
+            FileSigner.FileSignerException.Reason.MINISIGN_KEY -> res(R.string.error_sign_minisign_key)
         }
+
+        // Minisign (5.4.0)
+        is Minisign.MinisignException -> when (e.reason) {
+            Minisign.MinisignException.Reason.FORMAT -> res(R.string.error_minisign_format)
+            Minisign.MinisignException.Reason.WRONG_PASSWORD -> res(R.string.error_minisign_wrong_password)
+            Minisign.MinisignException.Reason.DAMAGED_KEY -> res(R.string.error_minisign_damaged_key)
+            Minisign.MinisignException.Reason.PASSWORD_NEEDED -> res(R.string.error_minisign_password_needed)
+            Minisign.MinisignException.Reason.UNSUPPORTED -> res(R.string.error_minisign_unsupported)
+            Minisign.MinisignException.Reason.COMMENT -> res(R.string.error_minisign_comment)
+        }
+        is MinisignKeys.SlhDsaNotYetException -> res(R.string.error_minisign_slhdsa_later)
+        is NativeScrypt.NotEnoughMemoryException ->
+            res(R.string.error_minisign_key_memory, e.needed shr 20, e.available shr 20)
 
         // Biometrics, screen lock, Keystore
         is BiometricGateException -> biometric(e.code)

@@ -1,5 +1,6 @@
 package com.agepony.app.vault
 
+import com.agepony.core.signing.Minisign
 import android.content.Context
 import com.agepony.app.R
 import com.agepony.core.archive.SignedBundle
@@ -62,8 +63,16 @@ data class StoredSigner(
      */
     val options: String? = null,
 ) {
-    /** OpenSSH-style fingerprint (`SHA256:...`) for display. */
-    fun fingerprint(): String = sshFingerprint(b64d(publicKeyWireB64))
+    /**
+     * A Minisign public key saved as a signer (5.4.0). [publicKeyWireB64] then holds the 42-byte
+     * Minisign public key and not an SSH wire blob, and [options] is always null: the
+     * allowed_signers format and its options are an SSH matter.
+     */
+    val isMinisign: Boolean get() = keyType == KEY_TYPE_MINISIGN_ED25519 || keyType == KEY_TYPE_MINISIGN_SLH_DSA
+
+    /** OpenSSH-style fingerprint (`SHA256:...`) for display; a Minisign key shows its key id. */
+    fun fingerprint(): String =
+        if (isMinisign) Minisign.parsePublicKey(publicKeyWireB64).keyIdHex else sshFingerprint(b64d(publicKeyWireB64))
 
     /** One allowed_signers entry for this signer, for export. */
     fun toAllowedSigner(namespaceRestricted: Boolean = false): AllowedSigner = AllowedSigner(
@@ -105,6 +114,12 @@ data class StoredSigner(
         toAllowedSigner().accepts(result, at)
 
     companion object {
+        /** [keyType] of a Minisign Ed25519 signer (5.4.0). */
+        const val KEY_TYPE_MINISIGN_ED25519 = "minisign-ed25519"
+
+        /** [keyType] of a Minisign 2 SLH-DSA signer. Saved from 5.4.0 RC2 on, checked from RC3. */
+        const val KEY_TYPE_MINISIGN_SLH_DSA = "minisign-slh-dsa"
+
         /** Every namespace AgePony signs under: detached signatures, sig stanzas, bundles. */
         val AGEPONY_NAMESPACES: List<String> = listOf(
             SSHSig.NAMESPACE_AGEPONY,

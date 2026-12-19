@@ -1,5 +1,6 @@
 package com.agepony.app.ui.files
 
+import com.agepony.app.signing.MinisignKeys
 import android.content.Context
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
@@ -66,6 +67,42 @@ internal fun verdictFor(context: Context, result: FileVerifier.Result): Signatur
                 } else {
                     context.getString(R.string.files_decrypt_invalid_default)
                 },
+            )
+        }
+    }
+
+/**
+ * A Minisign signature's verdict as a row of a batch verify (5.4.0). A batch has no public key
+ * to paste, so a signature from a key that isn't in the vault can't be checked there; that and a
+ * Minisign 2 or legacy signature are notes, not failures.
+ */
+internal fun minisignVerdictFor(context: Context, result: MinisignKeys.Result): SignatureVerdict =
+    when (result.trust) {
+        MinisignKeys.Trust.TRUSTED -> SignatureVerdict(
+            VerdictKind.TRUSTED,
+            context.getString(R.string.batch_minisign_signed_by, result.signerName ?: result.keyIdHex ?: ""),
+        )
+        MinisignKeys.Trust.VALID_UNKNOWN ->
+            SignatureVerdict(VerdictKind.UNKNOWN_SIGNER, context.getString(R.string.files_decrypt_valid_unknown))
+        MinisignKeys.Trust.NOT_CHECKED ->
+            SignatureVerdict(VerdictKind.NOT_TRUSTED, context.getString(R.string.batch_minisign_not_checked))
+        MinisignKeys.Trust.INVALID -> when (result.failure) {
+            MinisignKeys.Failure.WRONG_KEY -> SignatureVerdict(
+                VerdictKind.NOT_TRUSTED, context.getString(R.string.batch_minisign_no_key, result.keyIdHex ?: ""),
+            )
+            MinisignKeys.Failure.LEGACY ->
+                SignatureVerdict(VerdictKind.NOT_TRUSTED, context.getString(R.string.batch_minisign_legacy))
+            MinisignKeys.Failure.COMMENT_MISMATCH -> SignatureVerdict(
+                VerdictKind.FAILED,
+                context.getString(R.string.files_decrypt_invalid, context.getString(R.string.sign_minisign_reason_comment)),
+            )
+            MinisignKeys.Failure.MALFORMED -> SignatureVerdict(
+                VerdictKind.FAILED,
+                context.getString(R.string.files_decrypt_invalid, context.getString(R.string.sign_minisign_reason_malformed)),
+            )
+            else -> SignatureVerdict(
+                VerdictKind.FAILED,
+                context.getString(R.string.files_decrypt_invalid, context.getString(R.string.sign_minisign_reason_mismatch)),
             )
         }
     }

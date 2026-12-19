@@ -102,6 +102,17 @@
     <string name="error_sign_decrypt_only">Hardware decryption keys can\'t sign. Choose an SSH key or a hardware signing key.</string>
     <string name="error_sign_security_key_here">A security key can\'t sign here. Sign the file from Sign a file instead.</string>
     <string name="error_sign_key_damaged">This identity\'s stored key is damaged.</string>
+    <!-- 5.4.0: Minisign -->
+    <string name="error_sign_minisign_key">This is a Minisign key. It signs files as .minisig and can\'t make an SSH signature.</string>
+    <string name="error_minisign_format">That isn\'t a Minisign file AgePony can read. It may be cut short or damaged.</string>
+    <string name="error_minisign_wrong_password">That password doesn\'t open this key.</string>
+    <string name="error_minisign_damaged_key">This secret key is damaged.</string>
+    <string name="error_minisign_password_needed">This secret key has a password. Enter it to import the key.</string>
+    <string name="error_minisign_unsupported">This Minisign file uses a format AgePony doesn\'t support.</string>
+    <string name="error_minisign_comment">The trusted comment has to be one line of ordinary text, without line breaks.</string>
+    <string name="error_minisign_slhdsa_later">This is a Minisign 2 (SLH-DSA) key or signature. AgePony can\'t use those yet.</string>
+    <!-- %1$d: megabytes needed; %2$d: megabytes the phone has free -->
+    <string name="error_minisign_key_memory">Checking this key\'s password needs about %1$d MB of memory, and this phone has about %2$d MB free right now. Close other apps and try again. If it still doesn\'t fit, remove the key\'s password on the computer with minisign -C -W, then import it again.</string>
 
     <!-- Biometrics, screen lock and the Keystore -->
     <string name="error_auth_failed">Authentication didn\'t succeed.</string>

@@ -17,6 +17,23 @@
     <string name="identities_gen_title_quantum_safe">Quantum-safe identity</string>
     <string name="identities_gen_title_hardware_decrypt">Hardware decryption key</string>
     <string name="identities_gen_title_ssh">SSH signing key</string>
+    <!-- 5.4.0: Minisign. "Minisign" is the format's name and stays as it is in every language. -->
+    <string name="identities_gen_title_minisign">Minisign signing key</string>
+    <string name="identities_gen_option_minisign">Minisign signing key (Ed25519)</string>
+    <string name="identities_gen_minisign_body">Creates a Minisign Ed25519 key, stored in your vault. It signs files as .minisig, which anyone can check with minisign and your public key. It only signs: it can\'t receive encrypted files. You can export it as minisign.pub and minisign.key to use the same key on a computer.</string>
+    <string name="identities_minisign_export_hint">These are the two files minisign uses. The public key is for anyone who checks your signatures. The secret key file is locked with a password you choose.</string>
+    <string name="identities_minisign_export_public">Save the public key (minisign.pub)…</string>
+    <string name="identities_minisign_export_secret">Save the secret key (minisign.key)…</string>
+    <string name="identities_minisign_exporting">Saving the secret key…</string>
+    <string name="identities_minisign_public_saved">Public key saved.</string>
+    <string name="identities_minisign_secret_saved">Secret key saved. Keep that file and its password safe.</string>
+    <string name="identities_minisign_export_failed">Couldn\'t save the key file.</string>
+    <string name="identities_minisign_password_title">Password for the key file</string>
+    <string name="identities_minisign_password_body">The secret key file is locked with this password. minisign asks for it each time you sign with the file. It uses the passphrase work factor from Settings.</string>
+    <string name="identities_minisign_password_label">Password</string>
+    <string name="identities_minisign_password_again_label">Password again</string>
+    <string name="identities_minisign_password_mismatch">The two passwords don\'t match.</string>
+    <string name="identities_minisign_password_save">Save…</string>
     <string name="identities_gen_title_hardware">Hardware key</string>
     <string name="identities_gen_title_security">Security key</string>
     <string name="identities_gen_title_fido2">Security key for decryption</string>
@@ -40,6 +57,7 @@
     <string name="identities_default_name_hardware_decrypt">hardware decryption key</string>
     <string name="identities_default_name_security">security key</string>
     <string name="identities_default_name_fido2">security key (decryption)</string>
+    <string name="identities_default_name_minisign">Minisign key</string>
     <string name="identities_default_name_yubikey">YubiKey %1$s</string>
     <string name="identities_default_name_yubikey_plain">YubiKey</string>
     <string name="identities_default_name_ssh_rsa">SSH RSA</string>
@@ -76,9 +94,9 @@
     <string name="identities_fido2_lift_key">Lift the key off the phone, then hold it to the back again.</string>
     <string name="identities_error_fido2_pin_required">This key needs its PIN. Enter it above and tap Create again.</string>
     <string name="identities_error_fido2_create_failed">Couldn\'t create the key. Hold the security key steady, or leave it plugged in, and try again.</string>
-    <string name="identities_import_intro">Paste an AGE-SECRET-KEY-1… string, a quantum-safe AGE-SECRET-KEY-PQ-1… string, a full OpenSSH private key (-----BEGIN OPENSSH PRIVATE KEY-----), or a YubiKey identity from age-plugin-yubikey (AGE-PLUGIN-YUBIKEY-1…). A YubiKey identity asks for one tap to read its key.</string>
+    <string name="identities_import_intro">Paste an AGE-SECRET-KEY-1… string, a quantum-safe AGE-SECRET-KEY-PQ-1… string, a full OpenSSH private key (-----BEGIN OPENSSH PRIVATE KEY-----), or a YubiKey identity from age-plugin-yubikey (AGE-PLUGIN-YUBIKEY-1…). A YubiKey identity asks for one tap to read its key. A Minisign secret key file (minisign.key) works too, with its password below.</string>
     <string name="identities_import_key_label">Key</string>
-    <string name="identities_import_passphrase_label">Passphrase (only if the OpenSSH key is encrypted)</string>
+    <string name="identities_import_passphrase_label">Passphrase or password (only if the key has one)</string>
     <string name="identities_error_paste_key">Paste a key first.</string>
     <string name="identities_error_import_failed">Import failed.</string>
     <string name="identities_import">Import</string>
@@ -136,6 +154,7 @@
     <string name="identities_type_hardware_tag_pq">Hardware decryption key, quantum-safe</string>
     <string name="identities_type_yubikey">YubiKey (PIV P-256)</string>
     <string name="identities_type_fido2">Security key (age, FIDO2)</string>
+    <string name="identities_type_minisign_ed25519">Minisign signing key (Ed25519)</string>
 
     <!-- Recipients -->
     <string name="identities_recipients_empty_title">No recipients yet</string>

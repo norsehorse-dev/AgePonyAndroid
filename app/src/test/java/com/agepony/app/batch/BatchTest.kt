@@ -162,6 +162,18 @@ class BatchTest {
     }
 
     @Test
+    fun minisignSignaturesPairLikeSshOnes() {
+        val pairs = BatchPairing.pair(listOf(e("a.txt"), e("a.txt.minisig"), e("b.bin"), e("b.bin.minisig2"), e("c.minisig")))
+        assertEquals(listOf("a.txt+a.txt.minisig", "b.bin+b.bin.minisig2", "c.minisig:orphan"), describe(pairs))
+    }
+
+    @Test
+    fun aFileWithSeveralKindsOfSignatureGetsARowForEach() {
+        val pairs = BatchPairing.pair(listOf(e("a.txt"), e("a.txt.minisig2"), e("a.txt.sig"), e("a.txt.minisig")))
+        assertEquals(listOf("a.txt+a.txt.sig", "a.txt+a.txt.minisig", "a.txt+a.txt.minisig2"), describe(pairs))
+    }
+
+    @Test
     fun aFileNamedDotSigAloneIsNotASignature() {
         assertEquals(listOf(".sig:none"), describe(BatchPairing.pair(listOf(e(".sig")))))
     }

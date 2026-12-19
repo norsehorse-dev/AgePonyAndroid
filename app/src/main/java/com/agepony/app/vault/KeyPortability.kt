@@ -1,5 +1,6 @@
 package com.agepony.app.vault
 
+import com.agepony.app.signing.MinisignKeys
 import android.content.Context
 import com.agepony.app.R
 import com.agepony.core.crypto.P256Curve
@@ -190,6 +191,8 @@ object KeyPortability {
                 Fido2Hmac.nativeRecipient(b64d(identity.publicKeyB64))
                 true
             }
+            // The 64-byte secret is the seed followed by the public key, and the seed derives it.
+            StoredIdentityType.MINISIGN_ED25519 -> MinisignKeys.isConsistent(identity)
             // Device-bound keys never travel (isTransferable filters them first).
             StoredIdentityType.HARDWARE_KEY, StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ -> false
         }
@@ -351,6 +354,7 @@ object KeyPortability {
             StoredIdentityType.HARDWARE_TAG_PQ -> R.string.identities_type_hardware_tag_pq
             StoredIdentityType.YUBIKEY_PIV -> R.string.identities_type_yubikey
             StoredIdentityType.FIDO2_HMAC -> R.string.identities_type_fido2
+            StoredIdentityType.MINISIGN_ED25519 -> R.string.identities_type_minisign_ed25519
         }
     )
 

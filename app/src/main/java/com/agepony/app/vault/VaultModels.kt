@@ -42,7 +42,12 @@ enum class StoredIdentityType {
     // public key the key's hmac-secret output gives (32-byte X25519 or 1216-byte hybrid),
     // privateKeyB64 = the identity payload `00 02 || pin flag || salt || credential id` (what
     // AGE-PLUGIN-FIDO2-HMAC-1 encodes: a pointer, not a secret).
-    @SerialName("fido2Hmac") FIDO2_HMAC
+    @SerialName("fido2Hmac") FIDO2_HMAC,
+    // 5.4.0: a Minisign Ed25519 signing key. publicKeyB64 = the 42-byte Minisign public key
+    // (`Ed`, the 8-byte key id, the 32-byte key), privateKeyB64 = the 64-byte secret key as
+    // minisign keeps it (32-byte seed, then the public key). Signs files as `.minisig`; never
+    // a recipient.
+    @SerialName("minisignEd25519") MINISIGN_ED25519
 }
 
 /**
@@ -63,6 +68,7 @@ val StoredIdentityType.isSigningOnly: Boolean
         StoredIdentityType.HARDWARE_TAG -> false
         StoredIdentityType.HARDWARE_TAG_PQ -> false
         StoredIdentityType.YUBIKEY_PIV -> false
+        StoredIdentityType.MINISIGN_ED25519 -> true
         StoredIdentityType.FIDO2_HMAC -> false
     }
 

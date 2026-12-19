@@ -110,6 +110,7 @@ fun StoredIdentity.toAgeIdentity(): AgeIdentity = when (type) {
     // says nothing about a key, so that is tried only when the user asks (DecryptFlow).
     StoredIdentityType.FIDO2_HMAC ->
         Fido2HmacIdentity(Fido2Hmac.identityFromBytes(b64d(privateKeyB64)), Fido2HmacBroker.key)
+    StoredIdentityType.MINISIGN_ED25519 -> throw SigningOnlyKeyException(type)
 }
 
 /**
@@ -143,6 +144,7 @@ fun StoredIdentity.toAgeRecipient(): AgeRecipient = when (type) {
     // The native recipient, as the plugin's identity file gives it: files made for it don't
     // say a security key is involved.
     StoredIdentityType.FIDO2_HMAC -> Fido2Hmac.nativeRecipient(b64d(publicKeyB64))
+    StoredIdentityType.MINISIGN_ED25519 -> throw SigningOnlyKeyException(type)
 }
 
 fun StoredIdentity.publicDisplayString(): String = when (type) {
@@ -161,6 +163,8 @@ fun StoredIdentity.publicDisplayString(): String = when (type) {
         TagRecipient(b64d(publicKeyB64)).toBech32()
     StoredIdentityType.YUBIKEY_PIV -> yubiKeyRecipientString(b64d(publicKeyB64))
     StoredIdentityType.FIDO2_HMAC -> Fido2Hmac.nativeRecipientString(b64d(publicKeyB64))
+    // The one-line form `minisign -P` takes, which is also the second line of a .pub file.
+    StoredIdentityType.MINISIGN_ED25519 -> publicKeyB64
 }
 
 fun StoredIdentity.privateDisplayString(context: Context): String = when (type) {
@@ -179,6 +183,8 @@ fun StoredIdentity.privateDisplayString(context: Context): String = when (type) 
     // The age-plugin-fido2-hmac identity line: the credential id and salt, no secret. It is
     // needed to open files made for this key, so it is worth keeping a copy.
     StoredIdentityType.FIDO2_HMAC -> Fido2Hmac.encodeIdentity(Fido2Hmac.identityFromBytes(b64d(privateKeyB64)))
+    // Leaves the app as a minisign.key file, with a password, not as text to copy.
+    StoredIdentityType.MINISIGN_ED25519 -> context.getString(R.string.core_private_minisign)
 }
 
 /**

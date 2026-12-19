@@ -107,32 +107,41 @@ sealed class VerifyPair<T> {
 }
 
 object BatchPairing {
-    private const val SIG = ".sig"
+    /**
+     * The endings a detached signature can have: SSH, then Minisign and Minisign 2 (5.4.0).
+     * Longest first, so `.minisig2` is never read as something else.
+     */
+    private val SUFFIXES = listOf(".minisig2", ".minisig", ".sig")
 
-    private fun isSignatureName(name: String): Boolean =
-        name.length > SIG.length && name.endsWith(SIG, ignoreCase = true)
+    private fun suffixOf(name: String): String? =
+        SUFFIXES.firstOrNull { name.length > it.length && name.endsWith(it, ignoreCase = true) }
 
     /**
-     * Pair by name inside each folder: `X` goes with `X.sig`. An exact name match wins; failing
-     * that, a single file whose name differs only by case is taken (two such files are ambiguous,
-     * so the signature stays unplaced). A file with no signature and a signature with no file
-     * each get their own row. The result is in path order of the file (or lone signature).
+     * Pair by name inside each folder: `X` goes with `X.sig`, `X.minisig` and `X.minisig2`. An
+     * exact name match wins; failing that, a single file whose name differs only by case is taken
+     * (two such files are ambiguous, so the signature stays unplaced). A file takes at most one
+     * signature of each kind and gets a row for each it has. A file with no signature and a
+     * signature with no file each get their own row. The result is in path order of the file (or
+     * lone signature), a file's signatures in the order SSH, Minisign, Minisign 2.
      */
     fun <T> pair(entries: List<BatchEntry<T>>): List<VerifyPair<T>> {
         val out = ArrayList<VerifyPair<T>>()
         for ((_, folder) in entries.groupBy { it.dirs }) {
-            val signatureOf = HashMap<BatchEntry<T>, BatchEntry<T>>()
+            // A file's signatures, keyed by the ending that claimed it.
+            val signaturesOf = HashMap<BatchEntry<T>, HashMap<String, BatchEntry<T>>>()
             val usedAsSignature = HashSet<BatchEntry<T>>()
             val orphans = ArrayList<BatchEntry<T>>()
 
-            for (sig in folder.filter { isSignatureName(it.name) }) {
-                val stem = sig.name.dropLast(SIG.length)
-                val exact = folder.firstOrNull { it !== sig && it.name == stem && it !in signatureOf }
+            for (sig in folder) {
+                val suffix = suffixOf(sig.name) ?: continue
+                val stem = sig.name.dropLast(suffix.length)
+                fun free(candidate: BatchEntry<T>) = candidate !== sig && signaturesOf[candidate]?.containsKey(suffix) != true
+                val exact = folder.firstOrNull { it.name == stem && free(it) }
                 val target = exact ?: folder
-                    .filter { it !== sig && it.name.equals(stem, ignoreCase = true) && it !in signatureOf }
+                    .filter { it.name.equals(stem, ignoreCase = true) && free(it) }
                     .singleOrNull()
                 if (target != null) {
-                    signatureOf[target] = sig
+                    signaturesOf.getOrPut(target) { HashMap() }[suffix] = sig
                     usedAsSignature.add(sig)
                 } else {
                     orphans.add(sig)
@@ -140,15 +149,18 @@ object BatchPairing {
             }
 
             for (entry in folder) {
-                val sig = signatureOf[entry]
+                val sigs = signaturesOf[entry]
                 when {
-                    sig != null -> out.add(VerifyPair.Signed(entry, sig))
+                    // A signed file's own signature rows; it is not also listed as a signature.
+                    sigs != null -> SUFFIXES.reversed().mapNotNull { sigs[it] }
+                        .forEach { out.add(VerifyPair.Signed(entry, it)) }
                     entry in usedAsSignature -> Unit
                     entry in orphans -> out.add(VerifyPair.OrphanSignature(entry))
                     else -> out.add(VerifyPair.NoSignature(entry))
                 }
             }
         }
+        // Stable, so a file's rows keep the order they were added in.
         return out.sortedBy { it.entry.displayPath }
     }
 }

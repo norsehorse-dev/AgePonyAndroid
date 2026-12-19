@@ -213,6 +213,8 @@ class FileVerifier {
         StoredIdentityType.MLKEM768X25519 -> null
         StoredIdentityType.HARDWARE_TAG, StoredIdentityType.HARDWARE_TAG_PQ, StoredIdentityType.YUBIKEY_PIV,
         StoredIdentityType.FIDO2_HMAC -> null
+        // Not an SSH key: its signatures are .minisig files, checked by MinisignFiles.
+        StoredIdentityType.MINISIGN_ED25519 -> null
     }
 
     private fun b64dOrNull(s: String): ByteArray? = try {
