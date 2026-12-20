@@ -1,6 +1,7 @@
 package com.agepony.core.ssh
 
 import com.agepony.core.archive.SignedBundle
+import com.agepony.core.signing.MlDsa44Ed25519
 import com.agepony.core.signing.SSHSig
 import com.agepony.core.signing.SSHSigVerifier
 import com.agepony.core.signing.SignatureStanza
@@ -333,6 +334,9 @@ object AllowedSigners {
         "ecdsa-sha2-nistp521",
         "sk-ssh-ed25519@openssh.com",
         "sk-ecdsa-sha2-nistp256@openssh.com",
+        // 5.4.1 (#23): OpenSSH 10.6's quantum-safe key. 5.4.0 verified and signed with it but
+        // dropped it here, so it couldn't come in from an allowed_signers file or a pasted line.
+        MlDsa44Ed25519.KEY_TYPE,
     )
 
     /** Parse an allowed_signers file body. Unparseable lines are skipped. */

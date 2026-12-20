@@ -1,0 +1,3 @@
+AgePony 5.4.1
+
+- Les clés SSH post-quantiques (ssh-mldsa44-ed25519) s'importent désormais depuis un fichier de signataires et en collant la clé publique dans Signataires de confiance

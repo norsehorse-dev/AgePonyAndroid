@@ -1,0 +1,3 @@
+AgePony 5.4.1
+
+- Las claves SSH poscuánticas (ssh-mldsa44-ed25519) ahora se importan desde un archivo de firmantes y como clave pública pegada en Firmantes de confianza

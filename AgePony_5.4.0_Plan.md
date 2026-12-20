@@ -502,6 +502,9 @@ first, and was asked for the version, the phone model and the exact message. No 
 - The same email has two sentences that may say an encrypted file becomes readable when its extension is
   changed back, tried on a .txt. It may only mean the decrypted file needed its extension restored. He was asked
   for exact steps and a test file. Nothing is known until he answers.
+- Item 9, 2026-12-19: the same email says his tests ran on Android 17. That is the Android version;
+  the AgePony version, phone model and message text are still not given. 5.4.0 (released
+  2026-12-19 on GitHub) carries the fix; he gets told so.
 
 ## Out of scope
 

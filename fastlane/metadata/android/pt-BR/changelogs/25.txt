@@ -1,0 +1,3 @@
+AgePony 5.4.1
+
+- Chaves SSH pós-quânticas (ssh-mldsa44-ed25519) agora entram por um arquivo de signatários e como chave pública colada em Signatários confiáveis

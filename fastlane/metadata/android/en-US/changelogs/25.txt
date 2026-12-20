@@ -1,0 +1,3 @@
+AgePony 5.4.1
+
+- Quantum-safe SSH keys (ssh-mldsa44-ed25519) now come in from a signers file and as a pasted public key on Trusted signers

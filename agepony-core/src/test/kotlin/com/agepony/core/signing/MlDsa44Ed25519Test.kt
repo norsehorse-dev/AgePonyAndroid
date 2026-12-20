@@ -111,4 +111,46 @@ class MlDsa44Ed25519Test {
             com.agepony.core.ssh.OpenSSHKeyWriter.mlDsa44Ed25519PublicLine(key.publicKey, key.comment),
         )
     }
+
+    // 5.4.1 (#23): the key type in an allowed_signers file and in a pasted public key line.
+
+    @Test
+    fun anAllowedSignersLineWithTheKeyParsesAndAcceptsSshKeygensSignatures() {
+        val pub = text("id_mldsa44_ed25519.pub").trim().split(" ")
+        val file = "# from a computer\n" +
+            "alice@example.com namespaces=\"agepony,file\" ${pub[0]} ${pub[1]} agepony-test\n" +
+            "bob@example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILr/NVvNaGxfkVp8Ni/Z3ubM8/k89JoVOg8oMJeid1tU\n"
+        val entries = com.agepony.core.ssh.AllowedSigners.parse(file)
+        assertEquals(2, entries.size)
+        val entry = entries[0]
+        assertEquals(MlDsa44Ed25519.KEY_TYPE, entry.keyType)
+        assertEquals("namespaces=\"agepony,file\"", entry.options)
+        assertEquals("agepony-test", entry.comment)
+        val wire = MlDsa44Ed25519.publicWire(publicKey("id_mldsa44_ed25519.pub"))
+        assertArrayEquals(wire, entry.publicKeyWire)
+        assertTrue(entry.matches("alice@example.com", wire))
+
+        val agepony = SSHSigVerifier.verify(bytes("msg.txt.sig"), bytes("msg.txt"), SSHSig.NAMESPACE_AGEPONY)
+        assertTrue(entry.accepts(agepony))
+        val inFile = SSHSigVerifier.verify(bytes("msg-file.txt.sig"), bytes("msg-file.txt"), "file")
+        assertTrue(entry.accepts(inFile))
+        // Outside the entry's namespaces the same good signature is not accepted.
+        val narrow = com.agepony.core.ssh.AllowedSigners.parseLine(
+            "alice@example.com namespaces=\"agepony\" ${pub[0]} ${pub[1]}"
+        )!!
+        assertFalse(narrow.accepts(inFile))
+
+        // Written back out, it reads in the same.
+        val again = com.agepony.core.ssh.AllowedSigners.parse(com.agepony.core.ssh.AllowedSigners.serialize(entries))
+        assertEquals(entries, again)
+    }
+
+    @Test
+    fun aPastedPublicLineMakesASigner() {
+        val line = text("id_mldsa44_ed25519.pub").trim()
+        val signer = com.agepony.core.ssh.AllowedSigners.makeSigner(listOf("alice"), line)
+        assertTrue(signer != null)
+        assertEquals(MlDsa44Ed25519.KEY_TYPE, signer!!.keyType)
+        assertArrayEquals(MlDsa44Ed25519.publicWire(publicKey("id_mldsa44_ed25519.pub")), signer.publicKeyWire)
+    }
 }
