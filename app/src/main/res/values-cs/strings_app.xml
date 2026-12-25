@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tabs (Files reuses files_title) -->
+    <string name="app_tab_notes">Poznámky</string>
+    <string name="app_tab_text">Text</string>
+    <string name="app_tab_identities">Identity</string>
+    <string name="app_tab_settings">Nastavení</string>
+
+    <!-- Vault gate: welcome and create -->
+    <string name="app_welcome_title">Vítejte v AgePony</string>
+    <string name="app_welcome_body_biometric">AgePony ukládá vaše klíče, příjemce a poznámky do trezoru zapečetěného v tomto zařízení. Odemknete ho biometrikou, heslem nebo obojím.</string>
+    <string name="app_welcome_body_no_lock">AgePony ukládá vaše klíče, příjemce a poznámky do trezoru zapečetěného v tomto zařízení. Není nastaven zámek obrazovky, proto trezor chraňte heslem nebo PINem. Pokud chcete odemykat otiskem prstu, nejprve v nastavení Androidu nastavte zámek obrazovky a teprve potom vytvořte trezor.</string>
+    <string name="app_create_with_biometrics">Vytvořit s biometrikou</string>
+    <string name="app_create_use_password_instead">Použít raději heslo</string>
+    <string name="app_create_use_device_credential">Použít PIN nebo heslo zařízení</string>
+    <string name="app_create_use_app_password_instead">Použít raději heslo aplikace</string>
+    <string name="app_create_with_password">Vytvořit s heslem</string>
+    <string name="app_create_secret_title">Ochraňte svůj trezor</string>
+    <string name="app_create_secret_body">Zvolte heslo nebo PIN k odemykání AgePony. Pokud ho zapomenete, nelze ho nijak obnovit: trezor je jím zapečetěný.</string>
+    <string name="app_password">Heslo</string>
+    <string name="app_pin">PIN</string>
+    <plurals name="app_min_pin_digits">
+        <item quantity="one">Alespoň %1$d číslice.</item>
+        <item quantity="few">Alespoň %1$d číslice.</item>
+        <item quantity="many">Alespoň %1$d číslice.</item>
+        <item quantity="other">Alespoň %1$d číslic.</item>
+    </plurals>
+    <plurals name="app_min_password_chars">
+        <item quantity="one">Alespoň %1$d znak.</item>
+        <item quantity="few">Alespoň %1$d znaky.</item>
+        <item quantity="many">Alespoň %1$d znaku.</item>
+        <item quantity="other">Alespoň %1$d znaků.</item>
+    </plurals>
+    <string name="app_confirm_secret">Potvrdit</string>
+    <string name="app_secret_mismatch">Neshodují se.</string>
+    <string name="app_create_vault">Vytvořit trezor</string>
+
+    <!-- Vault gate: locked -->
+    <string name="app_locked_title">AgePony je zamčený</string>
+    <string name="app_locked_enter_pin">Pro odemknutí zadejte PIN.</string>
+    <string name="app_locked_enter_password">Pro odemknutí zadejte heslo.</string>
+    <string name="app_locked_biometric">Odemkněte trezor, abyste získali přístup ke klíčům a poznámkám.</string>
+    <string name="app_locked_device_credential">Pro odemknutí potvrďte PIN, gesto nebo heslo zařízení.</string>
+    <string name="app_unlock">Odemknout</string>
+    <string name="app_no_device_credential">Zařízení nemá nastavený PIN, gesto ani heslo.</string>
+    <string name="app_unlock_with_pin">Odemknout PINem</string>
+    <string name="app_unlock_with_password">Odemknout heslem</string>
+    <!-- %1$s: a wait such as "30 seconds" -->
+    <string name="app_lockout_wait">Příliš mnoho chybných pokusů. Zkuste to znovu za %1$s.</string>
+    <string name="app_legacy_open_pin">Zapomněli jste ho? Otevřít bez PINu</string>
+    <string name="app_legacy_open_password">Zapomněli jste ho? Otevřít bez hesla</string>
+    <string name="app_legacy_open_title_pin">Otevřít bez PINu?</string>
+    <string name="app_legacy_open_title_password">Otevřít bez hesla?</string>
+    <string name="app_legacy_open_body_pin">Až do této aktualizace otevíral režim Bez zámku trezor, aniž by žádal PIN. Tímto ho tak otevřete ještě jednou a PIN se odstraní, takže trezor zůstane v režimu Bez zámku a nebude nic potvrzovat. Nový PIN si můžete nastavit v Nastavení.</string>
+    <string name="app_legacy_open_body_password">Až do této aktualizace otevíral režim Bez zámku trezor, aniž by žádal heslo. Tímto ho tak otevřete ještě jednou a heslo se odstraní, takže trezor zůstane v režimu Bez zámku a nebude nic potvrzovat. Nové heslo si můžete nastavit v Nastavení.</string>
+    <string name="app_legacy_open_confirm">Otevřít a odstranit</string>
+    <string name="app_use_pin_instead">Použít raději PIN</string>
+    <string name="app_use_password_instead">Použít raději heslo</string>
+    <string name="app_passphrase_only_entry">Potřebujete jen heslovou frázi? Pokračovat bez odemknutí</string>
+
+    <!-- System unlock prompts -->
+    <string name="security_prompt_unlock_title">Odemknout AgePony</string>
+    <string name="security_device_credential_subtitle">Potvrďte PIN, gesto nebo heslo</string>
+
+    <!-- Components -->
+    <string name="app_qr_recipient_description">QR kód tohoto příjemce</string>
+
+    <!-- Common -->
+    <string name="app_done">Hotovo</string>
+
+    <!-- Sign a file -->
+    <string name="sign_sk_pin_needed">Tento bezpečnostní klíč vyžaduje PIN. Zadejte ho níže a podepište znovu.</string>
+    <string name="sign_sk_pin_wrong">Nesprávný PIN. Zkuste to znovu.</string>
+    <string name="sign_failed">Soubor se nepodařilo podepsat.</string>
+    <string name="sign_intro">Vytvoří oddělený podpis uložený jako samostatný malý soubor vedle originálu. Pošlete oba; samotný soubor se nijak nezmění ani nezašifruje.</string>
+    <string name="sign_no_keys">V trezoru zatím nemáte žádné podpisové klíče. Nejprve na kartě Identity přidejte klíč SSH, hardwarový klíč, bezpečnostní klíč nebo klíč Minisign.</string>
+    <string name="sign_with">Podepsat klíčem</string>
+    <string name="sign_sk_pin_label">PIN bezpečnostního klíče</string>
+    <string name="sign_pick_file">Vybrat soubor k podepsání…</string>
+    <string name="sign_working_security_key">Přiložte bezpečnostní klíč k zadní straně telefonu…</string>
+    <string name="sign_working_hardware">Podepisování v zabezpečeném hardwaru zařízení…</string>
+    <string name="sign_working">Podepisování…</string>
+    <string name="sign_done_title">Podepsáno</string>
+    <string name="sign_done_body">Pošlete soubor s podpisem spolu s originálem. Podpisy jsou vázané na jmenný prostor AgePony; ověření na příkazové řádce:</string>
+    <string name="sign_another">Podepsat další soubor</string>
+
+    <!-- Trusted signers -->
+    <string name="sign_signers_none_in_file">V tomto souboru nejsou žádní podepisující.</string>
+    <!-- %1$s: the error detail -->
+    <string name="sign_signers_import_failed">Soubor podepisujících se nepodařilo importovat.</string>
+    <string name="sign_signers_export_failed">Důvěryhodné podepisující se nepodařilo exportovat.</string>
+    <plurals name="sign_signers_imported_sentence">
+        <item quantity="one">Importován %1$d podepisující.</item>
+        <item quantity="few">Importováni %1$d podepisující.</item>
+        <item quantity="many">Importováno %1$d podepisujícího.</item>
+        <item quantity="other">Importováno %1$d podepisujících.</item>
+    </plurals>
+    <plurals name="sign_signers_already_present">
+        <item quantity="one">%1$d už byl v seznamu.</item>
+        <item quantity="few">%1$d už byli v seznamu.</item>
+        <item quantity="many">%1$d už bylo v seznamu.</item>
+        <item quantity="other">%1$d už bylo v seznamu.</item>
+    </plurals>
+    <plurals name="sign_signers_not_imported">
+        <item quantity="one">%1$d nebyl importován.</item>
+        <item quantity="few">%1$d nebyli importováni.</item>
+        <item quantity="many">%1$d nebylo importováno.</item>
+        <item quantity="other">%1$d nebylo importováno.</item>
+    </plurals>
+    <string name="sign_signers_nothing_imported">Nic nebylo importováno.</string>
+    <string name="sign_signers_intro">Podpisy těmito klíči se ověří se jménem, které jste jim dali. Seznam se importuje ze souboru podepisujících OpenSSH (allowed_signers) a exportuje do něj; je to tentýž soubor, který čte ssh-keygen -Y verify.</string>
+    <string name="sign_signers_empty_title">Zatím žádní důvěryhodní podepisující</string>
+    <string name="sign_signers_empty">Důvěryhodný podepisující je cizí veřejný klíč, který jste si ověřili, takže jeho podpisy ukazují jméno vlastníka. Přidejte ho níže, importujte soubor podepisujících, nebo podepisujícího přidejte z výsledku ověření.</string>
+    <string name="sign_signers_paste">Vložit veřejný klíč…</string>
+    <string name="sign_signers_import">Importovat soubor podepisujících…</string>
+    <string name="sign_signers_promote">Povýšit uloženého příjemce…</string>
+    <string name="sign_signers_export">Exportovat jako soubor podepisujících…</string>
+    <string name="sign_signers_not_ssh_line">Nevypadá to jako řádek veřejného klíče SSH ani jako veřejný klíč Minisign.</string>
+    <!-- %1$s: the signer name -->
+    <string name="sign_signers_added">Přidáno: „%1$s“.</string>
+    <string name="sign_signers_already_listed">Tento klíč už v seznamu je.</string>
+    <string name="sign_signers_recipient_unreadable">Klíč tohoto příjemce se nepodařilo přečíst.</string>
+    <string name="sign_signer_delete_body">Podpisy tímto klíčem se budou ověřovat jako platné, ale neznámé, a nebudou už nést toto jméno.</string>
+    <string name="sign_signers_import_title">Importovat podepisující</string>
+    <string name="sign_signers_review_intro">Zaškrtněte podepisující, kterým chcete důvěřovat. Soubory podepsané důvěryhodným podepisujícím se zobrazí jako podepsané tímto jménem.</string>
+    <string name="sign_signers_unreadable_key">(nečitelný klíč)</string>
+    <string name="sign_signers_review_present">Už je ve vašem seznamu.</string>
+    <!-- %1$s: why the entry is blocked, a full sentence -->
+    <string name="sign_signers_review_blocked">%1$s Neimportováno.</string>
+    <plurals name="sign_signers_import_count">
+        <item quantity="one">Importovat %1$d</item>
+        <item quantity="few">Importovat %1$d</item>
+        <item quantity="many">Importovat %1$d</item>
+        <item quantity="other">Importovat %1$d</item>
+    </plurals>
+    <string name="sign_signers_import_action">Importovat</string>
+    <string name="sign_signers_paste_title">Vložit veřejný klíč</string>
+    <string name="sign_signers_paste_body">Řádek veřejného klíče SSH, například obsah souboru id_ed25519.pub, nebo veřejný klíč Minisign ze souboru minisign.pub.</string>
+    <string name="sign_signers_name_label">Jméno</string>
+    <string name="sign_signers_key_line_label">ssh-ed25519 AAAA… nebo ssh-rsa AAAA…</string>
+    <string name="sign_signers_add">Přidat</string>
+    <string name="sign_signers_promote_title">Povýšit uloženého příjemce</string>
+    <string name="sign_signers_promote_body">Příjemce uložený pro šifrování zatím není důvěryhodný pro podpisy. Vyberte jednoho a jeho klíč se přidá k důvěryhodným podepisujícím.</string>
+
+    <!-- Verify a signature -->
+    <string name="sign_verify_not_ssh_signature">Nevypadá to jako podpis SSH.</string>
+    <string name="sign_verify_intro">Nejprve vyberte soubor, potom jeho podpis (soubor .sig, .minisig nebo .minisig2, který k němu patří). Soubor se jen čte, nikdy se nemění.</string>
+    <string name="sign_verify_pick_file">Vybrat soubor…</string>
+    <string name="sign_verify_step_file">Krok 1 ze 2: soubor</string>
+    <string name="sign_verify_step_signature">Krok 2 ze 2: jeho podpis</string>
+    <string name="sign_verify_signature_prompt">Nyní vyberte podpis, který patří k souboru %1$s: jeho soubor .sig, .minisig nebo .minisig2. Obvykle je ve stejné složce a má stejný název s touto koncovkou navíc.</string>
+    <string name="sign_verify_pick_signature">Vybrat podpis…</string>
+    <string name="sign_verify_pick_other_file">Vybrat jiný soubor…</string>
+    <string name="sign_verify_working">Kontrola podpisu…</string>
+    <!-- %1$s: the trusted signer name -->
+    <string name="sign_verify_signed_by">Podepsáno: %1$s</string>
+    <string name="sign_verify_signed_by_known_key">Podepsáno známým klíčem</string>
+    <string name="sign_verify_untrusted_title">Platný podpis, ale nedůvěryhodný</string>
+    <!-- %1$s: signer name; %2$s: why the entry rejects it, one of the sign_entry_ sentences -->
+    <string name="sign_verify_untrusted_detail">Klíč patří podepisujícímu „%1$s“ z vašeho seznamu důvěryhodných podepisujících. %2$s</string>
+    <string name="sign_verify_untrusted_default_reason">Jeho záznam tento podpis nepovoluje.</string>
+    <string name="sign_verify_unknown_title">Platný podpis, podepisující není ve vašem trezoru</string>
+    <string name="sign_verify_unknown_detail">Matematicky podpis sedí, ale tento klíč není váš a není ani na seznamu důvěryhodných podepisujících. Pokud víte, komu patří, přidejte ho, aby další podpisy nesly jeho jméno.</string>
+    <string name="sign_verify_invalid_title">Neplatný podpis</string>
+    <string name="sign_verify_failed">Podpis neodpovídá tomuto souboru.</string>
+    <!-- Why a signature failed (5.1.0, U5). Whole sentences, shown under the verdict. -->
+    <string name="sign_reason_malformed">Podpis je poškozený nebo to není podpis SSH.</string>
+    <string name="sign_reason_unchecked">Podpis se nepodařilo zkontrolovat.</string>
+    <!-- %1$s: the namespace the signature was made under -->
+    <string name="sign_reason_namespace">Tento podpis byl vytvořen pro něco jiného (jmenný prostor %1$s).</string>
+    <string name="sign_reason_rsa_key">AgePony klíč RSA tohoto podepisujícího nepřijímá: je příliš malý, příliš velký nebo má neobvyklý exponent.</string>
+    <string name="sign_reason_no_touch">Podpis byl vytvořen bez dotyku bezpečnostního klíče, takže se nepočítá.</string>
+    <string name="sign_reason_mismatch">Podpis neodpovídá tomuto souboru.</string>
+    <!-- Why a trusted signer entry refuses a valid signature (5.1.0, U5). Whole sentences. -->
+    <string name="sign_entry_options_unreadable">Jeho záznam obsahuje volby, které AgePony neumí přečíst.</string>
+    <!-- %1$s: the option names, as written in the entry -->
+    <string name="sign_entry_options_unsupported">Jeho záznam obsahuje volby, které AgePony nepodporuje: %1$s.</string>
+    <string name="sign_entry_cert_authority">Jeho záznam je certifikační autorita, kterou AgePony nepodporuje.</string>
+    <!-- %1$s: a date and time -->
+    <string name="sign_entry_not_yet_valid">Jeho záznam je platný až od %1$s.</string>
+    <!-- %1$s: a date and time -->
+    <string name="sign_entry_expired">Platnost jeho záznamu vypršela %1$s.</string>
+    <!-- %1$s: the namespace the signature was made under -->
+    <string name="sign_entry_namespace">Jeho záznam nepovoluje jmenný prostor „%1$s“.</string>
+    <string name="sign_entry_needs_touch">Jeho záznam vyžaduje dotyk bezpečnostního klíče.</string>
+    <string name="sign_entry_needs_verify">Jeho záznam vyžaduje na bezpečnostním klíči ověření PINem nebo biometrikou.</string>
+    <string name="sign_entry_refuses">Jeho záznam tento podpis nepovoluje.</string>
+    <!-- %1$s: the name just given -->
+    <string name="sign_verify_added_signer">Přidáno k důvěryhodným podepisujícím jako „%1$s“.</string>
+    <string name="sign_verify_add_signer">Přidat tohoto podepisujícího…</string>
+    <string name="sign_verify_another">Ověřit další soubor</string>
+    <string name="sign_verify_add_signer_title">Přidat důvěryhodného podepisujícího</string>
+    <string name="sign_verify_add_signer_body">Uveďte osobu nebo systém, kterému tento klíč patří.</string>
+
+    <!-- Notes -->
+    <string name="notes_new">Nová poznámka</string>
+    <string name="notes_empty_title">Zatím žádné poznámky</string>
+    <string name="notes_empty_body">Poznámka je text zašifrovaný vlastní heslovou frází, uložený odděleně od vašich klíčů. Přečíst ji může jen ten, kdo heslovou frázi zná.</string>
+    <string name="notes_untitled">Bez názvu</string>
+    <!-- %1$s: relative time, such as "5 minutes ago" -->
+    <string name="notes_edited">Upraveno %1$s</string>
+    <string name="notes_create_title_label">Název (uložený v trezoru, lze vyhledávat)</string>
+    <string name="notes_create_body_label">Obsah (zašifrovaný heslovou frází této poznámky)</string>
+    <string name="notes_passphrase_warning">Pracovní faktor scrypt 2^18 prodražuje útok hrubou silou, ale snadno uhodnutelnou heslovou frázi lze pořád uhodnout. Pokud ji zapomenete, nelze ji nijak obnovit.</string>
+    <string name="notes_oom_encrypt">Na tomto zařízení není dost paměti k zašifrování této poznámky.</string>
+    <string name="notes_create_failed">Poznámku se nepodařilo vytvořit.</string>
+    <string name="notes_encrypting">Šifrování…</string>
+    <string name="notes_create">Vytvořit poznámku</string>
+    <string name="notes_not_found">Poznámka nebyla nalezena.</string>
+    <string name="notes_passphrase">Heslová fráze</string>
+    <string name="notes_show_passphrase">Zobrazit heslovou frázi</string>
+    <string name="notes_wrong_passphrase">Nesprávná heslová fráze.</string>
+    <string name="notes_oom_decrypt">Není dost paměti k dešifrování této poznámky.</string>
+    <string name="notes_unlock_failed">Poznámku se nepodařilo odemknout.</string>
+    <string name="notes_decrypting">Dešifrování…</string>
+    <string name="notes_delete">Smazat poznámku</string>
+    <string name="notes_title_label">Název</string>
+    <string name="notes_body_label">Obsah</string>
+    <string name="notes_oom_save">Není dost paměti k uložení této poznámky.</string>
+    <string name="notes_save_failed">Poznámku se nepodařilo uložit.</string>
+    <string name="notes_save">Uložit</string>
+    <string name="notes_lock">Zamknout</string>
+    <string name="notes_unsaved">Neuložené změny. Klepnutím na Uložit je znovu zašifrujete.</string>
+    <string name="notes_confirm_passphrase">Potvrdit heslovou frázi</string>
+    <string name="notes_passphrase_mismatch">Heslové fráze se neshodují.</string>
+
+    <!-- Passphrase only (from the lock screen) -->
+    <string name="app_passphrase_only_title">Jen heslová fráze</string>
+    <string name="app_passphrase_only_intro">Váš trezor zůstává zamčený. Nic zde nevidí vaše klíče, příjemce ani poznámky.</string>
+    <string name="app_passphrase_decrypted_text">Dešifrovaný text</string>
+    <string name="app_passphrase_armored_output">Výstup v textové podobě (armor)</string>
+    <string name="app_passphrase_share_chooser">Sdílet zašifrovaný text</string>
+    <string name="app_share_ellipsis">Sdílet…</string>
+    <string name="app_start_over">Začít znovu</string>
+    <string name="app_passphrase_input_label">Text k zašifrování, nebo blok age v textové podobě (armor) k dešifrování</string>
+    <string name="app_passphrase_oom">Na tomto zařízení není dost paměti pro pracovní faktor této heslové fráze.</string>
+    <string name="app_decrypt_failed">Dešifrování se nezdařilo.</string>
+    <string name="app_encrypt_failed">Šifrování se nezdařilo.</string>
+    <string name="app_passphrase_decrypt_action">Dešifrovat heslovou frází</string>
+    <string name="app_passphrase_encrypt_action">Zašifrovat heslovou frází</string>
+
+    <!-- Onboarding (the first page reuses app_welcome_title) -->
+    <string name="app_onboarding_welcome_body">AgePony šifruje soubory, text a poznámky moderním šifrovacím standardem age. Vše probíhá přímo ve vašem zařízení.</string>
+    <string name="app_onboarding_identity_title">Vaše identita</string>
+    <string name="app_onboarding_identity_body">Identita je váš osobní pár klíčů. Soukromý klíč je zapečetěný ve vašem trezoru a nikdy neopustí toto zařízení. Vytvořte si ji teď, přeneste si tu, kterou už máte, nebo tento krok přeskočte a udělejte to později na kartě Identity.</string>
+    <string name="app_onboarding_recipients_title">Příjemci</string>
+    <string name="app_onboarding_recipients_body">Přidávejte příjemce podle veřejného klíče nebo uživatelského jména na GitHubu. Šifrujte pro jednu osobu i pro více lidí najednou, a také pro sebe, abyste své soubory vždy otevřeli.</string>
+    <string name="app_onboarding_files_title">Soubory, text a poznámky</string>
+    <string name="app_onboarding_files_body">Na kartě Soubory šifrujte a dešifrujte soubory, na kartě Text šifrujte krátké zprávy a soukromé poznámky mějte zamčené ve svém trezoru.</string>
+    <string name="app_onboarding_private_title">Žádné účty ani servery</string>
+    <string name="app_onboarding_private_body">AgePony nemá žádné účty, servery ani sledování. Váš trezor je zapečetěný v tomto zařízení a otevře ho jen biometrika, PIN zařízení nebo heslo. Vaše klíče i data zůstávají u vás.</string>
+    <string name="app_onboarding_skip">Přeskočit</string>
+    <string name="app_onboarding_next">Další</string>
+
+    <!-- Security prompts -->
+    <string name="security_yubikey_title">YubiKey</string>
+    <string name="security_yubikey_pin_title">PIN YubiKey</string>
+    <string name="security_continue">Pokračovat</string>
+    <string name="security_ok">OK</string>
+    <string name="security_confirm_pin">Potvrďte PIN</string>
+    <string name="security_confirm_password">Potvrďte heslo</string>
+    <string name="security_check_pin_failed">PIN se nepodařilo zkontrolovat.</string>
+    <string name="security_check_password_failed">Heslo se nepodařilo zkontrolovat.</string>
+    <string name="security_wrong_pin">Nesprávný PIN.</string>
+    <string name="security_wrong_password">Nesprávné heslo.</string>
+    <string name="security_confirm_failed_title">Nepodařilo se ověřit, že jste to vy</string>
+    <string name="security_confirm_subtitle">Potvrďte, že jste to vy</string>
+    <string name="security_sk_pin_body">Zadejte PIN bezpečnostního klíče a povolte tím podpis.</string>
+    <string name="security_sk_decrypt_pin_body">Zadejte PIN bezpečnostního klíče pro dešifrování.</string>
+
+    <!-- QR scanner -->
+    <string name="app_scan_hint">Namiřte fotoaparát na QR kód s příjemcem age nebo veřejným klíčem SSH.</string>
+    <string name="app_scan_permission_needed">Ke skenování QR kódů je potřeba přístup k fotoaparátu.</string>
+    <string name="app_scan_allow_camera">Povolit přístup k fotoaparátu</string>
+
+    <!-- Share sheet -->
+    <string name="app_share_replace_unavailable">Aplikace, ve které jste text vybrali, dovoluje AgePony text jen číst, ne měnit. Zkopírujte výsledek a vložte ho místo vybraného textu.</string>
+    <!-- 5.1.0: Biometrics only lock screen and in-app checks (iOS E6, M-3, H-1) -->
+    <string name="app_locked_biometric_only_pin">Odemkněte trezor biometrikou nebo PINem.</string>
+    <string name="app_locked_biometric_only_password">Odemkněte trezor biometrikou nebo heslem.</string>
+    <string name="app_locked_screen_lock_note">Zámek obrazovky telefonu AgePony neotevře.</string>
+    <string name="app_use_biometrics">Použít biometriku</string>
+    <string name="app_use_fingerprint">Použít otisk prstu</string>
+    <string name="app_biometric_refresh_title">Znovu zapnout odemykání biometrikou?</string>
+    <string name="app_biometric_refresh_body">Byl přidán nebo odebrán otisk prstu či obličej, takže biometrika přestala AgePony otevírat. Potvrďte to teď biometrikou a budete s ní moci znovu odemykat. Do té doby trezor otevře jen heslo nebo PIN aplikace.</string>
+    <string name="app_biometric_refresh_confirm">Zapnout</string>
+    <string name="app_biometric_refresh_later">Teď ne</string>
+    <string name="security_biometric_unavailable">Biometrika teď není k dispozici.</string>
+    <string name="security_biometric_changed">V tomto telefonu byl přidán nebo odebrán otisk prstu či obličej.</string>
+    <string name="security_biometric_changed_note_pin">Od uzamčení trezoru biometrikou byl v tomto telefonu přidán nebo odebrán otisk prstu či obličej, proto zde AgePony místo toho žádá váš PIN. Pokud jste tuto změnu neprovedli vy, zkontrolujte před zadáním PINu v nastavení zabezpečení telefonu, zda tam není otisk prstu nebo obličej, který jste nepřidali.</string>
+    <string name="security_biometric_changed_note_password">Od uzamčení trezoru biometrikou byl v tomto telefonu přidán nebo odebrán otisk prstu či obličej, proto zde AgePony místo toho žádá vaše heslo. Pokud jste tuto změnu neprovedli vy, zkontrolujte před zadáním hesla v nastavení zabezpečení telefonu, zda tam není otisk prstu nebo obličej, který jste nepřidali.</string>
+    <string name="security_biometric_unavailable_note_pin">Biometrika teď není k dispozici, proto AgePony místo toho žádá váš PIN. Zámek obrazovky telefonu se k tomu nikdy nepoužívá.</string>
+    <string name="security_biometric_unavailable_note_password">Biometrika teď není k dispozici, proto AgePony místo toho žádá vaše heslo. Zámek obrazovky telefonu se k tomu nikdy nepoužívá.</string>
+    <string name="security_owner_check_unavailable">AgePony teď nemůže ověřit, že jste to vy, protože nelze použít biometriku ani zámek obrazovky. Zkuste to za chvíli znovu.</string>
+    <!-- 5.1.0: Text decrypt paste and signature checks (iOS L-1, L-3) -->
+    <string name="text_paste">Vložit</string>
+    <string name="text_signature">Podpis</string>
+    <string name="text_bundle_damaged">Text se dešifroval, ale podepsaný balíček uvnitř je poškozený.</string>
+    <string name="files_decrypt_done_signature_failed">Dešifrováno, podpis selhal</string>
+    <string name="app_secret_type">Typ</string>
+    <string name="sign_verify_key_type_label">Typ klíče</string>
+    <string name="sign_verify_fingerprint_label">Otisk</string>
+    <string name="text_decrypt_another">Dešifrovat další</string>
+    <!-- 5.2.0: onboarding identity page, shown on a replay when the vault already has identities -->
+    <plurals name="onboarding_identity_count">
+        <item quantity="one">V trezoru máte %1$d identitu.</item>
+        <item quantity="few">V trezoru máte %1$d identity.</item>
+        <item quantity="many">V trezoru máte %1$d identity.</item>
+        <item quantity="other">V trezoru máte %1$d identit.</item>
+    </plurals>
+
+    <!-- 5.2.0: Sign text -->
+    <string name="text_sign">Podepsat text</string>
+    <string name="text_verify">Ověřit text</string>
+    <string name="text_sign_home_footer">Podpis textu ukazuje, kdo text napsal a že se nezměnil. Samotný text zůstává čitelný.</string>
+    <string name="text_sign_input_label">Text k podepsání</string>
+    <string name="text_sign_input_footer">Podpis pokrývá text přesně tak, jak je zde, včetně mezer a zalomení řádků. Stačí změnit jediný znak a ověření selže.</string>
+    <!-- %1$s: the signature namespace, agepony -->
+    <string name="text_sign_cli_footer">K ověření na počítači uložte text do souboru přesně tak, jak je, a spusťte ssh-keygen -Y verify -n %1$s.</string>
+    <string name="text_sign_action">Podepsat</string>
+    <string name="text_sign_failed">Text se nepodařilo podepsat.</string>
+    <string name="text_share_signature">Sdílet podpis</string>
+    <string name="text_sign_result_footer">Pošlete ho spolu s textem. Druhá strana ho ověří funkcí Ověřit text, nebo na počítači pomocí ssh-keygen a souboru podepisujících:</string>
+    <string name="text_sign_another">Podepsat jiný text</string>
+    <string name="text_verify_input_label">Podepsaný text</string>
+    <string name="text_verify_input_footer">Vložte text přesně tak, jak byl podepsán, ne podpis. Kvůli změněné mezeře nebo zalomení řádku podpis selže.</string>
+    <string name="text_verify_signature_label">Podpis (SSH nebo Minisign)</string>
+    <!-- 5.4.0 -->
+    <string name="text_verify_signature_in_text">Vypadá to jako podpis, ne jako text, který podepisuje. Podpis patří do pole níže a podepsaný text sem.</string>
+    <string name="text_verify_move_signature">Přesunout do pole pro podpis</string>
+    <!-- %1$s: a key ID -->
+    <string name="text_verify_minisign_header">Podpis Minisign, klíč %1$s</string>
+    <!-- %1$s: the name of a stored key -->
+    <string name="text_verify_minisign_matched">Ověří se vaším uloženým klíčem „%1$s“.</string>
+    <string name="text_verify_minisign_pick">Žádný z vašich uložených klíčů nemá toto ID klíče. Vyberte klíč, kterým se má ověřit, nebo klepněte na Ověřit a zadejte veřejný klíč podepisujícího.</string>
+    <string name="text_verify_minisign_no_keys">Nemáte uložené žádné klíče Minisign. Klepněte na Ověřit a zadejte veřejný klíč podepisujícího.</string>
+    <string name="text_verify_paste_signature">Vložit podpis</string>
+    <string name="text_verify_action">Ověřit</string>
+    <string name="text_verify_mismatch">Podpis neodpovídá tomuto textu.</string>
+    <string name="text_verify_another">Ověřit jiný text</string>
+    <string name="text_encrypt_sign_offer">Text můžete také podepsat, aby příjemce viděl, že je od vás.</string>
+    <string name="text_encrypt_sign_detail">Podpis je zapečetěný uvnitř zašifrovaného textu, takže kdo ho podepsal, uvidí jen ten, kdo text dokáže dešifrovat. AgePony podpis zkontroluje při dešifrování textu.</string>
+    <string name="sign_sk_pin_in_flow">Tento bezpečnostní klíč vyžaduje PIN. Zadejte ho a pak klíč znovu přiložte k telefonu.</string>
+    <string name="sign_sk_pin_continue">Pokračovat</string>
+    <string name="sign_working_security_key_usb">Přiložte bezpečnostní klíč k zadní straně telefonu, nebo ho připojte…</string>
+    <!-- 5.4.0: signing and checking with Minisign -->
+    <string name="sign_minisign_comment_label">Důvěryhodný komentář (volitelný)</string>
+    <string name="sign_minisign_comment_hint">Jeden řádek, který podpis pokrývá, například verze. Když ho necháte prázdný, bude obsahovat čas a název souboru.</string>
+    <string name="sign_minisign_done_body">Pošlete soubor s podpisem spolu s originálem. Kdokoli s vaším veřejným klíčem ho může ověřit:</string>
+    <string name="sign_minisign_unknown_detail">Podpis odpovídá zadanému veřejnému klíči, ale tento klíč není váš a není ani na seznamu důvěryhodných podepisujících. Pokud víte, komu patří, přidejte ho, aby další podpisy nesly jeho jméno.</string>
+    <string name="sign_minisign_not_checked_title">Nezkontrolováno</string>
+    <string name="sign_minisign_not_checked_detail">Toto je podpis Minisign 2 (SLH-DSA). AgePony takové podpisy zatím neumí kontrolovat, takže o tomto souboru nic nevypovídá.</string>
+    <string name="sign_minisign_need_key_title">Je potřeba veřejný klíč podepisujícího</string>
+    <string name="sign_minisign_need_key_detail">Tento podpis byl vytvořen klíčem %1$s a toto ID nemá žádný z vašich klíčů Minisign ani důvěryhodných podepisujících. Podpis Minisign neobsahuje svůj veřejný klíč, proto vyberte některý ze svých klíčů k vyzkoušení, nebo zadejte klíč podepisujícího.</string>
+    <string name="sign_minisign_legacy_title">Podpis ve starém formátu</string>
+    <string name="sign_minisign_legacy_detail">Tento podpis používá starší formát Minisign, který samotný minisign bez výslovného pokynu odmítá. Zkontrolovat ho lze i tak.</string>
+    <string name="sign_minisign_check_legacy">Přesto zkontrolovat</string>
+    <string name="sign_minisign_reason_mismatch">Tento soubor není ten, který byl podepsán, nebo byl později změněn.</string>
+    <string name="sign_minisign_reason_mismatch_slhdsa">Soubor není ten, který byl podepsán, nebo byl soubor či důvěryhodný komentář později změněn.</string>
+    <string name="sign_minisign_reason_comment">Soubor odpovídá, ale důvěryhodný komentář v podpisu byl změněn.</string>
+    <string name="sign_minisign_reason_malformed">Soubor s podpisem je zkrácený nebo poškozený.</string>
+    <string name="sign_minisign_type_ed25519">Minisign (Ed25519)</string>
+    <string name="sign_minisign_type_ed25519_legacy">Minisign (Ed25519, starší formát)</string>
+    <string name="sign_minisign_type_slh_dsa">Minisign 2 (SLH-DSA)</string>
+    <string name="sign_minisign_key_id_label">ID klíče</string>
+    <string name="sign_minisign_comment_shown_label">Důvěryhodný komentář</string>
+    <string name="sign_minisign_paste_key_label">Veřejný klíč podepisujícího (řádek z jeho minisign.pub)</string>
+    <string name="sign_minisign_check_with_key">Ověřit tímto klíčem</string>
+    <string name="sign_minisign_stored_keys">Ověřit jedním z vašich klíčů</string>
+    <!-- %1$s: a key ID -->
+    <string name="sign_minisign_stored_own">Váš klíč · %1$s</string>
+    <string name="sign_minisign_stored_signer">Důvěryhodný podepisující · %1$s</string>
+    <string name="sign_minisign_other_key">Nebo zadejte veřejný klíč podepisujícího</string>
+    <string name="sign_minisign_choose_key_file">Vybrat soubor s veřejným klíčem…</string>
+    <!-- %1$s: a key ID -->
+    <string name="sign_minisign_picked_not_it">Vybraný klíč (%1$s) tento podpis nevytvořil.</string>
+    <string name="sign_minisign_paste_not_key">To není veřejný klíč Minisign.</string>
+    <!-- %1$s: a key ID -->
+    <string name="sign_minisign_paste_other_key">To je jiný klíč (%1$s). Podpis byl vytvořen jiným klíčem.</string>
+    <string name="text_sign_minisign_result_footer">Pošlete tento podpis spolu s textem. Když je druhá strana uloží jako text.txt a %1$s beze změny jediného bajtu, ověří je příkazem:</string>
+    <!-- %1$s: the signer's name, or a key ID -->
+    <string name="batch_minisign_signed_by">Podepsáno: %1$s (Minisign)</string>
+    <string name="batch_minisign_not_checked">Podpis Minisign 2. AgePony takové podpisy zatím neumí kontrolovat.</string>
+    <!-- %1$s: a key ID -->
+    <string name="batch_minisign_no_key">Podpis Minisign klíčem %1$s, který není ve vašem trezoru. Ověřte tento soubor samostatně a zadejte veřejný klíč podepisujícího.</string>
+    <string name="batch_minisign_legacy">Podpis Minisign ve starém formátu. Pro kontrolu ověřte tento soubor samostatně.</string>
+    <string name="sign_working_security_key_touch">Dotkněte se bezpečnostního klíče…</string>
+    <!-- 5.4.0 (#10): NFC is off, or the phone has none, and the key can still be plugged in -->
+    <string name="sign_working_security_key_plug">Připojte bezpečnostní klíč, nebo zapněte NFC a přiložte ho.</string>
+    <string name="sign_working_security_key_plug_only">Připojte bezpečnostní klíč…</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="sign_verify_batch_intro">Chcete-li zkontrolovat více souborů najednou, vyberte je spolu s jejich soubory podpisů, nebo vyberte složku. Soubor s názvem X se ověří proti X.sig a X.minisig ve stejné složce.</string>
+    <string name="sign_verify_pick_many">Vybrat více souborů…</string>
+    <string name="sign_verify_pick_folder">Vybrat složku…</string>
+    <string name="sign_verify_batch_progress">Kontrola %1$d z %2$d…</string>
+    <string name="batch_verify_nothing">Není tu nic ke kontrole.</string>
+    <string name="batch_verify_summary">Ověřeno: %1$d, platné, ale nedůvěryhodné: %2$d, selhalo: %3$d, bez páru: %4$d.</string>
+    <string name="batch_verify_orphan">Podpis bez souboru.</string>
+    <string name="batch_verify_no_detached">Žádný oddělený podpis. Podpis uvnitř zašifrovaného souboru se kontroluje při jeho dešifrování.</string>
+    <string name="batch_verify_no_signature">Nebyl nalezen žádný podpis.</string>
+    <string name="batch_verify_unreadable">Soubor nebo jeho podpis se nepodařilo přečíst.</string>
+    <string name="batch_verify_title_invalid">Některé podpisy selhaly</string>
+    <string name="batch_verify_title_ok">Všechny podpisy ověřeny</string>
+    <string name="batch_verify_title_checked">Zkontrolováno</string>
+
+    <!-- 5.2.1: a detached signature in any namespace verifies (#20) -->
+    <string name="sign_verify_namespace_label">Jmenný prostor</string>
+</resources>

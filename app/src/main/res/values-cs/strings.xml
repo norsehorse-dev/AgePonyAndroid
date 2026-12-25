@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgePony</string>
+    <string name="share_label">AgePony</string>
+
+    <!-- 5.1.0 RC1: shared chrome and components -->
+    <string name="action_back">Zpět</string>
+    <string name="action_copy">Kopírovat</string>
+    <string name="action_copied">Zkopírováno</string>
+    <string name="action_reveal">Zobrazit</string>
+    <string name="action_hide">Skrýt</string>
+    <string name="action_cancel">Zrušit</string>
+    <string name="action_delete">Smazat</string>
+    <string name="post_quantum_label">Postkvantový</string>
+    <string name="action_more_options">Další možnosti</string>
+    <string name="action_add_identity">Přidat identitu</string>
+    <string name="action_add_recipient">Přidat příjemce</string>
+    <string name="scan_title">Naskenovat QR kód</string>
+    <string name="recipient_title">Příjemce</string>
+    <string name="identity_title">Identita</string>
+    <string name="note_title">Poznámka</string>
+    <string name="identity_no_backup_title">Zálohu nelze vytvořit</string>
+    <string name="send_keys_title">Odeslat klíče</string>
+    <string name="settings_identity_label">Identita</string>
+
+    <!-- Files tab -->
+    <string name="files_title">Soubory</string>
+    <string name="files_section_encryption">Šifrování</string>
+    <string name="files_encrypt">Zašifrovat soubor</string>
+    <string name="files_decrypt">Dešifrovat soubor</string>
+    <string name="files_inspect">Prozkoumat soubor</string>
+    <string name="files_migrate">Převést soubory na postkvantové</string>
+    <string name="files_section_signatures">Podpisy</string>
+    <string name="files_sign">Podepsat soubor</string>
+    <string name="files_signatures_footer">Podpis ukazuje, kdo soubor vytvořil a že se od té doby nezměnil. AgePony používá stejný formát podpisu jako ssh-keygen.</string>
+    <string name="files_section_tools">Další nástroje</string>
+    <string name="files_tools_footer">Prozkoumání ukáže, kdo může soubor otevřít, aniž by se dešifroval. Převod soubory znovu zašifruje, aby je mohla otevřít postkvantová identita.</string>
+    <string name="files_verify">Ověřit podpis</string>
+    <string name="files_signers">Důvěryhodní podepisující</string>
+
+    <!-- Signature verdict titles (decrypt) -->
+    <string name="decrypt_verdict_trusted">Podpis ověřen</string>
+    <string name="decrypt_verdict_unknown">Platný podpis, neznámý podepisující</string>
+    <string name="decrypt_verdict_untrusted">Podpis není důvěryhodný</string>
+    <string name="decrypt_verdict_failed">Kontrola podpisu selhala</string>
+
+    <!-- Upgrade files to quantum-safe -->
+    <plurals name="migrate_files_chosen">
+        <item quantity="one">Vybrán %1$d soubor</item>
+        <item quantity="few">Vybrány %1$d soubory</item>
+        <item quantity="many">Vybráno %1$d souborů</item>
+        <item quantity="other">Vybráno %1$d souborů</item>
+    </plurals>
+    <plurals name="migrate_upgrade_files">
+        <item quantity="one">Převést %1$d soubor</item>
+        <item quantity="few">Převést %1$d soubory</item>
+        <item quantity="many">Převést %1$d souborů</item>
+        <item quantity="other">Převést %1$d souborů</item>
+    </plurals>
+
+    <!-- Trusted signers -->
+    <plurals name="signers_exported">
+        <item quantity="one">Exportován %1$d podepisující.</item>
+        <item quantity="few">Exportováni %1$d podepisující.</item>
+        <item quantity="many">Exportováno %1$d podepisujících.</item>
+        <item quantity="other">Exportováno %1$d podepisujících.</item>
+    </plurals>
+    <plurals name="signers_unreadable_lines">
+        <item quantity="one">%1$d řádek byl přeskočen, protože ho nešlo přečíst.</item>
+        <item quantity="few">%1$d řádky byly přeskočeny, protože je nešlo přečíst.</item>
+        <item quantity="many">%1$d řádků bylo přeskočeno, protože je nešlo přečíst.</item>
+        <item quantity="other">%1$d řádků bylo přeskočeno, protože je nešlo přečíst.</item>
+    </plurals>
+
+    <!-- Recipients -->
+    <plurals name="recipients_found">
+        <item quantity="one">Nalezen %1$d příjemce</item>
+        <item quantity="few">Nalezeni %1$d příjemci</item>
+        <item quantity="many">Nalezeno %1$d příjemců</item>
+        <item quantity="other">Nalezeno %1$d příjemců</item>
+    </plurals>
+    <string name="recipient_delete_title">Smazat „%1$s“?</string>
+    <string name="recipient_delete_body">Přesune se do sekce „Nedávno smazané“, kde ho můžete obnovit.</string>
+
+    <!-- Notes -->
+    <string name="note_delete_title">Smazat tuto poznámku?</string>
+    <string name="note_delete_body">Poznámka i její zašifrovaný text budou trvale odstraněny. Tuto akci nelze vrátit zpět.</string>
+
+    <!-- Key transfer -->
+    <plurals name="transfer_identities">
+        <item quantity="one">%1$d identita</item>
+        <item quantity="few">%1$d identity</item>
+        <item quantity="many">%1$d identit</item>
+        <item quantity="other">%1$d identit</item>
+    </plurals>
+    <plurals name="transfer_recipients">
+        <item quantity="one">%1$d příjemce</item>
+        <item quantity="few">%1$d příjemci</item>
+        <item quantity="many">%1$d příjemců</item>
+        <item quantity="other">%1$d příjemců</item>
+    </plurals>
+    <plurals name="transfer_signers">
+        <item quantity="one">%1$d podepisující</item>
+        <item quantity="few">%1$d podepisující</item>
+        <item quantity="many">%1$d podepisujících</item>
+        <item quantity="other">%1$d podepisujících</item>
+    </plurals>
+
+    <!-- Paper backup -->
+    <plurals name="paper_restored">
+        <item quantity="one">Obnovena %1$d identita</item>
+        <item quantity="few">Obnoveny %1$d identity</item>
+        <item quantity="many">Obnoveno %1$d identit</item>
+        <item quantity="other">Obnoveno %1$d identit</item>
+    </plurals>
+</resources>

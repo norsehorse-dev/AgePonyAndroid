@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Error messages for ui/UserMessage.kt (5.1.0, UI plan U5). Each is a whole sentence. A code
+        in parentheses is only ever a status number for a report, never an exception's own text.
+    -->
+
+    <!-- General -->
+    <string name="error_cancelled">Zrušeno.</string>
+    <!-- %1$s: a sentence already built from resources -->
+    <string name="error_passthrough">%1$s</string>
+    <string name="error_out_of_memory">V tomto telefonu na to není dost volné paměti. Zavřete jiné aplikace a zkuste to znovu.</string>
+    <string name="error_no_space">V tomto telefonu není dost volného úložiště.</string>
+    <string name="error_file_missing">Soubor už neexistuje, nebo ho AgePony nemůže otevřít. Vyberte ho znovu.</string>
+    <string name="error_file_permission">AgePony už nemá oprávnění tento soubor používat. Vyberte ho znovu.</string>
+    <string name="error_integrity">Data neprošla kontrolou integrity. Byla změněna nebo poškozena, nebo je klíč nesprávný.</string>
+
+    <!-- Network -->
+    <string name="error_network_offline">Není připojení k internetu, nebo se nepodařilo najít název serveru.</string>
+    <string name="error_network_timeout">Server odpovídal příliš dlouho.</string>
+    <string name="error_network_connect">Nepodařilo se připojit k serveru. Zkontrolujte připojení a nastavení proxy.</string>
+    <string name="error_network_tls">Zabezpečené připojení k serveru selhalo.</string>
+
+    <!-- Encrypt and decrypt -->
+    <string name="error_no_recipients">Vyberte alespoň jednoho příjemce.</string>
+    <string name="error_passphrase_with_recipients">Heslovou frázi nelze v jednom souboru kombinovat s příjemci.</string>
+    <string name="error_encrypt_failed">Zašifrování se nezdařilo.</string>
+    <string name="error_decrypt_failed">Dešifrování se nezdařilo.</string>
+    <string name="error_no_matching_identity">Tento soubor nedokáže otevřít žádná z vašich identit.</string>
+    <string name="error_wrong_passphrase">Nesprávná heslová fráze, nebo tento soubor není zašifrovaný heslovou frází.</string>
+    <string name="error_mismatched_labels">Někteří z těchto příjemců nemohou sdílet soubor s ostatními, například klíče odolné vůči kvantovým počítačům a klasické klíče.</string>
+    <!-- %1$d: megabytes needed; %2$d: megabytes free -->
+    <string name="error_scrypt_memory_decrypt">Otevření tohoto souboru vyžaduje asi %1$d MB pracovní paměti pro odvození klíče z heslové fráze, ale AgePony má teď volných jen asi %2$d MB. Jde o paměť aplikace, ne o úložiště. AgePony úplně zavřete, znovu otevřete a soubor dešifrujte jako první.</string>
+    <!-- 5.4.0. %1$d: megabytes needed; %2$d: the most megabytes the app can ever use -->
+    <string name="error_scrypt_memory_decrypt_limit">Otevření tohoto souboru vyžaduje asi %1$d MB pracovní paměti pro odvození klíče z heslové fráze, ale aplikace v tomto telefonu může použít nejvýše asi %2$d MB. Jde o paměť aplikace, ne o úložiště. Pracovní faktor byl nastaven při vytvoření souboru, takže pokud máte originál k dispozici, zašifrujte ho znovu s nižším pracovním faktorem.</string>
+    <!-- %1$d: work factor exponent; %2$d: megabytes needed; %3$d: megabytes free -->
+    <string name="error_scrypt_memory_encrypt">Heslová fráze s pracovním faktorem 2^%1$d vyžaduje asi %2$d MB pracovní paměti, ale AgePony má teď volných jen asi %3$d MB. Jde o paměť aplikace, ne o úložiště. Snižte pracovní faktor heslové fráze v Nastavení, nebo místo toho šifrujte pro příjemce.</string>
+
+    <!-- age format -->
+    <string name="error_not_age_file">Toto není soubor zašifrovaný pomocí age.</string>
+    <string name="error_header_damaged">Hlavička age v souboru je poškozená.</string>
+    <string name="error_header_too_large">Hlavička age v souboru je příliš velká na přečtení.</string>
+    <string name="error_header_mac">Hlavička souboru neprošla kontrolou integrity. Byla změněna nebo poškozena.</string>
+    <string name="error_header_scrypt_not_alone">Tento soubor kombinuje heslovou frázi s dalšími příjemci, což age nepovoluje.</string>
+    <string name="error_file_truncated">Soubor je neúplný. Při kopírování mohl být zkrácen.</string>
+    <string name="error_payload_auth">Zašifrovaný obsah neprošel kontrolou integrity. Soubor byl změněn nebo poškozen.</string>
+    <string name="error_payload_damaged">Zašifrovaný obsah je poškozený nebo neúplný.</string>
+    <string name="error_armor_damaged">Text ve formátu ASCII armor je poškozený nebo neúplný.</string>
+    <string name="error_bech32">Toto není platný klíč age. Zkontrolujte, zda v něm nejsou překlepy nebo zda nechybí jeho část.</string>
+    <string name="error_low_order">Tento soubor nebyl vytvořen pro žádný z vašich klíčů, nebo s ním někdo manipuloval.</string>
+    <string name="error_rsa_unwrap">Klíč RSA tento soubor nedokázal otevřít.</string>
+    <string name="error_ssh_key_damaged">Klíč SSH je poškozený nebo není ve formátu, který AgePony umí přečíst.</string>
+    <string name="error_ssh_key_decrypt">Tento klíč SSH se nepodařilo dešifrovat. Může být poškozený.</string>
+    <string name="error_ssh_kdf">Nastavení heslové fráze tohoto klíče SSH nelze použít.</string>
+    <string name="error_diceware">Seznam slov pro heslové fráze se nepodařilo načíst.</string>
+    <string name="error_sign_failed">Podpis se nepodařilo vytvořit.</string>
+    <string name="error_bundle_damaged">Podepsaný balíček je poškozený.</string>
+    <string name="error_tar_damaged">Balíček je poškozený nebo neúplný.</string>
+
+    <!-- Stored keys and the vault -->
+    <string name="error_signing_only_key">Hardwarové podpisové klíče a bezpečnostní klíče umí podepisovat, ale nemohou dešifrovat ani být příjemci šifrování.</string>
+    <string name="error_stored_key_damaged">Tento uložený klíč je poškozený.</string>
+    <string name="error_vault_key_missing">Klíč trezoru v Android Keystore chybí. Obvykle to znamená, že aplikace AgePony byla přeinstalována nebo obnovena ze zálohy.</string>
+    <string name="error_password_device_key_missing">Klíč tohoto telefonu pro heslo aplikace chybí, takže heslo nemůže odemknout trezor.</string>
+    <string name="error_password_data_damaged">Uložená data hesla aplikace jsou poškozená.</string>
+
+    <!-- Importing identities -->
+    <string name="error_import_passphrase_required">Tento klíč je chráněný heslovou frází. Zadejte ji a zkuste to znovu.</string>
+    <string name="error_import_wrong_passphrase">Nesprávná heslová fráze pro tento klíč.</string>
+    <string name="error_import_unsupported">AgePony nemůže importovat tento druh klíče. Podporuje klíče age, klíče SSH Ed25519 a RSA a identity YubiKey.</string>
+    <string name="error_import_malformed">Toto není klíč, který AgePony umí přečíst. Zkontrolujte, že jste zkopírovali celý klíč.</string>
+    <string name="error_import_fido2_old">Tato identita používá starší formát age-plugin-fido2-hmac, který AgePony nepodporuje. Vytvořte novou identitu v aktuální verzi pluginu.</string>
+    <string name="error_import_fido2_mismatch">Tento bezpečnostní klíč neposkytuje veřejný klíč uvedený v souboru. Zkontrolujte, že jde o správný klíč a správný soubor.</string>
+
+    <!-- Adding recipients -->
+    <string name="error_recipient_empty">Nejprve vložte příjemce.</string>
+    <string name="error_recipient_bad_quantum_safe">Toto není platný příjemce age odolný vůči kvantovým počítačům.</string>
+    <string name="error_recipient_bad_tag">Toto není platný příjemce age s hardwarovým klíčem.</string>
+    <string name="error_recipient_bad_yubikey">Toto není platný příjemce YubiKey.</string>
+    <string name="error_recipient_bad_fido2">Toto není platný příjemce s bezpečnostním klíčem.</string>
+    <string name="error_recipient_fido2_old">Tento příjemce používá starší formát age-plugin-fido2-hmac, který AgePony nepodporuje.</string>
+    <string name="error_recipient_bad_age">Toto není platný příjemce age. Zkontrolujte, zda v něm nejsou překlepy nebo zda nechybí jeho část.</string>
+    <string name="error_recipient_bad_ssh">Toto není veřejný klíč SSH, který může AgePony použít.</string>
+    <string name="error_recipient_bad_ssh_ed25519">Tento klíč ssh-ed25519 není platný veřejný klíč.</string>
+    <string name="error_recipient_signing_only_ssh">Toto je klíč ssh-mldsa44-ed25519, který slouží jen k podepisování: age pro něj nemůže šifrovat. Přidejte ho do části „Důvěryhodní podepisující“, abyste mohli ověřovat jeho podpisy, nebo importujte jeho soukromý klíč v části Identity, abyste s ním mohli podepisovat.</string>
+    <string name="error_recipient_unrecognized">Toto není příjemce, kterého AgePony rozpozná. Vložte příjemce age1 nebo řádek ssh-ed25519 či ssh-rsa.</string>
+    <string name="error_github_username">Uživatelská jména na GitHubu mají 1 až 39 znaků, tvoří je písmena (A až Z), číslice a pomlčky a nezačínají pomlčkou.</string>
+    <!-- %1$s: GitHub username. Shown when the account has no public keys at all. -->
+    <string name="error_github_no_keys">GitHub nemá pro uživatele %1$s žádné veřejné klíče.</string>
+    <!-- %1$s: GitHub username -->
+    <string name="error_github_no_usable_keys">%1$s má na GitHubu klíče, ale AgePony nemůže použít žádný z nich. Podporuje klíče ssh-ed25519 a ssh-rsa.</string>
+    <!-- %1$s: GitHub username -->
+    <string name="error_github_no_user">Na GitHubu neexistuje účet s názvem %1$s.</string>
+    <!-- %1$d: HTTP status code -->
+    <string name="error_github_http">GitHub nevrátil klíče (HTTP %1$d).</string>
+    <string name="error_github_empty">GitHub poslal prázdnou odpověď. Zkuste to znovu.</string>
+    <string name="error_github_network">Nepodařilo se spojit s GitHubem. Zkontrolujte připojení a nastavení proxy.</string>
+    <string name="error_github_too_large">Odpověď GitHubu byla na seznam klíčů příliš velká, takže se nic neimportovalo.</string>
+
+    <!-- Signing -->
+    <string name="error_sign_x25519">Identity age nemohou podepisovat. Vyberte klíč SSH, hardwarový podpisový klíč nebo bezpečnostní klíč.</string>
+    <string name="error_sign_quantum_safe">Identity odolné vůči kvantovým počítačům slouží k šifrování, ne k podepisování. Vyberte klíč SSH, hardwarový podpisový klíč nebo bezpečnostní klíč.</string>
+    <string name="error_sign_decrypt_only">Hardwarové dešifrovací klíče nemohou podepisovat. Vyberte klíč SSH nebo hardwarový podpisový klíč.</string>
+    <string name="error_sign_security_key_here">Bezpečnostní klíč zde nemůže podepisovat. Podepište soubor raději přes „Podepsat soubor“.</string>
+    <string name="error_sign_key_damaged">Uložený klíč této identity je poškozený.</string>
+    <!-- 5.4.0: Minisign -->
+    <string name="error_sign_minisign_key">Toto je klíč Minisign. Podepisuje soubory jako .minisig nebo .minisig2 a nemůže vytvořit podpis SSH.</string>
+    <string name="error_minisign_format">Toto není soubor Minisign, který AgePony umí přečíst. Může být zkrácený nebo poškozený.</string>
+    <string name="error_minisign_wrong_password">Toto heslo tento klíč neodemkne.</string>
+    <string name="error_minisign_damaged_key">Tento tajný klíč je poškozený.</string>
+    <string name="error_minisign_password_needed">Tento tajný klíč má heslo. Zadejte ho, abyste klíč mohli importovat.</string>
+    <string name="error_minisign_unsupported">Tento soubor Minisign používá formát, který AgePony nepodporuje.</string>
+    <string name="error_minisign_comment">Důvěryhodný komentář musí být jeden řádek běžného textu, bez zalomení řádků.</string>
+    <!-- %1$d: megabytes needed; %2$d: megabytes the phone has free -->
+    <string name="error_minisign_key_memory">Kontrola hesla tohoto klíče vyžaduje asi %1$d MB paměti a tento telefon má teď volných asi %2$d MB. Zavřete jiné aplikace a zkuste to znovu. Pokud to stále nestačí, odeberte heslo klíče na počítači příkazem minisign -C -W a pak klíč importujte znovu.</string>
+
+    <!-- Biometrics, screen lock and the Keystore -->
+    <string name="error_auth_failed">Ověření se nezdařilo.</string>
+    <!-- %1$d: BiometricPrompt error code -->
+    <string name="error_auth_failed_code">Ověření se nezdařilo (chyba BiometricPrompt %1$d).</string>
+    <string name="error_auth_no_result">Ověření nevrátilo výsledek. Zkuste to znovu.</string>
+    <string name="error_auth_timed_out">Čekání na ověření vypršelo.</string>
+    <string name="error_biometric_lockout">Biometrie je po příliš mnoha pokusech zablokovaná. Chvíli počkejte a zkuste to znovu.</string>
+    <string name="error_biometric_lockout_permanent">Biometrie je po příliš mnoha pokusech zablokovaná. Odemkněte telefon jeho PINem, gestem nebo heslem, abyste ji znovu zapnuli.</string>
+    <string name="error_biometric_none_enrolled">V tomto telefonu není nastaven otisk prstu ani obličej.</string>
+    <string name="error_biometric_hardware">Biometrie teď v tomto telefonu není k dispozici.</string>
+    <string name="error_no_screen_lock">Abyste mohli tuto funkci použít, nastavte v telefonu zámek obrazovky.</string>
+    <string name="error_security_update">Před použitím biometrie je nutná bezpečnostní aktualizace.</string>
+    <string name="error_hardware_app_not_open">Pro použití tohoto hardwarového klíče musí být aplikace AgePony otevřená.</string>
+    <string name="error_key_invalidated">Tento klíč byl zneplatněn, protože se změnil zámek obrazovky nebo biometrie telefonu. Už ho nelze použít.</string>
+    <string name="error_not_authenticated">Nejprve potvrďte svou totožnost a pak to zkuste znovu.</string>
+    <string name="error_hardware_sign_failed">Hardwarový klíč nedokázal podepsat.</string>
+    <string name="error_hardware_key_gone">Tento hardwarový klíč už v úložišti klíčů telefonu není, takže ho už nelze použít.</string>
+    <string name="error_hardware_decrypt_failed">Hardwarový klíč nedokázal tento soubor otevřít.</string>
+    <!-- %1$d: Android Keystore numeric error code -->
+    <string name="error_keystore_code">Android Keystore operaci odmítl (chyba Keystore %1$d).</string>
+
+    <!-- Security keys (FIDO2) over NFC -->
+    <string name="error_sk_pin_required">Tento bezpečnostní klíč vyžaduje PIN.</string>
+    <string name="error_sk_wrong_pin">Nesprávný PIN.</string>
+    <string name="error_sk_no_pin_set">Tento bezpečnostní klíč nemá nastavený PIN. Nejprve na klíči nastavte FIDO2 PIN a pak to zkuste znovu.</string>
+    <string name="error_sk_bad_answer">Odpověď bezpečnostního klíče nedávala smysl. Přiložte ho znovu.</string>
+    <string name="error_sk_denied">Bezpečnostní klíč požadavek odmítl.</string>
+    <string name="error_sk_no_credential">Tento bezpečnostní klíč neobsahuje klíč pro tuto identitu.</string>
+    <string name="error_sk_no_hmac_secret">Tento bezpečnostní klíč nemůže uchovávat klíče age: nepodporuje hmac-secret.</string>
+    <string name="error_sk_touch_timeout">Čekání bezpečnostního klíče na dotyk vypršelo. Zkuste to znovu.</string>
+    <string name="error_sk_pin_blocked">PIN bezpečnostního klíče je zablokovaný. Abyste klíč mohli znovu používat, resetujte ho.</string>
+    <string name="error_sk_pin_auth_blocked">Příliš mnoho nesprávných PINů. Oddalte klíč a pak ho přiložte znovu.</string>
+    <!-- %1$s: CTAP status byte in hex, such as 0x2B -->
+    <string name="error_sk_code">Bezpečnostní klíč vrátil chybu (CTAP %1$s).</string>
+    <string name="error_nfc_missing">Tento telefon nemá NFC.</string>
+    <string name="error_nfc_off">NFC je vypnuté. Zapněte ho v nastavení telefonu.</string>
+    <string name="error_nfc_not_security_key">Tento štítek NFC není bezpečnostní klíč.</string>
+    <string name="error_nfc_reader">Čtečku NFC se nepodařilo spustit. Zkuste to znovu.</string>
+    <string name="error_nfc_lost">Klíč se oddálil dřív, než komunikace skončila. Držte ho bez hnutí a zkuste to znovu.</string>
+    <!-- %1$s: ISO status word in hex, such as 6A82 -->
+    <string name="error_nfc_no_fido">Tento klíč nemá applet FIDO2 (stav %1$s).</string>
+    <string name="error_nfc_bad_answer">Bezpečnostní klíč poslal odpověď, kterou AgePony nemůže použít.</string>
+    <string name="error_nfc_timeout">Bezpečnostní klíč neodpověděl včas. Přiložte ho znovu.</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_nfc_status">Komunikace přes NFC selhala (stav %1$s).</string>
+
+    <!-- YubiKey (PIV) -->
+    <string name="error_piv_pin_required">Tento klíč YubiKey vyžaduje PIN.</string>
+    <string name="error_piv_pin_blocked">PIN pro PIV je zablokovaný. Odblokujte ho pomocí PUK v aplikaci YubiKey Manager.</string>
+    <!-- %1$d: tries left before the PIN locks -->
+    <plurals name="error_piv_wrong_pin">
+        <item quantity="one">Nesprávný PIN. Do zablokování zbývá %1$d pokus.</item>
+        <item quantity="few">Nesprávný PIN. Do zablokování zbývají %1$d pokusy.</item>
+        <item quantity="many">Nesprávný PIN. Do zablokování zbývá %1$d pokusu.</item>
+        <item quantity="other">Nesprávný PIN. Do zablokování zbývá %1$d pokusů.</item>
+    </plurals>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_not_piv">Tento klíč nemá applet PIV (stav %1$s).</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_pin_check">YubiKey nedokázal ověřit PIN (stav %1$s).</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_no_key_code">Tento YubiKey nemá ve slotu, který tato identita používá, žádný klíč (stav %1$s).</string>
+    <string name="error_piv_no_key">Tento YubiKey nemá ve slotu, který tato identita používá, žádný klíč.</string>
+    <string name="error_piv_not_p256">Klíč v tomto slotu není klíč P-256.</string>
+    <!-- %1$s: ISO status word in hex -->
+    <string name="error_piv_refused">YubiKey požadavek odmítl (stav %1$s).</string>
+    <string name="error_piv_bad_answer">Odpověď YubiKey nedávala smysl. Přiložte ho znovu.</string>
+    <string name="error_piv_key_mismatch">Klíč v tomto slotu není ten, na který tato identita odkazuje.</string>
+    <!-- %1$s: serial of the YubiKey tapped; %2$s: serial of the one this identity is on -->
+    <string name="error_piv_wrong_yubikey">Toto je YubiKey %1$s. Tato identita je na YubiKey %2$s.</string>
+    <string name="error_piv_app_not_open">Pro použití YubiKey musí být aplikace AgePony otevřená.</string>
+    <string name="error_piv_not_smart_card">Tento štítek NFC není čipová karta.</string>
+    <string name="error_piv_moved_away">YubiKey se oddálil příliš brzy. Držte ho bez hnutí, dokud akce neskončí.</string>
+
+    <!-- Moving keys between phones and paper backups -->
+    <string name="error_transfer_not_transfer">Toto není přenos klíčů AgePony.</string>
+    <string name="error_transfer_too_many">Tento přenos obsahuje víc klíčů, než AgePony najednou přijme.</string>
+    <string name="error_transfer_newer">Tento přenos byl vytvořen novější verzí AgePony. Aktualizujte AgePony v tomto telefonu.</string>
+    <string name="error_transfer_wrong_session">Tento přenos byl zapečetěn pro jinou relaci příjmu. Spusťte znovu „Přijmout klíče“ a naskenujte kód znovu.</string>
+    <string name="error_transfer_not_recipient">Toto není klíč pro příjem z jiného telefonu.</string>
+    <string name="error_lan_not_invite">Tento QR kód není z funkce „Přijmout klíče“ na jiném telefonu.</string>
+    <string name="error_lan_damaged_invite">Tento QR kód pro příjem je poškozený. Naskenujte ho znovu.</string>
+    <string name="error_lan_protocol">Druhý telefon poslal něco neočekávaného. Spusťte přenos znovu.</string>
+    <string name="error_lan_wrong_token">Kód druhého telefonu nesouhlasil. Spusťte znovu „Přijmout klíče“ a naskenujte kód znovu.</string>
+    <string name="error_lan_too_large">Přenos je příliš velký na přímé odeslání.</string>
+    <string name="error_lan_closed">Druhý telefon ukončil spojení dřív, než přenos skončil.</string>
+    <string name="error_lan_refused">Druhý telefon přenos odmítl. Spusťte znovu „Přijmout klíče“ a naskenujte kód znovu.</string>
+    <string name="error_lan_unreachable">Nepodařilo se spojit s druhým telefonem. Připojte oba ke stejné síti Wi-Fi, nebo jeden k hotspotu druhého.</string>
+    <string name="error_paper_not_sealed">Toto není záloha AgePony chráněná heslovou frází.</string>
+    <string name="error_paper_damaged">Záloha je poškozená nebo se nenaskenovala celá.</string>
+    <string name="error_paper_wrong_passphrase">Nesprávná heslová fráze zálohy.</string>
+    <string name="error_usb_unplugged">Klíč byl odpojen dřív, než operace skončila. Připojte ho znovu a zkuste to ještě jednou.</string>
+    <string name="error_usb_permission">Aplikace AgePony nedostala oprávnění používat klíč přes USB. Zkuste to znovu a povolte to, až se Android zeptá.</string>
+    <string name="error_usb_busy">Tento klíč používá jiná aplikace. Zavřete ji a zkuste to znovu.</string>
+    <string name="error_usb_not_supported">AgePony nemůže toto zařízení USB použít jako klíč. Zkuste klíč přiložit k zadní straně telefonu.</string>
+    <string name="error_usb_timeout">Klíč neodpověděl včas. Zkuste to znovu a dotkněte se klíče, až začne blikat.</string>
+    <string name="error_piv_hybrid_missing">Tento YubiKey nemá část tohoto klíče odolnou vůči kvantovým počítačům, takže soubor nemůže otevřít.</string>
+    <string name="error_piv_hybrid_damaged">Část tohoto klíče odolnou vůči kvantovým počítačům na YubiKey nelze přečíst. Může být poškozená nebo patřit k jinému klíči.</string>
+    <string name="error_import_file_too_large">Tento soubor je na soubor s klíčem příliš velký.</string>
+
+    <!-- 5.3.0 RC5: the full backup file (#21) -->
+    <string name="error_backup_not_backup">Tento soubor není záloha AgePony.</string>
+    <string name="error_backup_is_transfer">Toto je přenos klíčů, ne záloha.</string>
+    <string name="error_backup_too_many">Tato záloha obsahuje příliš mnoho položek na přečtení.</string>
+</resources>

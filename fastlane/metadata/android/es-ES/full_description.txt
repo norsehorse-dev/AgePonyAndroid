@@ -1,32 +1,42 @@
-AgePony cifra archivos y texto en tu teléfono con age, el formato de cifrado moderno y abierto. Cifra un archivo para que solo lo abra la persona adecuada, fírmalo para que sepa que viene de ti y guarda todas las claves en tu dispositivo. Sin cuenta, sin rastreo y sin anuncios.
+AgePony es una app de cifrado de archivos basada en age, el formato de cifrado moderno y abierto. Sirve para cifrar (encriptar) archivos, carpetas enteras y texto en tu teléfono, para la clave pública de alguien o con una frase de contraseña, y para firmarlos, de modo que la otra parte sepa que vienen de ti. Todas las claves se quedan en tu dispositivo. Sin cuenta, sin rastreo, sin anuncios, y funciona sin conexión.
+
+CIFRAR ARCHIVOS Y CARPETAS
+- Cifra un archivo, varios o una carpeta entera en un solo paso, conservando sus subcarpetas
+- Descifra una carpeta y recupérala directamente como carpeta
+- Protege un archivo con contraseña mediante una frase de contraseña, o cífralo para uno o varios destinatarios
+- Cifra y descifra texto para pegarlo en cualquier app de mensajería o en un correo
+- Ocultar nombre del archivo: el nombre real va dentro del archivo cifrado
+- Comparte archivos con AgePony desde otras apps
 
 CIFRADO POSCUÁNTICO
-AgePony crea claves híbridas (ML-KEM-768 con X25519) que siguen siendo seguras frente a un futuro ordenador cuántico y funcionan con la línea de comandos de age. Los destinatarios poscuánticos llevan un distintivo, y «Actualizar archivos a cifrado poscuántico» vuelve a cifrar tus archivos antiguos, o una carpeta entera, para una clave poscuántica. Tus originales nunca se reemplazan.
+AgePony crea claves híbridas poscuánticas (ML-KEM-768 con X25519) que siguen siendo seguras frente a un futuro ordenador cuántico y funcionan con la línea de comandos de age. «Actualizar archivos a cifrado poscuántico» vuelve a cifrar tus archivos antiguos, o una carpeta que los contenga, para una clave poscuántica. Tus originales nunca se reemplazan.
 
-CLAVES DE HARDWARE
-- Claves guardadas en el hardware seguro de este teléfono (StrongBox o TEE), del que nunca salen, con huella o bloqueo de pantalla al usarlas si quieres. Cada clave muestra qué pide y qué la destruiría.
-- Las YubiKey configuradas con age-plugin-yubikey descifran por NFC o USB-C.
-- Las llaves de seguridad FIDO firman por NFC o USB-C.
+YUBIKEY Y CLAVES DE HARDWARE
+- Descifra con una YubiKey configurada con age-plugin-yubikey, incluidas las claves poscuánticas a partir de la versión 0.6.0, por NFC o USB-C
+- Descifra con una llave de seguridad FIDO2, compatible con age-plugin-fido2-hmac
+- Firma con una llave de seguridad FIDO
+- Guarda una clave en el hardware seguro del teléfono (StrongBox o TEE), con comprobación opcional de huella o bloqueo de pantalla en cada uso
 
-POR QUÉ AGEPONY
-- age estándar. Tus archivos funcionan con la línea de comandos de age y otras herramientas de age, incluidos los que age 1.4 escribe para claves de hardware.
-- Clave pública o frase de contraseña. Cifra para la clave de alguien o protege un archivo con una frase de contraseña que compartes por separado.
-- Firmas que otras herramientas pueden comprobar. Firma archivos y texto con claves SSH Ed25519 o RSA, una clave de hardware o una llave de seguridad. Las firmas usan SSHSIG, así que ssh-keygen las verifica. Verifica un archivo o una carpeta entera y mantén una lista de firmantes de confianza.
-- En tu dispositivo. El cifrado, el descifrado, la firma y la generación de claves ocurren en el teléfono.
-- Un paso en línea opcional. Al importar un destinatario desde GitHub se descargan las claves SSH públicas de esa persona desde github.com, solo cuando tocas Obtener. No se envía nada sobre ti.
-- Código abierto, sin analíticas.
+FIRMAR Y VERIFICAR
+Firma archivos y texto con claves SSH Ed25519 o RSA, una clave de hardware o una llave de seguridad. Las firmas usan SSHSIG, así que ssh-keygen puede verificarlas. Verifica un archivo o una carpeta entera y mantén una lista de firmantes de confianza.
 
-FUNCIONES
-- Cifra y descifra archivos y texto, para claves o con frase de contraseña
-- Cifra y firma en un solo paso
-- Ocultar nombre del archivo: el nombre real va dentro del archivo cifrado
-- «Cifrar también para» añade tus claves de respaldo a todo lo que cifras
-- Bóveda que se abre con biometría, contraseña o PIN, con un modo solo biometría
-- Contraseña de coacción opcional que borra la bóveda
-- Pasa claves a otro teléfono por la wifi local o imprime una copia en papel
+CLAVES, COPIA DE SEGURIDAD Y TRANSFERENCIA
+- Genera claves age o importa las que ya tienes, desde texto o desde un archivo de clave, también uno cifrado con frase de contraseña
+- Haz una copia de seguridad cifrada de todo en un solo archivo: claves, destinatarios, firmantes, notas y ajustes
+- Pasa claves a otro teléfono por la Wi-Fi local o imprime una copia en papel
 - Escanea la clave de un destinatario como código QR o impórtala desde un usuario de GitHub
-- Notas cifradas
-- Comparte archivos con AgePony desde otras apps
-- Español, inglés, alemán, francés, italiano, portugués de Brasil, ruso y chino simplificado
+- «Cifrar también para» añade tus claves de respaldo a todo lo que cifras
+
+UNA BÓVEDA BLOQUEADA
+- Se abre con biometría, contraseña o PIN
+- Contraseña de coacción opcional que borra la bóveda
+- Notas cifradas, cada una con su propia frase de contraseña
+- Capturas de pantalla bloqueadas por defecto y un bloqueo automático que ajustas tú
+
+COMPATIBLE Y ABIERTO
+- Archivos age estándar. Se abren con la línea de comandos de age y otras herramientas de age, y AgePony abre los de ellas, incluidos los que age 1.4 escribe para claves de hardware
+- Código abierto bajo Apache 2.0, sin analíticas
+- Un paso en línea opcional: al importar un destinatario desde GitHub se descargan las claves SSH públicas de esa persona, solo cuando tocas Obtener, y puede hacerse a través de un proxy o de Tor
+- En doce idiomas: inglés, alemán, español, francés, italiano, portugués de Brasil, ruso, chino simplificado, ucraniano, persa, árabe y checo
 
 AgePony es una app independiente basada en el formato abierto age y no está afiliada al proyecto age.

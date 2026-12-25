@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vault setup and unlock (VaultViewModel) -->
+    <string name="core_vault_no_screen_lock">Nastavte zámek obrazovky nebo biometrii, abyste ochránili svůj trezor AgePony.</string>
+    <string name="core_prompt_create_title">Vytvořit trezor AgePony</string>
+    <string name="core_prompt_create_subtitle">Potvrďte svou totožnost k ochraně klíčů</string>
+    <string name="core_prompt_add_lock_subtitle">Přidat tento zámek do trezoru AgePony</string>
+    <string name="core_auth_failed">Ověření selhalo.</string>
+    <string name="core_vault_create_failed">Trezor se nepodařilo vytvořit.</string>
+    <string name="core_vault_unlock_failed">Trezor se nepodařilo odemknout.</string>
+    <string name="core_vault_orphaned">AgePony byl přeinstalován nebo obnoven ze zálohy a klíč zařízení, který zapečetil váš starý trezor, už neexistuje, takže trezor nelze znovu otevřít. Chcete-li pokračovat, nastavte nový trezor.</string>
+    <string name="core_unlock_vault_first">Nejprve odemkněte trezor.</string>
+    <string name="core_set_device_lock_first">Nejprve nastavte PIN, gesto nebo heslo zařízení v nastavení systému Android.</string>
+    <string name="core_lock_change_failed">Nastavení zámku se nepodařilo změnit.</string>
+
+    <!-- %1$d: the number of wrong attempts that erases the vault -->
+    <plurals name="core_vault_erased_pin">
+        <item quantity="one">Po %1$d chybném zadání PINu byl trezor vymazán podle volby v Nastavení.</item>
+        <item quantity="few">Po %1$d chybných zadáních PINu byl trezor vymazán podle volby v Nastavení.</item>
+        <item quantity="many">Po %1$d chybných zadáních PINu byl trezor vymazán podle volby v Nastavení.</item>
+        <item quantity="other">Po %1$d chybných zadáních PINu byl trezor vymazán podle volby v Nastavení.</item>
+    </plurals>
+    <plurals name="core_vault_erased_password">
+        <item quantity="one">Po %1$d chybném zadání hesla byl trezor vymazán podle volby v Nastavení.</item>
+        <item quantity="few">Po %1$d chybných zadáních hesla byl trezor vymazán podle volby v Nastavení.</item>
+        <item quantity="many">Po %1$d chybných zadáních hesla byl trezor vymazán podle volby v Nastavení.</item>
+        <item quantity="other">Po %1$d chybných zadáních hesla byl trezor vymazán podle volby v Nastavení.</item>
+    </plurals>
+    <!-- %1$d: wrong tries left before the vault is erased (1 to 3) -->
+    <plurals name="core_wrong_pin_erase_warning">
+        <item quantity="one">Nesprávný PIN. Další %1$d chybný pokus vymaže trezor.</item>
+        <item quantity="few">Nesprávný PIN. Další %1$d chybné pokusy vymažou trezor.</item>
+        <item quantity="many">Nesprávný PIN. Dalších %1$d chybných pokusů vymaže trezor.</item>
+        <item quantity="other">Nesprávný PIN. Dalších %1$d chybných pokusů vymaže trezor.</item>
+    </plurals>
+    <plurals name="core_wrong_password_erase_warning">
+        <item quantity="one">Nesprávné heslo. Další %1$d chybný pokus vymaže trezor.</item>
+        <item quantity="few">Nesprávné heslo. Další %1$d chybné pokusy vymažou trezor.</item>
+        <item quantity="many">Nesprávné heslo. Dalších %1$d chybných pokusů vymaže trezor.</item>
+        <item quantity="other">Nesprávné heslo. Dalších %1$d chybných pokusů vymaže trezor.</item>
+    </plurals>
+
+    <!-- App password or PIN, and the duress secret (VaultViewModel) -->
+    <string name="core_remove_duress_first_pin">Chcete-li přepnout mezi heslem a PINem, nejprve odstraňte nouzový PIN.</string>
+    <string name="core_remove_duress_first_password">Chcete-li přepnout mezi heslem a PINem, nejprve odstraňte nouzové heslo.</string>
+    <string name="core_differs_from_duress_pin">Nový PIN se musí lišit od nouzového PINu.</string>
+    <string name="core_differs_from_duress_password">Nové heslo se musí lišit od nouzového hesla.</string>
+    <string name="core_secret_set_device_failed_pin">PIN se na tomto zařízení nepodařilo nastavit.</string>
+    <string name="core_secret_set_device_failed_password">Heslo se na tomto zařízení nepodařilo nastavit.</string>
+    <string name="core_secret_save_failed_pin">PIN se nepodařilo uložit.</string>
+    <string name="core_secret_save_failed_password">Heslo se nepodařilo uložit.</string>
+    <string name="core_secret_set_failed_pin">PIN se nepodařilo nastavit.</string>
+    <string name="core_secret_set_failed_password">Heslo se nepodařilo nastavit.</string>
+    <string name="core_secret_remove_failed_pin">PIN se nepodařilo odstranit.</string>
+    <string name="core_secret_remove_failed_password">Heslo se nepodařilo odstranit.</string>
+    <string name="core_duress_needs_secret_pin">Před nouzovým PINem nejprve nastavte PIN.</string>
+    <string name="core_duress_needs_secret_password">Před nouzovým heslem nejprve nastavte heslo.</string>
+    <string name="core_enter_current_pin">Nejprve zadejte svůj současný PIN.</string>
+    <string name="core_enter_current_password">Nejprve zadejte své současné heslo.</string>
+    <string name="core_duress_differs_pin">Nouzový PIN se musí lišit od skutečného PINu.</string>
+    <string name="core_duress_differs_password">Nouzové heslo se musí lišit od skutečného hesla.</string>
+    <string name="core_duress_set_failed_pin">Nouzový PIN se nepodařilo nastavit.</string>
+    <string name="core_duress_set_failed_password">Nouzové heslo se nepodařilo nastavit.</string>
+    <string name="core_duress_remove_failed_pin">Nouzový PIN se nepodařilo odstranit.</string>
+    <string name="core_duress_remove_failed_password">Nouzové heslo se nepodařilo odstranit.</string>
+    <string name="core_password_only_pin">Váš PIN je jediný způsob, jak se dostat do trezoru. Než ho odstraníte, zvolte výše „Biometrie“ nebo „PIN, gesto nebo heslo zařízení“.</string>
+    <string name="core_password_only_password">Vaše heslo je jediný způsob, jak se dostat do trezoru. Než ho odstraníte, zvolte výše „Biometrie“ nebo „PIN, gesto nebo heslo zařízení“.</string>
+    <string name="core_password_only_duress_pin">Váš PIN je jediný způsob, jak se dostat do trezoru. Odstraňte nouzový PIN, pak zvolte výše „Biometrie“ nebo „PIN, gesto nebo heslo zařízení“ a teprve potom PIN odstraňte.</string>
+    <string name="core_password_only_duress_password">Vaše heslo je jediný způsob, jak se dostat do trezoru. Odstraňte nouzové heslo, pak zvolte výše „Biometrie“ nebo „PIN, gesto nebo heslo zařízení“ a teprve potom heslo odstraňte.</string>
+
+    <!-- New password or PIN rules (PasswordVault) -->
+    <string name="core_pin_digits_only">PIN může obsahovat pouze číslice.</string>
+    <plurals name="core_pin_min_digits">
+        <item quantity="one">Použijte alespoň %1$d číslici.</item>
+        <item quantity="few">Použijte alespoň %1$d číslice.</item>
+        <item quantity="many">Použijte alespoň %1$d číslic.</item>
+        <item quantity="other">Použijte alespoň %1$d číslic.</item>
+    </plurals>
+    <plurals name="core_password_min_chars">
+        <item quantity="one">Použijte alespoň %1$d znak.</item>
+        <item quantity="few">Použijte alespoň %1$d znaky.</item>
+        <item quantity="many">Použijte alespoň %1$d znaků.</item>
+        <item quantity="other">Použijte alespoň %1$d znaků.</item>
+    </plurals>
+
+    <!-- A lockout wait, inserted into app_lockout_wait ("Try again in %1$s.") -->
+    <plurals name="core_wait_seconds">
+        <item quantity="one">%1$d sekundu</item>
+        <item quantity="few">%1$d sekundy</item>
+        <item quantity="many">%1$d sekund</item>
+        <item quantity="other">%1$d sekund</item>
+    </plurals>
+    <plurals name="core_wait_minutes">
+        <item quantity="one">%1$d minutu</item>
+        <item quantity="few">%1$d minuty</item>
+        <item quantity="many">%1$d minut</item>
+        <item quantity="other">%1$d minut</item>
+    </plurals>
+    <plurals name="core_wait_hours">
+        <item quantity="one">%1$d hodinu</item>
+        <item quantity="few">%1$d hodiny</item>
+        <item quantity="many">%1$d hodin</item>
+        <item quantity="other">%1$d hodin</item>
+    </plurals>
+
+    <!-- System prompts for hardware keys and YubiKeys -->
+    <string name="core_prompt_sign_title">Podepsat hardwarovým klíčem</string>
+    <string name="core_prompt_hw_decrypt_title">Dešifrovat hardwarovým klíčem</string>
+    <string name="core_prompt_hw_decrypt_subtitle">Potvrďte svou totožnost k použití tohoto klíče</string>
+    <string name="core_yubikey_tap_read">Přiložte YubiKey k zadní straně telefonu, aby se načetl jeho klíč age.</string>
+    <string name="core_yubikey_tap_decrypt">Pro dešifrování přiložte YubiKey k zadní straně telefonu.</string>
+
+    <!-- Private key field for keys that have no exportable private key (IdentityDetail) -->
+    <string name="core_private_ssh_mldsa44_ed25519">SSH ML-DSA-44 + Ed25519: soukromý klíč opouští aplikaci jako soubor klíče OpenSSH zamčený heslovou frází, ne jako text. Použijte níže „Uložit soubor soukromého klíče“.</string>
+    <string name="core_private_ssh_ed25519">SSH Ed25519: soukromý klíč je uložen v trezoru a nelze ho exportovat jako text.</string>
+    <string name="core_private_hardware">Hardwarový klíč: soukromý klíč zůstává v úložišti klíčů zařízení a nelze ho exportovat.</string>
+    <string name="core_private_minisign">Klíč Minisign: exportujte ho jako soubor minisign.key a používejte ho s minisign na počítači.</string>
+    <string name="core_private_security_key">Bezpečnostní klíč: podepisování probíhá na zařízení FIDO přes NFC. Žádný soukromý klíč k exportu neexistuje.</string>
+    <string name="core_private_hardware_tag">Hardwarový klíč: dešifrování probíhá uvnitř zabezpečeného hardwaru tohoto zařízení. Klíč nelze exportovat.</string>
+
+    <!-- Key transfer preview (KeyPortability) -->
+    <string name="core_transfer_lives_on_security_key">Nachází se na bezpečnostním klíči: jeho veřejný klíč nelze bez tohoto klíče zkontrolovat.</string>
+    <string name="core_transfer_lives_on_yubikey">Nachází se na YubiKey: dešifrování vyžaduje tento YubiKey.</string>
+
+    <!-- Trusted signer options from an allowed_signers file, one per line -->
+    <string name="core_signer_opt_cert_authority">Certifikační autorita (podepisuje certifikáty, ne soubory)</string>
+    <!-- %1$s: namespaces, such as "git, file" -->
+    <string name="core_signer_opt_only_for">Pouze pro %1$s</string>
+    <string name="core_signer_opt_not_for">Ne pro %1$s</string>
+    <!-- %1$s: a date, or a date and time -->
+    <string name="core_signer_opt_valid_from">Platné od %1$s</string>
+    <string name="core_signer_opt_valid_until">Platné do %1$s</string>
+    <string name="core_signer_opt_no_touch">Dotyk bezpečnostního klíče není vyžadován</string>
+    <string name="core_signer_opt_verify_required">Vyžadován PIN nebo otisk prstu na bezpečnostním klíči</string>
+    <string name="core_signer_opt_unknown">Neznámá volba: %1$s</string>
+    <string name="core_signer_opt_unreadable">Nečitelné volby: %1$s</string>
+
+    <!-- Why a trusted signer entry can't be imported -->
+    <string name="core_signer_blocked_cert_authority">Klíč certifikační autority. AgePony nepodporuje certifikáty SSH, takže tuto položku nemůže vynutit.</string>
+    <!-- %1$s: what the parser says is wrong -->
+    <string name="core_signer_blocked_unreadable">Volby této položky nelze přečíst (%1$s), takže je AgePony nemůže vynutit.</string>
+    <!-- %1$s: the option names -->
+    <string name="core_signer_blocked_unknown">Položka obsahuje volby, kterým AgePony nerozumí (%1$s), takže je AgePony nemůže vynutit.</string>
+    <string name="core_signer_blocked_bad_key">Klíč této položky nelze přečíst.</string>
+
+    <!-- Why a trusted signer entry is not ticked by default -->
+    <string name="core_signer_warn_expired">Platnost vypršela %1$s.</string>
+    <string name="core_signer_warn_not_yet_valid">Platné až od %1$s.</string>
+    <!-- %1$s: the namespaces the entry allows -->
+    <string name="core_signer_warn_not_agepony">Nesmí podepisovat soubory AgePony (pouze pro %1$s).</string>
+    <string name="core_share_chooser_text">Sdílet</string>
+    <string name="core_share_chooser_file">Sdílet zašifrovaný soubor</string>
+
+    <!-- YubiKey PIN before the tap (5.1.0 item 1) and NFC resend rule (5.1.0, L-8) -->
+    <string name="core_yubikey_pin_body">Zadejte PIN PIV pro tento YubiKey a pak klíč přiložte k zadní straně telefonu. AgePony si PIN uchová jen do dokončení tohoto dešifrování.</string>
+    <string name="core_yubikey_no_pin">Tento klíč nemá PIN</string>
+    <string name="core_yubikey_pin_note_needs">Tento klíč na YubiKey vyžaduje PIN.</string>
+    <string name="core_yubikey_pin_note_length">PIN YubiKey má 6 až 8 znaků.</string>
+    <plurals name="core_yubikey_pin_note_wrong">
+        <item quantity="one">Nesprávný PIN. Zbývá %1$d pokus, než se zamkne.</item>
+        <item quantity="few">Nesprávný PIN. Zbývají %1$d pokusy, než se zamkne.</item>
+        <item quantity="many">Nesprávný PIN. Zbývá %1$d pokusů, než se zamkne.</item>
+        <item quantity="other">Nesprávný PIN. Zbývá %1$d pokusů, než se zamkne.</item>
+    </plurals>
+    <string name="core_yubikey_hold_again">YubiKey během kontroly PINu ztratil spojení. Přiložte ho k zadní straně telefonu a zkuste to znovu.</string>
+    <string name="core_nfc_hold_key_again">Klíč během kontroly PINu ztratil spojení. Přiložte ho k zadní straně telefonu a zkuste to znovu.</string>
+    <!-- 5.1.0: Biometrics only lock (iOS E6) and the first-password owner check (iOS H-1) -->
+    <string name="core_owner_check_needed">Potvrďte svou totožnost otiskem prstu, obličejem nebo zámkem obrazovky a pak znovu nastavte heslo nebo PIN.</string>
+    <string name="core_biometric_changed_pin">Na tomto telefonu byl přidán nebo odebrán otisk prstu či obličej, takže biometrie trezor neotevře, dokud jednou nezadáte PIN. Poté můžete odemykání biometrií znovu zapnout. Pokud jste tuto změnu neprovedli sami, zkontrolujte dříve, než zadáte PIN, v nastavení zabezpečení telefonu, zda tam není otisk prstu nebo obličej, který jste nepřidali.</string>
+    <string name="core_biometric_changed_password">Na tomto telefonu byl přidán nebo odebrán otisk prstu či obličej, takže biometrie trezor neotevře, dokud jednou nezadáte heslo. Poté můžete odemykání biometrií znovu zapnout. Pokud jste tuto změnu neprovedli sami, zkontrolujte dříve, než zadáte heslo, v nastavení zabezpečení telefonu, zda tam není otisk prstu nebo obličej, který jste nepřidali.</string>
+    <string name="core_biometric_unavailable_pin">Biometrie teď není k dispozici. Trezor otevřete zadáním PINu. Zámek obrazovky telefonu ho neotevře.</string>
+    <string name="core_biometric_unavailable_password">Biometrie teď není k dispozici. Trezor otevřete zadáním hesla. Zámek obrazovky telefonu ho neotevře.</string>
+    <string name="core_biometric_lockout_pin">Biometrie je po příliš mnoha pokusech zablokována. Trezor otevřete zadáním PINu. Odemknutím telefonu zámkem obrazovky se biometrie znovu zapne, zámek obrazovky ale AgePony neotevře.</string>
+    <string name="core_biometric_lockout_password">Biometrie je po příliš mnoha pokusech zablokována. Trezor otevřete zadáním hesla. Odemknutím telefonu zámkem obrazovky se biometrie znovu zapne, zámek obrazovky ale AgePony neotevře.</string>
+    <string name="core_biometric_only_needs_secret">Nejprve nastavte heslo nebo PIN. Bude to cesta zpět, pokud se vaše biometrie změní.</string>
+    <string name="core_biometric_only_no_biometric">Tento zámek vyžaduje otisk prstu nebo obličej nastavený na tomto telefonu v nastavení zabezpečení systému Android.</string>
+    <string name="core_biometric_only_refused">Android odmítl uložit klíč trezoru chráněný pouze biometrií. Zámek zůstal beze změny.</string>
+    <!-- %1$d: Android Keystore numeric error code -->
+    <string name="core_biometric_only_refused_code">Android odmítl uložit klíč trezoru chráněný pouze biometrií (chyba Keystore %1$d). Zámek zůstal beze změny.</string>
+    <string name="core_prompt_biometric_only_subtitle">Odemykat AgePony pouze biometrií</string>
+    <string name="core_password_only_biometric_pin">Zámek „Jen biometrie“ potřebuje váš PIN jako cestu zpět, pokud se vaše biometrie změní. Než PIN odstraníte, zvolte výše jiný zámek.</string>
+    <string name="core_password_only_biometric_password">Zámek „Jen biometrie“ potřebuje vaše heslo jako cestu zpět, pokud se vaše biometrie změní. Než heslo odstraníte, zvolte výše jiný zámek.</string>
+    <string name="core_yubikey_tap_read_usb">Přiložte YubiKey k zadní straně telefonu nebo ho připojte, aby se načetl jeho klíč age.</string>
+    <!-- 5.4.0: NFC is off, or the phone has none, and the YubiKey can still be plugged in -->
+    <string name="core_yubikey_plug_nfc_off">Připojte YubiKey a dotkněte se ho, pokud bliká, nebo zapněte NFC a přiložte ho k zadní straně telefonu.</string>
+    <string name="core_yubikey_plug_only">Připojte YubiKey a dotkněte se ho, pokud bliká.</string>
+    <string name="core_yubikey_tap_decrypt_usb">Pro dešifrování přiložte YubiKey k zadní straně telefonu, nebo ho připojte a dotkněte se ho, pokud bliká.</string>
+</resources>

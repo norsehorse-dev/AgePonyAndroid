@@ -1,32 +1,42 @@
-AgePony chiffre des fichiers et du texte sur votre téléphone avec age, le format de chiffrement moderne et ouvert. Chiffrez un fichier pour que seule la bonne personne puisse l'ouvrir, signez-le pour qu'elle sache qu'il vient de vous, et gardez toutes vos clés sur votre appareil. Pas de compte, pas de suivi, pas de publicité.
+AgePony est une application de chiffrement de fichiers fondée sur age, le format de chiffrement moderne et ouvert. Chiffrez des fichiers, des dossiers entiers et du texte sur votre téléphone, pour la clé publique de quelqu'un ou avec une phrase secrète, et signez-les pour que l'autre personne sache qu'ils viennent de vous. Toutes les clés restent sur votre appareil. Pas de compte, pas de suivi, pas de publicité, et tout fonctionne hors ligne.
+
+CHIFFRER DES FICHIERS ET DES DOSSIERS
+- Chiffrer un fichier, plusieurs fichiers ou un dossier entier en une seule étape, en conservant ses sous-dossiers
+- Déchiffrer un dossier pour retrouver directement un dossier
+- Protéger un fichier par mot de passe avec une phrase secrète, ou le chiffrer pour un ou plusieurs destinataires
+- Chiffrer et déchiffrer du texte à coller dans n'importe quelle messagerie ou dans un e-mail
+- Masquer le nom du fichier : le vrai nom va dans le fichier chiffré
+- Partager des fichiers vers AgePony depuis d'autres applications
 
 CHIFFREMENT POST-QUANTIQUE
-AgePony crée des clés hybrides (ML-KEM-768 avec X25519) qui restent sûres face à un futur ordinateur quantique et fonctionnent avec la ligne de commande age. Les destinataires post-quantiques portent un badge, et « Mettre à niveau des fichiers en post-quantique » rechiffre vos anciens fichiers, ou un dossier entier, pour une clé post-quantique. Vos originaux ne sont jamais remplacés.
+AgePony crée des clés hybrides post-quantiques (ML-KEM-768 avec X25519) qui restent sûres face à un futur ordinateur quantique et fonctionnent avec la ligne de commande age. « Mettre à niveau des fichiers en post-quantique » rechiffre vos anciens fichiers, ou un dossier entier, pour une clé post-quantique. Vos originaux ne sont jamais remplacés.
 
-CLÉS MATÉRIELLES
-- Des clés conservées dans le matériel sécurisé de ce téléphone (StrongBox ou TEE), qu'elles ne quittent jamais, avec empreinte ou verrouillage de l'écran à l'utilisation si vous le souhaitez. Chaque clé indique ce qu'elle demande et ce qui la détruirait.
-- Les YubiKey configurées avec age-plugin-yubikey déchiffrent en NFC ou en USB-C.
-- Les clés de sécurité FIDO signent en NFC ou en USB-C.
+YUBIKEY ET CLÉS MATÉRIELLES
+- Déchiffrer avec une YubiKey configurée avec age-plugin-yubikey, y compris les clés post-quantiques à partir de la version 0.6.0, en NFC ou en USB-C
+- Déchiffrer avec une clé de sécurité FIDO2, compatible avec age-plugin-fido2-hmac
+- Signer avec une clé de sécurité FIDO
+- Conserver une clé dans le matériel sécurisé du téléphone (StrongBox ou TEE), avec si vous le souhaitez une vérification par empreinte ou verrouillage de l'écran à chaque utilisation
 
-POURQUOI AGEPONY
-- age standard. Vos fichiers fonctionnent avec la ligne de commande age et les autres outils age, y compris ceux qu'age 1.4 écrit pour les clés matérielles.
-- Clé publique ou phrase secrète. Chiffrez pour la clé de quelqu'un, ou protégez un fichier avec une phrase secrète transmise séparément.
-- Des signatures que d'autres outils peuvent vérifier. Signez des fichiers et du texte avec des clés SSH Ed25519 ou RSA, une clé matérielle ou une clé de sécurité. Les signatures utilisent SSHSIG, donc ssh-keygen les vérifie. Vérifiez un fichier ou un dossier entier, et tenez une liste de signataires de confiance.
-- Sur votre appareil. Chiffrement, déchiffrement, signature et génération de clés se font sur le téléphone.
-- Une seule étape en ligne, facultative. Importer un destinataire depuis GitHub récupère les clés SSH publiques de cette personne sur github.com, uniquement quand vous touchez Récupérer. Rien n'est envoyé à votre sujet.
-- Open source, sans statistiques d'utilisation.
+SIGNER ET VÉRIFIER
+Signez des fichiers et du texte avec des clés SSH Ed25519 ou RSA, une clé matérielle ou une clé de sécurité. Les signatures utilisent SSHSIG, donc ssh-keygen peut les vérifier. Vérifiez un fichier ou un dossier entier, et tenez une liste de signataires de confiance.
 
-FONCTIONNALITÉS
-- Chiffrer et déchiffrer des fichiers et du texte, pour des clés ou avec une phrase secrète
-- Chiffrer et signer en une seule étape
-- Masquer le nom du fichier : le vrai nom va dans le fichier chiffré
-- « Chiffrer aussi pour » ajoute vos clés de secours à tout ce que vous chiffrez
-- Coffre déverrouillé par biométrie, mot de passe ou code PIN, avec un mode Biométrie uniquement
-- Mot de passe de contrainte facultatif qui efface le coffre
+CLÉS, SAUVEGARDE ET TRANSFERT
+- Générer des clés age ou importer celles que vous avez, depuis du texte ou un fichier de clé, y compris un fichier chiffré par phrase secrète
+- Tout sauvegarder dans un seul fichier chiffré : clés, destinataires, signataires, notes et réglages
 - Transférer des clés vers un autre téléphone par le Wi-Fi local, ou imprimer une sauvegarde papier
 - Scanner la clé d'un destinataire en QR code, ou l'importer depuis un nom d'utilisateur GitHub
-- Notes chiffrées
-- Partager des fichiers vers AgePony depuis d'autres applications
-- Français, anglais, allemand, espagnol, italien, portugais du Brésil, russe et chinois simplifié
+- « Chiffrer aussi pour » ajoute vos clés de secours à tout ce que vous chiffrez
+
+UN COFFRE VERROUILLÉ
+- Déverrouillage par biométrie, mot de passe ou code PIN
+- Mot de passe de contrainte facultatif qui efface le coffre
+- Notes chiffrées, chacune protégée par sa propre phrase secrète
+- Captures d'écran bloquées par défaut, et un verrouillage automatique que vous réglez
+
+COMPATIBLE ET OUVERT
+- Fichiers age standard. Ils s'ouvrent avec la ligne de commande age et les autres outils age, et AgePony ouvre les leurs, y compris les fichiers qu'age 1.4 écrit pour les clés matérielles
+- Open source sous licence Apache 2.0, sans statistiques d'utilisation
+- Une seule étape en ligne, facultative : importer un destinataire depuis GitHub récupère les clés SSH publiques de cette personne, uniquement quand vous touchez Récupérer, et peut passer par un proxy ou par Tor
+- En douze langues : anglais, allemand, espagnol, français, italien, portugais du Brésil, russe, chinois simplifié, ukrainien, persan, arabe et tchèque
 
 AgePony est une application indépendante fondée sur le format ouvert age et n'est pas affiliée au projet age.

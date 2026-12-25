@@ -1,0 +1,3 @@
+AgePony 5.4.2
+
+- AgePony je nyní česky. Vyberte češtinu v Nastavení, Vzhled a jazyk, nebo nechte AgePony řídit se jazykem telefonu

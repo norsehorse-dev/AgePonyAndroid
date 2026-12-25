@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings tab -->
+    <string name="settings_title">Nastavení</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_action_change">Změnit</string>
+    <string name="settings_action_remove">Odebrat</string>
+
+    <!-- Security: lock mode -->
+    <string name="settings_section_security">Zabezpečení</string>
+    <string name="settings_lock_intro">Jak se trezor AgePony zamyká. Heslo nebo PIN nastavené níže je druhá cesta dovnitř vedle biometrie nebo PIN zařízení, ne další krok navíc. V režimu Bez zámku je heslo jedinou cestou dovnitř.</string>
+    <string name="settings_pin_only_note_pin">Chcete-li používat otisk prstu nebo odemknutí zařízením, vypněte nouzový PIN.</string>
+    <string name="settings_pin_only_note_password">Chcete-li používat otisk prstu nebo odemknutí zařízením, vypněte nouzové heslo.</string>
+    <string name="settings_lock_biometric">Biometrie</string>
+    <string name="settings_lock_biometric_detail">Trezor odemknete otiskem prstu nebo obličejem, záložně zámkem obrazovky zařízení.</string>
+    <string name="settings_lock_biometric_unavailable">Vyžaduje otisk prstu nebo obličej zaregistrovaný v tomto zařízení.</string>
+    <string name="settings_lock_device">PIN, gesto nebo heslo zařízení</string>
+    <string name="settings_lock_device_no_screen_lock">Chcete-li tuto možnost použít, nastavte zámek obrazovky v nastavení systému Android.</string>
+    <string name="settings_lock_device_legacy">Vyžaduje se při každém odemknutí. V této verzi systému Android chrání přístup, ale nepřidává hardwarově podložené šifrování. To přidá heslo trezoru níže.</string>
+    <string name="settings_lock_device_detail">PIN, gesto nebo heslo zařízení se vyžaduje při každém odemknutí a ověřuje se vůči klíči v hardwaru.</string>
+    <string name="settings_lock_off">Bez zámku</string>
+    <string name="settings_lock_off_detail_pin">Žádné ověření otiskem prstu ani zařízením. Jedinou cestou dovnitř je pak váš PIN níže.</string>
+    <string name="settings_lock_off_detail_password">Žádné ověření otiskem prstu ani zařízením. Jedinou cestou dovnitř je pak vaše heslo níže.</string>
+    <string name="settings_lock_off_detail_open">Trezor se otevře bez jakéhokoli potvrzení: kdo otevře aplikaci, je uvnitř. Nastavte níže heslo, aby bylo jedinou cestou dovnitř.</string>
+    <string name="settings_confirm_lock_off">Vypnout odemykání otiskem prstu a zařízením</string>
+
+    <!-- Security: app password or PIN, duress -->
+    <string name="settings_set_secret_button">Nastavit heslo nebo PIN…</string>
+    <string name="settings_set_secret_hint">Heslo, kterým odemknete i bez zaregistrované biometrie, a základ pro nouzové heslo.</string>
+    <string name="settings_secret_set_pin">PIN pro odemknutí je nastaven.</string>
+    <string name="settings_secret_set_password">Heslo pro odemknutí je nastaveno.</string>
+    <string name="settings_pin_too_short">Váš PIN je kratší, než AgePony nyní vyžaduje (počet číslic: %1$d). Stále funguje, ale delší PIN je mnohem těžší uhodnout. Změňte ho níže.</string>
+    <string name="settings_password_too_short">Vaše heslo je kratší, než AgePony nyní vyžaduje (počet znaků: %1$d). Stále funguje, ale delší heslo je mnohem těžší uhodnout. Změňte ho níže.</string>
+    <string name="settings_confirm_change_pin">Změnit PIN</string>
+    <string name="settings_confirm_change_password">Změnit heslo</string>
+    <string name="settings_set_duress_button_pin">Nastavit nouzový PIN…</string>
+    <string name="settings_set_duress_button_password">Nastavit nouzové heslo…</string>
+    <string name="settings_duress_hint_pin">Druhý, odlišný PIN, který trezor místo otevření potichu vymaže. Zadaný pod nátlakem zanechá prázdnou aplikaci, ve které nic není. Neexistuje žádné potvrzení ani možnost vrátit zpět. Dokud je nastaven, je odemykání otiskem prstu a zařízením vypnuté, takže zamykací obrazovka vždy žádá váš PIN.</string>
+    <string name="settings_duress_hint_password">Druhé, odlišné heslo, které trezor místo otevření potichu vymaže. Zadané pod nátlakem zanechá prázdnou aplikaci, ve které nic není. Neexistuje žádné potvrzení ani možnost vrátit zpět. Dokud je nastavené, je odemykání otiskem prstu a zařízením vypnuté, takže zamykací obrazovka vždy žádá vaše heslo.</string>
+    <string name="settings_duress_set_pin">Nouzový PIN je nastaven. Jeho zadání vymaže trezor. Dokud je nastaven, zůstává odemykání otiskem prstu a zařízením vypnuté.</string>
+    <string name="settings_duress_set_password">Nouzové heslo je nastaveno. Jeho zadání vymaže trezor. Dokud je nastaveno, zůstává odemykání otiskem prstu a zařízením vypnuté.</string>
+    <string name="settings_confirm_remove_duress_pin">Odebrat nouzový PIN</string>
+    <string name="settings_confirm_remove_duress_password">Odebrat nouzové heslo</string>
+    <plurals name="settings_erase_title">
+        <item quantity="one">Vymazat trezor po %1$d chybném pokusu</item>
+        <item quantity="few">Vymazat trezor po %1$d chybných pokusech</item>
+        <item quantity="many">Vymazat trezor po %1$d chybných pokusech</item>
+        <item quantity="other">Vymazat trezor po %1$d chybných pokusech</item>
+    </plurals>
+    <plurals name="settings_erase_detail_pin">
+        <item quantity="one">Po %1$d chybném zadání PINu AgePony vymaže trezor na zamykací obrazovce stejně jako nouzový PIN. Od %2$d. chybného pokusu musí každý další pokus také čekat déle.</item>
+        <item quantity="few">Po %1$d chybných zadáních PINu za sebou AgePony vymaže trezor na zamykací obrazovce stejně jako nouzový PIN. Od %2$d. chybného pokusu musí každý další pokus také čekat déle.</item>
+        <item quantity="many">Po %1$d chybných zadáních PINu za sebou AgePony vymaže trezor na zamykací obrazovce stejně jako nouzový PIN. Od %2$d. chybného pokusu musí každý další pokus také čekat déle.</item>
+        <item quantity="other">Po %1$d chybných zadáních PINu za sebou AgePony vymaže trezor na zamykací obrazovce stejně jako nouzový PIN. Od %2$d. chybného pokusu musí každý další pokus také čekat déle.</item>
+    </plurals>
+    <plurals name="settings_erase_detail_password">
+        <item quantity="one">Po %1$d chybném zadání hesla AgePony vymaže trezor na zamykací obrazovce stejně jako nouzové heslo. Od %2$d. chybného pokusu musí každý další pokus také čekat déle.</item>
+        <item quantity="few">Po %1$d chybných zadáních hesla za sebou AgePony vymaže trezor na zamykací obrazovce stejně jako nouzové heslo. Od %2$d. chybného pokusu musí každý další pokus také čekat déle.</item>
+        <item quantity="many">Po %1$d chybných zadáních hesla za sebou AgePony vymaže trezor na zamykací obrazovce stejně jako nouzové heslo. Od %2$d. chybného pokusu musí každý další pokus také čekat déle.</item>
+        <item quantity="other">Po %1$d chybných zadáních hesla za sebou AgePony vymaže trezor na zamykací obrazovce stejně jako nouzové heslo. Od %2$d. chybného pokusu musí každý další pokus také čekat déle.</item>
+    </plurals>
+    <string name="settings_confirm_stop_erasing">Vypnout mazání po chybných pokusech</string>
+    <string name="settings_screenshots">Povolit snímky obrazovky</string>
+    <string name="settings_screenshots_detail">Vypnuto: obrazovky AgePony se neobjeví na snímcích obrazovky, v záznamech obrazovky ani v náhledu nedávných aplikací. Zapínejte jen tehdy, když potřebujete obrazovku zachytit.</string>
+
+    <!-- Set / change / remove secret dialogs -->
+    <string name="settings_set_secret_title">Nastavit heslo nebo PIN</string>
+    <string name="settings_set_duress_title_pin">Nastavit nouzový PIN</string>
+    <string name="settings_set_duress_title_password">Nastavit nouzové heslo</string>
+    <string name="settings_set_duress_confirm">Nastavit</string>
+    <string name="settings_set_duress_body_pin">Zadejte druhý PIN, odlišný od skutečného. Jeho zadání při odemykání potichu vymaže trezor. Zvolte něco, co si vybavíte i pod tlakem, ale co byste nepoužili ze zvyku. Dokud je nastaven, je odemykání otiskem prstu a zařízením vypnuté, proto nejdřív potvrďte svůj současný PIN.</string>
+    <string name="settings_set_duress_body_password">Zadejte druhé heslo, odlišné od skutečného. Jeho zadání při odemykání potichu vymaže trezor. Zvolte něco, co si vybavíte i pod tlakem, ale co byste nepoužili ze zvyku. Dokud je nastavené, je odemykání otiskem prstu a zařízením vypnuté, proto nejdřív potvrďte své současné heslo.</string>
+    <string name="settings_current_pin">Současný PIN</string>
+    <string name="settings_current_password">Současné heslo</string>
+    <string name="settings_remove_title_pin">Odebrat PIN?</string>
+    <string name="settings_remove_title_password">Odebrat heslo?</string>
+    <string name="settings_remove_body_duress_pin">Trezor ho už nebude vyžadovat a odebere se i váš nouzový PIN.</string>
+    <string name="settings_remove_body_duress_password">Trezor ho už nebude vyžadovat a odebere se i vaše nouzové heslo.</string>
+    <string name="settings_remove_body">Trezor ho už nebude vyžadovat. Pak se bude otevírat jen pomocí režimu zámku výše.</string>
+    <string name="settings_confirm_remove_pin">Odebrat PIN</string>
+    <string name="settings_confirm_remove_password">Odebrat heslo</string>
+    <string name="settings_cant_remove_title">Zatím to nelze odebrat</string>
+    <string name="settings_save">Uložit</string>
+    <string name="settings_kind_password">Heslo</string>
+    <string name="settings_kind_pin">PIN</string>
+    <string name="settings_pin_min">Minimální počet číslic: %1$d.</string>
+    <string name="settings_password_min">Minimální počet znaků: %1$d.</string>
+    <string name="settings_confirm_field">Potvrzení</string>
+    <string name="settings_mismatch">Neshodují se.</string>
+
+    <!-- Encryption -->
+    <string name="settings_encrypt_to_self">Ve výchozím stavu šifrovat sobě</string>
+    <string name="settings_encrypt_to_self_detail">Při výběru příjemců předem vybrat vaši aktivní identitu, abyste své soubory vždy mohli dešifrovat.</string>
+    <string name="settings_armor_default">Ve výchozím stavu jako text (armor)</string>
+    <string name="settings_armor_default_detail">Obrazovka šifrování se otevře se zapnutým ASCII armor. Výstup v podobě textu lze vložit do zprávy, binární výstup je asi o třetinu menší. Změna přepínače při šifrování upraví i toto nastavení.</string>
+    <string name="settings_passphrase_default">Ve výchozím stavu jen heslová fráze</string>
+    <string name="settings_passphrase_default_detail">Otevírat výběr příjemců v režimu heslové fráze (scrypt) místo výběru klíčů, pokud šifrujete hlavně heslovou frází.</string>
+    <string name="settings_forget_passphrase">Zapomenout zapamatovanou heslovou frázi</string>
+    <string name="settings_forget">Zapomenout</string>
+    <string name="settings_forget_passphrase_detail">Heslová fráze je držena v paměti, abyste ji při sérii souborů zadávali jen jednou. Nikdy se nezapisuje na disk a zahodí se při každém zamknutí trezoru.</string>
+    <string name="settings_work_factor">Pracovní faktor heslové fráze</string>
+    <string name="settings_work_factor_detail_default">2^%1$d: scrypt při odvozování klíče zabírá asi %2$d MB bez ohledu na velikost souboru. Toto je výchozí hodnota age. Hodnota se ukládá do souboru, takže ho stále otevře jakýkoli nástroj age.</string>
+    <string name="settings_work_factor_detail_custom">2^%1$d: scrypt při odvozování klíče zabírá asi %2$d MB bez ohledu na velikost souboru. Výchozí hodnota age je 2^%3$d. Hodnota se ukládá do souboru, takže ho stále otevře jakýkoli nástroj age.</string>
+
+    <!-- Auto-lock -->
+    <string name="settings_section_autolock">Automatické zamykání</string>
+    <string name="settings_autolock_label">Zamknout po opuštění aplikace</string>
+    <string name="settings_confirm_lock_less">Zamykat méně často</string>
+    <string name="settings_autolock_detail">Jak dlouho AgePony po přepnutí jinam čeká, než trezor zamkne. Kratší doba je bezpečnější, delší zachová vaše místo při rychlém přepnutí aplikace. Vypnutí obrazovky se počítá jako přepnutí jinam.</string>
+    <string name="settings_autolock_immediately">Okamžitě</string>
+    <plurals name="settings_autolock_seconds">
+        <item quantity="one">%1$d sekunda</item>
+        <item quantity="few">%1$d sekundy</item>
+        <item quantity="many">%1$d sekund</item>
+        <item quantity="other">%1$d sekund</item>
+    </plurals>
+    <plurals name="settings_autolock_minutes">
+        <item quantity="one">%1$d minuta</item>
+        <item quantity="few">%1$d minuty</item>
+        <item quantity="many">%1$d minut</item>
+        <item quantity="other">%1$d minut</item>
+    </plurals>
+
+    <!-- Network -->
+    <string name="settings_section_network">Síť</string>
+    <string name="settings_network_intro">Směrovat jediné síťové spojení, stahování klíčů ze služby GitHub, přes proxy. Vše ostatní v AgePony už funguje offline.</string>
+    <string name="settings_proxy_off">Vypnuto</string>
+    <string name="settings_proxy_off_detail">Přímé připojení (výchozí).</string>
+    <string name="settings_proxy_orbot">Orbot (Tor)</string>
+    <string name="settings_proxy_orbot_detail">SOCKS5 na %1$s:%2$d.</string>
+    <string name="settings_proxy_custom">Vlastní</string>
+    <string name="settings_proxy_custom_detail">Vaše vlastní proxy SOCKS5 nebo HTTP.</string>
+    <string name="settings_orbot_missing">Zdá se, že Orbot není nainstalovaný. Nainstalujte ho z Google Play nebo F-Droid, nebo zvolte Vlastní a nastavte jiný port Tor SOCKS.</string>
+    <string name="settings_proxy_socks">SOCKS5 (Tor)</string>
+    <string name="settings_proxy_host">Hostitel proxy</string>
+    <string name="settings_proxy_port">Port</string>
+    <string name="settings_proxy_username">Uživatelské jméno proxy (volitelné)</string>
+    <string name="settings_proxy_password">Heslo proxy (volitelné)</string>
+    <string name="settings_proxy_credentials_detail">U Tor/Orbot pošle uživatelské jméno a heslo provoz AgePony vlastním okruhem (izolace streamů). U skutečné proxy jde o běžné přihlašovací údaje. Pokud žádné nemáte, nechte pole prázdná.</string>
+    <string name="settings_proxy_no_fallback">Pokud je proxy nedostupná, stažení klíče selže, místo aby se použilo přímé připojení.</string>
+
+    <!-- Active identity -->
+    <string name="settings_section_active_identity">Aktivní identita</string>
+    <string name="settings_no_identities">Zatím žádné identity. Přidejte je na kartě Identity.</string>
+    <string name="settings_active_identity_detail">Aktivní identita je výchozí příjemce pro „šifrovat sobě“ a při dešifrování se zkouší jako první.</string>
+
+    <!-- Move and back up keys -->
+    <string name="settings_section_keys">Přenos a zálohování klíčů</string>
+    <string name="settings_send_keys">Odeslat klíče do jiného zařízení</string>
+    <string name="settings_receive_keys">Přijmout klíče z jiného zařízení</string>
+    <string name="settings_paper_restore">Obnovit z papírové zálohy</string>
+    <string name="settings_keys_detail">Papírovou zálohu vytvoříte tak, že otevřete identitu na kartě Identity. Hardwarové klíče zůstávají v tomto zařízení a nelze je přenést ani zálohovat.</string>
+    <string name="settings_lock_now">Zamknout trezor</string>
+
+    <!-- About -->
+    <string name="settings_section_about">O aplikaci</string>
+    <string name="settings_version">Verze</string>
+    <string name="settings_website">Web</string>
+    <string name="settings_source_code">Zdrojový kód</string>
+    <string name="settings_age_spec">Specifikace age</string>
+    <string name="settings_licenses">Open-source licence</string>
+    <string name="settings_made_by">Vytvořil</string>
+    <string name="settings_desktop">AgePony pro počítače</string>
+    <string name="settings_desktop_detail">Šifrování age pro macOS, Linux a Windows</string>
+
+    <!-- More from NorseHorse (app names stay literal in code) -->
+    <string name="settings_section_more">Další aplikace od NorseHorse</string>
+    <string name="settings_more_all">Všechny aplikace Pony</string>
+    <string name="settings_more_all_detail">Celá rodina na pony.norsehor.se</string>
+    <string name="settings_more_pgpony_detail">Šifrování OpenPGP pro zprávy a soubory</string>
+    <string name="settings_more_quorumpony_detail">Rozdělení tajemství na karty, které ho společně obnoví</string>
+    <string name="settings_more_carrierpony_detail">Soukromé zprávy a přenos souborů, zabezpečené end-to-end</string>
+    <string name="settings_more_burnpony_detail">Samozničující se šifrované poznámky, šifrované přímo ve vašem telefonu</string>
+    <string name="settings_more_vaultpony_detail">Šifrované trezory kompatibilní s VeraCrypt, zcela ve vašem zařízení</string>
+    <string name="settings_more_passpony_detail">Klient pro úložiště hesel pass a passage</string>
+    <string name="settings_more_relaypony_detail">Šifrovaný přenos souborů z telefonu do telefonu</string>
+    <string name="settings_more_scrubpony_detail">Odstranění identifikačních metadat z obrázků bez změny jediného pixelu</string>
+
+    <!-- Help and feedback -->
+    <string name="settings_section_help">Nápověda a zpětná vazba</string>
+    <string name="settings_help">Nápověda a časté dotazy</string>
+    <string name="settings_security_info">Jak AgePony chrání vaše soubory</string>
+    <string name="settings_replay_intro">Znovu přehrát úvod</string>
+    <string name="settings_replay_intro_detail">Projděte si, co AgePony dělá a jak vaše klíče zůstávají v soukromí v tomto zařízení.</string>
+    <string name="settings_rate">Ohodnotit AgePony</string>
+    <string name="settings_rate_detail">Pokud je vám AgePony užitečná, hodnocení pomůže ostatním ji najít.</string>
+    <string name="settings_send_feedback">Poslat zpětnou vazbu</string>
+    <string name="settings_send_feedback_detail">Našli jste chybu nebo máte nápad? Otevře se e-mail pro NorseHorse s vyplněnými údaji o aplikaci a zařízení.</string>
+    <string name="settings_recently_deleted">Nedávno smazané</string>
+    <string name="settings_recently_deleted_detail">Obnovte smazanou identitu nebo příjemce až do 30 dnů od smazání.</string>
+
+    <!-- Reset -->
+    <string name="settings_reset">Reset</string>
+    <string name="settings_reset_button">Resetovat AgePony</string>
+    <string name="settings_reset_detail">Vymaže všechny uložené identity, příjemce a poznámky. Soubory, které jste už uložili mimo AgePony, zůstanou nedotčené. Tuto akci nelze vrátit zpět.</string>
+    <string name="settings_reset_title">Resetovat AgePony?</string>
+    <string name="settings_reset_body">Tím smažete všechny identity, příjemce a šifrované poznámky v trezoru. Soubory už uložené mimo AgePony to neovlivní. Tuto akci nelze vrátit zpět.</string>
+
+    <!-- Recently deleted -->
+    <string name="settings_trash_intro">Smazané identity a příjemci tu čekají %1$d dní, než se trvale odstraní. Obnovení identity vrátí i její soukromý klíč v neporušeném stavu.</string>
+    <string name="settings_trash_empty_state_title">Žádné nedávno smazané položky</string>
+    <string name="settings_trash_empty">Identity a příjemci, které smažete, se zobrazí tady a můžete je obnovit.</string>
+    <string name="settings_trash_identities">Identity</string>
+    <string name="settings_trash_recipients">Příjemci</string>
+    <string name="settings_trash_empty_bin">Vysypat koš</string>
+    <string name="settings_trash_empty_title">Vysypat koš?</string>
+    <string name="settings_trash_empty_body">Tím trvale odstraníte vše, co tu je. Soukromé klíče smazaných identit budou navždy pryč. Tuto akci nelze vrátit zpět.</string>
+    <string name="settings_trash_empty_confirm">Vysypat</string>
+    <string name="settings_trash_purge_title">Trvale smazat „%1$s“?</string>
+    <string name="settings_trash_purge_identity_body">Tím trvale odstraníte identitu i její soukromý klíč. Soubory pro ni zašifrované už nikdy nepůjde otevřít. Tuto akci nelze vrátit zpět.</string>
+    <string name="settings_trash_purge_recipient_body">Tím trvale odstraníte příjemce. Tuto akci nelze vrátit zpět.</string>
+    <string name="settings_trash_restore">Obnovit</string>
+    <string name="settings_trash_deleted_just_now">Smazáno právě teď</string>
+    <plurals name="settings_trash_deleted_minutes">
+        <item quantity="one">Smazáno před %1$d minutou</item>
+        <item quantity="few">Smazáno před %1$d minutami</item>
+        <item quantity="many">Smazáno před %1$d minutami</item>
+        <item quantity="other">Smazáno před %1$d minutami</item>
+    </plurals>
+    <plurals name="settings_trash_deleted_hours">
+        <item quantity="one">Smazáno před %1$d hodinou</item>
+        <item quantity="few">Smazáno před %1$d hodinami</item>
+        <item quantity="many">Smazáno před %1$d hodinami</item>
+        <item quantity="other">Smazáno před %1$d hodinami</item>
+    </plurals>
+    <plurals name="settings_trash_deleted_days">
+        <item quantity="one">Smazáno před %1$d dnem</item>
+        <item quantity="few">Smazáno před %1$d dny</item>
+        <item quantity="many">Smazáno před %1$d dny</item>
+        <item quantity="other">Smazáno před %1$d dny</item>
+    </plurals>
+
+    <!-- How AgePony protects your files -->
+    <string name="settings_security_intro">Co aplikace dělá pro vás, srozumitelně řečeno, a co záměrně nedělá.</string>
+    <string name="settings_security_device_title">Vše se děje v tomto zařízení</string>
+    <string name="settings_security_device_body">AgePony nemá žádný účet a nekomunikuje s žádným naším serverem. Šifrování, dešifrování i vaše klíče zůstávají v tomto telefonu. Jedinou výjimkou je stažení veřejného klíče příjemce ze služby GitHub, které proběhne jen na vaši žádost a které můžete směrovat přes proxy.</string>
+    <string name="settings_security_format_title">Formát age a jeho algoritmy</string>
+    <string name="settings_security_format_body">Soubory používají formát age: X25519 pro příjemce s veřejným klíčem, ChaCha20-Poly1305 pro obsah a scrypt při šifrování heslovou frází. Postkvantové identity přidávají do výměny klíčů ML-KEM. Jde o moderní, důkladně prověřené volby a formát je stejný, jaký používá nástroj age pro příkazový řádek.</string>
+    <string name="settings_security_vault_title">Uložený trezor</string>
+    <string name="settings_security_vault_body">Identity, příjemci a poznámky jsou uloženy v šifrovaném souboru trezoru. Jeho klíč drží Android Keystore a odemknutí můžete podmínit zámkem obrazovky zařízení nebo otiskem prstu. Zamčený trezor je na disku jen šifrovaný text.</string>
+    <string name="settings_security_passphrase_title">Heslové fráze jen v paměti</string>
+    <string name="settings_security_passphrase_body">Heslová fráze, kterou zadáte pro zašifrování souboru, se drží v paměti, abyste ji při sérii souborů nemuseli zadávat znovu. Nikdy se nezapisuje na disk, nikdy se neukládá do trezoru a zahodí se, jakmile aplikace přejde do pozadí nebo se trezor zamkne.</string>
+    <string name="settings_security_duress_title">Nouzové heslo, pokud ho nastavíte</string>
+    <string name="settings_security_duress_body">Můžete nastavit druhé heslo, které po zadání při odemykání potichu vymaže trezor. Je určené pro chvíli, kdy vás někdo donutí aplikaci otevřít a vy chcete, aby byla prázdná.</string>
+    <string name="settings_security_not_doing_title">Co AgePony nedělá</string>
+    <string name="settings_security_no_cloud">Nezálohuje vaše klíče do žádného cloudu. Pokud o toto zařízení přijdete bez exportu, klíče jsou pryč.</string>
+    <string name="settings_security_no_recovery">Neumí obnovit soukromý klíč, který jste trvale smazali, a my také ne.</string>
+    <string name="settings_security_no_telemetry">Neodesílá žádnou analytiku ani telemetrii. Nic o vašich souborech ani používání neopouští zařízení.</string>
+    <string name="settings_security_no_outside">Nedokáže chránit soubory poté, co opustí AgePony, ani se bránit v telefonu, který je už napadený na úrovni systému.</string>
+    <string name="settings_security_footer">AgePony je open source. Pokud si chcete cokoli z toho ověřit, odkaz na zdrojový kód najdete v Nastavení v části O aplikaci.</string>
+
+    <!-- Help and FAQ -->
+    <string name="settings_help_intro">Krátké odpovědi na nejčastější otázky.</string>
+    <string name="settings_help_what_q">Co je age a co je AgePony?</string>
+    <string name="settings_help_what_a">age je moderní otevřený formát pro šifrování souborů: malý, auditovaný a bez zátěže starších nástrojů. AgePony je přívětivý klient age pro váš telefon. Soubory, které vytváří, jsou běžné soubory age, které otevře jakýkoli nástroj age.</string>
+    <string name="settings_help_recipient_q">Co je příjemce?</string>
+    <string name="settings_help_recipient_a">Příjemce je ten, pro koho šifrujete, a identifikuje ho jeho veřejný klíč (řetězec age1... nebo veřejný klíč SSH). Příjemce stačí přidat jednou a pak můžete šifrovat soubory, které otevře jen on. Jeho soukromý klíč nikdy nepotřebujete, jen veřejný, který vám poskytne.</string>
+    <string name="settings_help_choice_q">Heslová fráze, nebo klíč: co použít?</string>
+    <string name="settings_help_choice_a">Klíč (identita) je nejlepší, když šifrujete sobě nebo lidem, se kterými si vyměňujete klíče: nic si nemusíte pamatovat ani psát. Heslová fráze je nejlepší pro jednorázový soubor, který chcete předat někomu, kdo AgePony nepoužívá. Potřebuje jen frázi, ne klíč.</string>
+    <string name="settings_help_armor_q">Co znamená „Výstup jako text“?</string>
+    <string name="settings_help_armor_a">Armor zapíše zašifrovaný soubor jako běžná písmena a číslice místo surových bajtů, takže ho můžete vložit do chatu nebo e-mailu. Je o něco větší. U souborů, které posíláte jako přílohy, ho nechte vypnutý.</string>
+    <string name="settings_help_archive_q">Kam se poděly soubory zašifrované najednou?</string>
+    <string name="settings_help_archive_a">Při šifrování více souborů se zabalí do jednoho archivu, aby putovaly jako jeden soubor. Když ho dešifrujete, AgePony nabídne „Rozbalit soubory do složky“, což zapíše zpět každý původní soubor. Jeden soubor se šifruje i dešifruje samostatně bez archivu.</string>
+    <string name="settings_help_compat_q">Může někdo otevřít můj soubor bez AgePony?</string>
+    <string name="settings_help_compat_a">Ano. AgePony zapisuje standardní soubory age, takže je nástroj age pro příkazový řádek i jiní klienti age otevřou odpovídajícím klíčem nebo heslovou frází. Nejste na aplikaci závislí.</string>
+    <string name="settings_help_lose_q">Co se stane, když identitu smažu nebo ztratím?</string>
+    <string name="settings_help_lose_a">Identita obsahuje soukromý klíč. Bez něj soubory zašifrované pro tuto identitu nemůže otevřít nikdo, ani vy. Smazaná identita se nyní na čas přesune do části Nedávno smazané, abyste ji mohli obnovit, ale jakmile je trvale pryč, obnovit ji nelze. Pokud na ní záleží, exportujte si kopii a uložte ji na bezpečné místo.</string>
+    <string name="settings_help_pq_q">Co je postkvantová identita?</string>
+    <string name="settings_help_pq_a">Je to hybridní identita, která kombinuje klasický X25519 s ML-KEM, schématem navrženým tak, aby odolalo budoucím kvantovým počítačům. Soubory pro ni zašifrované zůstanou chráněné i před útočníkem, který je zachytí teď a prolomí později. Je plně kompatibilní s nástroji age, které hybridního příjemce podporují.</string>
+    <string name="settings_help_sign_q">Lze soubor podepsat bez šifrování?</string>
+    <string name="settings_help_sign_a">Ano. „Podepsat soubor“ na kartě Soubory vytvoří oddělený podpis, kterým ostatní ověří, že soubor pochází od vás, a „Ověřit podpis“ kontroluje podpisy lidí ze seznamu Důvěryhodní podepisující. Podepisování a šifrování jsou oddělené: můžete použít jedno, druhé nebo obojí.</string>
+    <string name="settings_help_footer">Pořád si nevíte rady? V Nastavení je tlačítko „Poslat zpětnou vazbu“, které otevře e-mail pro NorseHorse.</string>
+
+    <!-- Open-source licenses (license names stay literal in code) -->
+    <string name="settings_licenses_intro">AgePony je open source a stojí na těchto projektech. Každý z nich zůstává pod svou vlastní licencí a úplné texty licencí jsou k dispozici u každého projektu.</string>
+    <string name="settings_licenses_footer">AgePony implementuje otevřený formát souborů age. Jeho vlastní šifrovací kód (agepony-core) je součástí AgePony a je vydán pod stejnou licencí jako aplikace. Odkaz na zdrojový kód najdete v Nastavení v části O aplikaci.</string>
+    <string name="settings_dep_jetpack">Android Jetpack (Core, Lifecycle, Activity, Fragment, Biometric)</string>
+    <string name="settings_dep_compose">Jetpack Compose (UI, Foundation, Material 3, Material Icons)</string>
+    <string name="settings_dep_kotlin">Standardní knihovna Kotlin</string>
+    <string name="settings_dep_zxing">ZXing core (kódování a dekódování QR)</string>
+    <string name="settings_dep_desugar">Android core library desugaring (desugar_jdk_libs)</string>
+    <string name="settings_dep_play_review">Google Play In-App Review (jen v sestavení pro Google Play, ne v sestavení pro F-Droid)</string>
+    <!-- 5.1.0: Biometrics only lock (iOS E6) and the first-password owner check (iOS H-1) -->
+    <string name="settings_lock_biometric_only">Jen biometrie</string>
+    <string name="settings_lock_fingerprint_only">Jen otisk prstu</string>
+    <string name="settings_lock_biometric_only_detail_pin">Trezor otevře jen biometrie nebo váš PIN. Zámek obrazovky telefonu ne. Pokud přidáte nebo odeberete otisk prstu nebo obličej, zadejte jednou PIN a biometrii znovu zapněte.</string>
+    <string name="settings_lock_biometric_only_detail_password">Trezor otevře jen biometrie nebo vaše heslo. Zámek obrazovky telefonu ne. Pokud přidáte nebo odeberete otisk prstu nebo obličej, zadejte jednou heslo a biometrii znovu zapněte.</string>
+    <string name="settings_lock_biometric_only_detail_none">Trezor otevře jen biometrie nebo heslo aplikace, nikdy zámek obrazovky telefonu. Jako záložní cesta dovnitř je potřeba heslo nebo PIN.</string>
+    <string name="settings_biometric_only_dialog_body">Trezor otevře jen biometrie nebo heslo či PIN aplikace. Zámek obrazovky telefonu ne. Pokud přidáte nebo odeberete otisk prstu nebo obličej, biometrie přestane trezor otevírat, dokud jednou nezadáte heslo nebo PIN.</string>
+    <string name="settings_biometric_only_dialog_needs_secret">Nejdřív nastavte heslo nebo PIN. Je to záložní cesta dovnitř.</string>
+    <string name="settings_biometric_only_turn_on">Zapnout</string>
+    <string name="settings_biometric_only_set_secret">Nastavit heslo nebo PIN</string>
+    <string name="settings_confirm_set_secret">Ověřte svou totožnost pro nastavení hesla nebo PINu</string>
+    <string name="settings_confirm_change_lock">Ověřte svou totožnost pro změnu zamykání AgePony</string>
+    <string name="settings_biometric_only_off_note">Odemykání biometrií je vypnuté, dokud ho znovu nepotvrdíte biometrií. Mezitím trezor otevře heslo nebo PIN aplikace.</string>
+    <string name="settings_biometric_only_turn_on_again">Znovu zapnout</string>
+    <string name="settings_secret_type">Typ</string>
+    <string name="settings_work_factor_option">2^%1$d, asi %2$d MB</string>
+    <string name="settings_work_factor_option_default">2^%1$d, asi %2$d MB (výchozí v age)</string>
+    <!-- 5.2.0: in-app language picker -->
+    <string name="settings_language">Jazyk</string>
+    <string name="settings_language_app">Jazyk aplikace</string>
+    <string name="settings_language_system">Podle systému</string>
+    <string name="settings_language_footer">AgePony používá jazyk vašeho telefonu, pokud zde nevyberete jiný. V systému Android 13 a novějším ho můžete změnit také v nastavení jazyka aplikací.</string>
+    <!-- 5.2.0: Also encrypt to -->
+    <string name="settings_also_encrypt_to">Šifrovat také pro</string>
+    <string name="settings_also_encrypt_to_none">Žádné</string>
+    <plurals name="settings_also_encrypt_to_count">
+        <item quantity="one">%1$d klíč</item>
+        <item quantity="few">%1$d klíče</item>
+        <item quantity="many">%1$d klíčů</item>
+        <item quantity="other">%1$d klíčů</item>
+    </plurals>
+    <string name="settings_also_encrypt_to_detail">Uložení příjemci zaškrtnutí při každém šifrování, navíc k těm, které vyberete.</string>
+    <string name="settings_also_encrypt_to_intro">Každý soubor a text, který zašifrujete, se kromě vámi vybraných klíčů zašifruje i pro klíče zaškrtnuté zde. Vyberte klíče, které máte zálohované, aby se soubor zašifrovaný pro hardwarový klíč tohoto telefonu dal otevřít i po ztrátě telefonu.</string>
+    <string name="settings_also_encrypt_to_empty">Zatím žádní uložení příjemci. Přidejte příjemce na kartě Identity v části Příjemci a pak ho vyberte zde.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="settings_security_hardware_title">Hardwarové klíče a co je odstraní</string>
+    <string name="settings_security_hardware_body">Hardwarový klíč je uložen v zabezpečeném hardwaru tohoto telefonu a nelze ho zkopírovat ven. U každého je na jeho stránce v části Identity uvedeno, co vyžaduje. Klíč bez výzvy se otevírá spolu s trezorem. Klíč, který vyžaduje otisk prstu, obličej nebo zámek obrazovky, funguje dál i po přidání nebo odebrání otisku prstu či obličeje, ale pokud odeberete zámek obrazovky, Android ho smaže. V systému Android 10 a starším je podpisový klíč s výzvou vázán na otisky prstů nastavené při jeho vytvoření a přidání dalšího otisku ho zničí. Důležité soubory šifrujte i pro druhý klíč, který máte zálohovaný.</string>
+
+    <!-- 5.3.0 RC5: back up everything and restore from a backup (#21) -->
+    <string name="settings_backup_everything">Zálohovat vše</string>
+    <string name="settings_backup_restore">Obnovit ze zálohy</string>
+    <string name="backup_title">Zálohovat vše</string>
+    <string name="backup_intro">Uloží jeden soubor s vašimi klíči, příjemci, důvěryhodnými podepisujícími, poznámkami a nastavením, zašifrovaný heslovou frází, kterou si zvolíte. Je to standardní soubor age: příkaz age -d ho otevře pomocí heslové fráze i bez AgePony.</string>
+    <string name="backup_holds_title">V záloze</string>
+    <string name="backup_count_identities">Identity</string>
+    <string name="backup_count_recipients">Příjemci</string>
+    <string name="backup_count_signers">Důvěryhodní podepisující</string>
+    <string name="backup_count_notes">Poznámky</string>
+    <string name="backup_count_settings">Nastavení</string>
+    <string name="backup_settings_included">Zahrnuto</string>
+    <string name="backup_never_included">Heslo aplikace, nouzové heslo a nastavení zámku nejsou v záloze nikdy. Vynechány jsou i nedávno smazané klíče.</string>
+    <string name="backup_not_included_title">Nezahrnuto</string>
+    <string name="backup_not_included_body">Tyto klíče drží zabezpečený hardware tohoto telefonu a nemohou ho opustit:</string>
+    <string name="backup_passphrase_title">Heslová fráze pro zálohu</string>
+    <string name="backup_passphrase_hint">Bez této heslové fráze zálohu nelze otevřít. Zapište si ji a uchovávejte ji odděleně od souboru.</string>
+    <string name="backup_low_memory">Toto zařízení teď nemá dost volné paměti pro pracovní faktor heslové fráze. Zavřete jiné aplikace nebo snižte pracovní faktor v Nastavení a zkuste to znovu.</string>
+    <string name="backup_save">Uložit zálohu</string>
+    <string name="backup_working">Šifrování zálohy…</string>
+    <string name="backup_saved">Záloha uložena</string>
+    <string name="backup_saved_detail">Uloženo jako %1$s. Uchovávejte zálohu na bezpečném místě a heslovou frázi mějte odděleně od ní.</string>
+    <string name="backup_error_save">Zálohu se nepodařilo uložit.</string>
+    <string name="backup_error_build">Zálohu se nepodařilo vytvořit.</string>
+    <string name="restore_title">Obnovit ze zálohy</string>
+    <string name="restore_intro">Vyberte soubor zálohy vytvořený aplikací AgePony v systému Android nebo na iPhonu. Nic, co už v aplikaci je, se nenahradí.</string>
+    <string name="restore_pick">Vybrat soubor zálohy</string>
+    <string name="restore_file_label">Soubor zálohy</string>
+    <string name="restore_open">Otevřít zálohu</string>
+    <string name="restore_opening">Otevírání zálohy…</string>
+    <string name="restore_holds_title">V této záloze</string>
+    <string name="restore_count_new">%1$d, nových: %2$d</string>
+    <string name="restore_merge_note">Klíče, příjemci, podepisující a poznámky, které už máte, se přeskočí. Obnovený klíč se nikdy sám nestane vaším klíčem pro šifrování sobě.</string>
+    <string name="restore_settings_switch">Obnovit také nastavení</string>
+    <string name="restore_settings_detail">Nahradí jazyk, dobu automatického zamknutí, výchozí nastavení šifrování, volbu proxy a seznam Šifrovat také pro hodnotami ze zálohy. Heslo aplikace a nastavení zámku se nemění.</string>
+    <string name="restore_newer">Tato záloha byla vytvořena novější verzí AgePony. Cokoli, čemu tato verze nerozumí, se vynechá.</string>
+    <string name="restore_confirm">Obnovit</string>
+    <string name="restore_done">Obnovení dokončeno</string>
+    <string name="restore_added_title">Přidáno</string>
+    <string name="restore_skipped">Přeskočeno, už existuje</string>
+    <string name="restore_settings_restored">Obnoveno</string>
+    <string name="restore_error_read">Tento soubor se nepodařilo přečíst.</string>
+    <string name="restore_error_too_big">Tento soubor je příliš velký na to, aby byl zálohou AgePony.</string>
+
+    <!-- 5.3.0 RC7: Settings opens on six pages. Title and one line saying what is on the page. -->
+    <string name="settings_category_security">Zabezpečení a soukromí</string>
+    <string name="settings_category_security_summary">Zámek, heslo nebo PIN, nouzový režim, automatické zamykání, snímky obrazovky</string>
+    <string name="settings_category_encryption">Šifrování</string>
+    <string name="settings_category_encryption_summary">Výchozí nastavení nových souborů, Šifrovat také pro, pracovní faktor heslové fráze</string>
+    <string name="settings_category_keys">Klíče a podepisující</string>
+    <string name="settings_category_keys_summary">Aktivní identita, proxy pro stahování klíčů ze služby GitHub, nedávno smazané</string>
+    <string name="settings_category_backup">Záloha a přenos</string>
+    <string name="settings_category_backup_summary">Odeslání a příjem klíčů, obnova z papírové zálohy, záloha všeho, reset</string>
+    <string name="settings_category_appearance">Vzhled a jazyk</string>
+    <string name="settings_category_appearance_summary">Jazyk aplikace</string>
+    <string name="settings_category_help">Nápověda a informace</string>
+    <string name="settings_category_help_summary">Nápověda, zpětná vazba, verze, licence, další aplikace</string>
+    <string name="settings_more_hashpony_detail">Hashování a ověřování souborů stejně jako sha256sum</string>
+    <string name="settings_more_stegpony_detail">Skrývání šifrovaných zpráv v běžných obrázcích</string>
+    <string name="settings_more_tappony_detail">Klepnutí na štítek NFC a odeslání na váš vlastní server</string>
+</resources>

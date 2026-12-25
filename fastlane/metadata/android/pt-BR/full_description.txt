@@ -1,32 +1,42 @@
-O AgePony criptografa arquivos e texto no seu celular com age, o formato de criptografia moderno e aberto. Proteja um arquivo para que só a pessoa certa consiga abrir, assine para que ela saiba que veio de você e mantenha todas as chaves no seu dispositivo. Sem conta, sem rastreamento, sem anúncios.
+O AgePony é um app de criptografia de arquivos baseado em age, o formato de criptografia moderno e aberto. Criptografe arquivos, pastas inteiras e texto no seu celular, para a chave pública de alguém ou com uma frase secreta, e assine para que a outra pessoa saiba que vieram de você. Todas as chaves ficam no seu dispositivo. Sem conta, sem rastreamento, sem anúncios, e funciona offline.
+
+CRIPTOGRAFE ARQUIVOS E PASTAS
+- Criptografe um arquivo, vários arquivos ou uma pasta inteira em um só passo, mantendo as subpastas
+- Descriptografe uma pasta direto de volta para uma pasta
+- Proteja um arquivo com senha usando uma frase secreta, ou criptografe para um ou mais destinatários
+- Criptografe e descriptografe texto para colar em qualquer mensageiro ou e-mail
+- Ocultar nome do arquivo: o nome real vai dentro do arquivo criptografado
+- Compartilhe arquivos com o AgePony a partir de outros apps
 
 CRIPTOGRAFIA PÓS-QUÂNTICA
-O AgePony cria chaves híbridas (ML-KEM-768 com X25519) que continuam seguras diante de um futuro computador quântico e funcionam com a linha de comando do age. Destinatários pós-quânticos recebem um selo, e "Atualizar arquivos para pós-quântico" criptografa de novo seus arquivos antigos, ou uma pasta inteira, para uma chave pós-quântica. Seus originais nunca são substituídos.
+O AgePony cria chaves híbridas pós-quânticas (ML-KEM-768 com X25519) que continuam seguras diante de um futuro computador quântico e funcionam com a linha de comando do age. "Atualizar arquivos para pós-quântico" criptografa de novo arquivos antigos, ou uma pasta deles, para uma chave pós-quântica. Seus originais nunca são substituídos.
 
-CHAVES DE HARDWARE
-- Chaves guardadas no hardware seguro deste celular (StrongBox ou TEE), de onde nunca saem, com digital ou bloqueio de tela no uso, se você quiser. Cada chave mostra o que pede e o que a destruiria.
-- YubiKeys configuradas com age-plugin-yubikey descriptografam por NFC ou USB-C.
-- Chaves de segurança FIDO assinam por NFC ou USB-C.
+YUBIKEY E CHAVES DE HARDWARE
+- Descriptografe com uma YubiKey configurada com age-plugin-yubikey, inclusive com as chaves pós-quânticas da versão 0.6.0, por NFC ou USB-C
+- Descriptografe com uma chave de segurança FIDO2, compatível com age-plugin-fido2-hmac
+- Assine com uma chave de segurança FIDO
+- Guarde uma chave no hardware seguro do celular (StrongBox ou TEE), com verificação opcional por digital ou bloqueio de tela a cada uso
 
-POR QUE O AGEPONY
-- age padrão. Seus arquivos funcionam com a linha de comando do age e outras ferramentas age, inclusive os arquivos que o age 1.4 grava para chaves de hardware.
-- Chave pública ou frase secreta. Criptografe para a chave de alguém ou proteja um arquivo com uma frase secreta que você compartilha à parte.
-- Assinaturas que outras ferramentas conseguem conferir. Assine arquivos e texto com chaves SSH Ed25519 ou RSA, uma chave de hardware ou uma chave de segurança. As assinaturas usam SSHSIG, então o ssh-keygen as verifica. Verifique um arquivo ou uma pasta inteira e mantenha uma lista de signatários confiáveis.
-- No seu dispositivo. Criptografia, descriptografia, assinatura e geração de chaves acontecem no celular.
-- Um único passo online, opcional. Importar um destinatário do GitHub busca as chaves SSH públicas dessa pessoa em github.com, só quando você toca em Buscar. Nada sobre você é enviado.
-- Código aberto, sem análise de uso.
+ASSINE E VERIFIQUE
+Assine arquivos e texto com chaves SSH Ed25519 ou RSA, uma chave de hardware ou uma chave de segurança. As assinaturas usam SSHSIG, então o ssh-keygen consegue verificá-las. Verifique um arquivo ou uma pasta inteira e mantenha uma lista de signatários confiáveis.
 
-RECURSOS
-- Criptografe e descriptografe arquivos e texto, para chaves ou com frase secreta
-- Criptografe e assine em um só passo
-- Ocultar nome do arquivo: o nome real vai dentro do arquivo criptografado
-- "Criptografar também para" adiciona suas chaves de backup a tudo o que você criptografa
-- Cofre desbloqueado com biometria, senha ou PIN, com um modo Somente biometria
-- Senha de coação opcional que apaga o cofre
+CHAVES, BACKUP E TRANSFERÊNCIA
+- Gere chaves age ou importe as que você já tem, de um texto ou de um arquivo de chave, inclusive um criptografado com frase secreta
+- Faça backup de tudo em um único arquivo criptografado: chaves, destinatários, signatários, notas e configurações
 - Leve chaves para outro celular pelo Wi-Fi local ou imprima um backup em papel
 - Escaneie a chave de um destinatário como código QR ou importe de um nome de usuário do GitHub
-- Notas criptografadas
-- Compartilhe arquivos com o AgePony a partir de outros apps
-- Português do Brasil, inglês, alemão, espanhol, francês, italiano, russo e chinês simplificado
+- "Criptografar também para" adiciona suas chaves de backup a tudo o que você criptografa
+
+UM COFRE TRANCADO
+- Desbloqueie com biometria, senha ou PIN
+- Senha de coação opcional que apaga o cofre
+- Notas criptografadas, cada uma protegida por sua própria frase secreta
+- Capturas de tela bloqueadas por padrão e um bloqueio automático que você define
+
+COMPATÍVEL E ABERTO
+- Arquivos age padrão. Eles abrem com a linha de comando do age e outras ferramentas age, e o AgePony abre os delas, inclusive os arquivos que o age 1.4 grava para chaves de hardware
+- Código aberto sob a licença Apache 2.0, sem análise de uso
+- Um único passo online, opcional: importar um destinatário do GitHub busca as chaves SSH públicas dessa pessoa, só quando você toca em Buscar, e pode passar por um proxy ou pelo Tor
+- Em doze idiomas: inglês, alemão, espanhol, francês, italiano, português do Brasil, russo, chinês simplificado, ucraniano, persa, árabe e tcheco
 
 O AgePony é um app independente baseado no formato aberto age e não tem vínculo com o projeto age.

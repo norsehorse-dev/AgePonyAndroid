@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 5.1.0 RC1 U1: Files flows (encrypt, decrypt, inspect, upgrade, recipient picker) and the Text tab -->
+
+    <!-- Shared across the file flows -->
+    <string name="files_action_done">Hotovo</string>
+    <string name="files_action_continue">Pokračovat</string>
+    <string name="files_pick_file">Vybrat soubor…</string>
+    <string name="files_pick_files">Vybrat soubory…</string>
+    <string name="files_reading_header">Načítání hlavičky…</string>
+    <string name="files_progress_bytes">%1$s z %2$s</string>
+    <string name="files_passphrase">Heslová fráze</string>
+    <string name="files_enter_passphrase">Zadejte heslovou frázi.</string>
+    <string name="files_encrypt_failed">Soubor se nepodařilo zašifrovat.</string>
+    <string name="files_decrypt_failed">Soubor se nepodařilo dešifrovat.</string>
+    <!-- %1$s: the file name -->
+    <string name="files_create_in_folder_failed">V této složce se nepodařilo vytvořit %1$s.</string>
+    <string name="files_not_age_file">Tohle nevypadá jako soubor age.</string>
+    <string name="files_passphrase_only_scrypt">Jen heslová fráze (scrypt)</string>
+    <string name="files_recipients_none">Zatím nevybráno</string>
+    <string name="files_section_recipients">Příjemci</string>
+    <string name="files_choose_recipients">Vybrat příjemce</string>
+    <string name="files_decrypt_action">Dešifrovat</string>
+    <string name="files_decrypting">Dešifrování…</string>
+    <string name="files_decrypt_another">Dešifrovat další soubor</string>
+    <string name="files_encrypting">Šifrování…</string>
+
+    <!-- Encrypt a file -->
+    <string name="files_encrypt_pick_intro">Vyberte jeden nebo více souborů, nebo celou složku. U více souborů si zvolíte, jestli z nich bude jeden zašifrovaný archiv, nebo každý zvlášť zašifrovaný soubor. Ze složky vznikne jeden zašifrovaný archiv a podsložky v něm zůstanou zachované. Soubory se zpracovávají průběžně, takže velikost není omezená.</string>
+    <string name="files_encrypt_still_set">Nastaveno z minula: %1$s, %2$s.</string>
+    <string name="files_encrypt_output_armored">jako text</string>
+    <string name="files_encrypt_output_binary">binárně</string>
+    <string name="files_encrypt_clear_choices">Vymazat příjemce a heslovou frázi</string>
+    <plurals name="files_encrypt_file_count">
+        <item quantity="one">%1$d soubor</item>
+        <item quantity="few">%1$d soubory</item>
+        <item quantity="many">%1$d souboru</item>
+        <item quantity="other">%1$d souborů</item>
+    </plurals>
+    <string name="files_encrypt_mode_question">Jak je chcete zašifrovat?</string>
+    <string name="files_encrypt_mode_bundle">Jeden zašifrovaný archiv</string>
+    <plurals name="files_encrypt_mode_bundle_detail">
+        <item quantity="one">%1$d soubor se uloží do jednoho .tar.age. Dešifrováním získáte zpět archiv, který otevře jakýkoli nástroj tar.</item>
+        <item quantity="few">Všechny %1$d soubory se uloží do jednoho .tar.age. Dešifrováním získáte zpět archiv, který otevře jakýkoli nástroj tar.</item>
+        <item quantity="many">Všech %1$d souborů se uloží do jednoho .tar.age. Dešifrováním získáte zpět archiv, který otevře jakýkoli nástroj tar.</item>
+        <item quantity="other">Všech %1$d souborů se uloží do jednoho .tar.age. Dešifrováním získáte zpět archiv, který otevře jakýkoli nástroj tar.</item>
+    </plurals>
+    <string name="files_encrypt_mode_separate">Každý soubor zvlášť</string>
+    <plurals name="files_encrypt_mode_separate_detail">
+        <item quantity="one">%1$d samostatný soubor .age se zapíše do složky, kterou vyberete. Můžete ho sdílet nebo dešifrovat samostatně.</item>
+        <item quantity="few">%1$d samostatné soubory .age se zapíšou do složky, kterou vyberete. Každý můžete sdílet nebo dešifrovat samostatně.</item>
+        <item quantity="many">%1$d samostatných souborů .age se zapíše do složky, kterou vyberete. Každý můžete sdílet nebo dešifrovat samostatně.</item>
+        <item quantity="other">%1$d samostatných souborů .age se zapíše do složky, kterou vyberete. Každý můžete sdílet nebo dešifrovat samostatně.</item>
+    </plurals>
+    <string name="files_encrypt_section_source">Zdroj</string>
+    <plurals name="files_encrypt_source_separate">
+        <item quantity="one">%1$d soubor, každý zvlášť do .age</item>
+        <item quantity="few">%1$d soubory, každý zvlášť do .age</item>
+        <item quantity="many">%1$d souborů, každý zvlášť do .age</item>
+        <item quantity="other">%1$d souborů, každý zvlášť do .age</item>
+    </plurals>
+    <plurals name="files_encrypt_source_bundle">
+        <item quantity="one">%1$d soubor v jednom archivu</item>
+        <item quantity="few">%1$d soubory v jednom archivu</item>
+        <item quantity="many">%1$d souborů v jednom archivu</item>
+        <item quantity="other">%1$d souborů v jednom archivu</item>
+    </plurals>
+    <string name="files_encrypt_change_files">Změnit soubory</string>
+    <string name="files_encrypt_change_output">Změnit výstup</string>
+    <string name="files_encrypt_passphrase_kept">Zůstane zapamatovaná, dokud se trezor nezamkne, takže se na ni další soubor už nebude ptát.</string>
+    <string name="files_encrypt_change_recipients">Změnit příjemce</string>
+    <string name="files_encrypt_forget_passphrase">Zapomenout heslovou frázi</string>
+    <string name="files_encrypt_section_sign">Podepsat (volitelné)</string>
+    <string name="files_encrypt_dont_sign">Nepodepisovat</string>
+    <string name="files_encrypt_sign_detail">Podepíše soubor vybraným klíčem a pak ho zašifruje. Příjemce si může ověřit, že pochází od vás; podepisující zůstává skrytý uvnitř šifrovaného obsahu. Podepsané soubory se čtou dvakrát, takže to trvá o něco déle.</string>
+    <string name="files_encrypt_armor">Výstup jako text</string>
+    <string name="files_encrypt_armor_on">Výstupem je text mezi značkami BEGIN a END. Dá se bezpečně vložit kamkoli a je asi o třetinu větší.</string>
+    <string name="files_encrypt_armor_off">Výstupem jsou surová binární data. Jsou menší, ale vložení jako text nepřežijí.</string>
+    <string name="files_encrypt_confirm_picker_first">Než budete pokračovat, potvrďte nebo zrušte seznam příjemců výše.</string>
+    <string name="files_encrypt_folder_and_encrypt">Vybrat složku a zašifrovat</string>
+    <string name="files_encrypt_sign_and_encrypt">Podepsat a zašifrovat</string>
+    <string name="files_encrypt_destination_and_encrypt">Vybrat cíl a zašifrovat</string>
+    <string name="files_encrypt_signing">Podepisování…</string>
+    <string name="files_encrypt_encrypting_n">Šifrování %1$d z %2$d…</string>
+    <string name="files_encrypt_signing_n">Podepisování %1$d z %2$d…</string>
+    <string name="files_encrypt_done">Zašifrováno</string>
+    <string name="files_encrypt_share">Sdílet zašifrovaný soubor…</string>
+    <plurals name="files_encrypt_batch_result">
+        <item quantity="one">Zašifrováno: %1$d z %2$d souboru.</item>
+        <item quantity="few">Zašifrováno: %1$d z %2$d souborů.</item>
+        <item quantity="many">Zašifrováno: %1$d z %2$d souborů.</item>
+        <item quantity="other">Zašifrováno: %1$d z %2$d souborů.</item>
+    </plurals>
+    <string name="files_encrypt_more">Zašifrovat další soubory</string>
+    <string name="files_encrypt_more_detail">Ponechá vybrané příjemce i nastavení výstupu a rovnou přejde k výběru souborů.</string>
+    <string name="files_encrypt_item_signed">Podepsáno a zašifrováno.</string>
+    <string name="files_encrypt_item_done">Zašifrováno.</string>
+    <string name="files_encrypt_read_failed">Soubory se nepodařilo načíst.</string>
+    <string name="files_encrypt_oom_passphrase">Toto zařízení nemá dost paměti na odvození klíče z heslové fráze. Algoritmus scrypt potřebuje během běhu asi 256 MB bez ohledu na velikost souboru, takže menší soubor nepomůže. Šifrování pro klíč příjemce naopak nepotřebuje skoro žádnou.</string>
+    <string name="files_encrypt_oom">Na dokončení šifrování není dost paměti. Soubory se zpracovávají průběžně, takže je to neobvyklé. Mělo by pomoct zavřít ostatní aplikace a zkusit to znovu.</string>
+
+    <!-- Decrypt a file -->
+    <string name="files_decrypt_pick_intro">Vyberte soubor age (.age, binární nebo textový). AgePony nejdřív vyzkouší vaše identity a pak nabídne zadání heslové fráze, pokud ji soubor vyžaduje. Soubory se zpracovávají průběžně, takže velikost není omezená.</string>
+    <string name="files_decrypt_no_identity">Ve vašem trezoru není žádná odpovídající identita. Pokud byl tento soubor zašifrován heslovou frází, zadejte ji.</string>
+    <string name="files_decrypt_security_key_hint">Pokud byl tento soubor vytvořen pro bezpečnostní klíč FIDO2 (age-plugin-fido2-hmac), můžete zkusit ten svůj.</string>
+    <string name="files_decrypt_try_security_key">Zkusit bezpečnostní klíč</string>
+    <string name="files_decrypt_security_key_no_match">Tento bezpečnostní klíč tento soubor neotevře.</string>
+    <string name="files_decrypt_fido2_old_format">Tento soubor používá starší formát age-plugin-fido2-hmac, který AgePony neumí otevřít.</string>
+    <string name="files_decrypt_wrong_passphrase">Nesprávná heslová fráze, nebo tento soubor není zašifrovaný heslovou frází.</string>
+    <string name="files_decrypt_done">Dešifrováno</string>
+    <string name="files_decrypt_original_name">Původní název uvnitř podepsaného souboru: %1$s</string>
+    <string name="files_decrypt_name_not_covered">Název uvnitř souboru (podpis se na něj nevztahuje): %1$s</string>
+    <string name="files_decrypt_bundle_failed">Jde o balík souborů, ale kontrola jeho podpisu selhala, proto ho AgePony nerozbalí. Uložený soubor otevírejte, jen pokud důvěřujete jeho původu.</string>
+    <string name="files_decrypt_bundle">Jde o balík souborů. Můžete je rozbalit do složky.</string>
+    <string name="files_decrypt_extracting">Rozbalování…</string>
+    <string name="files_decrypt_extract">Rozbalit soubory do složky…</string>
+    <string name="files_decrypt_bundle_empty">V balíku nebyly nalezeny žádné soubory.</string>
+    <string name="files_decrypt_extract_failed">Soubory z balíku se nepodařilo rozbalit.</string>
+    <plurals name="files_decrypt_extracted">
+        <item quantity="one">Do složky byl rozbalen %1$d soubor.</item>
+        <item quantity="few">Do složky byly rozbaleny %1$d soubory.</item>
+        <item quantity="many">Do složky bylo rozbaleno %1$d souborů.</item>
+        <item quantity="other">Do složky bylo rozbaleno %1$d souborů.</item>
+    </plurals>
+    <string name="files_decrypt_signed_by">Podepsáno: %1$s</string>
+    <string name="files_decrypt_signed_by_known">Podepsáno známým klíčem</string>
+    <string name="files_decrypt_not_trusted">Platný podpis od „%1$s“, ale není důvěryhodný. %2$s</string>
+    <string name="files_decrypt_not_trusted_default">Platný podpis od „%1$s“, ale není důvěryhodný. Jeho záznam tento podpis nepovoluje.</string>
+    <string name="files_decrypt_valid_unknown">Platný podpis (podepisující není ve vašem trezoru)</string>
+    <string name="files_decrypt_invalid">Neplatný podpis. %1$s</string>
+    <string name="files_decrypt_invalid_default">Neplatný podpis. Neodpovídá tomuto souboru.</string>
+    <string name="files_decrypt_unreadable">Soubor obsahuje podpis, ale nedá se přečíst, takže podepisujícího nelze ověřit.</string>
+    <string name="files_decrypt_saved_before_check">%1$s. Soubor byl uložen dřív, než bylo možné ověřit podpis: s jeho obsahem zacházejte jako s nedůvěryhodným.</string>
+    <string name="files_decrypt_v1_stanza_note">Starší formát podpisu (v1): pokrývá obsah, ale ne to, pro koho byl soubor zašifrován.</string>
+    <string name="files_decrypt_v1_bundle_note">Starší formát podpisu (v1): pokrývá obsah, ale ne název souboru.</string>
+    <string name="files_decrypt_oom_passphrase">Na odvození klíče z této heslové fráze není dost paměti. Potřebné množství určuje pracovní faktor scrypt uložený v souboru, bez ohledu na velikost souboru, a tento soubor vyžaduje víc, než má toto zařízení.</string>
+    <string name="files_decrypt_oom">Na dokončení dešifrování není dost paměti. Soubory se zpracovávají průběžně, takže je to neobvyklé. Mělo by pomoct zavřít ostatní aplikace a zkusit to znovu.</string>
+
+    <!-- Inspect a file -->
+    <string name="files_inspect_intro">Ukáže, pro koho je soubor age zašifrovaný, aniž by ho dešifroval. Čte se jen hlavička, takže je to okamžité i u velmi velkých souborů, a neprozradí nic, co by v souboru už nebylo veřejné.</string>
+    <string name="files_inspect_summary_armored">%1$s, textový formát, hlavička %2$d B</string>
+    <string name="files_inspect_summary_binary">%1$s, binární, hlavička %2$d B</string>
+    <string name="files_inspect_summary_armored_no_size">Textový formát, hlavička %1$d B</string>
+    <string name="files_inspect_summary_binary_no_size">Binární, hlavička %1$d B</string>
+    <string name="files_inspect_can_decrypt">Tento soubor můžete dešifrovat</string>
+    <string name="files_inspect_needs_passphrase">Vyžaduje heslovou frázi, kterou byl zašifrován</string>
+    <string name="files_inspect_cannot_open">Žádná identita ve vašem trezoru ho neotevře</string>
+    <plurals name="files_inspect_encrypted_to">
+        <item quantity="one">Zašifrováno pro %1$d příjemce</item>
+        <item quantity="few">Zašifrováno pro %1$d příjemce</item>
+        <item quantity="many">Zašifrováno pro %1$d příjemců</item>
+        <item quantity="other">Zašifrováno pro %1$d příjemců</item>
+    </plurals>
+    <string name="files_inspect_stanza_row">%1$d. %2$s</string>
+    <string name="files_inspect_footer">Záznamy příjemců nejsou tajné: přečte je každý, kdo má soubor. Říkají, které klíče ho otevřou, ne co obsahuje.</string>
+    <string name="files_inspect_another">Prozkoumat další soubor</string>
+    <string name="files_inspect_scrypt">Heslová fráze (scrypt)</string>
+    <string name="files_inspect_scrypt_detail">Pracovní faktor 2^%1$d, na odvození klíče je potřeba asi %2$d MB paměti</string>
+    <string name="files_inspect_scrypt_unreadable">Pracovní faktor nelze přečíst</string>
+    <string name="files_inspect_x25519">Příjemce age (X25519)</string>
+    <string name="files_inspect_ephemeral_share">Efemérní sdílená hodnota</string>
+    <string name="files_inspect_mlkem">Postkvantový příjemce age (ML-KEM-768 s X25519)</string>
+    <string name="files_inspect_encapsulation">Zapouzdření</string>
+    <string name="files_inspect_ssh_ed25519">Příjemce SSH Ed25519</string>
+    <string name="files_inspect_ssh_rsa">Příjemce SSH RSA</string>
+    <string name="files_inspect_key_tag">Značka klíče</string>
+    <string name="files_inspect_p256tag">Příjemce s hardwarovým klíčem (age1tag, P-256)</string>
+    <string name="files_inspect_mlkem_p256tag">Postkvantový příjemce s hardwarovým klíčem (age1tagpq, ML-KEM-768 s P-256)</string>
+    <string name="files_inspect_signature">Podpis AgePony (zašifrovaný)</string>
+    <string name="files_inspect_signature_detail">Kdo soubor podepsal, zjistí jen příjemce. Běžný age tento záznam ignoruje.</string>
+    <string name="files_inspect_piv">Příjemce YubiKey (PIV P-256)</string>
+    <string name="files_inspect_unknown">Nerozpoznaný záznam: %1$s</string>
+    <plurals name="files_inspect_unknown_detail">
+        <item quantity="one">Zapsáno novější nebo jinou implementací age. %1$d argument.</item>
+        <item quantity="few">Zapsáno novější nebo jinou implementací age. %1$d argumenty.</item>
+        <item quantity="many">Zapsáno novější nebo jinou implementací age. %1$d argumentů.</item>
+        <item quantity="other">Zapsáno novější nebo jinou implementací age. %1$d argumentů.</item>
+    </plurals>
+    <string name="files_inspect_arg_none">(žádné)</string>
+
+    <!-- Upgrade files to quantum-safe -->
+    <string name="files_migrate_intro">Přešifrujte existující soubory age pro svou identitu odolnou vůči kvantovým počítačům. AgePony každý z nich dešifruje vašimi identitami (nebo heslovou frází níže) a znovu ho zašifruje pro identitu, kterou vyberete.</string>
+    <string name="files_migrate_section_identity">Identita odolná vůči kvantovým počítačům</string>
+    <string name="files_migrate_no_identity">Zatím nemáte žádnou identitu odolnou vůči kvantovým počítačům. Vytvořte si ji na kartě Identity (Přidat, pak Vygenerovat, pak Odolná vůči kvantovým počítačům) a vraťte se sem.</string>
+    <string name="files_migrate_none_chosen">Nic nevybráno</string>
+    <string name="files_migrate_choose_files">Vybrat soubory…</string>
+    <string name="files_migrate_section_destination">Cílová složka</string>
+    <string name="files_migrate_folder_chosen">Složka vybrána</string>
+    <string name="files_migrate_choose_folder">Vybrat složku…</string>
+    <string name="files_migrate_section_passphrase">Heslová fráze (volitelné)</string>
+    <string name="files_migrate_passphrase_label">Pro soubory zašifrované heslovou frází</string>
+    <string name="files_migrate_upgrade">Převést soubory</string>
+    <string name="files_migrate_progress">Převádění %1$d z %2$d…</string>
+    <string name="files_migrate_done">Převod dokončen</string>
+    <plurals name="files_migrate_result">
+        <item quantity="one">Převedeno na šifrování odolné vůči kvantovým počítačům: %1$d z %2$d souboru.</item>
+        <item quantity="few">Převedeno na šifrování odolné vůči kvantovým počítačům: %1$d z %2$d souborů.</item>
+        <item quantity="many">Převedeno na šifrování odolné vůči kvantovým počítačům: %1$d z %2$d souborů.</item>
+        <item quantity="other">Převedeno na šifrování odolné vůči kvantovým počítačům: %1$d z %2$d souborů.</item>
+    </plurals>
+    <string name="files_migrate_more">Převést další soubory</string>
+    <string name="files_migrate_open_failed">Soubor se nepodařilo otevřít.</string>
+    <string name="files_migrate_read_failed">Soubor se nepodařilo načíst.</string>
+    <string name="files_migrate_not_age">Není to soubor age.</string>
+    <string name="files_migrate_no_match">Žádná odpovídající identita a nebyla zadána heslová fráze.</string>
+    <string name="files_migrate_other_passphrase">Vyžaduje jinou heslovou frázi. Přeskočeno.</string>
+    <string name="files_migrate_reencrypt_failed">Nepodařilo se ho znovu zašifrovat.</string>
+    <string name="files_migrate_item_done">Přešifrováno pro vaši identitu odolnou vůči kvantovým počítačům.</string>
+    <string name="files_migrate_save_failed">Nepodařilo se ho uložit do složky.</string>
+
+    <!-- Recipient picker -->
+    <string name="files_picker_confirm_passphrase">Potvrzení heslové fráze</string>
+    <string name="files_picker_mismatch">Heslové fráze se neshodují.</string>
+    <string name="files_picker_suggest">Navrhnout heslovou frázi</string>
+    <plurals name="files_picker_suggestion_detail">
+        <item quantity="one">%1$d náhodné slovo, asi %2$d bitů. Než ji použijete, zapište si ji: pokud se ztratí, soubor už nic neobnoví.</item>
+        <item quantity="few">%1$d náhodná slova, asi %2$d bitů. Než ji použijete, zapište si ji: pokud se ztratí, soubor už nic neobnoví.</item>
+        <item quantity="many">%1$d náhodných slov, asi %2$d bitů. Než ji použijete, zapište si ji: pokud se ztratí, soubor už nic neobnoví.</item>
+        <item quantity="other">%1$d náhodných slov, asi %2$d bitů. Než ji použijete, zapište si ji: pokud se ztratí, soubor už nic neobnoví.</item>
+    </plurals>
+    <string name="files_picker_use_it">Použít</string>
+    <string name="files_picker_scrypt_detail">Dešifrovat může každý, kdo zná heslovou frázi, a nikdo jiný. Pokud ji zapomenete, nedá se nijak obnovit. Pracovní faktor 2^%1$d, který při odvozování klíče potřebuje asi %2$d MB paměti bez ohledu na velikost souboru (změníte ho v Nastavení).</string>
+    <string name="files_picker_scrypt_low_memory">Toto zařízení teď nemá tolik volné paměti. Snižte pracovní faktor v Nastavení, nebo místo toho šifrujte pro klíč příjemce.</string>
+    <string name="files_picker_section_self">Šifrovat pro sebe</string>
+    <string name="files_picker_no_identities">V tomto trezoru nemáte žádné identity.</string>
+    <string name="files_picker_section_saved">Uložení příjemci</string>
+    <string name="files_picker_section_one_time">Jednorázový příjemce</string>
+    <string name="files_picker_save">Uložit</string>
+    <string name="files_picker_remove">Odebrat</string>
+    <string name="files_picker_save_name">Název tohoto příjemce</string>
+    <string name="files_picker_save_failed">Tohoto příjemce se nepodařilo uložit.</string>
+    <string name="files_picker_save_to_recipients">Uložit mezi příjemce</string>
+    <string name="files_picker_paste_label">Vložte age1… / age1pq… nebo ssh-* AAAA… (jednorázově)</string>
+    <string name="files_picker_parse_failed">Nepodařilo se to načíst jako příjemce.</string>
+    <string name="files_picker_add_one_time">Přidat jednorázového příjemce</string>
+    <string name="files_picker_load_failed">Vybraného příjemce se nepodařilo načíst.</string>
+    <string name="files_picker_use_passphrase">Použít heslovou frázi</string>
+    <string name="files_picker_pick_recipient">Vyberte příjemce</string>
+    <plurals name="files_picker_use_recipients">
+        <item quantity="one">Použít %1$d příjemce</item>
+        <item quantity="few">Použít %1$d příjemce</item>
+        <item quantity="many">Použít %1$d příjemců</item>
+        <item quantity="other">Použít %1$d příjemců</item>
+    </plurals>
+    <string name="files_picker_nothing_to_add">Není co přidat.</string>
+    <string name="files_picker_ssh_ed25519_one_time">SSH Ed25519 (jednorázový)</string>
+    <string name="files_picker_ssh_rsa_one_time">SSH RSA (jednorázový)</string>
+    <string name="files_picker_rsa_too_small">Tento klíč ssh-rsa má %1$d bitů. age k šifrování potřebuje alespoň %2$d bitů.</string>
+    <string name="files_picker_unrecognised">Očekáván příjemce age1… / age1pq… / age1tag1… / age1yubikey1… nebo řádek ssh-ed25519 / ssh-rsa.</string>
+    <string name="files_picker_cant_encrypt_to">Nelze šifrovat pro: %1$s. Zrušte u něj zaškrtnutí a zkuste to znovu.</string>
+
+    <!-- Key type labels in the recipient picker -->
+
+    <!-- Text tab -->
+    <string name="text_title">Text</string>
+    <string name="text_intro">Zašifrujte nebo dešifrujte blok textu pro chat, e-mail nebo kamkoli, kde se příloha nehodí.</string>
+    <string name="text_encrypt">Zašifrovat text</string>
+    <string name="text_decrypt">Dešifrovat text</string>
+    <string name="text_armored_output">Výstup jako text</string>
+    <string name="text_replace_selection">Nahradit vybraný text</string>
+    <string name="text_share_encrypted">Sdílet zašifrovaný text</string>
+    <string name="text_share">Sdílet…</string>
+    <string name="text_encrypt_another">Zašifrovat další</string>
+    <string name="text_input_label">Text k zašifrování</string>
+    <string name="text_encrypt_action">Zašifrovat</string>
+    <string name="text_oom_encrypt">Toto zařízení nemá dost paměti na šifrování heslovou frází.</string>
+    <string name="text_share_decrypted_title">Sdílet dešifrovaný text?</string>
+    <string name="text_share_decrypted_body">Tím odešlete nezašifrovaný text do jiné aplikace. Jakmile opustí AgePony, je jen tak soukromý jako aplikace, kterou vyberete, a místo, kam ho tato aplikace ukládá nebo synchronizuje.</string>
+    <string name="text_share_decrypted">Sdílet dešifrovaný text</string>
+    <string name="text_share_anyway">Přesto sdílet</string>
+    <string name="text_decrypted">Dešifrovaný text</string>
+    <string name="text_paste_label">Vložte textový blok age (-----BEGIN AGE ENCRYPTED FILE-----)</string>
+    <string name="text_no_identity">Žádná odpovídající identita. Pokud byl text zašifrován heslovou frází, zadejte ji.</string>
+    <string name="text_oom_derive">Na odvození klíče není dost paměti. Pracovní faktor je velmi vysoký.</string>
+    <string name="text_decrypt_with_passphrase">Dešifrovat heslovou frází</string>
+    <string name="text_paste_first">Nejdřív vložte nějaký text.</string>
+    <string name="text_oom_decrypt">Na dešifrování tohoto textu není dost paměti.</string>
+    <string name="text_not_armored">Tohle nevypadá jako textový blok age.</string>
+    <string name="text_encrypt_failed">Text se nepodařilo zašifrovat.</string>
+    <string name="text_decrypt_failed">Text se nepodařilo dešifrovat.</string>
+    <string name="files_picker_word_count">Počet slov</string>
+    <string name="files_picker_new_suggestion">Navrhnout jinou</string>
+    <!-- 5.2.0: Also encrypt to -->
+    <string name="files_picker_also_encrypt_to_note">Klíče vybrané v Nastavení v části Šifrovat také pro jsou předem zaškrtnuté. Když u některého zaškrtnutí zrušíte, vynecháte ho jen z tohoto šifrování.</string>
+    <!-- 5.2.0: Hide file name -->
+    <string name="files_encrypt_hide_name">Skrýt název souboru</string>
+    <string name="files_encrypt_hide_name_off">Zašifrovaný soubor si ponechá svůj název s připojenou příponou .age, takže ho přečte každý, kdo soubor uvidí.</string>
+    <string name="files_encrypt_hide_name_on">Skutečný název je zašifrovaný uvnitř souboru. AgePony ho při dešifrování obnoví. Ostatní aplikace age soubor také dešifrují, ale výstup si pojmenujete sami.</string>
+    <string name="files_encrypt_hide_name_on_wrapper">Skutečný název se uloží dovnitř, do malého obalu tar. AgePony ho při dešifrování rozbalí. Na příkazové řádce age přesměrujte age -d do tar -x a soubor získáte zpět pod jeho názvem.</string>
+    <string name="files_encrypt_outer_name">Název zašifrovaného souboru</string>
+    <string name="files_encrypt_outer_name_random">Náhodný</string>
+    <string name="files_encrypt_outer_name_hint">Když název necháte prázdný, použije se náhodný. Přípona .age se přidá automaticky.</string>
+    <string name="files_encrypt_outer_name_hint_batch">Když název necháte prázdný, použijí se náhodné názvy. Když ho zadáte, soubory se očíslují v pořadí, v jakém jste je vybrali, například box-1.age a box-2.age.</string>
+    <string name="files_encrypt_done_hidden_name">Skutečný název je zašifrovaný uvnitř. AgePony ho při dešifrování souboru obnoví.</string>
+    <string name="files_decrypt_name_restored">Skutečný název souboru byl skrytý uvnitř a byl obnoven.</string>
+    <string name="files_decrypt_name_unreadable">Tento soubor skrývá svůj skutečný název uvnitř, ale AgePony ho nedokázal přečíst, takže kopie má název, pod kterým jste ji uložili.</string>
+    <string name="files_decrypt_hidden_name">Skutečný název skrytý v souboru: %1$s</string>
+    <string name="files_decrypt_name_wrapper_damaged">Soubor se nepodařilo dešifrovat. Obal s jeho názvem je poškozený, takže se nic neuložilo.</string>
+    <string name="files_inspect_hidden_name">Název souboru AgePony (zašifrovaný)</string>
+    <string name="files_inspect_hidden_name_detail">Přečíst ho může jen příjemce. Běžný age tento záznam ignoruje.</string>
+
+    <!-- 5.2.0: Sign text -->
+    <string name="files_encrypt_sign_sk_detail">AgePony nejdřív přečte soubor, pak vás požádá o přiložení bezpečnostního klíče k telefonu a nakonec zapíše zašifrovaný soubor.</string>
+    <string name="files_encrypt_sign_sk_detail_each">AgePony přečte každý soubor, pak vás požádá o přiložení bezpečnostního klíče k telefonu a soubor zapíše. Na každý soubor tedy jedno přiložení.</string>
+
+    <!-- 5.2.0 RC5: batch runs and the hardware key protection row -->
+    <string name="files_migrate_choose_source_folder">Vybrat složku se soubory…</string>
+    <string name="files_migrate_scanning">Procházení vybraných položek…</string>
+    <string name="files_migrate_folder_none">V této složce nejsou žádné soubory .age.</string>
+    <string name="files_migrate_folder_note">Ve složce se hledají soubory .age včetně podsložek a stejné podsložky se vytvoří v cílové složce. Původní soubory se nikdy nemění.</string>
+    <string name="files_migrate_stopped">Zastaveno</string>
+    <string name="files_migrate_needs_yubikey">Vyžaduje YubiKey. Převeďte tento soubor samostatně.</string>
+    <string name="files_migrate_too_large">Na převod v tomto telefonu je příliš velký.</string>
+    <string name="files_migrate_retry_note">Opakování vás vrátí na první krok jen s neúspěšnými soubory, takže můžete zadat jinou heslovou frázi.</string>
+    <string name="batch_failed_only">Zobrazit jen neúspěšné</string>
+    <string name="batch_summary">Hotovo: %1$d, neúspěšné: %2$d, přeskočené: %3$d.</string>
+    <string name="batch_not_started">Nezahájeno: %1$d.</string>
+    <string name="batch_truncated">Tato složka obsahuje víc než %1$d souborů. Použilo se jen prvních %1$d.</string>
+    <string name="batch_stop">Zastavit po tomto souboru</string>
+    <string name="batch_stopping">Zastavování po tomto souboru…</string>
+    <string name="batch_retry_failed">Zopakovat neúspěšné</string>
+    <plurals name="batch_files_total">
+        <item quantity="one">%1$d soubor, %2$s</item>
+        <item quantity="few">%1$d soubory, %2$s</item>
+        <item quantity="many">%1$d souborů, %2$s</item>
+        <item quantity="other">%1$d souborů, %2$s</item>
+    </plurals>
+    <!-- Encrypt a whole folder (5.3.0) -->
+    <string name="files_pick_folder">Vybrat složku…</string>
+    <string name="files_encrypt_folder_empty">V této složce nejsou žádné soubory.</string>
+    <string name="files_encrypt_folder_too_many">Tato složka obsahuje víc než %1$d souborů. Zašifrujte ji po menších částech.</string>
+    <string name="files_encrypt_folder_too_deep">Tato složka má víc než %1$d úrovní podsložek, a to je víc, než jeden archiv pojme.</string>
+    <string name="files_encrypt_folder_file_too_large">%1$s je větší než 8 GB, což je maximum pro jeden soubor v archivu.</string>
+    <string name="files_encrypt_folder_unreadable">%1$s se nepodařilo načíst. Nic nebylo zašifrováno.</string>
+    <string name="files_encrypt_folder_changed">Soubor ve složce se během čtení změnil. Nic nebylo uloženo.</string>
+    <string name="files_encrypt_folder_no_space">Na tomto telefonu není dost volného místa na načtení %1$s.</string>
+    <plurals name="files_encrypt_folder_skipped">
+        <item quantity="one">%1$d položka nemá vlastní obsah souboru, a proto je vynechána:</item>
+        <item quantity="few">%1$d položky nemají vlastní obsah souboru, a proto jsou vynechány:</item>
+        <item quantity="many">%1$d položek nemá vlastní obsah souboru, a proto je vynecháno:</item>
+        <item quantity="other">%1$d položek nemá vlastní obsah souboru, a proto je vynecháno:</item>
+    </plurals>
+    <!-- Extract an archive into a folder as it decrypts (5.3.0) -->
+    <string name="files_decrypt_save_tar">Uložit jako jeden soubor .tar…</string>
+    <string name="files_decrypt_unpack_refused">Tento archiv obsahuje položku, která by se zapsala mimo složku (%1$s), proto ho AgePony nerozbalí. Nic nebylo rozbaleno.</string>
+    <string name="files_decrypt_unpack_untrusted">Kontrola podpisu selhala, takže nic nebylo rozbaleno.</string>
+</resources>

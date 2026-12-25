@@ -1,0 +1,3 @@
+AgePony 5.4.2
+
+- Czech (Čeština) added. Choose it in Settings, Appearance & language, or let AgePony follow the phone's language

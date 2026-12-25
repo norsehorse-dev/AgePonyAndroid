@@ -1,0 +1,3 @@
+AgePony 5.4.2
+
+- Ajout du tchèque (Čeština). À choisir dans Paramètres, Apparence et langue, sinon AgePony suit la langue du téléphone

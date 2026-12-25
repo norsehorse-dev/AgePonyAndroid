@@ -1,0 +1,42 @@
+AgePony je aplikace pro šifrování souborů postavená na age, moderním otevřeném šifrovacím formátu. Můžete šifrovat soubory, celé složky i text přímo v telefonu, pro něčí veřejný klíč nebo heslovou frází, a podepsat je, aby druhá strana věděla, že jsou od vás. Všechny klíče zůstávají ve vašem zařízení. Žádný účet, žádné sledování, žádné reklamy a vše funguje offline.
+
+ŠIFROVÁNÍ SOUBORŮ A SLOŽEK
+- Zašifrujte jeden soubor, více souborů nebo celou složku v jednom kroku, včetně podsložek
+- Dešifrujte složku rovnou zpět do složky
+- Zaheslujte soubor heslovou frází, nebo ho zašifrujte pro jednoho či více příjemců
+- Šifrujte a dešifrujte text, který pak vložíte do libovolného messengeru nebo e-mailu
+- Skrýt název souboru: skutečný název se uloží dovnitř zašifrovaného souboru
+- Sdílejte soubory do AgePony z jiných aplikací
+
+POSTKVANTOVÉ ŠIFROVÁNÍ
+AgePony vytváří hybridní postkvantové klíče (ML-KEM-768 s X25519), které zůstanou bezpečné i proti budoucímu kvantovému počítači a fungují s age v příkazovém řádku. „Převést soubory na postkvantové“ přešifruje starší soubory, nebo celou složku s nimi, pro klíč odolný vůči kvantovým počítačům. Originály se nikdy nepřepíšou.
+
+YUBIKEY A HARDWAROVÉ KLÍČE
+- Dešifrování pomocí YubiKey nastaveného přes age-plugin-yubikey, včetně klíčů odolných vůči kvantovým počítačům od verze 0.6.0, přes NFC nebo USB-C
+- Dešifrování bezpečnostním klíčem FIDO2, kompatibilní s age-plugin-fido2-hmac
+- Podepisování bezpečnostním klíčem FIDO
+- Uložení klíče v zabezpečeném hardwaru telefonu (StrongBox nebo TEE), volitelně s ověřením otiskem prstu nebo zámkem obrazovky při každém použití
+
+PODEPISOVÁNÍ A OVĚŘOVÁNÍ
+Podepisujte soubory a text klíči SSH Ed25519 nebo RSA, hardwarovým klíčem nebo bezpečnostním klíčem. Podpisy používají SSHSIG, takže je ověří i ssh-keygen. Ověřte jeden soubor nebo celou složku a veďte si seznam důvěryhodných podepisujících.
+
+KLÍČE, ZÁLOHA A PŘENOS
+- Vygenerujte klíče age nebo importujte ty, které už máte, z textu nebo ze souboru s klíčem, i když je zašifrovaný heslovou frází
+- Zálohujte vše do jednoho zašifrovaného souboru: klíče, příjemce, podepisující, poznámky a nastavení
+- Přeneste klíče do jiného telefonu přes místní Wi-Fi, nebo si vytiskněte papírovou zálohu
+- Naskenujte klíč příjemce jako QR kód, nebo ho importujte podle uživatelského jména na GitHubu
+- „Šifrovat také pro“ přidá vaše záložní klíče ke všemu, co zašifrujete
+
+ZAMČENÝ TREZOR
+- Odemknutí biometrií, heslem nebo PINem
+- Volitelné nouzové heslo, které trezor vymaže
+- Zašifrované poznámky, každá chráněná vlastní heslovou frází
+- Snímky obrazovky jsou ve výchozím nastavení blokované a automatické zamknutí si nastavíte sami
+
+KOMPATIBILITA A OTEVŘENÝ KÓD
+- Standardní soubory age. Otevřete je v age v příkazovém řádku i v dalších nástrojích pro age a AgePony zase otevře jejich soubory, včetně těch, které age 1.4 zapisuje pro hardwarové klíče
+- Otevřený zdrojový kód pod licencí Apache 2.0, bez analytiky
+- Jediný volitelný krok online: import příjemce z GitHubu stáhne veřejné klíče SSH dané osoby, a to jen když klepnete na „Stáhnout“, a může vést přes proxy nebo Tor
+- Ve dvanácti jazycích: angličtina, čeština, němčina, španělština, francouzština, italština, brazilská portugalština, ruština, zjednodušená čínština, ukrajinština, perština a arabština
+
+AgePony je nezávislá aplikace postavená na otevřeném formátu age a není nijak spojena s projektem age.

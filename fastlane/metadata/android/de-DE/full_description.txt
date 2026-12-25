@@ -1,32 +1,42 @@
-AgePony verschlüsselt Dateien und Text auf deinem Telefon mit age, dem modernen, offenen Verschlüsselungsformat. Verschlüssele eine Datei so, dass nur die richtige Person sie öffnen kann, signiere sie, damit klar ist, dass sie von dir stammt, und behalte jeden Schlüssel auf deinem Gerät. Kein Konto, kein Tracking, keine Werbung.
+AgePony ist eine App zur Dateiverschlüsselung auf Basis von age, dem modernen, offenen Verschlüsselungsformat. Verschlüssele Dateien, ganze Ordner und Text auf deinem Telefon, für den öffentlichen Schlüssel einer Person oder mit einer Passphrase, und signiere sie, damit die Gegenseite weiß, dass sie von dir stammen. Jeder Schlüssel bleibt auf deinem Gerät. Kein Konto, kein Tracking, keine Werbung, und die Verschlüsselungs-App funktioniert offline.
 
-QUANTENSICHERE VERSCHLÜSSELUNG
-AgePony erzeugt Hybridschlüssel (ML-KEM-768 mit X25519), die auch gegen einen künftigen Quantencomputer sicher bleiben und mit dem age-Kommandozeilenprogramm funktionieren. Quantensichere Empfänger sind gekennzeichnet, und „Dateien auf quantensicher umstellen“ verschlüsselt deine älteren Dateien oder einen ganzen Ordner neu für einen quantensicheren Schlüssel. Deine Originale werden nie ersetzt.
-
-HARDWARE-SCHLÜSSEL
-- Schlüssel in der sicheren Hardware dieses Telefons (StrongBox oder TEE), die sie nie verlassen, auf Wunsch mit Fingerabdruck oder Displaysperre bei der Verwendung. Jeder Schlüssel zeigt, wonach er fragt und was ihn zerstören würde.
-- YubiKeys, die mit age-plugin-yubikey eingerichtet sind, entschlüsseln über NFC oder USB-C.
-- FIDO-Sicherheitsschlüssel signieren über NFC oder USB-C.
-
-WARUM AGEPONY
-- Standard-age. Deine Dateien funktionieren mit dem age-Kommandozeilenprogramm und anderen age-Programmen, auch die Dateien, die age 1.4 für Hardware-Schlüssel schreibt.
-- Öffentlicher Schlüssel oder Passphrase. Verschlüssele für den Schlüssel einer Person oder sichere eine Datei mit einer Passphrase, die du getrennt weitergibst.
-- Signaturen, die andere Programme prüfen können. Signiere Dateien und Text mit SSH-Schlüsseln (Ed25519 oder RSA), einem Hardware-Schlüssel oder einem Sicherheitsschlüssel. Die Signaturen nutzen SSHSIG, also prüft ssh-keygen sie. Prüfe eine Datei oder einen ganzen Ordner und führe eine Liste vertrauenswürdiger Signierer.
-- Auf deinem Gerät. Verschlüsseln, Entschlüsseln, Signieren und Schlüsselerzeugung passieren auf dem Telefon.
-- Ein optionaler Online-Schritt. Wenn du einen Empfänger von GitHub importierst, werden die öffentlichen SSH-Schlüssel dieser Person von github.com geladen, nur wenn du auf Abrufen tippst. Über dich wird nichts gesendet.
-- Open Source, ohne Analyse.
-
-FUNKTIONEN
-- Dateien und Text verschlüsseln und entschlüsseln, für Schlüssel oder mit Passphrase
-- Verschlüsseln und Signieren in einem Schritt
+DATEIEN UND ORDNER VERSCHLÜSSELN
+- Eine Datei, mehrere Dateien oder einen ganzen Ordner in einem Schritt verschlüsseln, die Unterordner bleiben erhalten
+- Einen Ordner direkt wieder als Ordner entschlüsseln
+- Eine Datei mit einer Passphrase als Passwort schützen oder für einen oder mehrere Empfänger verschlüsseln
+- Text verschlüsseln und entschlüsseln, zum Einfügen in jeden Messenger oder jede E-Mail
 - Dateinamen verbergen: Der echte Name steckt in der verschlüsselten Datei
-- „Zusätzlich verschlüsseln für“ fügt allem, was du verschlüsselst, deine Backup-Schlüssel hinzu
-- Tresor mit Biometrie, Passwort oder PIN entsperren, auch im Modus „Nur Biometrie“
-- Optionales Notfall-Passwort, das den Tresor löscht
-- Schlüssel über das lokale WLAN auf ein anderes Telefon übertragen oder als Papier-Backup drucken
-- Den Schlüssel eines Empfängers als QR-Code scannen oder über einen GitHub-Benutzernamen importieren
-- Verschlüsselte Notizen
 - Dateien aus anderen Apps an AgePony teilen
-- Deutsch, Englisch, Spanisch, Französisch, Italienisch, brasilianisches Portugiesisch, Russisch und vereinfachtes Chinesisch
+
+POST-QUANTEN-VERSCHLÜSSELUNG
+AgePony erzeugt hybride Post-Quanten-Schlüssel (ML-KEM-768 mit X25519), die auch gegen einen künftigen Quantencomputer sicher bleiben und mit dem age-Kommandozeilenprogramm funktionieren. „Dateien auf quantensicher umstellen“ verschlüsselt ältere Dateien oder einen Ordner mit solchen Dateien neu für einen quantensicheren Schlüssel. Deine Originale werden nie ersetzt.
+
+YUBIKEY UND HARDWARE-SCHLÜSSEL
+- Entschlüsseln mit einem YubiKey, der mit age-plugin-yubikey eingerichtet ist, auch mit den quantensicheren Schlüsseln ab Version 0.6.0, über NFC oder USB-C
+- Entschlüsseln mit einem FIDO2-Sicherheitsschlüssel, kompatibel mit age-plugin-fido2-hmac
+- Signieren mit einem FIDO-Sicherheitsschlüssel
+- Einen Schlüssel in der sicheren Hardware des Telefons (StrongBox oder TEE) aufbewahren, auf Wunsch mit Fingerabdruck oder Displaysperre bei jeder Verwendung
+
+SIGNIEREN UND PRÜFEN
+Signiere Dateien und Text mit SSH-Schlüsseln (Ed25519 oder RSA), einem Hardware-Schlüssel oder einem Sicherheitsschlüssel. Die Signaturen nutzen SSHSIG, also kann ssh-keygen sie prüfen. Prüfe eine Datei oder einen ganzen Ordner und führe eine Liste vertrauenswürdiger Signierer.
+
+SCHLÜSSEL, BACKUP UND ÜBERTRAGUNG
+- age-Schlüssel erzeugen oder vorhandene importieren, aus Text oder aus einer Schlüsseldatei, auch aus einer mit Passphrase verschlüsselten
+- Ein verschlüsseltes Backup von allem in einer einzigen Datei anlegen: Schlüssel, Empfänger, Signierer, Notizen und Einstellungen
+- Schlüssel über das lokale WLAN auf ein anderes Telefon übertragen oder ein Papier-Backup drucken
+- Den Schlüssel eines Empfängers als QR-Code scannen oder über einen GitHub-Benutzernamen importieren
+- „Zusätzlich verschlüsseln für“ fügt allem, was du verschlüsselst, deine Backup-Schlüssel hinzu
+
+EIN GESPERRTER TRESOR
+- Entsperren mit Biometrie, Passwort oder PIN
+- Optionales Notfall-Passwort, das den Tresor löscht
+- Verschlüsselte Notizen, jede mit eigener Passphrase
+- Screenshots sind standardmäßig blockiert, und die automatische Sperre stellst du selbst ein
+
+KOMPATIBEL UND OFFEN
+- Standard-age-Dateien. Sie lassen sich mit dem age-Kommandozeilenprogramm und anderen age-Programmen öffnen, und AgePony öffnet deren Dateien, auch die, die age 1.4 für Hardware-Schlüssel schreibt
+- Open Source unter Apache 2.0, ohne Analyse
+- Ein optionaler Online-Schritt: Beim Import eines Empfängers von GitHub werden die öffentlichen SSH-Schlüssel dieser Person geladen, nur wenn du auf Abrufen tippst, auf Wunsch über einen Proxy oder Tor
+- In zwölf Sprachen: Englisch, Deutsch, Spanisch, Französisch, Italienisch, brasilianisches Portugiesisch, Russisch, vereinfachtes Chinesisch, Ukrainisch, Persisch, Arabisch und Tschechisch
 
 AgePony ist eine unabhängige App auf Basis des offenen age-Formats und steht in keiner Verbindung zum age-Projekt.
